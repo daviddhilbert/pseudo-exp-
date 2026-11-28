@@ -1,0 +1,437 @@
+# Section 2 · Quantifier elimination: targets
+
+This file lists every numbered item of Section 2 of the paper. For each one it gives the intended
+Lean statement and the prerequisites, and it says where each prerequisite comes from. What is already proved is listed
+in the README, and those items are marked **proved** below. The other Lean statements are
+sketches. They will be fixed once the language
+layer exists, and they will not be weakened without the author's approval.
+
+The statements follow the corrected manuscript that the author approved. Notation is the author's.
+
+## How prerequisites are marked
+
+| Mark | Meaning |
+| --- | --- |
+| **import** | Already proved, without `sorry`, in a sibling package. It is imported as is. It may carry that package's own cited hypotheses, which are listed in [REUSE.md](REUSE.md). |
+| **bridge** | To be proved here. It links our structures to a sibling package's structures, or it is a small lemma with a complete argument in the paper. |
+| **cited** | A published result that is not formalized. It is taken as an explicit, named hypothesis structure and listed in the README. |
+| **plan** | To be proved here, following the paper's proof. **plan (hand)** means the argument was added during the revision and has been checked by hand only. It is treated as a proof plan, and if it fails in Lean, that is reported to the author. |
+| **open** | A claim the paper states without a proof or a proof sketch. It needs a proof plan, or the author's decision to leave it out. |
+
+## Standing setting
+
+- `T` is a hypogenous `L_T`-theory, and `T_exp` is the epigenous `L_exp`-theory of `(ℝ, exp, log)`.
+  `L_T` is a functional language. See decision D1 in [REUSE.md](REUSE.md) on how "hypogenous" is
+  formalized.
+- `ℰ` is the field of exponents of `T`. It is given as a field `E` together with `L_T`-formulas
+  `graph r` that define the power functions `x ↦ x^r` on positive elements in every model of `T`.
+  This follows generalized Euler's `NamedFieldPowers`.
+- "Definable" means definable with parameters in a stated set `A`. The base `A` stays visible in
+  every statement.
+- From Corollary 2.6 on, the paper works in a sufficiently saturated model `𝕌`. The Lean
+  statements take `𝕌` with an explicit saturation hypothesis `IsSat 𝕌 κ`, where
+  `κ > |L_TK| + ℵ₀` is regular. This is generalized Euler's `SaturatedExtension.IsSat`. Each item
+  records whether saturation is actually used.
+
+## Unnumbered setting paragraph: `L_TΓ` and the `L_TΓ`-reduct of `TCVF`
+
+- **Statement.** `L_TΓ` is two-sorted: `VF` with `L_T`, and `Γ` with the multiplicative
+  ordered-group language and `0`. The function symbol `vv : VF → Γ₀` is the signed valuation. The
+  `L_TΓ`-theory `TCVF` is given by first-order axioms, and every model of it expands uniquely (up
+  to isomorphism) to a model of `TCVF` in `L_{T RV}`.
+- **Lean.** There are two parts:
+  - `structure TCVFΓModel`, a semantic class;
+  - `TCVFΓ : SortedTheory LTΓ` with `models_TCVFΓ_iff`.
+  The expansion goes to generalized Euler's canonical structure on `(VF, RV₀ O)`, with
+  `O = {x | |vv x| ≤ 1}`, and comes with a uniqueness statement.
+- **Prerequisites:**
+  - the T-convex structure `IsTConvex`, `convexLanguage`, `canonicalStructure` (**import**);
+  - the identification of `Γ` with signed values, `RV/K⁺`, via `SignedValue` (**import**, then **bridge**);
+  - first-order axioms for the reduct (**bridge**).
+
+## Definition 2.1 · the language `L_TΓ^♭`
+
+- **Statement.** `L_TΓ^♭` extends `L_TΓ` by:
+  - a unary predicate `K` on `VF`;
+  - `ac : VF → VF`;
+  - `π : Γ₀ → VF`;
+  - a copy of `L_T` on `Γ`, merged with the ordered-group language;
+  - `exp, log` on `Γ`;
+  - `exp, log` on `VF`.
+- **Lean.** `inductive Sort2 | vf | gam`, and `LTΓflat L` as a typed signature over `Sort2`. The
+  `Γ`-sort symbols are the `L_T` symbols, and the group multiplication and order are the `L_T`
+  terms and relation for `·` and `≤` (as in generalized Euler's `OrderedFieldTerms`).
+- **Prerequisites:** a sorted syntax and semantics over an arbitrary sort type, with a tagged
+  one-sorted encoding for compactness (**bridge**: rewritten here on the pattern of generalized
+  Euler's `SortedSyntax` and `Tagged*`, which are fixed to the sorts `vf`, `rv`).
+
+## Definition 2.2 · the theory `TCVF^♭`
+
+- **Statement.** `TCVF^♭` consists of the `L_TΓ`-axioms of `TCVF` [Yin I, Definition 2.7] together
+  with the following axioms.
+  - **(Ax♭ 1)** `K` is a subfield of `O` closed under the function symbols of `L_T`. This is a
+    scheme of universal sentences.
+  - **(Ax♭ 2)** `ac : VF^× → K^×`, extended by `ac 0 = 0`, is an angular component map.
+  - **(Ax♭ 3)** `π : Γ → VF^×`, extended by `π 0 = 0`, is a cross-section, and
+    `π(γ^r) = π(γ)^r` for `γ ∈ Γ⁺` and each `r ∈ ℰ`. This is a scheme over `r`.
+  - **(Ax♭ 4)** `Γ₀ ⊨ T_exp`.
+  - **(Ax♭ 5)** `exp, log` vanish outside `K`, and `K ⊨ T_exp`.
+  - **(Ax♭ 6)** `acπ := ac ∘ π : Γ₀ → K` is an `L_exp`-isomorphism.
+- **Lean.** There are three parts:
+  - `TCVFflat : SortedTheory (LTΓflat L)`, an explicit set of first-order sentences;
+  - `structure TCVFflatModel`, the semantic class: the `VF` field, `O`, `K`, `Γ₀`, and `ac`, `π`,
+    `exp`, `log` as functions;
+  - `models_TCVFflat_iff`, saying that a structure is a model of the theory exactly when its
+    presented data forms a `TCVFflatModel`.
+- **Prerequisites:**
+  - **D1** (the hypogenous interface) and **D2** (`T_exp`, including the value of `log` off
+    `VF⁺`); see [REUSE.md](REUSE.md);
+  - relativization of `T_exp`-sentences to `K` and to the `Γ`-sort (**bridge**);
+  - the power scheme through `graph r` (**import** of `NamedFieldPowers`, then **bridge**).
+
+### Unnumbered paragraph after Definition 2.2
+
+- **(a)** If `ℰ = ℚ`, the power scheme follows from the other axioms.
+  - Lean: `powerScheme_of_rat`. **plan**: `π` is a homomorphism, and positive roots are unique.
+- **(b)** For `x ∈ VF⁺` and `r ∈ ℰ`, `vv(x^r) = vv(x)^r` and `ac(x^r) = ac(x)^r`.
+  - Lean: `vv_rpow`, `ac_rpow`. **plan**: write `x = π(vv x)·u` with `u ∈ UU⁺`, and use
+    `res(u^r) = res(u)^r`.
+  - Needs that powers commute with the residue map: **import** from generalized Euler
+    (`LeadingTermPower`, `AgreesWithFieldPower`), then **bridge**.
+- **(c)** The Hahn field `ℝ((t^ℝ))` has an expansion to a model of `T` that satisfies the power
+  scheme.
+  - **plan (hand)**. Cited inputs: Kaplansky, the Wilkie inequality [vdD 1997, §5], and
+    [van den Dries–Speissegger 2000, Lemma 10.2].
+  - **Proposed: deferred to the Section 1 formalization, together with the Hahn field** (decision D5).
+
+## Remark 2.3
+
+- **(a)** `res : K → 𝕜` is an `L_T`-isomorphism.
+  - **proved** as a ring isomorphism `K ≃+* 𝒪/𝔪`: `bijective_residue_K`, `resK`. Compatibility
+    with the `L_T`-structure of the residue field is a **bridge** to generalized Euler's residue
+    structure.
+- **(b)** `K ≼ VF` as `T`-models. **proved**: `TKVFModel.kSubstructure_isElementary`.
+- **(c)** `O` is the convex hull of `K`, so `O = K + MM`. **proved**: `valuationSubring_eq_convexHull`,
+  `exists_mem_K_abs_vv_sub_lt`.
+- **(d)** `VF` is nontrivially valued, and `vv` is surjective. **proved**: `vv_surjOn`,
+  `exists_abs_vv_ne_one`.
+- **(e)** If (Ax♭ 6) is weakened to "monomorphism", the theory is universal.
+  - Lean: `isUniversal_TCVFflat_mono`, stated as "every substructure of a model is a model".
+  - This is only needed in its `TKVF` form (see Theorem 2.13). **Proposed: formalize it in that
+    form** (decision D6).
+- **Prerequisites:**
+  - for (a): the residue `L_T`-structure on `𝕜`, `TConvexResidueModel` (**import**);
+  - for (b): QE and universality of `T` give `elementaryEmbeddingOfQE` (**import**);
+  - for (c): T-convexity (**import**);
+  - for (d): (Ax♭ 3) and (Ax♭ 6) (**plan**).
+
+### Unnumbered paragraph after Remark 2.3
+
+- **(a)** `vv(VF⁺) = Γ⁺`. This is part of the axioms of `TCVF`.
+- **(b)** `ac(VF⁺) = K⁺`.
+  - **proved**: `pos_ac_iff`, through `x = π(vv x)·u`.
+- **(c)** `ac(a)` and `vv(a)` have the same sign. **proved**: `sign_ac_eq_sign_vv`.
+
+### Unnumbered paragraph before Remark 2.4
+
+- `π` induces `RV ≅ Γ ⊕ 𝕜⁺`.
+  - **proved** as `rvSplitting : RV ≃* K^× × K⁺`, with `RV = VF^× / (1 + 𝔪)`. The identification
+    with generalized Euler's `RV₀ O`, `RVValueSection` and `RVSplitCoordinates.coordinates` is a
+    **bridge**.
+
+## Remark 2.4
+
+Motivation only, with no formal content. No target.
+
+## Theorem 2.5 · `TCVF^♭` admits quantifier elimination
+
+- **Lean.** For every `φ : SortedFormula (LTΓflat L) α` there is `ψ` with `ψ.IsQF`, such that
+  `∀ P : TCVFflat.PointedModel α, P ⊨ φ ↔ P ⊨ ψ`.
+- **Proof structure.** The semantic core `extend_embedding_TCVFflat` comes first. Let `𝕊 ⊆ 𝕄`
+  be a substructure, `σ : 𝕊 ↪ 𝕌` an embedding, and `𝕌` saturated. Then `σ` extends to `𝕄 ↪ 𝕌`.
+  The core has three stages, following the paper:
+  1. close `K(𝕊)` under `acπ`, through one-generator `T_exp`-steps on `Γ`;
+  2. add new elements of `K(𝕄)`;
+  3. finish with QE in `T_convex`.
+
+  The QE statement then follows from the sorted Shoenfield test.
+- **Prerequisites:**
+  - the sorted Shoenfield test: **bridge**, a port of generalized Euler's `SortedQE` to `Sort2`;
+  - saturated extensions: **import** (`exists_saturated_homogeneous_extension`);
+  - QE for `T_convex` [van den Dries–Lewenberg 1995, Theorem 3.10]: **cited**, as generalized
+    Euler's `ConvexTheoryFacts`;
+  - extending an `L_TΓ`-embedding to a one-generator extension `⟨𝕊, π(α)⟩_{TΓ}` with prescribed
+    image and prescribed `rv`, which is what the paper takes from the proof of Theorem 3.10:
+    **import** of generalized Euler's `FieldTypeLift.exists_simpleFieldLift_of_QE`,
+    `PrescribedLift` and `PrescribedRVStep.exists_fixedRVExtension_*`, then **bridge**;
+  - the Wilkie inequality [vdD 1997, Cor. 5.6, Rem. 5.7]: **cited**, as generalized Euler's
+    `OneGeneratorWilkieBounds`;
+  - the value group of `⟨𝕊, π(α)⟩` is the `ℰ`-subspace `{γ|α|^r}`: **plan**, using
+    `RelativeValueSubspace` (**import**);
+  - the `T_exp`-substructure generated by a set, and `T_exp`-embeddings: **bridge**, a generic
+    one-sorted lemma for universal theories with QE (`FieldDefinableClosure`, **import**);
+  - transfinite iteration (unions of chains of partial embeddings): **bridge**.
+- **Status: plan.** The `ℰ`-subspace step and the use of the power scheme are **plan (hand)**.
+
+## Corollary 2.6 · prime model and completeness
+
+- **Lean.** There are two statements:
+  - `∃ P ⊨ TCVFflat, ∀ M ⊨ TCVFflat, Nonempty (P ↪ₑ M)`;
+  - `TCVFflat.IsComplete`, in the sorted sense: every sentence or its negation follows.
+
+  It also records `K(P) ≅ ℝ_exp-prime` and `Γ(P) ≅ ℝ_exp-prime`.
+- **Prerequisites:**
+  - the prime model of `T_exp` is the substructure generated by the constants: **bridge**,
+    generic, from universality and QE;
+  - **Lemma P** (below): **plan**;
+  - QE + prime model ⇒ complete: **bridge**, generic and sorted.
+- **Lemma P** (the construction of Theorem 2.5, stated once). Let `R` be a `T_exp`-submodel of `K`.
+  Then the `L_TΓ`-structure generated by `R ∪ π(acπ⁻¹ R)` is a `TCVF^♭`-substructure, its
+  `K`-points are exactly `R`, and its `Γ`-points are exactly `acπ⁻¹ R`. It is unique up to
+  isomorphism over `R`. Corollary 2.6 and Notation 2.16 both use it.
+
+## Lemma 2.7 · `K`-traces of formulas without `vv, ac, π, exp, log`
+
+- **Statement.** Let `φ(X, a)` be quantifier-free with `VF`-variables `X`, parameters `a`, and none
+  of `vv, ac, π, exp, log` occurring. Then `A = φ(𝕌) ∩ K^m` is `L_T(K)`-definable in `K`.
+- **Lean.** For `φ` a qf formula of the sublanguage `L_T + K` (with parameters), there is an
+  `L_T`-formula with parameters from `K` that defines `A` in the `L_T`-structure `K`.
+- **Status: proved** for every model of `TKVF`, as `TKVFModel.lemma_2_7`, assuming the cited
+  `MarkerSteinhornTame`. Tameness is `isTameIn_K`.
+- **Prerequisites:**
+  - Marker–Steinhorn [Marker–Steinhorn 1994]: traces of definable sets on a tame elementary
+    submodel are definable. **cited**, a new hypothesis `MarkerSteinhornTame`;
+  - `K ≼ VF` and `O = K + MM` (tameness): Remark 2.3;
+  - eliminating literals: **plan**.
+- Saturation: not used.
+
+## Lemma 2.8 · `K`-traces of formulas without `vv, ac, π`
+
+- **Statement.** As Lemma 2.7, with `exp, log` allowed. Then `A` is `L_exp(K)`-definable in `K`.
+- **Prerequisites:**
+  - the complexity `μ` (nesting depth of `exp`, `log`) and replacing subterms by new variables:
+    **bridge**, a new syntactic layer (no sibling project has a depth function);
+  - Lemma 2.7.
+- **Status: plan.** The proof includes the case split by the set `I` of terms with values in `K`,
+  and the intersection of three sets in the inductive step.
+
+## Proposition 2.9 · `K` is stably embedded
+
+- **Statement.** Every `A ⊆ K^m` definable in `𝕌` (with parameters) is `L_exp(K)`-definable in
+  `K`.
+- **Lean.** `stablyEmbedded_K`. The statement keeps the parameter base: the parameters of the
+  `L_exp`-definition lie in `K(𝕌)`.
+- **Prerequisites:**
+  - Theorem 2.5;
+  - Lemma 2.8;
+  - induction on `(μ, l)` ordered lexicographically: **plan**;
+  - [Yin I, Lemma 3.28] (`rv`-contractibility away from a set of lower `dim_RV`): **import** of
+    generalized Euler section 3, `DefinableContraction.definable_almost_contraction` and
+    `Contraction.Contractible`, then **bridge** to our model's `(VF, RV)` reduct;
+  - `dim_RV` [Yin I, Remark 2.27]: **import** (`projectionDimensionWithBot`, `RVPregeometry`);
+  - [vdD 1997, Theorem A], the induced structure on `𝕜`: **cited**, as generalized Euler's
+    `HasInducedResidueDefinability`;
+  - definable functions of a hypogenous `T` are piecewise terms [DMM 1994, proof of Cor. 2.15]:
+    **bridge**, generic (see Corollary 2.15);
+  - [vdD 1997, Prop. 5.8], that definable maps `𝕜 → Γ` and `Γ → 𝕜` have finite image: **cited**,
+    a new hypothesis `ResidueValueFiniteImages`;
+  - the claim at the end of the proof (finite image for `m` residue variables, by induction on
+    `m`): **plan (hand)**.
+- Saturation: not used by the argument itself. The statement is in `𝕌` as in the paper.
+
+## Definition 2.10 · the language `L_TK`
+
+- **Lean.** `LTK L := L.sum tkExtra`, where `tkExtra` has the unary relation `K` and the unary
+  functions `vv, ac, π, exp, log`. **Done** (`LanguageTK`).
+- **Prerequisites:** Mathlib `Language.sum` (**import**).
+
+## Definition 2.11 · the theory `TKVF`
+
+- **Statement:**
+  - **(Ax 1)** `K` is closed under `L_T`, `exp` and `log` vanish outside `K`, and `K ⊨ T_exp`.
+  - **(Ax 2)** `vv : VF^× → K^×`, with `vv 0 = 0`, is a signed valuation, and `K ⊆ O` is a
+    subfield.
+  - **(Ax 3)** `ac`, with `ac 0 = 0`, is an angular component map.
+  - **(Ax 4)** `π`, with `π x = 0` for `x ∉ K^×`, is a homomorphism with
+    `vv ∘ π = ac ∘ π = id`, and `π(c^r) = π(c)^r` for `c ∈ K⁺` and `r ∈ ℰ`.
+- **Lean.** There are three parts, all **done**:
+  - `TKVF : (LTK L).Theory`, explicit sentences;
+  - `structure TKVFModel`;
+  - `models_TKVF_iff`, **proved**.
+- **Prerequisites:** as for Definition 2.2.
+
+### Unnumbered claim after Definition 2.11
+
+- **Statement.** `TKVF` is universal, so every substructure of a model is a model, and so is
+  `dcl(A)`.
+- **Lean.** `TKVF.substructure_models`, for every `N : (LTK L).Substructure M`: **proved** (decision
+  D6).
+- **Prerequisites:**
+  - universality of `T` and `T_exp`;
+  - T-convexity is inherited by elementary substructures (**plan**);
+  - nontriviality from `π(exp 1)` (**plan**).
+
+## Remark 2.12 · `ac` and `vv` as group homomorphisms
+
+- **Statement.** The equalizer of `ac` and `vv` is `π(K^×)·(1 + MM)`. The quotients
+  `ac(x)/vv(x)` are exactly the elements of `K⁺`, so the coequalizer is `sgn : K^× → {±1}`.
+- **Lean:**
+  - `{x ≠ 0 | ac x = vv x} = π(K^×)·(1 + MM)`;
+  - `Set.range (fun x : VFˣ => ac x / vv x) = K⁺`;
+  - the coequalizer, through the range of `ac x / vv x`.
+- **Status: proved**, as `equalizer_eq` and `range_ac_div_vv`.
+
+## Theorem 2.13 · `TKVF` is complete, has a prime model and admits QE
+
+- **Lean:**
+  - `TKVF_QE : EliminatesQuantifiers (TKVF L)`, generalized Euler's definition;
+  - `TKVF.IsComplete`, Mathlib;
+  - a prime model `P` with elementary embeddings into every model.
+- **Prerequisites:**
+  - the interpretation `M ↦ M^♭`, with `Γ := K` and `vv^♭ := vv`, on models, substructures and
+    embeddings, and its inverse (**bridge**);
+  - the claim after Definition 2.11;
+  - Theorem 2.5 and Corollary 2.6;
+  - a one-sorted Shoenfield test for an arbitrary Mathlib language: **proved**,
+    `eliminatesQuantifiers_of_extension`;
+  - QE + prime model ⇒ complete (**bridge**).
+- **Status: plan.**
+
+## Remark 2.14
+
+- **Statement.** Viewing `𝕌` as a saturated `TKVF`-model, Proposition 2.9 holds in `TKVF`.
+- **Lean.** `stablyEmbedded_K_TKVF`.
+- **Prerequisites:** definable sets correspond under `M ↔ M^♭` (**bridge**).
+
+## Corollary 2.15 · definable functions are piecewise terms
+
+- **Statement.** In `TKVF`, every `A`-definable function is given piecewise by `L_TK(A)`-terms,
+  so the substructure generated by `A` is `dcl(A)`.
+- **Lean.** There are two parts:
+  - a generic theorem: for a universal theory with QE in any Mathlib language, every
+    `A`-definable `f : M^n → M` has a finite `A`-definable partition with an `A`-term on each
+    piece;
+  - its instance for `TKVF`.
+- **Status:** the general form is **proved**: `exists_terms_cover` and `exists_term_eq_of_unique`,
+  for theories whose substructures of models are models and that eliminate quantifiers. The
+  instance for `TKVF` waits for Theorem 2.13.
+- **Prerequisites:**
+  - pointwise term representation `exists_term_of_uniquely_definable` and
+    `mem_termClosure_iff_definable_singleton` (**import**, from generalized Euler's
+    `FieldDefinableClosure`);
+  - compactness (Mathlib);
+  - the uniform version (**bridge**, generic).
+
+## Notation 2.16 · `ȧ`, `ä`, `av`, `dcl_K`, `Δ`, `KΔ`, `Λ`, `lg`, `sn`
+
+- **Definitions:**
+  - `av a = (ac a, vv a)`;
+  - `dcl_K(A)`, the `T_exp`-definable closure in `K` of `Ȧ ∪ Ä`;
+  - `Δ(A) = π(dcl_K A)`;
+  - `KΔ(A) = dcl_K(A)·Δ(A)`;
+  - `Λ = (K⁺ × K⁺) ∪ (K⁻ × K⁻)` and `Λ₀ = Λ ∪ {0}`;
+  - `lg a = π(ä)·ȧ/ä`, with `lg 0 = 0`.
+- **Claims:**
+  - **(a)** For `A ⊆ KΔ`: `K(dcl A) = dcl_K A` and `KΔ(dcl A) = KΔ(A)`. **plan**, from Lemma P;
+    the paper refers only to the construction in the proof of Theorem 2.5.
+  - **(b)** `av` restricts to a bijection `KΔ → Λ₀`. **proved** for `dcl_K(A) = K`: `bijOn_av`.
+  - **(c)** `lg(A) ⊆ KΔ(A)`, `lg(VF) = KΔ`, `lg a = a ↔ a ∈ KΔ`, and `rv(lg a) = rv a`.
+    **proved** for `dcl_K(A) = K`: `range_lg`, `lg_eq_self_iff`, `abs_vv_lg_div_sub_one_lt`.
+    The relative version over `A` comes with `dcl_K`.
+  - **(d)** There is a unique group homomorphism `sn : RV → VF^×` with `lg = sn ∘ rv`.
+    **proved** with `RV = VF^× / (1 + 𝔪)`: `existsUnique_sn`. The identification with generalized
+    Euler's `RV₀ O` is a **bridge**.
+
+## Remark 2.17 · top terms
+
+- **Statement.** Since `L_T` is functional, every atomic `L_TK`-formula is equivalent to one of
+  the forms `F = 0`, `F ≤ 0` or `K(F)`. Moreover `K(x) ↔ ac x = x`.
+- **Lean:**
+  - `mem_K_iff_ac_eq : x ∈ K ↔ ac x = x`: **proved**;
+  - a syntactic normal form for atomic formulas.
+- **Prerequisites:** the functional-language hypothesis (**D1**). **plan**.
+
+## Lemma 2.18 · fibers defined by `L_TΓ`-formulas
+
+- **Statement.** Let `A ⊆ VF^n` be definable. Then there are a definable `p : VF^n → KΔ^m` and an
+  `L_TΓ`-formula `φ(X, Y)` with the following properties:
+  - for each `a ∈ KΔ^m`, either `p⁻¹(a) ⊆ A` or `p⁻¹(a) ∩ A = ∅`;
+  - for each `a ∈ p(VF^n)`, `p⁻¹(a)` is defined by `φ(X, a)`.
+- **Lean.** If `A` is `B`-definable, then `p` is `B`-definable and `φ` is an `L_TΓ`-formula with
+  parameters in `B`, interpreted in the `L_TΓ`-reduct of `M^♭`. In the one-sorted setting,
+  "`L_TΓ`-formula" means a formula of the two-sorted `L_TΓ` read through `M^♭`: on values of
+  `vv`, only the ordered-group structure is available, not the field structure of `K`.
+- **Prerequisites:**
+  - the complexity `μ` over all five symbols (**bridge**, the syntactic layer);
+  - Remark 2.17;
+  - `(lg ∘ F)⁻¹(a) = (rv ∘ F)⁻¹(rv a)` is `L_TΓ(a)`-definable (**plan**).
+- **Status: plan.** The proof includes the characteristic function in the base case, and the
+  tuples `w_x`, `e_x` with the case split `F_i(X) = a` or `F_i(X) ≠ a`.
+- **Observation after the lemma.** The codomain can be taken in `K ∪ Δ`. **plan**.
+
+## Definition 2.19 · `K`-partitions and their dimension
+
+- **Statement.** `p̄ := av ∘ p : A → K^{2m}`, with the formula `φ` as part of the data. Its
+  dimension is `dim(p̄) = max_{b ∈ p(A)} dim_VF(p̄⁻¹(ḃ, b̈))`.
+- **Lean.** `structure KPartition A`, with fields `p`, `φ`, the definability base, and the two
+  properties of Lemma 2.18. `KPartition.dim`, using generalized Euler's `vfDimension` and
+  `dimensionWithBot`.
+- **Claim.** `p̄(A)` is in bijection with `p(A)` via `av`, and it is `L_exp`-definable by
+  Remark 2.14. **plan**.
+- **Prerequisites:** `dim_VF` [Yin I, Def. 2.25], which is generalized Euler's `Dimension` and
+  topological (**import**).
+
+## Lemma 2.20 · independence of the `K`-partition
+
+- **Statement.** If `p̄`, `q̄` are `K`-partitions of `A`, then `dim(p̄) = dim(q̄)`.
+- **Lean.** `KPartition.dim_eq`, in `𝕌` with an explicit saturation hypothesis.
+- **Prerequisites:**
+  - **(\*)** For every finite tuple `s` in `VF`, `MM ⊄ dcl_T(K ∪ Δ ∪ s)`. **plan (hand)**. The
+    argument uses:
+    - compactness and saturation, needing `κ > |L_T|` (**bridge**);
+    - an `ω`-chain of saturated elementary extensions (**import**, `SaturatedExtension.chain`,
+      then **bridge**);
+    - nested open discs, and a point in a `T_convex`-elementary extension (**plan**);
+    - [Yin I, Cor. 3.16] (**import**, generalized Euler section 3,
+      `DiscPartitionFormula.partition_polydisc_images`, then **bridge**);
+    - expanding an immediate extension to a `TKVF`-model with the same `K` and `π` (**plan**);
+    - Theorem 2.13.
+  - `dim_VF` equals the maximal `T`-rank of points over the parameters (the discussion after
+    [Yin I, Def. 2.25]): **import**, generalized Euler's `vfDimension_eq_max_fiber_rank`, with
+    its cited hypothesis [Macpherson–Marker–Steinhorn 2000, Thm. 4.12];
+  - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**plan (hand)**).
+- Saturation: used in (\*).
+
+## Remark 2.21 · dimension of definable sets
+
+- **(a)** `dim(A)` is the dimension of any `K`-partition of `A`.
+  - Lean: `dim A`. It is well defined by Lemma 2.20, and partitions exist by Lemma 2.18. **plan**.
+- **(b)** `dim(A)` is the least `k` such that there is a definable injection
+  `A → VF^k × K^l`, similarly to [Yin I, Lemma 2.26].
+  - **open**: the paper gives no proof. A plan could follow generalized Euler's
+    `leastVFArity_of_vfProjectionRank` (section 5) and `isLeast_definableMixedEmbeddingArities`.
+- **(c)** `A` is definably bijective to a set in `K` if and only if `dim A = 0`.
+  - **open** in the direction from right to left. The direction from left to right is
+    **plan (hand)**, using (\*).
+- **(d)** `dim_K(A)`, the o-minimal dimension, for `dim A = 0`.
+  - Well-definedness needs invariance of o-minimal dimension under definable bijections in the
+    `T_exp`-model `K` [van den Dries 1998, Ch. 4]: **cited**.
+- **Proposed (decision D7):** formalize (a) and (d) now. Ask the author whether (b) and (c) are
+  targets.
+
+## Summary of cited inputs (planned named hypotheses)
+
+| Source | Use | Lean |
+| --- | --- | --- |
+| van den Dries–Lewenberg 1995, Thm. 3.10, Cor. 3.13 | Theorem 2.5 (`T_convex` QE and completeness) | generalized Euler `ConvexTheoryFacts` |
+| van den Dries–Lewenberg 1995, Thm. 2.12, Rem. 2.16 | residue sections, `K ≅ 𝕜` | generalized Euler `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` |
+| van den Dries 1997, Cor. 5.6, Rem. 5.7 (Wilkie inequality) | Theorem 2.5 | generalized Euler `OneGeneratorWilkieBounds` |
+| van den Dries 1997, Theorem A | Proposition 2.9 | generalized Euler `HasInducedResidueDefinability` |
+| van den Dries 1997, Prop. 5.8 | Proposition 2.9 | new: `ResidueValueFiniteImages` |
+| Marker–Steinhorn 1994 | Lemma 2.7 | new: `MarkerSteinhornTame` |
+| van den Dries 1998, Ch. 4 | Remark 2.21 (d) | new: `OminimalDimInvariant` |
+| Yin I, Lemma 3.28, Cor. 3.16, Def. 2.25 | Proposition 2.9, Lemma 2.20 | **import** from generalized Euler; carries its hypotheses (Tyne's valuation and residue properties, MMS Thms. 4.11–4.12, and others; see [REUSE.md](REUSE.md)) |
+
+These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,
+*Integration in ACVF with sections*, Def. 2.16 and Lemmas 4.4–4.5, which serve only as proof
+templates.

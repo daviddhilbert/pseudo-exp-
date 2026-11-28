@@ -1,6 +1,24 @@
+module
+
+public import PseudoExpSection2.SignedValuedData
+public import PseudoExpSection2.KDelta
+public import PseudoExpSection2.RVSplitting
+public import PseudoExpSection2.Setting
+public import PseudoExpSection2.TKVFModel
+public import PseudoExpSection2.Relativize
+public import PseudoExpSection2.LanguageTK
+public import PseudoExpSection2.TKVFTheory
+public import PseudoExpSection2.TKVFModels
+public import PseudoExpSection2.Substructures
+public import PseudoExpSection2.KResidue
+public import PseudoExpSection2.KTraces
+public import PseudoExpSection2.Shoenfield
+public import PseudoExpSection2.PiecewiseTerms
+
 /-!
 # Section 2: Quantifier elimination
 
 Entry point of the library `PseudoExpSection2`. It imports the modules of this section that are
-ready for use by the later sections. Nothing of the section is formalized yet.
+ready for use by the later sections. The status of each numbered item is in `TARGETS.md` and
+`README.md`.
 -/
