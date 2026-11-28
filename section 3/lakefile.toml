@@ -1,0 +1,14 @@
+name = "pseudo_exp_section3"
+version = "0.1.0"
+defaultTargets = ["PseudoExpSection3"]
+
+# Section 3 of the paper: Special bijections.
+# Pins follow the sibling projects; change them only with the author's approval (see AGENTS.md).
+
+[[require]]
+name = "pseudo_exp_section2"
+path = "../section 2"
+
+[[lean_lib]]
+name = "PseudoExpSection3"
+globs = ["PseudoExpSection3", "PseudoExpSection3.+"]
