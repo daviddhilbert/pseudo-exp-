@@ -121,7 +121,7 @@ variable {M : Type w} [Field M] [LinearOrder M] [IsStrictOrderedRing M] [Topolog
   [OrderTopology M] [L.Structure M] (D : TKVFModel hT hexp M)
 
 /-- The trace on `K^m` of a set of `m`-tuples of `VF`. -/
-def kTrace {m : ℕ} (B : Set (Fin m → M)) : Set (Fin m → D.kSubstructure) :=
+@[expose] def kTrace {m : ℕ} (B : Set (Fin m → M)) : Set (Fin m → D.kSubstructure) :=
   {x | (fun i => (x i : M)) ∈ B}
 
 theorem definable_kTrace (hMS : MarkerSteinhornTame.{u, v, w} T hT.terms) {m : ℕ}

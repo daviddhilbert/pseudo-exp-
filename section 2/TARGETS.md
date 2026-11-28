@@ -212,8 +212,9 @@ Motivation only, with no formal content. No target.
   - the complexity `μ` (nesting depth of `exp`, `log`) and replacing subterms by new variables:
     **bridge**, a new syntactic layer (no sibling project has a depth function);
   - Lemma 2.7.
-- **Status: plan.** The proof includes the case split by the set `I` of terms with values in `K`,
-  and the intersection of three sets in the inductive step.
+- **Status: proved** for every model of `TKVF`, as `TKVFModel.lemma_2_8`, assuming the cited
+  `MarkerSteinhornTame`. The proof inducts on terms instead of on the nesting depth; see the
+  README.
 
 ## Proposition 2.9 · `K` is stably embedded
 

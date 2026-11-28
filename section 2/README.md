@@ -64,6 +64,8 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Remark 2.3: `res` restricted to `K` is a ring isomorphism onto `𝒪/𝔪` | `bijective_residue_K`, `resK` | `KResidue` |
 | Lemma 2.7: the trace on `K^m` of a quantifier-free formula of `L_T + K`, with parameters from `VF`, is `L_T(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_7` (with `MarkerSteinhornTame`) | `KTraces` |
 | Proof of Lemma 2.7: `K` is tame in `VF` (standard parts exist) | `isTameIn_K` | `KTraces` |
+| Lemma 2.8: the trace on `K^m` of a quantifier-free formula of `L_T + K + exp + log`, with parameters from `VF`, is `L_exp(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_8` | `ExpTraces` |
+| Proof of Lemma 2.8: every term of `L_T + K + exp + log` is, on `K^m`, an `L_T`-term at `(x, g(x))` with `g` `L_exp(K)`-definable | `nonempty_termDecomp`, `definable_eval`, `defFun_snoc` | `ExpTraces` |
 
 ### General model theory
 
@@ -80,6 +82,12 @@ The Shoenfield test is stated for `L : Language.{u, u}` and models in `Type u`, 
 generalized Euler's saturated extensions. The saturation needed there is
 `SaturatedExtension.IsSat V (max ℵ₀ |N|)⁺`. Theorems 2.5 and 2.13 will therefore be stated for a
 language `L_T` whose symbols and formulas live in the same universe.
+
+The proof of Lemma 2.8 differs from the paper's. The paper inducts on the nesting depth of
+`exp` and `log`; the Lean proof inducts on terms. Since `exp` and `log` take values in `K`
+everywhere (they vanish off `K`), each `exp(t)` and `log(t)` becomes one new `K`-valued coordinate
+with an `L_exp(K)`-definable graph. No case split by the set of terms with values in `K` is needed.
+The statement is unchanged.
 
 Remarks on the encoding of Definition 2.11:
 
