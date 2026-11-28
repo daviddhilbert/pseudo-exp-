@@ -16,6 +16,8 @@ public import PseudoExpSection2.ExpTraces
 public import PseudoExpSection2.Shoenfield
 public import PseudoExpSection2.PiecewiseTerms
 public import PseudoExpSection2.ExtensionFromQE
+public import PseudoExpSection2.FinalStage
+public import PseudoExpSection2.ConvexTranslation
 
 /-!
 # Section 2: Quantifier elimination
