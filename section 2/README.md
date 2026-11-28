@@ -67,6 +67,18 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Lemma 2.8: the trace on `K^m` of a quantifier-free formula of `L_T + K + exp + log`, with parameters from `VF`, is `L_exp(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_8` | `ExpTraces` |
 | Proof of Lemma 2.8: every term of `L_T + K + exp + log` is, on `K^m`, an `L_T`-term at `(x, g(x))` with `g` `L_exp(K)`-definable | `nonempty_termDecomp`, `definable_eval`, `defFun_snoc` | `ExpTraces` |
 
+### The quantifier-elimination core (in progress)
+
+| Manuscript | Lean (`PseudoExp.Section2`) | Module |
+| --- | --- | --- |
+| Proof of Theorem 2.5, last paragraph (in `TKVF`): if a substructure contains `K(N)`, every embedding of it into a saturated model extends to `N`; assumes the cited QE of `T_convex` | `extension_of_K_subset` (with `TConvexQE`) | `QEFinalStage` |
+| Its algebraic core: a map preserving the valuation ring and agreeing with `π` on `K` preserves `vv`, `ac`, `K`, `π` | `preserves_of_finalStageMap` | `FinalStage` |
+| Saturation passes to the `T_convex`-reduct | `isSat_convex_of_isSat`, `realize_convexToTK` | `ConvexTranslation` |
+
+Still open: the stages that add new points of `K` (the first two paragraphs of the proof of
+Theorem 2.5). They need the Wilkie inequality and the one-generator `T_convex` extensions; see the
+hand-over.
+
 ### General model theory
 
 | Use in the paper | Lean (`PseudoExp.Section2`) | Module |
@@ -114,7 +126,7 @@ Some come from generalized Euler, which already states them as hypothesis struct
 
 | Source | Used in | Planned Lean hypothesis |
 | --- | --- | --- |
-| van den Dries–Lewenberg 1995, Theorem 3.10 and Corollary 3.13 (QE and completeness of `T_convex`) | Theorem 2.5 | `ConvexTheoryFacts` (generalized Euler) |
+| van den Dries–Lewenberg 1995, Theorem 3.10 (QE of `T_convex`) | Theorem 2.5, final stage | `TConvexQE` (stated in `QEFinalStage`; used by `extension_of_K_subset`) |
 | van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (residue field and sections) | Remark 2.3, Theorem 2.5 | `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` (generalized Euler) |
 | van den Dries 1997, Corollary 5.6 and Remark 5.7 (Wilkie inequality) | Theorem 2.5 | `OneGeneratorWilkieBounds` (generalized Euler) |
 | van den Dries 1997, Theorem A (induced structure on the residue field) | Proposition 2.9 | `HasInducedResidueDefinability` (generalized Euler) |

@@ -175,7 +175,7 @@ theorem tkK_realize_of_closed
 
 variable {hT} in
 /-- The subfield `K` of a structure satisfying the closure axioms of `TKVF`. -/
-def kSubfield (hF : InterpretsOrderedFieldTerms (A := M) hT.terms)
+@[expose] def kSubfield (hF : InterpretsOrderedFieldTerms (A := M) hT.terms)
     (hcl : ∀ {n} (f : L.Functions n) (x : Fin n → M), (∀ i, tkK L (x i)) → tkK L (funMap f x)) :
     Subfield M :=
   have hsub : ∀ x y : M, tkK L x → tkK L y → tkK L (x - y) := by
@@ -278,7 +278,7 @@ theorem relTexp_of_models_K (S : Set M)
     (Theory.realize_sentence_of_mem Texp hφ)
 
 /-- A structure satisfying the axioms of `TKVF` gives a `TKVFModel`. -/
-noncomputable def TKVFModel.ofProps (hF : InterpretsOrderedFieldTerms (A := M) hT.terms)
+@[expose] noncomputable def TKVFModel.ofProps (hF : InterpretsOrderedFieldTerms (A := M) hT.terms)
     (h : TKProps hT Texp M) : TKVFModel hT hexp M where
   K := kSubfield hF h.closed
   vv := tkFun L .vv
