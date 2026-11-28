@@ -154,6 +154,14 @@ be imported, together with the hypotheses they carry there.
     of generalized Euler had to be rebuilt.
   - A fresh checkout fetches Mathlib's cache and the generalized Euler clone with `lake update`,
     then builds generalized Euler's sections 2 and 3.
+- **QE core, Stage A (open).** It adds the new points of `K`. The plan is a bridge to
+  generalized Euler's one-generator `T_convex` extensions:
+  - build its `CanonicalQEModel` from a `TKVFModel`; the residue `T`-structure is transported from
+    `K` along `resK`;
+  - use `PrescribedRVStep` and `WilkieRVStep`, with the Wilkie inequality cited;
+  - run Zorn's lemma over partial embeddings whose domains are closed under `L_T` and respect `K`,
+    `ac`, `π`, `exp`, `log`;
+  - finish with `extension_of_K_subset`.
 - **Plan for Theorems 2.5 and 2.13.** One semantic core serves both.
   - Statement: let `𝕊 ⊆ 𝕄` be a `TKVF`-substructure and `σ : 𝕊 ↪ 𝕌` an embedding into a model
     `𝕌` that is `(max ℵ₀ |𝕄|)⁺`-saturated. Then `σ` extends to `𝕄`.
