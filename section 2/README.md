@@ -131,7 +131,7 @@ Some come from generalized Euler, which already states them as hypothesis struct
 | van den Dries 1997, Corollary 5.6 and Remark 5.7 (Wilkie inequality) | Theorem 2.5 | `OneGeneratorWilkieBounds` (generalized Euler) |
 | van den Dries 1997, Theorem A (induced structure on the residue field) | Proposition 2.9 | `HasInducedResidueDefinability` (generalized Euler) |
 | van den Dries 1997, Proposition 5.8 (definable maps between residue field and value group have finite image) | Proposition 2.9 | `ResidueValueFiniteImages` (new) |
-| Marker–Steinhorn 1994 (definable types over a tame elementary submodel) | Lemma 2.7 | `MarkerSteinhornTame` (stated in `KTraces`; used by `lemma_2_7`) |
+| Marker–Steinhorn 1994 (definable types over a tame elementary submodel) | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated in `KTraces`; used by `lemma_2_7`) |
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension) | Remark 2.21 | `OminimalDimInvariant` (new) |
 
 Yin I, Lemma 3.28, Corollary 3.16 and Definition 2.25 are formalized in generalized Euler and will
@@ -154,14 +154,16 @@ be imported, together with the hypotheses they carry there.
     of generalized Euler had to be rebuilt.
   - A fresh checkout fetches Mathlib's cache and the generalized Euler clone with `lake update`,
     then builds generalized Euler's sections 2 and 3.
-- **QE core, Stage A (open).** It adds the new points of `K`. The plan is a bridge to
-  generalized Euler's one-generator `T_convex` extensions:
-  - build its `CanonicalQEModel` from a `TKVFModel`; the residue `T`-structure is transported from
-    `K` along `resK`;
-  - use `PrescribedRVStep` and `WilkieRVStep`, with the Wilkie inequality cited;
-  - run Zorn's lemma over partial embeddings whose domains are closed under `L_T` and respect `K`,
-    `ac`, `π`, `exp`, `log`;
-  - finish with `extension_of_K_subset`.
+- **QE core, remaining part (open).** With decision D8 (results of van den Dries are given), the
+  extension property for `TKVF` reduces to one claim (★):
+  - Extend `σ` on `K` to a `T_exp`-embedding `ρ : K(N) → K(V)`, by QE of `T_exp` and
+    saturation of `K(V)`.
+  - (★) The map `σ ∪ ρ ∪ (π(c) ↦ π(ρ c))` extends to a `T_convex`-embedding of the `L_T`-closure
+    of `S ∪ K(N) ∪ π(K(N))`. The proof is Zorn's lemma over `T_convex`-embeddings with
+    invariants. Each step is a residual or valuational one-generator extension: van den
+    Dries–Lewenberg 1995, §3, and the Wilkie inequality, van den Dries 1997, §5, both cited.
+  - Extend to `N` by QE of `T_convex`. By `preserves_of_finalStageMap` the result is an
+    `L_TK`-embedding, as in `extension_of_K_subset`.
 - **Plan for Theorems 2.5 and 2.13.** One semantic core serves both.
   - Statement: let `𝕊 ⊆ 𝕄` be a `TKVF`-substructure and `σ : 𝕊 ↪ 𝕌` an embedding into a model
     `𝕌` that is `(max ℵ₀ |𝕄|)⁺`-saturated. Then `σ` extends to `𝕄`.

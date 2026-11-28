@@ -107,3 +107,4 @@ other decisions to the formalization's judgement. They are settled as follows.
 | **D5** | The expansion of `ℝ((t^ℝ))` satisfying the power scheme (paragraph after Definition 2.2) | Formalized with Section 1 and the Hahn field. |
 | **D6** | Universality (Remark 2.3, last sentence; the claim after Definition 2.11) | Formalized as "every substructure of a model is a model", which is what the proofs use. |
 | **D7** | Remark 2.21 (b) and the direction "`dim = 0` ⇒ definably bijective to a set in `K`" in (c), which the paper does not prove | Recorded as open and not scheduled. Remark 2.21 (a) and (d) are targets. They are revisited if a later section needs (b) or (c). |
+| **D8** | Results of van den Dries | Decided by the author on 28 November 2026: any work by van den Dries, including joint work (van den Dries–Lewenberg, van den Dries–Macintyre–Marker, van den Dries–Speissegger), may be taken as given. Such results enter as named cited hypotheses. |
