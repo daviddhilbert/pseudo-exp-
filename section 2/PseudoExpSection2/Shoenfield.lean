@@ -121,7 +121,7 @@ section Determined
 variable {T : L.Theory}
 
 /-- The extension property of the Shoenfield test. -/
-def HasExtensionProperty (T : L.Theory) : Prop :=
+@[expose] def HasExtensionProperty (T : L.Theory) : Prop :=
   ∀ (N V : Type u) [L.Structure N] [L.Structure V] [N ⊨ T] [V ⊨ T] [Nonempty N] [Nonempty V],
     SaturatedExtension.IsSat (L := L) V (Order.succ (max ℵ₀ (Cardinal.mk N))) →
     ∀ (S : L.Substructure N) (σ : S ↪[L] V), ∃ τ : N ↪[L] V, ∀ s : S, τ s = σ s

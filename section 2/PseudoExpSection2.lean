@@ -15,6 +15,7 @@ public import PseudoExpSection2.KTraces
 public import PseudoExpSection2.ExpTraces
 public import PseudoExpSection2.Shoenfield
 public import PseudoExpSection2.PiecewiseTerms
+public import PseudoExpSection2.ExtensionFromQE
 
 /-!
 # Section 2: Quantifier elimination

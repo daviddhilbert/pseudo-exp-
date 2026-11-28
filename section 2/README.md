@@ -74,6 +74,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | The Shoenfield test, used for Theorems 2.5 and 2.13: if embeddings of substructures into sufficiently saturated models extend, the theory eliminates quantifiers | `eliminatesQuantifiers_of_extension` (with `HasExtensionProperty`) | `Shoenfield` |
 | Quantifier-free types determine types under the extension property | `realize_iff_of_sameQFType` | `Shoenfield` |
 | Compactness: a formula determined by quantifier-free types is equivalent to a quantifier-free one | `exists_qf_equivalent_of_determined` | `Shoenfield` |
+| The converse of the Shoenfield test: quantifier elimination gives the extension property, used for `T_convex` and `T_exp` in the QE core | `hasExtensionProperty_of_eliminatesQuantifiers` | `ExtensionFromQE` |
 | Relativization of sentences to a predicate | `relativizeMap`, `model_relativizeMap_iff` | `Relativize` |
 | Corollary 2.15, general form: if substructures of models are models and the theory eliminates quantifiers, a parameter-free definable function is given piecewise by finitely many terms | `exists_terms_cover` | `PiecewiseTerms` |
 | Corollary 2.15, second sentence, pointwise: an element uniquely defined over a tuple lies in the substructure the tuple generates | `exists_term_eq_of_unique` | `PiecewiseTerms` |
