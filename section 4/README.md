@@ -47,6 +47,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.14, for `RV`-pullbacks: a special bijection on an `S`-definable `RV`-pullback `X` changes the class of its graded `lg`-data by blowups (one component: blowups at the codes of its locus in degrees `1, …, N`); so `τ = toDE2 ∘ gcls ∘ pullbackG` does not change | `Hyp4K.cbstar_comp`, `Hyp4K.cbstar_chain`, `Hyp4K.toDE2_chain` | `CompFrozen`, `CompClass` |
 | `𝕃U` is an `RV`-pullback whose graded `lg`-data has the class of `U` | `isRVPullback_liftG`, `Hyp4K.gcls_pullbackG_liftG` | `LiftPullback` |
 | Lemma 4.14: for a special bijection `T` on `𝕃U`, `U_T` has the class of (is isomorphic in `Λ[*]` to) a blowup of `U` | `Hyp4K.lemma_4_14` | `LiftPullback` |
+| Fubini over definable families in `K`: the base is cut into definable pieces where all fiber classes are constant; graded families with fiberwise equal classes in `𝒪 ⌞ 𝒪` have equal classes in `𝒪 ⌞ 𝒪` (the assembly step of Lemma 4.21, decision U6) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` | `KFubini` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
 
@@ -57,7 +58,7 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | Hypothesis | Source | Used in |
 | --- | --- | --- |
 | `VdDEuler` | van den Dries, *Tame topology*, Chapter 4, §§1–2 (dimension and Euler characteristic of definable sets and of definable families) and Chapter 8, (2.11) (classification up to definable bijection), for the o-minimal `T_exp`-model `K` (decision U2) | Theorem 4.2 and everything after it |
-| `VdDFamily` | van den Dries, *Tame topology*, Chapter 4, (1.5) and (2.10): for a definable family in `K`, the sets of parameters whose fiber has a given dimension, or a given Euler characteristic, are definable, and the fibers have finitely many Euler characteristics (author's standing decision of 28 November 2026 on results of van den Dries) | Lemma 4.21 (Fubini over families in `K`), not yet used |
+| `VdDFamily` | van den Dries, *Tame topology*, Chapter 4, (1.5) and (2.10): for a definable family in `K`, the sets of parameters whose fiber has a given dimension, or a given Euler characteristic, are definable, and the fibers have finitely many Euler characteristics (author's standing decision of 28 November 2026 on results of van den Dries) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` (for Lemma 4.21) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 | elementarity of `S`, Remark 2.14 |
 | `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` | Section 2: the cited hypotheses of Remark 2.14 | `edef_toK` (Theorem 4.2) |
 
@@ -108,5 +109,5 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
   dimension `i`. The author decided on 29 November 2026 to keep the dimension index; Section 2 is
   proving Remark 2.21 (b), (c) and the behaviour of `dim` under definable bijections and over
   fibrations, and the graded statements will be built on those results.
-- **Fubini over definable families in `K`.** The assembly in Lemma 4.21 (decision U6) uses the
-  cited `VdDFamily` (`VdDFamily.lean`) together with `VdDEuler.fiber` on its level sets.
+- **Fubini over definable families in `K`** is proved (`KFubini`) from the cited `VdDFamily` and
+  `VdDEuler.fiber`; it is the assembly step of Lemma 4.21.
