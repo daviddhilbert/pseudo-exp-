@@ -32,6 +32,9 @@ public import PseudoExpSection3.Lemma34
 public import PseudoExpSection3.Cor35
 public import PseudoExpSection3.Lemma37
 public import PseudoExpSection3.Thm38Prelim
+public import PseudoExpSection3.Thm38Slice
+public import PseudoExpSection3.Thm38One
+public import PseudoExpSection3.Thm38Base
 
 /-!
 # Section 3: Special bijections

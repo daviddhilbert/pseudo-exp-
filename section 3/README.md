@@ -32,9 +32,10 @@ proved in this sense, under the cited hypotheses listed further down.
 | Corollary 3.5, ambient form | `cor_3_5_ambient`, `cor_3_5_univ` | `Cor35` |
 | Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
 | Lemma 3.7 | `lemma_3_7` | `Lemma37` |
+| Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base` | `Thm38Slice`, `Thm38One`, `Thm38Base` |
 
-Not yet formalized: Theorem 3.8, Lemma 3.9, the paragraph after Corollary 3.5, and Corollary 3.5 in
-the literal form (see the notes below).
+Not yet formalized: Theorem 3.8 for `n ≥ 2` (the inductive step of its proof), Lemma 3.9, the
+paragraph after Corollary 3.5, and Corollary 3.5 in the literal form (see the notes below).
 
 Remark 3.3 (2), the extension of each component by the identity outside the `RV`-hull of its
 domain, is built into the representation: a component is a map on all of `VF^N`, and the conditions
@@ -61,12 +62,23 @@ of Definition 3.2 are read on the `RV`-hull of its domain.
 | --- | --- | --- |
 | `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7 |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 (van den Dries–Lewenberg; van den Dries) | quantifier elimination (Corollary 3.5), Corollary 2.15 and Notation 2.16 (a) (Lemmas 3.4, 3.7) |
+| `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`) | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`) |
 
 Standing hypotheses of Lemmas 3.4, 3.7 and Corollary 3.5, stated in each theorem: the base `S` is
 closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1`), and the model is
 `κ`-saturated (`SaturatedExtension.IsSat`) with `#S < κ`.
 
 ## Notes on the statements
+
+- **Lemma 3.6** is proved for a disc followed by any constant `KΔ`-coordinates (`padSet k w`); the
+  paper's statement is `k = 0`. The base case of Theorem 3.8 applies it to slices `𝔭 × {c}`.
+- **Theorem 3.8, base case.** As in the revised proof: one special bijection `T'` on `𝔭 × KΔ^m`
+  (Lemma 3.7, with the parameters as frozen coordinates) gives the `T_c` as its slices; `ran λ` is
+  the union of their focus points (`focusSet`), definable over `S`; Corollary 3.5 (ambient form)
+  separates it; Lemma 3.6 concludes. Where the paper says that `T(ran λ)` has dimension `0`, the
+  formal proof shows that each point of `T(ran λ)` is alone in its `rv`-fiber: otherwise an open disc
+  would lie in `ran λ ⊆ dcl_T(K ∪ Δ ∪ s₀)` for a finite `s₀ ⊆ S`, against statement (*) of
+  Section 2. This brings in Section 2's cited `TermContinuity`.
 
 - **Lemmas 3.4 and 3.7** are stated for an `S`-definable `RV`-pullback `X` in place of the
   `RV`-polydisc `𝔭`, since the proof of Corollary 3.5 applies Lemma 3.4 with `VF^n`. The form with
