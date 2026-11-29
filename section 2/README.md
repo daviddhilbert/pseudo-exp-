@@ -369,8 +369,7 @@ Lemma 2.20, are not used yet.
   Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, Proposition 2.9 (core, with
   the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5, Corollary 2.6, Lemma 2.18,
   Definition 2.19, Remark 2.21 (d), and, conditionally on `GenericPointKΔ`, Lemma 2.20 and
-  Remark 2.21 (a). All rest on the cited
-  hypotheses listed above. The author should check the formulations of `ResidualStep`,
+  Remark 2.21 (a). All rest on the cited hypotheses listed above. The author should check the formulations of `ResidualStep`,
   `ValuationalStep`, `TheoremA`, `Prop58b`, `CellCover`, `Lemma328` and `OminimalDimInvariant`,
   and confirm the representation of `TCVF^♭` through `TKVF`.
 - **Next steps, each a larger piece of work:**
@@ -380,7 +379,16 @@ Lemma 2.20, are not used yet.
     (formalized in generalized Euler, through a bridge); and `dim_VF` as the maximal `T`-rank
     (generalized Euler's `vfDimension_eq_max_fiber_rank`, with its cited hypothesis).
   - The converse direction of the representation of `TCVF^♭`: every model of the axioms
-    (Ax♭ 1)–(Ax♭ 6) is isomorphic to some `M^♭` along `acπ`.
+    (Ax♭ 1)–(Ax♭ 6) is isomorphic to some `M^♭` along `acπ`. Stating it needs a semantic form of
+    the `L_TΓ`-axioms of `TCVF` (Yin I, Definition 2.7), which the author would check in place of
+    the present representation.
+  - The paragraph after Definition 2.2: (a) the power scheme for `ℰ = ℚ`, and (b)
+    `vv(x^r) = vv(x)^r`, `ac(x^r) = ac(x)^r`. Both need that the definable power functions are
+    strictly increasing for `r > 0` (o-minimality), which generalized Euler takes as a hypothesis
+    (`hmono` in `leadingTermPower_positive_exponent`). Neither is used in the proofs above.
+  - The observation after Lemma 2.18 (the codomain of `p` in `K ∪ Δ`), with each `w_i` recorded
+    through `ac(w_i)/vv(w_i) ∈ K` and `π(vv(w_i)) ∈ Δ`, whose product is `w_i`, an `L_T`-term. Not
+    formalized.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.
