@@ -109,14 +109,19 @@ theorem lgv_compFun_eq_iff_of_geoComp {N : ℕ} {X : Set (Fin N → M)} {c : SCo
   · rw [compFun_of_ne c _ hjc hjs, compFun_of_ne c _ hjc hjs]
     exact congrFun hl j
 
+variable (D) in
+/-- All coordinates other than `o` are `KΔ`-coordinates. (`OneVFAt A 0` is `OneVF A`.) -/
+@[expose] def OneVFAt {K : ℕ} (A : Set (Fin K → M)) (o : Fin K) : Prop :=
+  ∀ x ∈ A, ∀ j : Fin K, j ≠ o → x j = D.lg (x j)
+
 /-- The data of Lemma 3.9 after its reductions: `f` is a bijection between `RV`-pullbacks with
-one `VF`-coordinate, definable, `rv`-contractible, and on each polydisc that is not a point it has
-the disc-to-disc property: its image is an open disc, and `rv` of differences is preserved in both
-directions. -/
-structure MirrorData (S : Set M) (A : Set (Fin (p + 1) → M)) (B : Set (Fin (q + 1) → M))
-    (F : (Fin (p + 1) → M) → (Fin (q + 1) → M)) : Prop where
-  oneA : D.OneVF A
-  oneB : D.OneVF B
+one `VF`-coordinate (`o`, resp. `o'`), definable, `rv`-contractible, and on each polydisc that is
+not a point it has the disc-to-disc property: its image is an open disc, and `rv` of differences is
+preserved in both directions. -/
+structure MirrorData (S : Set M) {K K' : ℕ} (o : Fin K) (o' : Fin K') (A : Set (Fin K → M))
+    (B : Set (Fin K' → M)) (F : (Fin K → M) → (Fin K' → M)) : Prop where
+  oneA : D.OneVFAt A o
+  oneB : D.OneVFAt B o'
   pbA : D.IsRVPullback A
   pbB : D.IsRVPullback B
   defA : D.TKDef S A
@@ -124,24 +129,29 @@ structure MirrorData (S : Set M) (A : Set (Fin (p + 1) → M)) (B : Set (Fin (q 
   defF : D.TKFunV S F
   bij : Set.BijOn F A B
   contr : ∀ a ∈ A, ∀ a' ∈ A, D.lgv a = D.lgv a' → D.lgv (F a) = D.lgv (F a')
-  disc : ∀ a ∈ A, (0 : Fin (p + 1)) ∉ D.frozen A (D.lgv a) → ∃ c r : M, r ≠ 0 ∧
+  disc : ∀ a ∈ A, o ∉ D.frozen A (D.lgv a) → ∃ c r : M, r ≠ 0 ∧
     ∀ b ∈ B, D.lgv b = D.lgv (F a) →
-      (b ∈ F '' {a' | a' ∈ A ∧ D.lgv a' = D.lgv a} ↔ b 0 ∈ D.oDisc c r)
-  rvaff : ∀ a ∈ A, (0 : Fin (p + 1)) ∉ D.frozen A (D.lgv a) →
+      (b ∈ F '' {a' | a' ∈ A ∧ D.lgv a' = D.lgv a} ↔ b o' ∈ D.oDisc c r)
+  rvaff : ∀ a ∈ A, o ∉ D.frozen A (D.lgv a) →
     ∀ u ∈ A, ∀ u' ∈ A, ∀ x ∈ A, D.lgv u = D.lgv a → D.lgv u' = D.lgv a → D.lgv x = D.lgv a →
-      (D.lg (u 0 - x 0) = D.lg (u' 0 - x 0) ↔ D.lg (F u 0 - F x 0) = D.lg (F u' 0 - F x 0))
+      (D.lg (u o - x o) = D.lg (u' o - x o) ↔ D.lg (F u o' - F x o') = D.lg (F u' o' - F x o'))
 
 /-- **[Yin I, Lemma 5.10], the construction of `T_A`.** -/
-theorem mirror (H : D.Hyp34 S) : ∀ (Tl : List (SComp M (q + 1))) {A : Set (Fin (p + 1) → M)}
-    {B : Set (Fin (q + 1) → M)} {F : (Fin (p + 1) → M) → (Fin (q + 1) → M)}
-    (slotsA : List (Fin (p + 1))), D.MirrorData S A B F → D.Valid S B Tl →
-    (∀ c ∈ Tl, c.slot ≠ 0) → slotsA.length = Tl.length → (∀ s ∈ slotsA, s ≠ 0) → slotsA.Nodup →
+theorem mirror (H : D.Hyp34 S) {K K' : ℕ} {o : Fin K} {o' : Fin K'} (ho : o.val = 0)
+    (ho' : o'.val = 0) : ∀ (Tl : List (SComp M K')) {A : Set (Fin K → M)}
+    {B : Set (Fin K' → M)} {F : (Fin K → M) → (Fin K' → M)}
+    (slotsA : List (Fin K)), D.MirrorData S o o' A B F → D.Valid S B Tl →
+    (∀ c ∈ Tl, c.slot ≠ o') → slotsA.length = Tl.length → (∀ s ∈ slotsA, s ≠ o) → slotsA.Nodup →
     (∀ a ∈ A, ∀ s ∈ slotsA, a s = 0) →
     (∀ a ∈ A, ∀ a' ∈ A, D.lgv (D.chainFun Tl (F a)) = D.lgv (D.chainFun Tl (F a')) →
       D.lgv a = D.lgv a') →
-    ∃ TA : List (SComp M (p + 1)), TA.map SComp.slot = slotsA ∧ D.Valid S A TA ∧
+    ∃ TA : List (SComp M K), TA.map SComp.slot = slotsA ∧ D.Valid S A TA ∧
       ∀ a ∈ A, ∀ a' ∈ A, (D.lgv (D.chainFun TA a) = D.lgv (D.chainFun TA a') ↔
         D.lgv (D.chainFun Tl (F a)) = D.lgv (D.chainFun Tl (F a'))) := by
+  obtain ⟨p, rfl⟩ : ∃ p, K = p + 1 := ⟨K - 1, by have := o.isLt; omega⟩
+  obtain ⟨q, rfl⟩ : ∃ q, K' = q + 1 := ⟨K' - 1, by have := o'.isLt; omega⟩
+  obtain rfl : o = 0 := Fin.ext (by simp [ho])
+  obtain rfl : o' = 0 := Fin.ext (by simp [ho'])
   obtain ⟨Tc, hTc⟩ := H.tconvex
   intro Tl
   induction Tl with
@@ -155,6 +165,8 @@ theorem mirror (H : D.Hyp34 S) : ∀ (Tl : List (SComp M (q + 1))) {A : Set (Fin
     intro A B F slotsA hMD hT hTslot hlen hs0 hnd hzero hinv
     obtain ⟨hη, hT'⟩ := hT
     have hηs : η.slot ≠ 0 := hTslot η (List.mem_cons_self ..)
+    have hoA : D.OneVF A := hMD.oneA
+    have hoB : D.OneVF B := hMD.oneB
     obtain ⟨s₀, slotsA', rfl⟩ : ∃ s₀ slotsA', slotsA = s₀ :: slotsA' := by
       cases slotsA with
       | nil => simp at hlen
@@ -165,12 +177,12 @@ theorem mirror (H : D.Hyp34 S) : ∀ (Tl : List (SComp M (q + 1))) {A : Set (Fin
     have hBmem : ∀ a ∈ A, F a ∈ B := fun a ha => hMD.bij.mapsTo ha
     -- the focus points of `η` and their preimages
     have hcoord : ∀ b ∈ B, b ∈ η.locus → η.coord = 0 :=
-      fun b hb hbl => hηgeo.coord_eq_zero hMD.oneB hbl hb
+      fun b hb hbl => hηgeo.coord_eq_zero hoB hbl hb
     have hfoc_eq : ∀ b ∈ B, ∀ b' ∈ B, b ∈ η.locus → D.lgv b = D.lgv b' →
         η.focus b = η.focus b' := by
       intro b hb b' hb' hbl hl
       have h0 := hcoord b hb hbl
-      exact hηgeo.focus_dep b b' (fun j hj _ => hMD.oneB.eq_of_lgv_eq hb hb' hl (h0 ▸ hj))
+      exact hηgeo.focus_dep b b' (fun j hj _ => hoB.eq_of_lgv_eq hb hb' hl (h0 ▸ hj))
         (congrFun hl _)
     let Gs : Set (Fin (p + 1) → M) := {g | g ∈ A ∧ F g ∈ η.locus ∧ F g η.coord = η.focus (F g)}
     have hGsdef : D.TKDef S Gs :=
@@ -186,7 +198,7 @@ theorem mirror (H : D.Hyp34 S) : ∀ (Tl : List (SComp M (q + 1))) {A : Set (Fin
       · subst hj
         rw [h0] at hgf hg'f
         rw [hgf, hg'f, hfoc_eq _ (hBmem g hgA) _ (hBmem g' hg'A) hgl hlF]
-      · exact hMD.oneB.eq_of_lgv_eq (hBmem g hgA) (hBmem g' hg'A) hlF hj
+      · exact hoB.eq_of_lgv_eq (hBmem g hgA) (hBmem g' hg'A) hlF hj
     -- the focus of the mirrored component
     let upd : (Fin (p + 1) → M) → (Fin (p + 1) → M) := fun x => Function.update x s₀ 0
     have hupd : D.TKFunV S upd := by
@@ -379,7 +391,7 @@ theorem mirror (H : D.Hyp34 S) : ∀ (Tl : List (SComp M (q + 1))) {A : Set (Fin
         rwa [h0] at this
       let bl := Function.update (F a) 0 (η.focus (F a))
       have hbl : bl ∈ B ∧ D.lgv bl = D.lgv (F a) := by
-        refine (OneVF.polyd_iff hMD.oneB hMD.pbB (hBmem a ha) hnfB bl).mpr ⟨?_, fun j hj => ?_⟩
+        refine (OneVF.polyd_iff hoB hMD.pbB (hBmem a ha) hnfB bl).mpr ⟨?_, fun j hj => ?_⟩
         · simp only [bl, Function.update_self]
           have := hηgeo.focus_mem _ hFl (D.subset_rvHull B (hBmem a ha))
           rw [h0] at this
@@ -469,15 +481,15 @@ theorem mirror (H : D.Hyp34 S) : ∀ (Tl : List (SComp M (q + 1))) {A : Set (Fin
           D.lg (D.compFun η (F v) 0) = D.lg (D.compFun η (F u) 0)) := by
       intro u hu v hv hvl
       by_cases hnf : (0 : Fin (p + 1)) ∈ D.frozen A (D.lgv u)
-      · obtain rfl := OneVF.eq_of_frozen hMD.oneA hu hv hvl hnf
+      · obtain rfl := OneVF.eq_of_frozen hoA hu hv hvl hnf
         exact iff_of_true rfl rfl
       · obtain ⟨α, β, h1, h2, h3⟩ := hαβ u hu hnf
         rw [h1 v hv hvl, h1 u hu rfl, h2 (F v) (hBmem v hv) (hMD.contr v hv u hu hvl),
           h2 (F u) (hBmem u hu) rfl]
         exact h3 v hv hvl
     -- the data at the next stage
-    have hMD' : D.MirrorData S A' B' F' := by
-      refine ⟨hζgeo.oneVF_image hMD.oneA, hηgeo.oneVF_image hMD.oneB,
+    have hMD' : D.MirrorData S (0 : Fin (p + 1)) (0 : Fin (q + 1)) A' B' F' := by
+      refine ⟨hζgeo.oneVF_image hoA, hηgeo.oneVF_image hoB,
         hζgeo.isRVPullback_image hMD.pbA, hηgeo.isRVPullback_image hMD.pbB,
         (tkFunV_compFun hζ.def_locus hζ.tkFun1_focus).image hMD.defA,
         (tkFunV_compFun hη.def_locus hη.tkFun1_focus).image hMD.defB,
