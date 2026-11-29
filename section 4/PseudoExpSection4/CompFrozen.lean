@@ -56,7 +56,7 @@ variable {D : TKVFModel hT hexp M} {N : ℕ}
 
 open SignedValuedData in
 /-- **The frozen coordinates of the image of a component.** -/
-theorem GeoComp.frozen_image_eq {X : Set (Fin N → M)} {c : SComp M N}
+theorem _root_.PseudoExp.Section2.SignedValuedData.GeoComp.frozen_image_eq {X : Set (Fin N → M)} {c : SComp M N}
     (hc : D.GeoComp X c) (hX : D.IsRVPullback X) {x : Fin N → M} (hx : x ∈ X) :
     D.frozen (D.compFun c '' X) (D.lgv (D.compFun c x)) =
       D.frozen X (D.lgv x) ∪ {j | j = c.coord ∧ x ∈ c.locus ∧ x c.coord - c.focus x = 0} := by
