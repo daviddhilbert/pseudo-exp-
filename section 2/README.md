@@ -161,6 +161,10 @@ in `TCVF^♭` produces. Two pieces remain for the full statement and for Remark 
 * the translation of `L_TΓ^♭`-formulas into `L_TK`-formulas (the interpretation of Theorem 2.13,
   at the level of syntax).
 
+Both are now done (see the next section): `TKVFModel.prop_2_9` is Proposition 2.9 for `TCVF^♭`.
+Remark 2.14 (the same for `TKVF`-formulas) needs, in addition, the translation of
+`L_TK`-formulas into `L_TΓ^♭`-formulas.
+
 The proof follows the paper's induction, organized differently. It inducts on terms. Each piece
 carries a representation `t = u(X, g(X), c)` with `u` an `L_T`-term, `g` an `L_exp(K)`-definable
 map, and parameters `c` from `VF`. `exp` and `log` add one coordinate to `g` (as in Lemma 2.8).
@@ -176,6 +180,48 @@ fixed by the ends of the first interval. This choice is definable from the order
 Theorem A and o-minimality of `K`. It is a map from values to residues, with finite image by the
 second half of Proposition 5.8. The argument covers `m = 1` as well, so only the second half is
 used.
+
+### Theorem 2.5, Corollary 2.6 and Proposition 2.9 for `TCVF^♭`
+
+Each result below compiles without `sorry`, and `#print axioms` shows only `propext`,
+`Classical.choice` and `Quot.sound`.
+
+| Manuscript | Lean (`PseudoExp.Section2`) | Module |
+| --- | --- | --- |
+| Definitions 2.1, 2.2: the two-sorted language `L_TΓ^♭`, its terms and formulas; the models `M^♭` | `FSort`, `FTerm`, `FForm`, `FForm.Realize`, `FForm.IsQF` | `FlatSyntax` |
+| Translation of `L_TΓ^♭`-formulas into `L_TK`, the `Γ`-quantifiers relativized to `K` | `FForm.toTK`, `FForm.realize_toTK`, `FForm.toTKr` | `FlatSyntax` |
+| Compactness for a class of formulas closed under the Boolean operations, on guarded tuples | `exists_equiv_of_determinedQ` | `FlatCompactness` |
+| Theorem 2.5: `TCVF^♭` eliminates quantifiers; assumes `TConvexQE`, `ResidualStep`, `ValuationalStep` | `theorem_2_5` | `FlatQE` |
+| Proof of Theorem 2.5: tuples with the same quantifier-free `L_TΓ^♭`-type are matched by an embedding into a saturated model | `exists_embedding_of_sameFQF`, `realize_iff_of_sameFQF`, `exists_rho_of_set` | `FlatQE` |
+| Corollary 2.6: any two models satisfy the same sentences; the prime model; same cited hypotheses | `corollary_2_6_complete`, `corollary_2_6_prime` | `FlatQE` |
+| Proposition 2.9: a subset of `K^m` definable in `M^♭` with parameters is `L_exp(K)`-definable in `K`; assumes the cited inputs of the core and of Theorem 2.5 | `TKVFModel.prop_2_9` | `Prop29Flat` |
+
+**How `TCVF^♭` is represented.** A model `M` of `TKVF` carries the `TCVF^♭`-model `M^♭` with
+sorts `VF = M` and `Γ = K`, with `vv` and `π` those of `M` and `acπ = id`. This is the
+interpretation in the proof of Theorem 2.13. Formulas of `L_TΓ^♭` are interpreted in `M^♭`: the
+`Γ`-variables range over `K`, and the symbols of sort `Γ` are read in the `T_exp`-model `K`.
+Theorem 2.5, Corollary 2.6 and Proposition 2.9 are proved for these models. **Not formalized:**
+the converse, that every model of `TCVF^♭` is isomorphic to some `M^♭` along `acπ`. It is a
+direct check from the axioms, with `vv' = acπ ∘ vv` and `π' = π ∘ acπ⁻¹`. **The author should
+confirm that this representation is acceptable.**
+
+**The proof of Theorem 2.5.** Quantifier elimination for `TKVF` (Theorem 2.13) does not give
+Theorem 2.5. In `L_TK` the symbol `π` applies to all of `K`, whereas in `L_TΓ^♭` it applies only
+to terms of sort `Γ`, so `L_TK` has more quantifier-free formulas. The Lean proof follows the
+Shoenfield test of the paper. Let `x` in `N` and `y` in `V` have the same quantifier-free
+`L_TΓ^♭`-type, with `V` saturated.
+
+* On the values `t(x)` of the `VF`-terms, `t(x) ↦ t(y)` is a well defined `L_T`-embedding `σ`. Its
+  restriction to `K` extends to an `L_exp`-embedding `ρ` of `K(N)`, by quantifier elimination in
+  `T_exp`.
+* The graph of `σ` satisfies the invariants of the construction (★). Its domain is closed under
+  `π` of values, because a value `vv(t)` is a term of sort `Γ`; this is what the invariants need.
+* (★) and the final stage then extend `σ` to an `L_TK`-embedding `N ↪ V`. It is elementary by
+  Theorem 2.13, so `x` and `y` satisfy the same `L_TΓ^♭`-formulas.
+
+Compactness gives the quantifier-free equivalent. The first stage of the paper (making
+`K(𝕊) = acπ(Γ(𝕊))` by one-generator `T_exp`-steps) is not run separately: `ρ` and (★) carry it
+out.
 
 ### General model theory
 
@@ -280,32 +326,25 @@ Lemma 2.20, are not used yet.
 
 - **Done in this round (28 November 2026):** Theorem 2.13 in full (QE, completeness, prime model),
   Corollary 2.15 for `TKVF` (with and without parameters), Notation 2.16 (a) with Lemma P,
-  Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, and Proposition 2.9 for the
-  quantifier-free formulas of the fragment, with the finiteness claim. All rest on the cited
+  Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, Proposition 2.9 (core, with
+  the finiteness claim, and for `TCVF^♭`), Theorem 2.5 and Corollary 2.6. All rest on the cited
   hypotheses listed above. The author should check the formulations of `ResidualStep`,
   `ValuationalStep`, `TheoremA`, `Prop58b`, `CellCover` and `Lemma328`.
 - **Next steps, each a larger piece of work:**
-  - Proposition 2.9 in full and Remark 2.14. The core is proved for the quantifier-free formulas
-    of the fragment (`prop_2_9_qf`, see above). What remains is quantifier elimination for
-    `TCVF^♭` (Theorem 2.5) and the translation of `L_TΓ^♭`-formulas into the fragment.
+  - Remark 2.14: Proposition 2.9 for `TKVF`-formulas. It needs the translation of
+    `L_TK`-formulas into `L_TΓ^♭`-formulas, which unnests `π`: `z = π(t)` becomes
+    `(K(t) ∧ ∃γ (ac(π γ) = t ∧ z = π γ)) ∨ (¬K(t) ∧ z = 0)`.
   - Lemma 2.18 and Definition 2.19 use `L_TΓ`-formulas, so they need the two-sorted language
     (or the `L_TΓ`-reduct of `M^♭`) and the complexity `μ` over all five symbols. Remark 2.17,
     which they use, is done.
   - Lemma 2.20 rests on statement (\*), checked by hand only. Remark 2.21 (a) and (d) follow
     Lemmas 2.18 and 2.20. For (b) and (c), the author's decision D7 is still needed: are they
     targets?
-  - A sorted syntax over an arbitrary sort type for `L_TΓ` and `L_TΓ^♭` (Definitions 2.1 and
-    2.2), for Theorem 2.5 and Corollary 2.6 themselves. Since `TKVF` and `TCVF^♭` are
-    interpretable in each other (`Γ ≅ K` via `acπ`), Theorem 2.5 may be derived from Theorem 2.13
-    instead of rerunning its proof.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.
   - A fresh checkout fetches Mathlib's cache and the generalized Euler clone with `lake update`,
     then builds generalized Euler's sections 2 and 3.
-- **Theorem 2.5 for `TCVF^♭` itself** needs the two-sorted language `L_TΓ^♭` and a sorted
-  Shoenfield test, ported from generalized Euler's `SortedQE` to a sort type with `Γ`. Its proof is
-  the one formalized for `TKVF` (`QECore`), read with `Γ` and `acπ`.
 - **Arguments checked by hand only, to be treated as proof plans:**
   - in the proof of Theorem 2.5, the `ℰ`-subspace step (now formalized in `TKVF`, under
     `ValuationalStep`; see above);
