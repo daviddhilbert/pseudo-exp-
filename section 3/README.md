@@ -29,13 +29,14 @@ proved in this sense, under the cited hypotheses listed further down.
 | Notation 2.16 (a), relative to the base `S` | `relNotation_2_16_a` | `RelNotation` |
 | Notation 2.16 (a) with the definable closure (via Corollary 2.15) | `mem_KΔof_of_tkDef` | `Dcl` |
 | Lemma 3.4 | `lemma_3_4`, `lemma_3_4_polydisc` | `Lemma34` |
-| Corollary 3.5, ambient form | `cor_3_5_ambient`, `cor_3_5_univ` | `Cor35` |
+| Corollary 3.5 | `cor_3_5` | `Cor35Restrict`, `Cor35Mod`, `Cor35Lit` |
+| Corollary 3.5, ambient form (the construction in its proof) | `cor_3_5_ambient`, `cor_3_5_univ` | `Cor35` |
 | Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
 | Lemma 3.7 | `lemma_3_7` | `Lemma37` |
 | Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base` | `Thm38Slice`, `Thm38One`, `Thm38Base` |
 
-Not yet formalized: Theorem 3.8 for `n ≥ 2` (the inductive step of its proof), Lemma 3.9, the
-paragraph after Corollary 3.5, and Corollary 3.5 in the literal form (see the notes below).
+Not yet formalized: Theorem 3.8 for `n ≥ 2` (the inductive step of its proof), Lemma 3.9, and the
+paragraph after Corollary 3.5.
 
 Remark 3.3 (2), the extension of each component by the identity outside the `RV`-hull of its
 domain, is built into the representation: a component is a map on all of `VF^N`, and the conditions
@@ -87,7 +88,10 @@ closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1
 - **Corollary 3.5.** The proof in the manuscript builds a special bijection `T` on `VF^n` such that
   each polydisc of `T(VF^n)` lies in `T(A)` or misses it, and then restricts `T` to `A`. The first
   part is `cor_3_5_ambient` (for any `S`-definable `RV`-pullback in place of `VF^n`; also
-  `T(B ∩ X)` and `T(B ∖ X)` are `RV`-pullbacks). It is the form that Lemma 3.7 and Theorem 3.8 use.
-  Whether `T ↾ A` is a special bijection on `A` in the sense of Definition 3.2 is open: a component
-  of `T` may move a coordinate that is frozen in the trace of `A`. This was reported to the author;
-  the literal statement is not formalized until the author decides.
+  `T(B ∩ X)` and `T(B ∖ X)` are `RV`-pullbacks), the form that Lemma 3.7 and Theorem 3.8 use. The
+  restriction `T ↾ A` need not be a special bijection on `A` in the sense of Definition 3.2: a
+  component of `T` may move a coordinate that is frozen in the trace of (the image of) `A`. The
+  statement `cor_3_5` is proved with a repaired argument: `T` is built on the `RV`-hull of `A` and
+  run on `A` with the polydiscs where this happens dropped from its loci (`modChain`); the points
+  never dropped end in an `RV`-pullback, and the dropped ones have fewer non-frozen coordinates and
+  are treated by induction on that number. The statement is the paper's.
