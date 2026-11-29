@@ -190,24 +190,24 @@ theorem Hyp4K.kcls_interval (H : D.Hyp4K S) : H.kcls H.interval = DimEuler.pos 0
 
 theorem Hyp4K.kcls_prod (H : D.Hyp4K S) (U V : D.KObj S) :
     H.kcls (U.prod V) = H.kcls U * H.kcls V := by
-  show H.vdd.cls (D.prodK (D.toK U.carrier) (D.toK V.carrier)) =
+  show H.vdd.cls (D.prodKs (D.toK U.carrier) (D.toK V.carrier)) =
     H.vdd.cls (D.toK U.carrier) * H.vdd.cls (D.toK V.carrier)
-  have hE : D.EDef (D.prodK (D.toK U.carrier) (D.toK V.carrier)) := H.edef (U.prod V).tkDef
+  have hE : D.EDef (D.prodKs (D.toK U.carrier) (D.toK V.carrier)) := H.edef (U.prod V).tkDef
   by_cases hV : (D.toK V.carrier).Nonempty
   · obtain ⟨b₀, hb₀⟩ := hV
-    have hproj : D.projK (D.prodK (D.toK U.carrier) (D.toK V.carrier)) = D.toK U.carrier := by
+    have hproj : D.projK (D.prodKs (D.toK U.carrier) (D.toK V.carrier)) = D.toK U.carrier := by
       ext a
-      simp only [projK, prodK, Set.mem_ofPred_eq, Fin.append_left, Fin.append_right]
+      simp only [projK, prodKs, Set.mem_ofPred_eq, Fin.append_left, Fin.append_right]
       exact ⟨fun ⟨b, hb⟩ => hb.1, fun ha => ⟨b₀, ha, hb₀⟩⟩
     rw [H.vdd.fiber (H.vdd.cls (D.toK V.carrier)) hE (fun a ha => ?_), hproj]
     rw [hproj] at ha
     congr 1
     ext b
-    simp only [fiberK, prodK, Set.mem_ofPred_eq, Fin.append_left, Fin.append_right]
+    simp only [fiberK, prodKs, Set.mem_ofPred_eq, Fin.append_left, Fin.append_right]
     exact ⟨fun h => h.2, fun h => ⟨ha, h⟩⟩
   · rw [Set.not_nonempty_iff_eq_empty] at hV
-    have : D.prodK (D.toK U.carrier) (D.toK V.carrier) = ∅ := by
-      ext z; simp only [prodK, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+    have : D.prodKs (D.toK U.carrier) (D.toK V.carrier) = ∅ := by
+      ext z; simp only [prodKs, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨-, h⟩; rw [hV] at h; exact h
     rw [this, hV, H.cls_empty, H.cls_empty, mul_zero]
 

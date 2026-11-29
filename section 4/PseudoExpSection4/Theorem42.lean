@@ -37,7 +37,7 @@ section KSets
 variable (D : TKVFModel hT hexp M)
 
 /-- The product `A × B ⊆ K^(m + m')`. -/
-@[expose] def prodK {m m' : ℕ} (A : Set (Fin m → D.kSubstructure))
+@[expose] def prodKs {m m' : ℕ} (A : Set (Fin m → D.kSubstructure))
     (B : Set (Fin m' → D.kSubstructure)) : Set (Fin (m + m') → D.kSubstructure) :=
   {z | (fun i => z (Fin.castAdd m' i)) ∈ A ∧ (fun j => z (Fin.natAdd m j)) ∈ B}
 

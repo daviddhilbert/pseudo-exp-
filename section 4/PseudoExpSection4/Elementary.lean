@@ -1,6 +1,7 @@
 module
 
 public import PseudoExpSection3.Definability
+public import PseudoExpSection3
 public import PseudoExpSection2.QECore
 
 /-!

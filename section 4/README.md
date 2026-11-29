@@ -37,6 +37,12 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.10, and the observation after it | `Hyp4K.lemma_4_10`, `Hyp4K.not_isp_of_topFull` | `Blowups` |
 | Definition 4.11: `isp` | `Hyp4K.Isp` | `Blowups` |
 | Remark 4.12: `isp` is the kernel of the semiring map `gsk Λ[*] → 𝒪 ⌞ 𝒪`, which is onto; hence `gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪` and `ggk Λ[*] / isp ≅ ℤ` | `Hyp4K.isp_iff`, `toDE2`, `ispCon`, `ispQuotEquiv`, `DimEuler2.groupEquiv` | `Blowups`, `GradedAlg`, `Groupification` |
+| Definition 4.1: `VF_*` (objects, definable bijections), `VF_n` (`InDim`); the iso classes form an additive monoid under disjoint union | `VFObj`, `VFObj.Iso`, `VFObj.InDim`, `GVF` | `VFCat`, `Lift` |
+| Definition 4.5: `𝕃_i(X) = (1 + 𝔪)^i × X`, `𝕃U = ∐ 𝕃_i(U_i)`; on classes `𝒪[X] → gsk VF_*`, additive | `liftOne`, `liftG`, `Hyp4K.lbar`, `Hyp4K.lift_class` | `Lift2`, `Lemma420` |
+| Proposition 4.6: every object of `VF_*` is isomorphic to `𝕃U`; `𝕃` is onto on classes | `Hyp4.exists_lift`, `Hyp4.prop_4_6` | `Prop46` |
+| An `RV`-pullback is isomorphic to `𝕃` of its graded `lg`-data (the reading of an `RV`-pullback as an object of `Λ[≤ n]`) | `pullback_iso`, `pullbackG` | `Pullback`, `PullbackIso` |
+| Lemma 4.20 | `Hyp4K.lemma_4_20` (via `Hyp4K.liftOne_blowup`: `𝕃_{j+1}(C) ≅ 𝕃_{j+1}(C × Q) ⊔ 𝕃_j(C)`) | `Lift3`, `Lemma420` |
+| Proposition 4.25, "if" | `Hyp4K.lift_iso_of_isp` | `Lemma420` |
 
 Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 
@@ -48,7 +54,10 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 | elementarity of `S`, Remark 2.14 |
 | `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` | Section 2: the cited hypotheses of Remark 2.14 | `edef_toK` (Theorem 4.2) |
 
-They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`.
+| `YinCor56` | Section 3: Yin I, Corollary 5.6 | Proposition 4.6 (through Corollary 3.5) |
+
+They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`; `Hyp4` adds those of
+Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
 
 ## Notes on the statements
 
@@ -67,8 +76,7 @@ They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`.
 
 ## Open
 
-- Lemma 4.13 and everything from Definition 4.1 (`VF`-categories) on: the lifting map, Proposition
-  4.6, Lemmas 4.14–4.24, Proposition 4.25, Theorem 4.26.
+- Lemma 4.13, Lemmas 4.14–4.19 and 4.21–4.24, Proposition 4.25 ("only if"), Theorem 4.26.
 - **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
   4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
   invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
