@@ -144,6 +144,7 @@ append form on `VF^N`. -/
 structure Sch (S : Set M) (N ℓ : ℕ) : Type u where
   comps : Fin ℓ → FamComp M (Fin 1) (N + ℓ)
   slot_eq : ∀ k, (comps k).slot = Fin.natAdd N k
+  hne : ∀ k, (comps k).coord ≠ Fin.natAdd N k
   loc_def : ∀ k, D.TKDef S (comps k).loc
   foc_def : ∀ k, D.TKFun1 S (comps k).foc
   opts : Fin ℓ → List (Opt (L := L) S (N + ℓ))
@@ -290,7 +291,8 @@ theorem tkDef_W {P' : Set (Fin N → M)} (hP' : D.TKDef S P')
 theorem exists_comps_of_valid {a : M} {R : List (SComp M (N + ℓ))} (hAF : AppendForm R)
     {X : Set (Fin (N + ℓ) → M)} (hR : D.Valid (tkClosure D (S ∪ {a})) X R) :
     ∃ cs : Fin ℓ → FamComp M (Fin 1) (N + ℓ),
-      (∀ k, (cs k).slot = Fin.natAdd N k) ∧ (∀ k, D.TKDef S (cs k).loc) ∧
+      (∀ k, (cs k).slot = Fin.natAdd N k) ∧ (∀ k, (cs k).coord ≠ Fin.natAdd N k) ∧
+      (∀ k, D.TKDef S (cs k).loc) ∧
       (∀ k, D.TKFun1 S (cs k).foc) ∧ (List.ofFn cs).map (·.at' fun _ => a) = R := by
   obtain ⟨hlen, hslot⟩ := hAF
   have hcomp : ∀ k : Fin ℓ, D.IsComp (tkClosure D (S ∪ {a})) (D.chainFun (R.take k) '' X)
@@ -304,7 +306,8 @@ theorem exists_comps_of_valid {a : M} {R : List (SComp M (N + ℓ))} (hAF : Appe
   choose Fam hFam hFamv using hloc
   choose g hg hgv using hfoc
   refine ⟨fun k => ⟨(R[k.1]'(by rw [hlen]; exact k.2)).coord, Fin.natAdd N k, Fam k, g k⟩,
-    fun k => rfl, hFam, hg, ?_⟩
+    fun k => rfl, fun k h => (hcomp k).slot_ne (by rw [hslot k.1 (by rw [hlen]; exact k.2)]; exact h.symm),
+    hFam, hg, ?_⟩
   apply List.ext_getElem
   · simp [hlen]
   intro k h₁ h₂
@@ -332,11 +335,11 @@ theorem exists_of_valid (H : D.Hyp38 S) {P' : Set (Fin N → M)} (hP' : D.TKDef 
       D.lgv (D.chainFun R (padPt ℓ y)) = D.lgv (D.chainFun R (padPt ℓ y')) →
       D.lg (τ' a y c) = D.lg (τ' a y' c)) :
     ∃ ρ : D.Sch S N ℓ, ρ.W P' τ' w0 (fun _ => a) := by
-  obtain ⟨cs, hslot, hloc, hfoc, hinst⟩ := exists_comps_of_valid hAF hR
+  obtain ⟨cs, hslot, hne, hloc, hfoc, hinst⟩ := exists_comps_of_valid hAF hR
   set u : Fin 1 → M := fun _ => a
   set Sa := tkClosure D (S ∪ {a})
   have hSSa : S ∪ {a} ⊆ Sa := subset_tkClosure _
-  let ρ₀ : D.Sch S N ℓ := ⟨cs, hslot, hloc, hfoc, fun _ => []⟩
+  let ρ₀ : D.Sch S N ℓ := ⟨cs, hslot, hne, hloc, hfoc, fun _ => []⟩
   have hinst₀ : ρ₀.inst u = R := hinst
   have hlen : R.length = ℓ := by rw [← hinst₀]; simp [inst, list]
   have hat : ∀ k : Fin ℓ, (cs k).at' u = R[k.1]'(by rw [hlen]; exact k.2) := by
@@ -378,7 +381,7 @@ theorem exists_of_valid (H : D.Hyp38 S) {P' : Set (Fin N → M)} (hP' : D.TKDef 
     obtain ⟨o, ho, hw⟩ := this
     exact ⟨o, Finset.mem_toList.mpr ho, hw⟩
   choose l hl using hopts
-  refine ⟨⟨cs, hslot, hloc, hfoc, l⟩, ha, ?_, fun k z hz hzH => hl k z hz hzH, ?_⟩
+  refine ⟨⟨cs, hslot, hne, hloc, hfoc, l⟩, ha, ?_, fun k z hz hzH => hl k z hz hzH, ?_⟩
   · rw [famGeoValid_iff, fib_fam0]
     have : List.map (fun x => x.at' u) (List.ofFn cs) = R := hinst
     show D.GeoValid (padTo ℓ P') (List.map (fun x => x.at' u) (List.ofFn cs))
