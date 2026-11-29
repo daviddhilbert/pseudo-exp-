@@ -107,9 +107,10 @@ The statements follow the corrected manuscript that the author approved. Notatio
 ## Remark 2.3
 
 - **(a)** `res : K → 𝕜` is an `L_T`-isomorphism.
-  - **proved** as a ring isomorphism `K ≃+* 𝒪/𝔪`: `bijective_residue_K`, `resK`. Compatibility
-    with the `L_T`-structure of the residue field is a **bridge** to generalized Euler's residue
-    structure.
+  - **proved** as a ring isomorphism `K ≃+* 𝒪/𝔪`: `bijective_residue_K`, `resK`; and as an
+    `L_T`-isomorphism for the residue structure of a T-convex residue model (cited, generalized
+    Euler's `TConvexResidueModel`): `TKVFModel.exists_resK_equiv`, through
+    `TKVFModel.maximal_kSubstructure` (`K` is a maximal `L_T`-substructure inside `𝒪`).
 - **(b)** `K ≼ VF` as `T`-models. **proved**: `TKVFModel.kSubstructure_isElementary`.
 - **(c)** `O` is the convex hull of `K`, so `O = K + MM`. **proved**: `valuationSubring_eq_convexHull`,
   `exists_mem_K_abs_vv_sub_lt`.

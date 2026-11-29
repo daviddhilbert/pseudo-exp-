@@ -27,6 +27,7 @@ public import PseudoExpSection2.QECore
 public import PseudoExpSection2.Completeness
 public import PseudoExpSection2.LemmaP
 public import PseudoExpSection2.TopTerms
+public import PseudoExpSection2.ResidueBridge
 
 /-!
 # Section 2: Quantifier elimination

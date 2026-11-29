@@ -106,7 +106,7 @@ theorem mem_maximalIdeal_iff (x : D.valuationSubring) :
   exact ⟨fun h => lt_of_le_of_ne hx h, ne_of_lt⟩
 
 /-- The inclusion `K → 𝒪`. -/
-def kToO : D.K →+* D.valuationSubring where
+@[expose] def kToO : D.K →+* D.valuationSubring where
   toFun k := ⟨k, D.K_le_valuationSubring k.2⟩
   map_one' := rfl
   map_mul' _ _ := rfl

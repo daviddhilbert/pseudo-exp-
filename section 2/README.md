@@ -62,6 +62,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Remark 2.3: `K` is an elementary `L_T`-substructure of `VF` | `TKVFModel.kSubstructure_isElementary` | `KResidue` |
 | Remark 2.3: `𝒪 = K + 𝔪`, and `𝒪` is the convex hull of `K` | `exists_mem_K_abs_vv_sub_lt`, `valuationSubring_eq_convexHull` | `KResidue` |
 | Remark 2.3: `res` restricted to `K` is a ring isomorphism onto `𝒪/𝔪` | `bijective_residue_K`, `resK` | `KResidue` |
+| Remark 2.3: `res` restricted to `K` is an `L_T`-isomorphism onto the residue field, for the residue structure of a T-convex residue model (cited, generalized Euler's `TConvexResidueModel`); `K` is a maximal `L_T`-substructure inside `𝒪` | `TKVFModel.exists_resK_equiv`, `TKVFModel.maximal_kSubstructure` | `ResidueBridge` |
 | Lemma 2.7: the trace on `K^m` of a quantifier-free formula of `L_T + K`, with parameters from `VF`, is `L_T(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_7` (with `MarkerSteinhornTame`) | `KTraces` |
 | Proof of Lemma 2.7: `K` is tame in `VF` (standard parts exist) | `isTameIn_K` | `KTraces` |
 | Lemma 2.8: the trace on `K^m` of a quantifier-free formula of `L_T + K + exp + log`, with parameters from `VF`, is `L_exp(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_8` | `ExpTraces` |
@@ -183,7 +184,7 @@ van den Dries (including joint work) may be taken as given.
 | van den Dries–Lewenberg 1995, §3 (proof of Theorem 3.10), with van den Dries 1997, §5 (Wilkie inequality): the residual one-generator extension | Theorem 2.13, construction (★) | `ResidualStep` (`StarPrelim`) | stated, used |
 | Same sources: the valuational one-generator extension | Theorem 2.13, construction (★) | `ValuationalStep` (`StarPrelim`) | stated, used |
 | Marker–Steinhorn 1994 (definable types over a tame elementary submodel) | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (`KTraces`) | stated, used |
-| van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (residue field and sections) | Remark 2.3 | `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` (generalized Euler) | planned |
+| van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (residue field and sections) | Remark 2.3 | `TConvexResidueModel` (generalized Euler) | stated there, used |
 | van den Dries 1997, Theorem A (induced structure on the residue field) | Proposition 2.9 | `HasInducedResidueDefinability` (generalized Euler) | planned |
 | van den Dries 1997, Proposition 5.8 (definable maps between residue field and value group have finite image) | Proposition 2.9 | `ResidueValueFiniteImages` (new) | planned |
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension) | Remark 2.21 | `OminimalDimInvariant` (new) | planned |
@@ -216,8 +217,6 @@ be imported, together with the hypotheses they carry there.
     2.14), the bridge to Yin I, Lemma 3.28 (in generalized Euler), and the cited Theorem A and
     Proposition 5.8 of van den Dries 1997.
   - Lemma 2.18 to Remark 2.21.
-  - Remark 2.3: that `res : K → 𝕜` respects the `L_T`-structure of the residue field. This is a
-    bridge to generalized Euler's residue structure (`TConvexResidueModel`).
   - A sorted syntax over an arbitrary sort type for `L_TΓ` and `L_TΓ^♭` (Definitions 2.1 and
     2.2), for Theorem 2.5 and Corollary 2.6 themselves.
 - **Local setup:**
