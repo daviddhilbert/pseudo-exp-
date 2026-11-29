@@ -14,6 +14,11 @@ public import PseudoExpSection3.Remark33
 public import PseudoExpSection3.Correct
 public import PseudoExpSection3.GeoDef
 public import PseudoExpSection3.CorrectValid
+public import PseudoExpSection3.Cited
+public import PseudoExpSection3.Correspond
+public import PseudoExpSection3.ChainCorr
+public import PseudoExpSection3.Recipe
+public import PseudoExpSection3.Scheme
 
 /-!
 # Section 3: Special bijections
