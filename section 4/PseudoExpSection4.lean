@@ -10,6 +10,7 @@ public import PseudoExpSection4.KTransfer
 public import PseudoExpSection4.DefK
 public import PseudoExpSection4.Theorem42
 public import PseudoExpSection4.KGroth
+public import PseudoExpSection4.Blowups
 
 /-!
 # Section 4: Universal additive invariant

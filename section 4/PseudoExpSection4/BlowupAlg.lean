@@ -133,6 +133,33 @@ theorem exists_CBStep (p : DimEuler[X]) {j : ℕ} (hj : 1 ≤ j) (c c' : DimEule
       · subst h2; simp [h1]
       · simp [h1, h2]
 
+/-- A step described by its coefficients. -/
+theorem CBStep_of_coeff {p p' : DimEuler[X]} {j : ℕ} (hj : 1 ≤ j) (c c' : DimEuler)
+    (h : c + c' = p.coeff j) (hcj : p'.coeff j = c' + c * qcls)
+    (hcj1 : p'.coeff (j - 1) = p.coeff (j - 1) + c)
+    (hci : ∀ i, i ≠ j → i ≠ j - 1 → p'.coeff i = p.coeff i) : CBStep p p' := by
+  have : p' = stepRes p j c c' := by
+    ext i
+    rw [coeff_stepRes _ hj]
+    split_ifs with h1 h2
+    · subst h1; exact hcj
+    · subst h2; exact hcj1
+    · exact hci i h1 h2
+  rw [this]; exact exists_CBStep p hj c c' h
+
+/-- The coefficients of the two sides of a step. -/
+theorem coeff_of_CBStep {p p' : DimEuler[X]} (h : CBStep p p') : ∃ (j : ℕ) (c c' : DimEuler),
+    1 ≤ j ∧ c + c' = p.coeff j ∧ p'.coeff j = c' + c * qcls ∧
+      p'.coeff (j - 1) = p.coeff (j - 1) + c ∧
+      ∀ i, i ≠ j → i ≠ j - 1 → p'.coeff i = p.coeff i := by
+  obtain ⟨j, r, u, c, c', hj, hr, hr', rfl, rfl⟩ := h
+  have hne : j ≠ j - 1 := by omega
+  refine ⟨j, c, c', hj, ?_, ?_, ?_, fun i h1 h2 => ?_⟩
+  · simp only [coeff_add, coeff_C_mul_X_pow, hr, if_neg hne, zero_add, add_zero, ite_true]
+  · simp only [coeff_add, coeff_C_mul_X_pow, hr, if_neg hne, zero_add, add_zero, ite_true]
+  · simp only [coeff_add, coeff_C_mul_X_pow, hr', if_neg hne.symm, zero_add, ite_true]
+  · simp only [coeff_add, coeff_C_mul_X_pow, if_neg h1, if_neg h2, add_zero]
+
 /-! ### Arithmetic of classes -/
 
 namespace DimEuler
