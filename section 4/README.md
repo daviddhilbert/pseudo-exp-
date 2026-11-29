@@ -45,6 +45,8 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.20 | `Hyp4K.lemma_4_20` (via `Hyp4K.liftOne_blowup`: `𝕃_{j+1}(C) ≅ 𝕃_{j+1}(C × Q) ⊔ 𝕃_j(C)`) | `Lift3`, `Lemma420` |
 | Proposition 4.25, "if" | `Hyp4K.lift_iso_of_isp` | `Lemma420` |
 | Lemma 4.14, for `RV`-pullbacks: a special bijection on an `S`-definable `RV`-pullback `X` changes the class of its graded `lg`-data by blowups (one component: blowups at the codes of its locus in degrees `1, …, N`); so `τ = toDE2 ∘ gcls ∘ pullbackG` does not change | `Hyp4K.cbstar_comp`, `Hyp4K.cbstar_chain`, `Hyp4K.toDE2_chain` | `CompFrozen`, `CompClass` |
+| In an `RV`-pullback, the number of coordinates not frozen at a point is at most `dim` (the polydisc projects onto an open box) | `card_le_projectionDimension_hull`, `card_compl_frozenFS_le_dimDef` | `DimGraded` |
+| Proposition 4.6 for `VF_n`: every object of `VF_n` is isomorphic to `𝕃U` with `U ∈ Λ[≤ n]`; conversely `𝕃U ∈ VF_n` for `U ∈ Λ[≤ n]` | `Hyp4.prop_4_6_graded`, `liftG_inDim` (with `liftG_iso_of_parts`) | `Prop46Graded` |
 | `𝕃U` is an `RV`-pullback whose graded `lg`-data has the class of `U` | `isRVPullback_liftG`, `Hyp4K.gcls_pullbackG_liftG` | `LiftPullback` |
 | Lemma 4.14: for a special bijection `T` on `𝕃U`, `U_T` has the class of (is isomorphic in `Λ[*]` to) a blowup of `U` | `Hyp4K.lemma_4_14` | `LiftPullback` |
 | Fubini over definable families in `K`: the base is cut into definable pieces where all fiber classes are constant; graded families with fiberwise equal classes in `𝒪 ⌞ 𝒪` have equal classes in `𝒪 ⌞ 𝒪` (the assembly step of Lemma 4.21, decision U6) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` | `KFubini` |
@@ -112,11 +114,9 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
 
 - Example 4.16 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
   Theorem 4.26.
-- **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
-  4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
-  invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
-  dimension `i`. The author decided on 29 November 2026 to keep the dimension index; Section 2 is
-  proving Remark 2.21 (b), (c) and the behaviour of `dim` under definable bijections and over
-  fibrations, and the graded statements will be built on those results.
+- **Dimension of `VF`-sets.** Section 2's dimension theory (Remark 2.21, under its bundle
+  `DimHyp`: `ω`-saturation and the cited hypotheses of Remark 2.21 (a); no new cited hypothesis) is
+  used for Proposition 4.6 for `VF_n`. Lemma 4.21's index `k + l` and Theorem 4.26 for `VF_n` will
+  use it too.
 - **Fubini over definable families in `K`** is proved (`KFubini`) from the cited `VdDFamily` and
   `VdDEuler.fiber`; it is the assembly step of Lemma 4.21.
