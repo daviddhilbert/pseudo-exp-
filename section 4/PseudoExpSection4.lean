@@ -13,6 +13,8 @@ public import PseudoExpSection4.KGroth
 public import PseudoExpSection4.Blowups
 public import PseudoExpSection4.VFCat
 public import PseudoExpSection4.Tags
+public import PseudoExpSection4.OneAddSplit
+public import PseudoExpSection4.Lift
 
 /-!
 # Section 4: Universal additive invariant
