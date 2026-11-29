@@ -34,6 +34,7 @@ public import PseudoExpSection2.ResidueDefinable
 public import PseudoExpSection2.Prop29Cited
 public import PseudoExpSection2.FinitenessClaim
 public import PseudoExpSection2.LemmaV
+public import PseudoExpSection2.Prop29
 
 /-!
 # Section 2: Quantifier elimination

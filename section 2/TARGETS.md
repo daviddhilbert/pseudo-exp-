@@ -243,6 +243,13 @@ Motivation only, with no formal content. No target.
   - the claim at the end of the proof (finite image for `m` residue variables, by induction on
     `m`): **plan (hand)**.
 - Saturation: not used by the argument itself. The statement is in `𝕌` as in the paper.
+- **Status: core proved** in every model of `TKVF`, for the quantifier-free `L_TK`-formulas in
+  which `π` is applied only to value terms (the images of the quantifier-free
+  `L_TΓ^♭`-formulas): `TKVFModel.prop_2_9_qf`, assuming the cited `MarkerSteinhornTame`,
+  `TheoremA`, `Prop58b`, `Lemma328` and `CellCover`. The inductive step is `lemmaV`. The
+  finiteness claim is **proved** (`finiteness_claim`), using only the second half of Prop. 5.8.
+  The induction is on terms rather than on `(μ, l)`; see the README. **Open:** QE for `TCVF^♭`
+  (Theorem 2.5) and the translation of `L_TΓ^♭`-formulas, for the full statement.
 
 ## Definition 2.10 · the language `L_TK`
 
@@ -440,11 +447,13 @@ Motivation only, with no formal content. No target.
 | van den Dries–Lewenberg 1995, Thm. 3.10 | Theorem 2.13, final stage (`T_convex` QE) | `TConvexQE` (stated) |
 | van den Dries–Lewenberg 1995, §3, with van den Dries 1997, §5 (Wilkie inequality) | Theorem 2.13, construction (★) | `ResidualStep`, `ValuationalStep` (stated; formulations for the author to check) |
 | van den Dries–Lewenberg 1995, Thm. 2.12, Rem. 2.16 | residue sections, `K ≅ 𝕜` | generalized Euler `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` |
-| van den Dries 1997, Theorem A | Proposition 2.9 | generalized Euler `HasInducedResidueDefinability` |
-| van den Dries 1997, Prop. 5.8 | Proposition 2.9 | new: `ResidueValueFiniteImages` |
+| van den Dries 1997, Theorem A | Proposition 2.9 | `TheoremA` (stated; formulation for the author to check) |
+| van den Dries 1997, Prop. 5.8, second half | Proposition 2.9, finiteness claim | `Prop58b` (stated; formulation for the author to check) |
+| van den Dries 1998, Chs. 3–4 (cell decomposition) | Proposition 2.9, `lemmaV` | `CellCover` (stated) |
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | new: `OminimalDimInvariant` |
-| Yin I, Lemma 3.28, Cor. 3.16, Def. 2.25 | Proposition 2.9, Lemma 2.20 | **import** from generalized Euler; carries its hypotheses (Tyne's valuation and residue properties, MMS Thms. 4.11–4.12, and others; see [REUSE.md](REUSE.md)) |
+| Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
+| Yin I, Cor. 3.16, Def. 2.25 | Lemma 2.20 | **import** from generalized Euler; carries its hypotheses (Tyne's valuation and residue properties, MMS Thms. 4.11–4.12, and others; see [REUSE.md](REUSE.md)) |
 
 These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,
 *Integration in ACVF with sections*, Def. 2.16 and Lemmas 4.4–4.5, which serve only as proof
