@@ -43,8 +43,8 @@ variable {N V : Type u} [L.Structure N] [(LTK L).Structure N]
 
 /-- The final stage of the proof of Theorem 2.5, for a closed partial elementary relation `R`
 that preserves the valuation ring, contains `K(N)` in its domain and respects `π`, `exp`, `log`
-on `K(N)`: the embedding `σ`, whose graph is contained in `R`, extends to `N`. Assumes the cited
-quantifier elimination for `T_convex`. -/
+on `K(N)`: `R` extends to an embedding `N ↪ V`. Assumes the cited quantifier elimination for
+`T_convex`. -/
 theorem extension_of_partial (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.terms)
     {Tconvex : (convexLanguage L).Theory} (hTc : TConvexQE hT Tconvex) [Nonempty N] [Nonempty V]
     (hFN : InterpretsOrderedFieldTerms (A := N) hT.terms)
@@ -56,9 +56,8 @@ theorem extension_of_partial (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.t
     (hKR : ∀ c, tkK L c → ∃ c', (c, c') ∈ R ∧ tkK L c')
     (hπR : ∀ c c', tkK L c → (c, c') ∈ R → (tkFun L .π c, tkFun L .π c') ∈ R)
     (hexpR : ∀ c c', tkK L c → (c, c') ∈ R → (tkFun L .exp c, tkFun L .exp c') ∈ R)
-    (hlogR : ∀ c c', tkK L c → (c, c') ∈ R → (tkFun L .log c, tkFun L .log c') ∈ R)
-    (S : (LTK L).Substructure N) (σ : S ↪[LTK L] V) (hσR : ∀ s : S, ((s : N), σ s) ∈ R) :
-    ∃ τ : N ↪[LTK L] V, ∀ s : S, τ s = σ s := by
+    (hlogR : ∀ c c', tkK L c → (c, c') ∈ R → (tkFun L .log c, tkFun L .log c') ∈ R) :
+    ∃ τ : N ↪[LTK L] V, ∀ x y, (x, y) ∈ R → τ x = y := by
   classical
   let _ : TopologicalSpace N := Preorder.topology N
   have : OrderTopology N := ⟨rfl⟩
@@ -180,8 +179,7 @@ theorem extension_of_partial (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.t
     · cases r
       rw [fin_one_eq_vec x, show (τc ∘ ![x 0]) = ![τc (x 0)] from fin_one_eq_vec _]
       exact hP.mem_K_iff (x 0)
-  · intro s
-    exact hτR _ _ (hσR s)
+  · exact hτR
 
 end Final
 
@@ -217,8 +215,6 @@ theorem hasExtensionProperty_TKVF (hT : Hypogenous T E) (hexp : Epigenous T Texp
     have e : Prod.snd ∘ x = ρ ∘ (Prod.fst ∘ x) := funext fun i => (hx i).2
     rw [e]
     exact hρpe φ _ (fun i => (hx i).1)
-  have hρ0 : ρ 0 = 0 :=
-    (hρ.closed2.zero_mem DN.interprets_terms DV.interprets_terms).2.symm
   -- stage 2: the graph of `σ` is good, and (★)
   let σL := toLEmb σ
   let G := graphOf σL
@@ -265,44 +261,11 @@ theorem hasExtensionProperty_TKVF (hT : Hypogenous T E) (hexp : Epigenous T Texp
         rw [← hDomG]; exact mem_Dom (hGc.abs_mem hFN hFV h1)
       exact tkFun_mem .π h2
   obtain ⟨R, hGR, hR, hKR, hπR⟩ := star_construction hres hval gN gV hρ hG
-  have hRρ : ∀ c c', tkK L c → (c, c') ∈ R → c' = ρ c := fun c c' hc hcc' =>
-    PE2.functional hR.closed2.pe hcc' (hR.K c (hKR c hc) hc)
   -- stage 3: the final stage
-  refine extension_of_partial hT hexp hTc hFN hFV hN hV hsat hR.closed2 hR.O ?_ ?_ ?_ ?_ S σ ?_
-  · intro c hc
-    exact ⟨ρ c, hR.K c (hKR c hc) hc, hρK c hc⟩
-  · intro c c' hc hcc'
-    rw [hRρ c c' hc hcc']
-    rcases lt_trichotomy c 0 with hneg | rfl | hpos
-    · have hnK : -c ∈ DN.K := DN.K.neg_mem hc
-      have hn0 : 0 < -c := neg_pos.mpr hneg
-      have h1 := hR.closed2.neg_mem hFN hFV (hR.π (-c) hnK hn0 (hπR _ hnK hn0))
-      have hρneg : ρ (-c) = -ρ c :=
-        (hρ.closed2.neg_mem hFN hFV (mem_graphK (ρ := ρ) hc)).2.symm
-      have hρc0 : ρ c ≠ 0 := by
-        intro h
-        have := (hρ.closed2.eq_iff (mem_graphK (ρ := ρ) hc)
-          (hρ.closed2.zero_mem DN.interprets_terms DV.interprets_terms)).mp h
-        exact hneg.ne this
-      have e1 : -DN.π (-c) = DN.π c := by rw [DN.π_neg hc hneg.ne, neg_neg]
-      have e2 : -DV.π (ρ (-c)) = DV.π (ρ c) := by
-        rw [hρneg, DV.π_neg (hρK c hc) hρc0, neg_neg]
-      rw [e1, e2] at h1
-      exact h1
-    · show (DN.π 0, DV.π (ρ 0)) ∈ R
-      rw [hρ0, DN.π_zero, DV.π_zero]
-      exact hR.zero_mem
-    · exact hR.π c hc hpos (hπR c hc hpos)
-  · intro c c' hc hcc'
-    rw [hRρ c c' hc hcc', ← hρexp c hc]
-    have he : tkFun L .exp c ∈ DN.K := DN.exp_mem c hc
-    exact hR.K _ (hKR _ he) he
-  · intro c c' hc hcc'
-    rw [hRρ c c' hc hcc', ← hρlog c hc]
-    have he : tkFun L .log c ∈ DN.K := DN.log_mem c hc
-    exact hR.K _ (hKR _ he) he
-  · intro s
-    exact hGR (mem_graphOf σL ⟨s, s.2⟩)
+  obtain ⟨hKR', hπR', hexpR, hlogR⟩ := hR.finalStage hρ hKR hπR hρexp hρlog
+  obtain ⟨τ, hτ⟩ := extension_of_partial hT hexp hTc hFN hFV hN hV hsat hR.closed2 hR.O hKR' hπR'
+    hexpR hlogR
+  exact ⟨τ, fun s => hτ _ _ (hGR (mem_graphOf σL ⟨s, s.2⟩))⟩
 
 /-- Theorem 2.5, one-sorted form: `TKVF` eliminates quantifiers, under the cited quantifier
 elimination for `T_convex` and the cited one-generator steps. -/

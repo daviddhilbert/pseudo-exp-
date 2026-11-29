@@ -485,6 +485,78 @@ theorem star_construction (hres : ResidualStep hT hexp) (hval : ValuationalStep 
     obtain ⟨R', hR', hRR', hcR'⟩ := hR.valuational hval hρ gN gV hc hc0 hcR
     exact hcR (Dom_mono (hmax.2 ⟨hR', hGR.trans hRR'⟩ hRR') hcR')
 
+/-- The output of (★) gives the hypotheses of the final stage: `R` is defined on `K(N)` with values
+in `K(V)`, and respects `π`, `exp` and `log` on `K(N)`. -/
+theorem Good.finalStage (hρ : KElem DN DV ρ) {R : Set (N × V)} (hR : Good DN DV ρ R)
+    (hKR : ∀ c ∈ DN.K, c ∈ Dom R) (hπR : ∀ c ∈ DN.K, 0 < c → DN.π c ∈ Dom R)
+    (hρexp : ∀ c ∈ DN.K, ρ (DN.exp c) = DV.exp (ρ c))
+    (hρlog : ∀ c ∈ DN.K, ρ (DN.log c) = DV.log (ρ c)) :
+    (∀ c ∈ DN.K, ∃ c', (c, c') ∈ R ∧ c' ∈ DV.K) ∧
+    (∀ c c', c ∈ DN.K → (c, c') ∈ R → (DN.π c, DV.π c') ∈ R) ∧
+    (∀ c c', c ∈ DN.K → (c, c') ∈ R → (DN.exp c, DV.exp c') ∈ R) ∧
+    (∀ c c', c ∈ DN.K → (c, c') ∈ R → (DN.log c, DV.log c') ∈ R) := by
+  have hFN := DN.interprets_terms
+  have hFV := DV.interprets_terms
+  have hRρ : ∀ c c', c ∈ DN.K → (c, c') ∈ R → c' = ρ c := fun c c' hc hcc' =>
+    PE2.functional hR.closed2.pe hcc' (hR.K c (hKR c hc) hc)
+  have hρ0 : ρ 0 = 0 := (hρ.closed2.zero_mem hFN hFV).2.symm
+  refine ⟨fun c hc => ⟨ρ c, hR.K c (hKR c hc) hc, hρ.mem_K c hc⟩, ?_, ?_, ?_⟩
+  · intro c c' hc hcc'
+    rw [hRρ c c' hc hcc']
+    rcases lt_trichotomy c 0 with hneg | rfl | hpos
+    · have hnK : -c ∈ DN.K := DN.K.neg_mem hc
+      have hn0 : 0 < -c := neg_pos.mpr hneg
+      have h1 := hR.closed2.neg_mem hFN hFV (hR.π (-c) hnK hn0 (hπR _ hnK hn0))
+      have hρneg : ρ (-c) = -ρ c :=
+        (hρ.closed2.neg_mem hFN hFV (mem_graphK (ρ := ρ) hc)).2.symm
+      have hρc0 : ρ c ≠ 0 := by
+        intro h
+        have := (hρ.closed2.eq_iff (mem_graphK (ρ := ρ) hc) (hρ.closed2.zero_mem hFN hFV)).mp h
+        exact hneg.ne this
+      have e1 : -DN.π (-c) = DN.π c := by rw [DN.π_neg hc hneg.ne, neg_neg]
+      have e2 : -DV.π (ρ (-c)) = DV.π (ρ c) := by
+        rw [hρneg, DV.π_neg (hρ.mem_K c hc) hρc0, neg_neg]
+      rw [e1, e2] at h1
+      exact h1
+    · rw [hρ0, DN.π_zero, DV.π_zero]
+      exact hR.zero_mem
+    · exact hR.π c hc hpos (hπR c hc hpos)
+  · intro c c' hc hcc'
+    rw [hRρ c c' hc hcc', ← hρexp c hc]
+    have he : DN.exp c ∈ DN.K := DN.exp_mem c hc
+    exact hR.K _ (hKR _ he) he
+  · intro c c' hc hcc'
+    rw [hRρ c c' hc hcc', ← hρlog c hc]
+    have he : DN.log c ∈ DN.K := DN.log_mem c hc
+    exact hR.K _ (hKR _ he) he
+
+/-- The graph of `ρ` on `K(N)` satisfies the invariants of (★). -/
+theorem KElem.good_graphK (hρ : KElem DN DV ρ) : Good DN DV ρ (graphK DN ρ) := by
+  refine ⟨hρ.closed2, ?_, ?_, ?_, ?_, ?_⟩
+  · rintro ⟨c, c'⟩ ⟨hc, hc'⟩
+    simp only at hc hc' ⊢
+    rw [hc']
+    exact iff_of_true (DV.abs_vv_le_one_of_mem _ (hρ.mem_K c hc)) (DN.abs_vv_le_one_of_mem c hc)
+  · intro c hc _
+    exact mem_graphK (by rwa [Dom_graphK] at hc)
+  · intro c hc hc0 hπ
+    rw [Dom_graphK] at hπ
+    have h1 : |DN.vv (DN.π c)| = 1 := DN.abs_vv_of_mem hπ (DN.π_pos hc hc0).ne'
+    rw [DN.abs_vv_π hc hc0] at h1
+    subst h1
+    have hρ1 : ρ 1 = 1 := hρ.map_one
+    rw [hρ1, DN.π_one, DV.π_one]
+    have := mem_graphK (ρ := ρ) DN.K.one_mem
+    rwa [hρ1] at this
+  · intro y hy hy1
+    refine ⟨y, hy, by rwa [Dom_graphK] at hy, ?_⟩
+    rw [sub_self, DN.vv_zero, abs_zero]
+    exact zero_lt_one
+  · intro y hy hy0
+    rw [Dom_graphK] at hy ⊢
+    rw [DN.abs_vv_of_mem hy hy0, DN.π_one]
+    exact DN.K.one_mem
+
 end Star
 
 end PseudoExp.Section2

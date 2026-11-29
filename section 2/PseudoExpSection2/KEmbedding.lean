@@ -159,6 +159,113 @@ variable {L : Language.{u, u}} {T : L.Theory} {E : Type u} [Field E] {Texp : (Le
   [Field N] [LinearOrder N] [IsStrictOrderedRing N] [Field V] [LinearOrder V]
   [IsStrictOrderedRing V]
 
+/-- The `K`-structure of a model of `TKVF`: `K` with its `L_exp`-structure. The sentences of
+`T_exp`, relativized to `K`, hold in `N` exactly when they hold in `K`. -/
+theorem kExp_setup (hT : Hypogenous T E) (hFN : InterpretsOrderedFieldTerms (A := N) hT.terms)
+    (hN : N ⊨ TKVF hT Texp) :
+    ∃ (hcl : ∀ {n} (f : L.Functions n) (x : Fin n → N), (∀ i, x i ∈ {x : N | tkK L x}) →
+        funMap f x ∈ {x : N | tkK L x})
+      (hex : ∀ x ∈ {x : N | tkK L x}, tkFun L .exp x ∈ {x : N | tkK L x})
+      (hlo : ∀ x ∈ {x : N | tkK L x}, tkFun L .log x ∈ {x : N | tkK L x}),
+      @Theory.Model (Lexp L) {x : N | tkK L x}
+        (expStructureOn {x : N | tkK L x} hcl (tkFun L .exp) (tkFun L .log) hex hlo) Texp ∧
+      (0 : N) ∈ {x : N | tkK L x} := by
+  have hPN := (models_TKVF_iff_props hT Texp hFN).mp hN
+  exact ⟨fun f x hx => hPN.closed f x hx, fun x hx => hPN.single .expMem x hx,
+    fun x hx => hPN.single .logMem x hx,
+    models_K_of_relTexp _ _ _ _ (fun _ => Iff.rfl) hPN.relTexp,
+    (kSubfield hFN hPN.closed).zero_mem⟩
+
+/-- The construction of `ρ` from a relation `G₀` between `K(N)` and `K(V)` that is partial
+elementary in `L_exp` (stated with formulas relativized to `K`): `G₀` extends to a map
+`ρ : N → V` that maps `K(N)` into `K(V)`, is partial elementary on `K(N)` in `L_T`, and commutes
+with `exp` and `log` on `K(N)`. -/
+theorem exists_rho_of_relPE (hT : Hypogenous T E) [Nonempty N] [Nonempty V]
+    (hFN : InterpretsOrderedFieldTerms (A := N) hT.terms)
+    (hFV : InterpretsOrderedFieldTerms (A := V) hT.terms)
+    (hN : N ⊨ TKVF hT Texp) (hV : V ⊨ TKVF hT Texp)
+    (hsat : SaturatedExtension.IsSat (L := LTK L) V (Order.succ (max ℵ₀ (Cardinal.mk N))))
+    (G₀ : Set (N × V)) (hG₀K : ∀ p ∈ G₀, tkK L p.1 ∧ tkK L p.2)
+    (hG₀ : ∀ {n} (φ : (Lexp L).Formula (Fin n)) (x : Fin n → N × V), (∀ i, x i ∈ G₀) →
+      (Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (Prod.fst ∘ x) ↔
+        Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (Prod.snd ∘ x))) :
+    ∃ ρ : N → V, (∀ c, tkK L c → tkK L (ρ c)) ∧
+      (∀ {n} (φ : L.Formula (Fin n)) (ks : Fin n → N), (∀ i, tkK L (ks i)) →
+        (φ.Realize ks ↔ φ.Realize (ρ ∘ ks))) ∧
+      (∀ p ∈ G₀, ρ p.1 = p.2) ∧
+      (∀ c, tkK L c → ρ (tkFun L .exp c) = tkFun L .exp (ρ c)) ∧
+      (∀ c, tkK L c → ρ (tkFun L .log c) = tkFun L .log (ρ c)) := by
+  classical
+  have hPN := (models_TKVF_iff_props hT Texp hFN).mp hN
+  have hPV := (models_TKVF_iff_props hT Texp hFV).mp hV
+  have : N ⊨ T := hPN.models_T
+  have : V ⊨ T := hPV.models_T
+  -- the `K`-structures
+  let KN : Set N := {x | tkK L x}
+  let KV : Set V := {x | tkK L x}
+  obtain ⟨hclN, hexN, hloN, hKN, h0N⟩ := kExp_setup hT hFN hN
+  obtain ⟨hclV, hexV, hloV, hKV, h0V⟩ := kExp_setup hT hFV hV
+  let _ : (Lexp L).Structure KN := expStructureOn KN hclN (tkFun L .exp) (tkFun L .log) hexN hloN
+  let _ : (Lexp L).Structure KV := expStructureOn KV hclV (tkFun L .exp) (tkFun L .log) hexV hloV
+  have : Nonempty KN := ⟨⟨0, h0N⟩⟩
+  have : Nonempty KV := ⟨⟨0, h0V⟩⟩
+  obtain ⟨hfunN, hrelN⟩ := expStructureOn_compat KN hclN hexN hloN
+  obtain ⟨hfunV, hrelV⟩ := expStructureOn_compat KV hclV hexV hloV
+  -- saturation of `K(V)`
+  have hsatK : SaturatedExtension.IsSat (L := Lexp L) KV
+      (Order.succ (max ℵ₀ (Cardinal.mk KN))) :=
+    isSat_mono (isSat_of_relativize (expToTK L) (kSym L) (S := KV) (fun _ => Iff.rfl) hfunV
+      hrelV hsat) (Order.succ_le_succ (max_le_max le_rfl (Cardinal.mk_set_le KN)))
+  -- `G₀` as a relation between the `K`-structures
+  let G₀' : Set (KN × KV) := {q | ((q.1 : N), (q.2 : V)) ∈ G₀}
+  have hG₀' : PE2 (L := Lexp L) G₀' := by
+    intro n φ x hx
+    have h := hG₀ φ (fun i => (((x i).1 : N), ((x i).2 : V))) hx
+    have e₁ : Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (fun i => ((x i).1 : N)) ↔
+        φ.Realize (Prod.fst ∘ x) := by
+      have := realize_relativizeMap (expToTK L) (kSym L) (S := KN) (fun _ => Iff.rfl) hfunN
+        hrelN φ (Prod.fst ∘ x) (default : Fin 0 → KN)
+      rw [Subsingleton.elim (fun i => ((default : Fin 0 → KN) i : N)) default] at this
+      exact this
+    have e₂ : Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (fun i => ((x i).2 : V)) ↔
+        φ.Realize (Prod.snd ∘ x) := by
+      have := realize_relativizeMap (expToTK L) (kSym L) (S := KV) (fun _ => Iff.rfl) hfunV
+        hrelV φ (Prod.snd ∘ x) (default : Fin 0 → KV)
+      rw [Subsingleton.elim (fun i => ((default : Fin 0 → KV) i : V)) default] at this
+      exact this
+    exact e₁.symm.trans (h.trans e₂)
+  obtain ⟨τK, hτK⟩ := exists_elementaryEmbedding_of_PE2 hsatK hG₀'
+  let ρ : N → V := fun c => if h : c ∈ KN then ((τK ⟨c, h⟩ : KV) : V) else 0
+  have hρ : ∀ c (h : c ∈ KN), ρ c = ((τK ⟨c, h⟩ : KV) : V) := fun c h => dite_eq_left h
+  refine ⟨ρ, fun c hc => by rw [hρ c hc]; exact (τK ⟨c, hc⟩).2, ?_, ?_, ?_, ?_⟩
+  · -- partial elementarity on `K`, by quantifier elimination in `T`
+    intro n φ ks hks
+    let _ : L.Structure KN := (LHom.sumInl : L →ᴸ Lexp L).reduct KN
+    let i : KN ↪[L] N :=
+      { toFun := Subtype.val
+        inj' := Subtype.val_injective
+        map_fun' := fun f x => rfl
+        map_rel' := fun r x => Iff.rfl }
+    let j : KN ↪[L] V :=
+      { toFun := fun x => ((τK x : KV) : V)
+        inj' := fun a b h => τK.injective (Subtype.ext h)
+        map_fun' := fun f x => congrArg Subtype.val (τK.map_fun (Sum.inl f) x)
+        map_rel' := fun r x => τK.map_rel (Sum.inl r) x }
+    let xs : Fin n → KN := fun k => ⟨ks k, hks k⟩
+    have h := partialElementaryOfQE hT.qe i j φ xs
+    have e₁ : i ∘ xs = ks := rfl
+    have e₂ : j ∘ xs = ρ ∘ ks := funext fun k => (hρ (ks k) (hks k)).symm
+    rwa [e₁, e₂] at h
+  · intro p hp
+    rw [hρ p.1 (hG₀K p hp).1]
+    exact congrArg Subtype.val (hτK (⟨p.1, (hG₀K p hp).1⟩, ⟨p.2, (hG₀K p hp).2⟩) hp)
+  · intro c hc
+    rw [hρ _ (hexN c hc), hρ c hc]
+    exact congrArg Subtype.val (τK.map_fun (Sum.inr ExpLogFunctions.exp) ![⟨c, hc⟩])
+  · intro c hc
+    rw [hρ _ (hloN c hc), hρ c hc]
+    exact congrArg Subtype.val (τK.map_fun (Sum.inr ExpLogFunctions.log) ![⟨c, hc⟩])
+
 /-- The first stage of the proof of Theorem 2.5: `σ` restricted to `K` extends to all of `K(N)`,
 as a map `ρ : N → V` that maps `K(N)` into `K(V)`, is partial elementary on `K(N)` in `L_T`, and
 commutes with `exp` and `log` on `K(N)`. -/
@@ -175,35 +282,17 @@ theorem exists_rho (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.terms) [Non
       (∀ c, tkK L c → ρ (tkFun L .exp c) = tkFun L .exp (ρ c)) ∧
       (∀ c, tkK L c → ρ (tkFun L .log c) = tkFun L .log (ρ c)) := by
   classical
-  have hPN := (models_TKVF_iff_props hT Texp hFN).mp hN
-  have hPV := (models_TKVF_iff_props hT Texp hFV).mp hV
-  have : N ⊨ T := hPN.models_T
-  have : V ⊨ T := hPV.models_T
   -- the `K`-structures
   let KN : Set N := {x | tkK L x}
   let KV : Set V := {x | tkK L x}
-  have hclN : ∀ {n} (f : L.Functions n) (x : Fin n → N), (∀ i, x i ∈ KN) → funMap f x ∈ KN :=
-    fun f x hx => hPN.closed f x hx
-  have hclV : ∀ {n} (f : L.Functions n) (x : Fin n → V), (∀ i, x i ∈ KV) → funMap f x ∈ KV :=
-    fun f x hx => hPV.closed f x hx
-  have hexN : ∀ x ∈ KN, tkFun L .exp x ∈ KN := fun x hx => hPN.single .expMem x hx
-  have hloN : ∀ x ∈ KN, tkFun L .log x ∈ KN := fun x hx => hPN.single .logMem x hx
-  have hexV : ∀ x ∈ KV, tkFun L .exp x ∈ KV := fun x hx => hPV.single .expMem x hx
-  have hloV : ∀ x ∈ KV, tkFun L .log x ∈ KV := fun x hx => hPV.single .logMem x hx
+  obtain ⟨hclN, hexN, hloN, hKN, h0N⟩ := kExp_setup hT hFN hN
+  obtain ⟨hclV, hexV, hloV, hKV, h0V⟩ := kExp_setup hT hFV hV
   let _ : (Lexp L).Structure KN := expStructureOn KN hclN (tkFun L .exp) (tkFun L .log) hexN hloN
   let _ : (Lexp L).Structure KV := expStructureOn KV hclV (tkFun L .exp) (tkFun L .log) hexV hloV
-  have : KN ⊨ Texp := models_K_of_relTexp KN hclN hexN hloN (fun _ => Iff.rfl) hPN.relTexp
-  have : KV ⊨ Texp := models_K_of_relTexp KV hclV hexV hloV (fun _ => Iff.rfl) hPV.relTexp
-  have h0N : (0 : N) ∈ KN := (kSubfield hFN hPN.closed).zero_mem
-  have h0V : (0 : V) ∈ KV := (kSubfield hFV hPV.closed).zero_mem
   have : Nonempty KN := ⟨⟨0, h0N⟩⟩
   have : Nonempty KV := ⟨⟨0, h0V⟩⟩
-  -- saturation of `K(V)`
+  obtain ⟨hfunN, hrelN⟩ := expStructureOn_compat KN hclN hexN hloN
   obtain ⟨hfunV, hrelV⟩ := expStructureOn_compat KV hclV hexV hloV
-  have hsatK : SaturatedExtension.IsSat (L := Lexp L) KV
-      (Order.succ (max ℵ₀ (Cardinal.mk KN))) :=
-    isSat_mono (isSat_of_relativize (expToTK L) (kSym L) (S := KV) (fun _ => Iff.rfl) hfunV
-      hrelV hsat) (Order.succ_le_succ (max_le_max le_rfl (Cardinal.mk_set_le KN)))
   -- `σ` on `K(𝕊)`
   let SK : (Lexp L).Substructure KN :=
     { carrier := {x | (x : N) ∈ S}
@@ -236,37 +325,64 @@ theorem exists_rho (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.terms) [Non
         rcases r with r | r
         · exact (toLEmb σ).map_rel r (fun i => ⟨((x i : KN) : N), (x i).2⟩)
         · exact r.elim }
-  obtain ⟨τK, hτK⟩ :=
-    hasExtensionProperty_of_eliminatesQuantifiers hexp.qe KN KV hsatK SK σK
-  let ρ : N → V := fun c => if h : c ∈ KN then ((τK ⟨c, h⟩ : KV) : V) else 0
-  have hρ : ∀ c (h : c ∈ KN), ρ c = ((τK ⟨c, h⟩ : KV) : V) := fun c h => dite_eq_left h
-  refine ⟨ρ, fun c hc => by rw [hρ c hc]; exact (τK ⟨c, hc⟩).2, ?_, ?_, ?_, ?_⟩
-  · -- partial elementarity on `K`, by quantifier elimination in `T`
-    intro n φ ks hks
-    let _ : L.Structure KN := (LHom.sumInl : L →ᴸ Lexp L).reduct KN
-    let i : KN ↪[L] N :=
-      { toFun := Subtype.val
-        inj' := Subtype.val_injective
-        map_fun' := fun f x => rfl
-        map_rel' := fun r x => Iff.rfl }
-    let j : KN ↪[L] V :=
-      { toFun := fun x => ((τK x : KV) : V)
-        inj' := fun a b h => τK.injective (Subtype.ext h)
-        map_fun' := fun f x => congrArg Subtype.val (τK.map_fun (Sum.inl f) x)
-        map_rel' := fun r x => τK.map_rel (Sum.inl r) x }
-    let xs : Fin n → KN := fun k => ⟨ks k, hks k⟩
-    have h := partialElementaryOfQE hT.qe i j φ xs
-    have e₁ : i ∘ xs = ks := rfl
-    have e₂ : j ∘ xs = ρ ∘ ks := funext fun k => (hρ (ks k) (hks k)).symm
-    rwa [e₁, e₂] at h
-  · intro s hs
-    rw [hρ s hs]
-    exact congrArg Subtype.val (hτK ⟨⟨s, hs⟩, s.2⟩)
-  · intro c hc
-    rw [hρ _ (hexN c hc), hρ c hc]
-    exact congrArg Subtype.val (τK.map_fun (Sum.inr ExpLogFunctions.exp) ![⟨c, hc⟩])
-  · intro c hc
-    rw [hρ _ (hloN c hc), hρ c hc]
-    exact congrArg Subtype.val (τK.map_fun (Sum.inr ExpLogFunctions.log) ![⟨c, hc⟩])
+  have : KN ⊨ Texp := hKN
+  have : KV ⊨ Texp := hKV
+  -- the graph of `σ` on `K(𝕊)` is partial elementary in `L_exp`, by QE of `T_exp`
+  let G₀ : Set (N × V) := {p | ∃ s : S, tkK L (s : N) ∧ p = ((s : N), σ s)}
+  have hG₀K : ∀ p ∈ G₀, tkK L p.1 ∧ tkK L p.2 := by
+    rintro _ ⟨s, hs, rfl⟩
+    exact ⟨hs, (tkK_embedding_iff σ s).mpr hs⟩
+  have hG₀ : ∀ {n} (φ : (Lexp L).Formula (Fin n)) (x : Fin n → N × V), (∀ i, x i ∈ G₀) →
+      (Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (Prod.fst ∘ x) ↔
+        Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (Prod.snd ∘ x)) := by
+    intro n φ x hx
+    choose s hs hxs using hx
+    let y : Fin n → SK := fun i => ⟨⟨s i, hs i⟩, (s i).2⟩
+    have h := partialElementaryOfQE hexp.qe SK.subtype σK φ y
+    have e₁ : Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (Prod.fst ∘ x) ↔
+        φ.Realize (SK.subtype ∘ y) := by
+      have := realize_relativizeMap (expToTK L) (kSym L) (S := KN) (fun _ => Iff.rfl) hfunN
+        hrelN φ (SK.subtype ∘ y) (default : Fin 0 → KN)
+      rw [Subsingleton.elim (fun i => ((default : Fin 0 → KN) i : N)) default] at this
+      have e : Prod.fst ∘ x = fun i => (((SK.subtype ∘ y) i : KN) : N) :=
+        funext fun i => by rw [Function.comp_apply, hxs i]; rfl
+      rw [e]
+      exact this
+    have e₂ : Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) (Prod.snd ∘ x) ↔
+        φ.Realize (σK ∘ y) := by
+      have := realize_relativizeMap (expToTK L) (kSym L) (S := KV) (fun _ => Iff.rfl) hfunV
+        hrelV φ (σK ∘ y) (default : Fin 0 → KV)
+      rw [Subsingleton.elim (fun i => ((default : Fin 0 → KV) i : V)) default] at this
+      have e : Prod.snd ∘ x = fun i => (((σK ∘ y) i : KV) : V) :=
+        funext fun i => by rw [Function.comp_apply, hxs i]; rfl
+      rw [e]
+      exact this
+    exact e₁.trans (h.trans e₂.symm)
+  obtain ⟨ρ, hρK, hρpe, hρG, hρexp, hρlog⟩ :=
+    exists_rho_of_relPE hT hFN hFV hN hV hsat G₀ hG₀K hG₀
+  exact ⟨ρ, hρK, hρpe, fun s hs => hρG _ ⟨s, hs, rfl⟩, hρexp, hρlog⟩
+
+/-- Relativized sentences of `L_exp` hold in a model of `TKVF` exactly when `T_exp` proves them,
+since `T_exp` is complete. -/
+theorem realize_relativize_fin0_iff (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.terms)
+    (hFN : InterpretsOrderedFieldTerms (A := N) hT.terms) (hN : N ⊨ TKVF hT Texp)
+    (φ : (Lexp L).Formula (Fin 0)) (v : Fin 0 → N) :
+    Formula.Realize (relativizeMap (expToTK L) (kSym L) φ) v ↔
+      Texp ⊨ᵇ (φ.relabel (Fin.elim0 : Fin 0 → Empty) : (Lexp L).Sentence) := by
+  let KN : Set N := {x | tkK L x}
+  obtain ⟨hclN, hexN, hloN, hKN, h0N⟩ := kExp_setup hT hFN hN
+  let _ : (Lexp L).Structure KN := expStructureOn KN hclN (tkFun L .exp) (tkFun L .log) hexN hloN
+  have : Nonempty KN := ⟨⟨0, h0N⟩⟩
+  have : KN ⊨ Texp := hKN
+  obtain ⟨hfunN, hrelN⟩ := expStructureOn_compat KN hclN hexN hloN
+  have h := realize_relativizeMap (expToTK L) (kSym L) (S := KN) (fun _ => Iff.rfl) hfunN hrelN φ
+    (default : Fin 0 → KN) (default : Fin 0 → KN)
+  rw [Subsingleton.elim (fun i => ((default : Fin 0 → KN) i : N)) default] at h
+  rw [Subsingleton.elim v default]
+  refine h.trans ?_
+  rw [← Theory.IsComplete.realize_sentence_iff hexp.complete _ KN]
+  show BoundedFormula.Realize φ default default ↔ Formula.Realize (φ.relabel Fin.elim0) default
+  rw [Formula.realize_relabel, Subsingleton.elim (default ∘ Fin.elim0) default]
+  rfl
 
 end PseudoExp.Section2

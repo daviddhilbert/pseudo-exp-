@@ -15,8 +15,9 @@ van den Dries–Lewenberg (1995, Theorem 3.10), and for `T_exp`, which is epigen
 
 The proof uses partial elementary relations between two structures (`PE2`). They are the
 two-structure analogue of generalized Euler's `SaturatedExtension.PE`, and the proof reuses its
-`chain_bound`. Zorn's lemma gives a maximal partial elementary relation extending the graph of
-`σ`. Saturation shows that its domain is all of `N`, and it is then the graph of an embedding.
+`chain_bound`. Zorn's lemma gives a maximal partial elementary relation extending a given one.
+Saturation shows that its domain is all of `N`, and it is then the graph of an elementary
+embedding (`exists_elementaryEmbedding_of_PE2`). Under QE, the graph of `σ` is partial elementary.
 -/
 
 public section
@@ -158,25 +159,12 @@ theorem PE2.extend {κ : Cardinal.{u}} (hsat : SaturatedExtension.IsSat (L := L)
       exact fun h' => hnot (hN.mp h')
     exact (BoundedFormula.realize_not.mp (hy _ hneg)) (hV.mpr hφ)
 
-variable {T : L.Theory}
-
-/-- Quantifier elimination gives the extension property: embeddings of substructures into
-sufficiently saturated models extend. -/
-theorem hasExtensionProperty_of_eliminatesQuantifiers (hqe : EliminatesQuantifiers T) :
-    HasExtensionProperty T := by
-  intro N V _ _ _ _ _ _ hsat S σ
+/-- A partial elementary relation into a `(max ℵ₀ |N|)⁺`-saturated structure extends to an
+elementary embedding. -/
+theorem exists_elementaryEmbedding_of_PE2
+    (hsat : SaturatedExtension.IsSat (L := L) V (Order.succ (max ℵ₀ (Cardinal.mk N))))
+    {G : Set (N × V)} (hG : PE2 (L := L) G) : ∃ τ : N ↪ₑ[L] V, ∀ p ∈ G, τ p.1 = p.2 := by
   classical
-  let G : Set (N × V) := Set.range fun s : S => ((s : N), σ s)
-  have hG : PE2 (L := L) G := by
-    intro n φ x hx
-    choose s hs using hx
-    have e₁ : Prod.fst ∘ x = S.subtype ∘ s := funext fun i => by
-      rw [Function.comp_apply, ← hs i]; rfl
-    have e₂ : Prod.snd ∘ x = σ ∘ s := funext fun i => by
-      rw [Function.comp_apply, ← hs i]
-      rfl
-    rw [e₁, e₂]
-    exact partialElementaryOfQE hqe S.subtype σ φ s
   let P : Set (Set (N × V)) := {R | PE2 (L := L) R ∧ G ⊆ R}
   obtain ⟨R, hGR, hmax⟩ := zorn_subset_nonempty P (fun c hcP hc hne =>
     ⟨⋃₀ c, ⟨PE2.sUnion hc hne (fun R hR => (hcP hR).1),
@@ -203,24 +191,29 @@ theorem hasExtensionProperty_of_eliminatesQuantifiers (hqe : EliminatesQuantifie
     have := hmax.eq_of_subset hin hle
     exact hnone c (this ▸ Set.mem_insert _ _)
   choose τ hτ using htot
-  have hcomp : ∀ {n : ℕ} (x : Fin n → N), ∀ i, (fun i => (x i, τ (x i))) i ∈ R := fun x i => hτ _
-  refine ⟨⟨⟨τ, fun a a' h => hRP.injective (hτ a) (h ▸ hτ a')⟩, ?_, ?_⟩, ?_⟩
-  · intro n f x
-    have h' := hRP (n := n + 1) (Term.equal (Term.func f fun i => Term.var (Fin.castSucc i))
-      (Term.var (Fin.last n))) (Fin.snoc (fun i => (x i, τ (x i))) (funMap f x, τ (funMap f x)))
-      (fun i => by
-        refine Fin.lastCases ?_ (fun j => ?_) i
-        · simp only [Fin.snoc_last]; exact hτ _
-        · simp only [Fin.snoc_castSucc]; exact hτ _)
-    simp only [Formula.realize_equal, Term.realize_func, Term.realize_var, Function.comp_apply,
-      Fin.snoc_castSucc, Fin.snoc_last] at h'
-    exact (h'.mp trivial).symm
-  · intro n r x
-    have h' := hRP (n := n) (Relations.formula r fun i => Term.var i) (fun i => (x i, τ (x i)))
-      (hcomp x)
-    simp only [Formula.realize_rel, Term.realize_var] at h'
-    exact h'.symm
-  · intro s
-    exact hRP.functional (hτ s) (hGR ⟨s, rfl⟩)
+  refine ⟨⟨τ, fun n φ x => ?_⟩, fun p hp => hRP.functional (hτ p.1) (hGR hp)⟩
+  have h' := hRP (n := n) φ (fun i => (x i, τ (x i))) (fun i => hτ _)
+  exact h'.symm
+
+variable {T : L.Theory}
+
+/-- Quantifier elimination gives the extension property: embeddings of substructures into
+sufficiently saturated models extend. -/
+theorem hasExtensionProperty_of_eliminatesQuantifiers (hqe : EliminatesQuantifiers T) :
+    HasExtensionProperty T := by
+  intro N V _ _ _ _ _ _ hsat S σ
+  let G : Set (N × V) := Set.range fun s : S => ((s : N), σ s)
+  have hG : PE2 (L := L) G := by
+    intro n φ x hx
+    choose s hs using hx
+    have e₁ : Prod.fst ∘ x = S.subtype ∘ s := funext fun i => by
+      rw [Function.comp_apply, ← hs i]; rfl
+    have e₂ : Prod.snd ∘ x = σ ∘ s := funext fun i => by
+      rw [Function.comp_apply, ← hs i]
+      rfl
+    rw [e₁, e₂]
+    exact partialElementaryOfQE hqe S.subtype σ φ s
+  obtain ⟨τ, hτ⟩ := exists_elementaryEmbedding_of_PE2 hsat hG
+  exact ⟨τ.toEmbedding, fun s => hτ _ ⟨s, rfl⟩⟩
 
 end PseudoExp.Section2
