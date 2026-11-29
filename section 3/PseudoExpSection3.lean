@@ -39,6 +39,8 @@ public import PseudoExpSection3.Cor35Restrict
 public import PseudoExpSection3.Cor35Mod
 public import PseudoExpSection3.Cor35Lit
 public import PseudoExpSection3.Dcl2
+public import PseudoExpSection3.Disc
+public import PseudoExpSection3.Mirror
 
 /-!
 # Section 3: Special bijections
