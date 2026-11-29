@@ -76,9 +76,11 @@ exchange through `TaggedTwoCellOrderComparison` and `TwoCoordinateOrderCompariso
   definable sets up to definable bijection. generalized Euler's section 4 takes the classification
   as hypotheses on its residue semiring (`ResidueEulerClassification`).
 
-## 4. Decisions for the author
+## 4. Decisions
 
-| | Question | Proposal |
+On 29 November 2026 the author approved all nine proposals below as stated.
+
+| | Question | Decision |
 | --- | --- | --- |
 | **U1** | The categories and their Grothendieck semirings | Objects are `S`-definable sets in `𝕌`: `VF_n` has the sets with `dimDef ≤ n`; `Def^C_K` (and each `Λ[i]`) has the `S`-definable subsets of powers of `K`; morphisms are `S`-definable bijections. The Grothendieck semigroups and semirings are quotients of objects by "definably bijective", with `⊔` and `×` (not a free semiring modulo a generated congruence, as in generalized Euler). That `Def^C_K` agrees with the `K(𝕊)`-definable sets of the field `K` is proved, not assumed (paragraph after Definition 4.1), using that `S` is an elementary substructure. |
 | **U2** | Theorem 4.2 and the o-minimal Euler characteristic | One cited hypothesis `VdDEuler`, from van den Dries, *Tame topology*, Chapter 4 (dimension and Euler characteristic, including their behaviour in definable families) and Chapter 8, (2.11) (classification), for the `T_exp`-model `K` and its `L_exp(K)`-definable sets: a function `χ` and the projection dimension, invariant under definable bijections, additive on disjoint unions, multiplicative on products, `χ(point) = 1`, `χ(open interval) = −1`, constant fiber invariants give the invariants of the total set, and equal dimension and `χ` give a definable bijection. These properties determine `χ` (cell decomposition), which the README records. Covered by decision D8 of Section 2 (results of van den Dries). |

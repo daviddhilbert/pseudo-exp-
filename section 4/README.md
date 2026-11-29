@@ -11,10 +11,9 @@ The package uses the Lean and Mathlib revisions of the sibling projects and requ
 path. Import `PseudoExpSection4` for the public declarations.
 
 [TARGETS.md](TARGETS.md) lists every item of the section with its intended statement and
-prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions U1–U9 put to the
-author.
+prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions U1–U9, approved by the
+author on 29 November 2026.
 
 ## Status
 
-Nothing of this section is formalized yet. The targets and the reuse survey are written; the
-decisions U1–U9 are waiting for the author.
+Nothing of this section is formalized yet.
