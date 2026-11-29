@@ -42,7 +42,7 @@ structure TConvexQE (hT : Hypogenous T E) (Tconvex : (convexLanguage L).Theory) 
       @Theory.Model (convexLanguage L) M (convexStructure O L) Tconvex
 
 /-- An embedding of structures with ordered-field terms is a ring map. -/
-def ringHomOfTerms {A B : Type*} [Field A] [Field B] [LinearOrder A] [LinearOrder B]
+@[expose] def ringHomOfTerms {A B : Type*} [Field A] [Field B] [LinearOrder A] [LinearOrder B]
     [L.Structure A] [L.Structure B] {F : OrderedFieldTerms L}
     (hA : InterpretsOrderedFieldTerms (A := A) F) (hB : InterpretsOrderedFieldTerms (A := B) F)
     (f : A → B) (hf : ∀ {β : Type} (t : L.Term β) (w : β → A), f (t.realize w) = t.realize (f ∘ w)) :

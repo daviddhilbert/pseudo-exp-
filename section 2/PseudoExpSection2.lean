@@ -19,6 +19,11 @@ public import PseudoExpSection2.ExtensionFromQE
 public import PseudoExpSection2.FinalStage
 public import PseudoExpSection2.ConvexTranslation
 public import PseudoExpSection2.QEFinalStage
+public import PseudoExpSection2.StarPrelim
+public import PseudoExpSection2.StarRelations
+public import PseudoExpSection2.Star
+public import PseudoExpSection2.KEmbedding
+public import PseudoExpSection2.QECore
 
 /-!
 # Section 2: Quantifier elimination

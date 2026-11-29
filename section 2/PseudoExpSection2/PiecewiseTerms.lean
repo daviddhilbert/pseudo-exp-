@@ -35,7 +35,7 @@ universe u
 variable {L : Language.{u, u}}
 
 /-- The semantic form of universality: substructures of models of `T` are models of `T`. -/
-def SubstructuresAreModels (T : L.Theory) : Prop :=
+@[expose] def SubstructuresAreModels (T : L.Theory) : Prop :=
   ∀ (M : Type u) [L.Structure M] [M ⊨ T] (S : L.Substructure M), S ⊨ T
 
 /-- The formula `∃ y, φ(x, y)`. -/

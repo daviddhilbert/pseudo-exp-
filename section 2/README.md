@@ -13,7 +13,7 @@ The package uses the Lean and Mathlib revisions of the sibling projects. Import
 ## Status
 
 [TARGETS.md](TARGETS.md) lists every numbered item with its intended Lean statement and its
-prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions D1–D7, all settled on
+prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions D1–D8, all settled on
 28 November 2026.
 
 The package requires generalized Euler (sections 2 and 3) at revision `b2682573`.
@@ -67,17 +67,45 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Lemma 2.8: the trace on `K^m` of a quantifier-free formula of `L_T + K + exp + log`, with parameters from `VF`, is `L_exp(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_8` | `ExpTraces` |
 | Proof of Lemma 2.8: every term of `L_T + K + exp + log` is, on `K^m`, an `L_T`-term at `(x, g(x))` with `g` `L_exp(K)`-definable | `nonempty_termDecomp`, `definable_eval`, `defFun_snoc` | `ExpTraces` |
 
-### The quantifier-elimination core (in progress)
+### Theorem 2.13: quantifier elimination for `TKVF`
+
+Each result below compiles without `sorry`, and `#print axioms` shows only `propext`,
+`Classical.choice` and `Quot.sound`. The cited hypotheses are listed below.
 
 | Manuscript | Lean (`PseudoExp.Section2`) | Module |
 | --- | --- | --- |
-| Proof of Theorem 2.5, last paragraph (in `TKVF`): if a substructure contains `K(N)`, every embedding of it into a saturated model extends to `N`; assumes the cited QE of `T_convex` | `extension_of_K_subset` (with `TConvexQE`) | `QEFinalStage` |
+| Theorem 2.13, quantifier elimination: `TKVF` eliminates quantifiers; assumes the cited `TConvexQE`, `ResidualStep` and `ValuationalStep` | `eliminatesQuantifiers_TKVF` | `QECore` |
+| The Shoenfield test for `TKVF`: embeddings of substructures into `(max ℵ₀ \|N\|)⁺`-saturated models extend (the proof of Theorem 2.5, read in `TKVF`) | `hasExtensionProperty_TKVF` | `QECore` |
+| Proof of Theorem 2.5, the `T_exp`-part: `σ` on `K(𝕊)` extends to a `T_exp`-embedding `ρ` of `K(N)` | `exists_rho` | `KEmbedding` |
+| Saturation passes to `K` with its `T_exp`-structure (relativization) | `isSat_of_relativize` | `KEmbedding` |
+| Proof of Theorem 2.5, the stages that add points of `K` and of `π(K)`: the construction (★) | `star_construction` (with `Good`, `KElem`, `Good.residual`, `Good.valuational`) | `Star` |
+| Proof of Theorem 2.5, last paragraph: QE of `T_convex` finishes the extension | `extension_of_partial`, `extension_of_K_subset` | `QECore`, `QEFinalStage` |
 | Its algebraic core: a map preserving the valuation ring and agreeing with `π` on `K` preserves `vv`, `ac`, `K`, `π` | `preserves_of_finalStageMap` | `FinalStage` |
 | Saturation passes to the `T_convex`-reduct | `isSat_convex_of_isSat`, `realize_convexToTK` | `ConvexTranslation` |
+| (Ax. 4) as an equation, `π(c^e) = π(c)^e`; `L_T`-closed sets are closed under the powers | `TKVFModel.π_pw`, `pw_mem_of_closed` | `StarPrelim` |
+| Closed partial elementary relations: the field operations, the order and the powers are respected; such a relation is the graph of an embedding | `Closed2`, `domEmb`, `closed2_graphOf` | `StarRelations` |
 
-Still open: the stages that add new points of `K` (the first two paragraphs of the proof of
-Theorem 2.5). They need the Wilkie inequality and the one-generator `T_convex` extensions; see the
-hand-over.
+The paper proves Theorem 2.13 by interpreting `TKVF` in `TCVF^♭` and applying Theorem 2.5. The
+Lean proof runs the proof of Theorem 2.5 directly in `TKVF`, where `Γ = K` and `acπ = id`, so
+this theorem does not need the two-sorted language. The order of the stages differs:
+
+1. `σ` on `K(𝕊)` is first extended to all of `K(N)` at once, as a `T_exp`-embedding `ρ`, by QE of
+   `T_exp` and the saturation of `K(V)`.
+2. One Zorn argument then covers both stages of the paper. A maximal relation with the invariants
+   `Good` contains `K(N)` in its domain, by the residual step, and `π(K(N)⁺)`, by the valuational
+   step. The invariants say that the relation is a partial elementary `L_T`-map that preserves the
+   valuation ring and agrees with `ρ` on `K` and with `π ∘ ρ` along `π`, that the residues of its
+   domain `D` come from `K ∩ D`, and that `π(|vv y|) ∈ D` for `y ∈ D \ {0}`.
+3. QE of `T_convex` extends the result to `N`. The final-stage algebra makes it an
+   `L_TK`-embedding.
+
+The `ℰ`-subspace step of the proof of Theorem 2.5, which was checked by hand only, is now part of
+the Lean proof, under `ValuationalStep`. If `c ∈ K⁺` and `c^e` is the absolute value of a value of
+`D` for some `e ≠ 0`, then `π(c) ∈ D`, by the power scheme and the closure of `D` under powers. The
+values of `⟨D, π(c)⟩` are lifted by `π` into `⟨D, π(c)⟩`, again by the power scheme. The
+compatibility `f(π(c₀)) = π(ρ(c₀))` on the new values also follows from the power scheme.
+
+Still open in Theorem 2.13: completeness and the prime model.
 
 ### General model theory
 
@@ -119,20 +147,40 @@ Remarks on the encoding of Definition 2.11:
 * generalized Euler's `IsTConvex` has no exposed body. The module `TKVFModels` therefore reads it
   with `import all Section2.ConvexLanguage`. This changes nothing in generalized Euler.
 
-## Cited hypotheses (planned)
+## Cited hypotheses
 
-Each published result that is used but not formalized will be an explicit, named hypothesis.
-Some come from generalized Euler, which already states them as hypothesis structures.
+Each published result that is used but not formalized is an explicit, named hypothesis. Some come
+from generalized Euler, which already states them as hypothesis structures. Decision D8: results of
+van den Dries (including joint work) may be taken as given.
 
-| Source | Used in | Planned Lean hypothesis |
-| --- | --- | --- |
-| van den Dries–Lewenberg 1995, Theorem 3.10 (QE of `T_convex`) | Theorem 2.5, final stage | `TConvexQE` (stated in `QEFinalStage`; used by `extension_of_K_subset`) |
-| van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (residue field and sections) | Remark 2.3, Theorem 2.5 | `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` (generalized Euler) |
-| van den Dries 1997, Corollary 5.6 and Remark 5.7 (Wilkie inequality) | Theorem 2.5 | `OneGeneratorWilkieBounds` (generalized Euler) |
-| van den Dries 1997, Theorem A (induced structure on the residue field) | Proposition 2.9 | `HasInducedResidueDefinability` (generalized Euler) |
-| van den Dries 1997, Proposition 5.8 (definable maps between residue field and value group have finite image) | Proposition 2.9 | `ResidueValueFiniteImages` (new) |
-| Marker–Steinhorn 1994 (definable types over a tame elementary submodel) | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated in `KTraces`; used by `lemma_2_7`) |
-| van den Dries 1998, Chapter 4 (invariance of o-minimal dimension) | Remark 2.21 | `OminimalDimInvariant` (new) |
+| Source | Used in | Lean hypothesis | State |
+| --- | --- | --- | --- |
+| van den Dries–Lewenberg 1995, Theorem 3.10 (QE of `T_convex`) | Theorem 2.13, final stage | `TConvexQE` (`QEFinalStage`) | stated, used |
+| van den Dries–Lewenberg 1995, §3 (proof of Theorem 3.10), with van den Dries 1997, §5 (Wilkie inequality): the residual one-generator extension | Theorem 2.13, construction (★) | `ResidualStep` (`StarPrelim`) | stated, used |
+| Same sources: the valuational one-generator extension | Theorem 2.13, construction (★) | `ValuationalStep` (`StarPrelim`) | stated, used |
+| Marker–Steinhorn 1994 (definable types over a tame elementary submodel) | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (`KTraces`) | stated, used |
+| van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (residue field and sections) | Remark 2.3 | `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` (generalized Euler) | planned |
+| van den Dries 1997, Theorem A (induced structure on the residue field) | Proposition 2.9 | `HasInducedResidueDefinability` (generalized Euler) | planned |
+| van den Dries 1997, Proposition 5.8 (definable maps between residue field and value group have finite image) | Proposition 2.9 | `ResidueValueFiniteImages` (new) | planned |
+| van den Dries 1998, Chapter 4 (invariance of o-minimal dimension) | Remark 2.21 | `OminimalDimInvariant` (new) | planned |
+
+The formulations of `ResidualStep` and `ValuationalStep` are ours. **The author should check
+them.** Both are stated in models of `TKVF`, for an `L_T`-substructure `D` of `N` and an
+`L_T`-embedding `f : D ↪ V` that preserves and reflects the valuation ring. `K` serves as the lift
+of the residue field.
+
+* `ResidualStep`. Assume that the residues of `D` come from `K ∩ D` and that `f` maps `K ∩ D` into
+  `K`. Let `c ∈ K` have a residue outside the residues of `D`. Let `d ∈ K(V)` have the `L_T`-type
+  over `f(K ∩ D)` that corresponds to the type of `c` over `K ∩ D`. Then `f` extends to `⟨D, c⟩`
+  with `c ↦ d`, preserving the valuation ring. `⟨D, c⟩` has no new values, and its residues come
+  from `⟨K ∩ D, c⟩`.
+* `ValuationalStep`. Let `x > 0` have a value outside the `ℰ`-span of the values of `D`. Let
+  `y > 0` be such that `|vv d|·vv(x^e) < 1 ↔ |vv f(d)|·vv(y^e) < 1` for all `d ≠ 0` in `D` and
+  `e ∈ ℰ`. Then `f` extends to `⟨D, x⟩` with `x ↦ y`, preserving the valuation ring. `⟨D, x⟩` has
+  no new residues, and its values are `|vv d|·vv(x^e)`.
+
+The Wilkie inequality enters only through these two statements. generalized Euler's
+`OneGeneratorWilkieBounds` is not used.
 
 Yin I, Lemma 3.28, Corollary 3.16 and Definition 2.25 are formalized in generalized Euler and will
 be imported, together with the hypotheses they carry there.
@@ -140,46 +188,31 @@ be imported, together with the hypotheses they carry there.
 ## Hand-over
 
 - **Next steps:**
+  - Theorem 2.13, completeness and the prime model. Plan: extract from
+    `hasExtensionProperty_of_eliminatesQuantifiers` the general fact that a partial elementary
+    relation into a `|N|⁺`-saturated model extends to an elementary embedding. For models `M`,
+    `N`, let `V ≽ N` be saturated. `K(M) ≡ K(V)` because `T_exp` is complete, so there is an
+    elementary `ρ : K(M) → K(V)`. The graph of `ρ` satisfies `Good`, so (★) and the final stage
+    give `M ↪ V`, which is elementary by QE. Hence `M ≡ N`. The substructure generated by `∅` is
+    the prime model.
+  - Corollary 2.15 for `TKVF`: `exists_terms_cover` with `TKVF.substructure_models` and
+    `eliminatesQuantifiers_TKVF`. The version with parameters needs the expansion of `TKVF` by
+    constants for a substructure.
   - Remark 2.3: that `res : K → 𝕜` respects the `L_T`-structure of the residue field. This is a
-    bridge to generalized Euler's residue structure (`TConvexResidueModel`);
-  - Theorem 2.13 through the semantic core: extend embeddings of `TKVF`-substructures into
-    saturated models (the construction in the proof of Theorem 2.5, with the Wilkie inequality
-    as a cited input), then apply `eliminatesQuantifiers_of_extension`;
-  - Corollary 2.15 for `TKVF` itself follows from `exists_terms_cover`, `TKVF.substructure_models`
-    and quantifier elimination (Theorem 2.13). The version with parameters needs the expansion of
-    `TKVF` by constants for a substructure;
-  - a sorted syntax over an arbitrary sort type for `L_TΓ` and `L_TΓ^♭` (Definitions 2.1 and 2.2).
+    bridge to generalized Euler's residue structure (`TConvexResidueModel`).
+  - A sorted syntax over an arbitrary sort type for `L_TΓ` and `L_TΓ^♭` (Definitions 2.1 and
+    2.2), for Theorem 2.5 and Corollary 2.6 themselves.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.
   - A fresh checkout fetches Mathlib's cache and the generalized Euler clone with `lake update`,
     then builds generalized Euler's sections 2 and 3.
-- **QE core, remaining part (open).** With decision D8 (results of van den Dries are given), the
-  extension property for `TKVF` reduces to one claim (★):
-  - Extend `σ` on `K` to a `T_exp`-embedding `ρ : K(N) → K(V)`, by QE of `T_exp` and
-    saturation of `K(V)`.
-  - (★) The map `σ ∪ ρ ∪ (π(c) ↦ π(ρ c))` extends to a `T_convex`-embedding of the `L_T`-closure
-    of `S ∪ K(N) ∪ π(K(N))`. The proof is Zorn's lemma over `T_convex`-embeddings with
-    invariants. Each step is a residual or valuational one-generator extension: van den
-    Dries–Lewenberg 1995, §3, and the Wilkie inequality, van den Dries 1997, §5, both cited.
-  - Extend to `N` by QE of `T_convex`. By `preserves_of_finalStageMap` the result is an
-    `L_TK`-embedding, as in `extension_of_K_subset`.
-- **Plan for Theorems 2.5 and 2.13.** One semantic core serves both.
-  - Statement: let `𝕊 ⊆ 𝕄` be a `TKVF`-substructure and `σ : 𝕊 ↪ 𝕌` an embedding into a model
-    `𝕌` that is `(max ℵ₀ |𝕄|)⁺`-saturated. Then `σ` extends to `𝕄`.
-  - With `TKVF.substructure_models`, this is `HasExtensionProperty (TKVF hT Texp)`, and
-    `eliminatesQuantifiers_of_extension` gives quantifier elimination in Theorem 2.13.
-  - The extension itself follows the three stages of the proof of Theorem 2.5, read in `TKVF`,
-    where `Γ = K` and `acπ = id`. Its inputs are generalized Euler's T-convex embedding steps
-    (`FieldTypeLift`, `PrescribedRVStep`, `RelativeValueSubspace`), the Wilkie inequality
-    (`OneGeneratorWilkieBounds`, cited), and `T_exp`-embeddings of `K` (QE and universality of
-    `T_exp`). The `ℰ`-subspace step uses the power scheme.
-  - The bridge to generalized Euler's sorted world starts from `SignedValuedData.valuationSubring`
-    and `canonicalStructure`; `D.tconvex` is generalized Euler's `IsTConvex`.
-  - Theorem 2.5 for `TCVF^♭` itself also needs the two-sorted language `L_TΓ^♭` and a sorted
-    Shoenfield test, ported from generalized Euler's `SortedQE` to a sort type with `Γ`.
+- **Theorem 2.5 for `TCVF^♭` itself** needs the two-sorted language `L_TΓ^♭` and a sorted
+  Shoenfield test, ported from generalized Euler's `SortedQE` to a sort type with `Γ`. Its proof is
+  the one formalized for `TKVF` (`QECore`), read with `Γ` and `acπ`.
 - **Arguments checked by hand only, to be treated as proof plans:**
-  - in the proof of Theorem 2.5, the `ℰ`-subspace step;
+  - in the proof of Theorem 2.5, the `ℰ`-subspace step (now formalized in `TKVF`, under
+    `ValuationalStep`; see above);
   - the finiteness claim at the end of the proof of Proposition 2.9;
   - statement (\*) in the proof of Lemma 2.20, with its use there and in Remark 2.21;
   - the expansion of the Hahn field after Definition 2.2.

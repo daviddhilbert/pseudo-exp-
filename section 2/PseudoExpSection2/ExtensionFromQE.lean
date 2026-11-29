@@ -30,7 +30,7 @@ universe u
 variable {L : Language.{u, u}} {N V : Type u} [L.Structure N] [L.Structure V]
 
 /-- A relation between `N` and `V` all of whose finite tuples of pairs are elementary. -/
-def PE2 (R : Set (N × V)) : Prop :=
+@[expose] def PE2 (R : Set (N × V)) : Prop :=
   ∀ {n : ℕ} (φ : L.Formula (Fin n)) (x : Fin n → N × V), (∀ i, x i ∈ R) →
     (φ.Realize (Prod.fst ∘ x) ↔ φ.Realize (Prod.snd ∘ x))
 
