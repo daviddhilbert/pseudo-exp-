@@ -54,6 +54,7 @@ public import PseudoExpSection2.KPartitionImage
 public import PseudoExpSection2.DimensionRank
 public import PseudoExpSection2.DimensionTheory
 public import PseudoExpSection2.DimensionUpper
+public import PseudoExpSection2.DimensionExamples
 
 /-!
 # Section 2: Quantifier elimination

@@ -290,6 +290,7 @@ behaviour of `dim`, these hypotheses and `ω`-saturation are bundled as `DimHyp`
 | **Remark 2.21 (b)**: `dim(A)` is the least `k` with a definable injection `A → VF^k × K^l` (`IsDefInj`); the lower bound and the upper bound separately | `remark_2_21_b`; `dimDef_le_of_isDefInj`, `exists_isDefInj` | `DimensionUpper`, `DimensionTheory` |
 | **Remark 2.21 (c)**: a nonempty definable `A` has `dim(A) = 0` if and only if it has a definable injection into some `K^l` | `remark_2_21_c` | `DimensionUpper` |
 | Behaviour of `dim`: under definable maps, injections and bijections; monotone; unions; fibrations (bound and additivity); products | `dimDef_image_le`, `dimDef_le_of_injOn`, `dimDef_eq_of_bijOn`, `dimDef_mono`, `dimDef_union`, `dimDef_fibration_le`, `dimDef_fibration_eq`, `dimDef_prod` (with `fiberSet`, `prodSet`) | `DimensionTheory` |
+| Dimensions of examples: an `RV`-polydisc with `lg`-data `w ∈ KΔ^n` and frozen coordinates `F` (Section 3's `rvPolydisc w F`) has dimension `#{j ∉ F : w_j ≠ 0}`; a nonempty definable set of tuples in `KΔ` has dimension `0` | `dimDef_rvPolydisc` (with `rvPolydiscSet`, `definable_rvPolydisc`), `dimDef_eq_zero_of_KΔ`, `dimDef_le_zero_of_KΔ` | `DimensionExamples` |
 
 The `L_TΓ`-formulas produced by Lemma 2.18 use `L_T` on `VF`, `vv`, and the order of `Γ`, with no
 group operation of `Γ` (`FForm.IsTΓ`), so they lie in the two-sorted `L_TΓ`. The proof follows the
@@ -500,9 +501,10 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
   result of van den Dries alone, was approved by the author.
 - **Done on 29 November 2026** (decision D7 reversed by the author): Remark 2.21 (b), both
   directions of (c), `dim = dim_VF` for definable sets, and the behaviour of `dim` that Section 4
-  needs (images, injections, bijections, inclusion, unions, fibrations, products), in
+  needs (images, injections, bijections, inclusion, unions, fibrations, products, `RV`-polydiscs,
+  sets in `KΔ`), in
   `ω`-saturated models under `DimHyp` (modules `DimensionRank`, `DimensionTheory`,
-  `DimensionUpper`). No new cited hypothesis.
+  `DimensionUpper`, `DimensionExamples`). No new cited hypothesis.
 - **Next steps:** none open for Lemma 2.20 and Remark 2.21 (a)–(c); they rest on cited hypotheses
   only. Remark 2.21 (d) still takes the injections into powers of `K` as hypotheses; with
   `remark_2_21_c` it can be restated for `dim(A) = 0` if a later section needs that form.

@@ -581,7 +581,9 @@ Motivation only, with no formal content. No target.
   behaviour of `dim` (step 10) is `dimDef_image_le`, `dimDef_le_of_injOn`, `dimDef_eq_of_bijOn`,
   `dimDef_mono`, `dimDef_union`, `dimDef_fibration_le`, `dimDef_fibration_eq` and `dimDef_prod`
   (`DimensionTheory`). Exchange for `cl_S` (step 4) is derived from `VFDimRankBound`; it is not a
-  new cited hypothesis.
+  new cited hypothesis. For Section 4: an `RV`-polydisc with data `w ∈ KΔ^n` and frozen
+  coordinates `F` has dimension `#{j ∉ F : w_j ≠ 0}` (`dimDef_rvPolydisc`), and a nonempty
+  definable set in `KΔ^n` has dimension `0` (`dimDef_eq_zero_of_KΔ`), both in `DimensionExamples`.
 
 ## Summary of cited inputs (named hypotheses)
 
