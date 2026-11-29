@@ -38,6 +38,7 @@ public import PseudoExpSection3.Thm38Base
 public import PseudoExpSection3.Cor35Restrict
 public import PseudoExpSection3.Cor35Mod
 public import PseudoExpSection3.Cor35Lit
+public import PseudoExpSection3.Dcl2
 
 /-!
 # Section 3: Special bijections
