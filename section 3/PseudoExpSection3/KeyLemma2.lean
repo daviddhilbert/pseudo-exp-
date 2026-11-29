@@ -226,6 +226,94 @@ theorem corresp_eB {ℓ Lb off : ℕ} (h : off + ℓ ≤ Lb) {c : Fin Lb → M}
     · exact absurd ⟨storeC N ℓ i, eB_storeC h i⟩ hq
     · rw [stPadC_slotC, stPadC_slotC]
 
+/-! ### The block that handles the polydisc -/
+
+theorem rawChainCorresp_ofFn {N₀ N' ℓ : ℕ} {e : Fin N₀ → Fin N'} {H : Set (Fin N' → M)}
+    {f' : Fin ℓ → RawComp M N'} {f : Fin ℓ → RawComp M N₀}
+    (hrel : ∀ k, (f' k).coord = e (f k).coord ∧ (f' k).slot = e (f k).slot ∧
+      ∀ z ∈ H, (z ∈ (f' k).locus ↔ z ∘ e ∈ (f k).locus) ∧ (f' k).focus z = (f k).focus (z ∘ e)) :
+    RawChainCorresp e H (List.ofFn f') (List.ofFn f) := by
+  induction ℓ with
+  | zero => simp [RawChainCorresp]
+  | succ ℓ ih =>
+    rw [List.ofFn_succ, List.ofFn_succ]
+    exact ⟨hrel 0, ih fun k => hrel k.succ⟩
+
+/-- The raw components of a block correspond to those of the scheme run alone. -/
+theorem rawChainCorresp_block {S : Set M} {ℓ Lb off : ℕ} (h : off + ℓ ≤ Lb)
+    (σ : Scheme (L := L) S N ℓ) {W : Set (Fin N → M)} {d : Fin N → M} (hd : d ∈ W) :
+    RawChainCorresp (eB ℓ Lb off h) {z | recOf Lb z = d}
+      (rawGlobal D σ (embL ℓ Lb off h) (recOf Lb) W)
+      (rawGlobal D σ (embL ℓ ℓ 0 (by omega)) (recOf ℓ) Set.univ) := by
+  refine rawChainCorresp_ofFn fun k => ⟨?_, ?_, fun z hz => ⟨?_, ?_⟩⟩
+  · show embL ℓ Lb off h (σ.coord k) = eB ℓ Lb off h (embL ℓ ℓ 0 (by omega) (σ.coord k))
+    rw [← Function.comp_apply (f := eB ℓ Lb off h), eB_comp_embL]
+  · show embL ℓ Lb off h (Fin.natAdd N k) =
+      eB ℓ Lb off h (embL ℓ ℓ 0 (by omega) (Fin.natAdd N k))
+    rw [← Function.comp_apply (f := eB ℓ Lb off h), eB_comp_embL]
+  · simp only [Set.mem_ofPred_eq, Set.mem_univ, true_and, recOf_comp_eB]
+    rw [Function.comp_assoc, eB_comp_embL]
+    rw [Set.mem_ofPred_eq.mp hz]
+    simp [hd]
+  · simp only [recOf_comp_eB]
+    rw [Function.comp_assoc, eB_comp_embL]
+
+/-- On the polydisc it handles, a block acts as the scheme run alone. -/
+theorem glue_handle {S : Set M} {ℓ Lb off : ℕ} (h : off + ℓ ≤ Lb) (σ : Scheme (L := L) S N ℓ)
+    {W : Set (Fin N → M)} {Q : Set (Fin N → M)} {d : Fin N → M} (hd : d ∈ W)
+    (hQ : ∀ z ∈ Q, D.lgv z = d) (X : Set (Fin (N + (N + Lb)) → M)) {c : Fin Lb → M}
+    (hc : ∀ m, D.lg (c m) = c m) (hc0 : ∀ k : Fin ℓ, c ⟨off + k, by omega⟩ = 0)
+    (hpiece : D.FiberSat X (D.stPadC c '' Q))
+    (hX0 : ∀ z ∈ X, ∀ k : Fin ℓ, z (slotC N Lb ⟨off + k, by omega⟩) = 0) :
+    ∀ z ∈ Q, D.chainFun (D.corrChain X (rawGlobal D σ (embL ℓ Lb off h) (recOf Lb) W))
+        (D.stPadC c z) ∘ eB ℓ Lb off h =
+      D.chainFun (D.corrChain (stPad D ℓ '' Q) (rawGlobal D σ (embL ℓ ℓ 0 (by omega)) (recOf ℓ)
+        Set.univ)) (stPad D ℓ z) := by
+  intro z hz
+  set raws := rawGlobal D σ (embL ℓ Lb off h) (recOf Lb) W
+  have hnd : (raws.map RawComp.slot).Nodup := by
+    have := glueRaws_nodup (D := D) (Lb := Lb) off [⟨ℓ, σ, W⟩] (by simpa using h)
+    simpa [glueRaws] using this
+  have hsi : ∀ r ∈ raws, r.slot ≠ r.coord := by
+    intro r hr
+    obtain ⟨k, rfl⟩ := mem_rawGlobal hr
+    exact fun h' => σ.coord_ne k ((embL_injective h h'.symm))
+  have hz0 : ∀ r ∈ raws, ∀ w ∈ X, w r.slot = 0 := by
+    intro r hr w hw
+    obtain ⟨k, rfl⟩ := mem_rawGlobal hr
+    show w (embL ℓ Lb off h (Fin.natAdd N k)) = 0
+    rw [embL_natAdd]
+    exact hX0 w hw k
+  rw [hpiece.chainFun_corrChain hnd hsi hz0 _ ⟨z, hz, rfl⟩]
+  rw [← stPadC_comp_eB h hc0 z]
+  refine (corresp_eB h hc hc0 Q).chainFun_corrChain (Q := Set.range (storeC N Lb))
+    (d := D.stPadC c z) ?_ ?_ ?_ ?_ ?_ ?_ ?_ _ ⟨z, hz, rfl⟩
+  · -- the correspondence of the raw data, on the points with the stored data of the polydisc
+    have := rawChainCorresp_block (D := D) h σ (d := d) hd
+    convert this using 2
+    ext w
+    constructor
+    · intro hw; funext i; exact (hw _ ⟨i, rfl⟩).trans (by rw [stPadC_storeC, hQ z hz])
+    · rintro hw _ ⟨i, rfl⟩; rw [stPadC_storeC, hQ z hz, ← hw]; rfl
+  · rintro _ ⟨z', hz', rfl⟩ _ ⟨i, rfl⟩
+    rw [stPadC_storeC, stPadC_storeC, hQ z hz, hQ z' hz']
+  · rintro _ ⟨i, rfl⟩
+    rw [stPadC_storeC, lgv, lg_lg]
+  · intro r hr ⟨i, hi⟩
+    obtain ⟨k, rfl⟩ := mem_rawGlobal hr
+    exact embL_ne_storeC h _ i hi.symm
+  · have := glueRaws_nodup (D := D) (Lb := ℓ) 0 [⟨ℓ, σ, Set.univ⟩] (by simp)
+    simpa [glueRaws] using this
+  · intro r hr
+    obtain ⟨k, rfl⟩ := mem_rawGlobal hr
+    exact fun h' => σ.coord_ne k ((embL_injective (by omega) h'.symm))
+  · intro r hr
+    obtain ⟨k, rfl⟩ := mem_rawGlobal hr
+    rintro _ ⟨z', -, rfl⟩
+    show stPad D ℓ z' (embL ℓ ℓ 0 (by omega) (Fin.natAdd N k)) = 0
+    rw [embL_natAdd]
+    simp [stPad, slotC]
+
 end TKVFModel
 
 end PseudoExp.Section2
