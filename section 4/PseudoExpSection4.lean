@@ -2,10 +2,12 @@ module
 
 public import PseudoExpSection4.DimEuler
 public import PseudoExpSection4.GenericInduction
+public import PseudoExpSection4.Groupification
 public import PseudoExpSection4.Elementary
 public import PseudoExpSection4.KTransfer
 public import PseudoExpSection4.DefK
 public import PseudoExpSection4.Theorem42
+public import PseudoExpSection4.KGroth
 
 /-!
 # Section 4: Universal additive invariant
