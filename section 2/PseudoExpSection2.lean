@@ -40,6 +40,9 @@ public import PseudoExpSection2.FlatCompactness
 public import PseudoExpSection2.FlatQE
 public import PseudoExpSection2.Prop29Flat
 public import PseudoExpSection2.FlatInterpret
+public import PseudoExpSection2.Lemma218
+public import PseudoExpSection2.KPartition
+public import PseudoExpSection2.Remark221
 
 /-!
 # Section 2: Quantifier elimination

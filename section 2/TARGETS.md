@@ -417,9 +417,11 @@ Motivation only, with no formal content. No target.
   - the complexity `μ` over all five symbols (**bridge**, the syntactic layer);
   - Remark 2.17;
   - `(lg ∘ F)⁻¹(a) = (rv ∘ F)⁻¹(rv a)` is `L_TΓ(a)`-definable (**plan**).
-- **Status: plan.** The proof includes the characteristic function in the base case, and the
-  tuples `w_x`, `e_x` with the case split `F_i(X) = a` or `F_i(X) ≠ a`.
-- **Observation after the lemma.** The codomain can be taken in `K ∪ Δ`. **plan**.
+- **Status: proved** as `TKVFModel.lemma_2_18`, assuming the cited hypotheses of Theorem 2.13 (for
+  quantifier elimination in `TKVF`). The `L_TΓ`-formula lies in the fragment `FForm.IsTΓ` (`L_T`
+  on `VF`, `vv`, the order of `Γ`). The proof is an induction on terms with the characteristic
+  function, the tuples `w_x = lg(F)`, `e_x = [F = lg(F)]` and `y_x = ζ(F)`; see the README.
+- **Observation after the lemma.** The codomain can be taken in `K ∪ Δ`. **plan** (not done).
 
 ## Definition 2.19 · `K`-partitions and their dimension
 
@@ -432,6 +434,9 @@ Motivation only, with no formal content. No target.
   Remark 2.14. **plan**.
 - **Prerequisites:** `dim_VF` [Yin I, Def. 2.25], which is generalized Euler's `Dimension` and
   topological (**import**).
+- **Status: done** (`KPartition`, `KPartition.bar`, `KPartition.dim`, with `projectionDimension`).
+  The claim that `p̄(A)` is `L_exp`-definable is not formalized separately; it follows from
+  Remark 2.14.
 
 ## Lemma 2.20 · independence of the `K`-partition
 
@@ -453,6 +458,9 @@ Motivation only, with no formal content. No target.
     its cited hypothesis [Macpherson–Marker–Steinhorn 2000, Thm. 4.12];
   - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**plan (hand)**).
 - Saturation: used in (\*).
+- **Status: proved conditionally** as `TKVFModel.lemma_2_20`, assuming `GenericPointKΔ`: the claim
+  about `K ∪ Δ` at the end of the paper's proof, which the paper derives from (\*) in a saturated
+  model. (\*) and that derivation are **not formalized** (open obligation).
 
 ## Remark 2.21 · dimension of definable sets
 
@@ -468,8 +476,11 @@ Motivation only, with no formal content. No target.
 - **(d)** `dim_K(A)`, the o-minimal dimension, for `dim A = 0`.
   - Well-definedness needs invariance of o-minimal dimension under definable bijections in the
     `T_exp`-model `K` [van den Dries 1998, Ch. 4]: **cited**.
-- **Proposed (decision D7):** formalize (a) and (d) now. Ask the author whether (b) and (c) are
-  targets.
+- **Decision D7:** (a) and (d) are targets; (b) and the open direction of (c) are not scheduled.
+- **Status:** (a) **proved conditionally** on `GenericPointKΔ` (`dimDef`, `remark_2_21_a`,
+  `nonempty_kPartition`). (d) **proved** as `remark_2_21_d`, assuming the cited inputs of
+  Remark 2.14 and `OminimalDimInvariant`, for sets with given definable injections into powers
+  of `K`.
 
 ## Summary of cited inputs (named hypotheses)
 
@@ -482,7 +493,7 @@ Motivation only, with no formal content. No target.
 | van den Dries 1997, Prop. 5.8, second half | Proposition 2.9, finiteness claim | `Prop58b` (stated; formulation for the author to check) |
 | van den Dries 1998, Chs. 3–4 (cell decomposition) | Proposition 2.9, `lemmaV` | `CellCover` (stated) |
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
-| van den Dries 1998, Ch. 4 | Remark 2.21 (d) | new: `OminimalDimInvariant` |
+| van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
 | Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
 | Yin I, Cor. 3.16, Def. 2.25 | Lemma 2.20 | **import** from generalized Euler; carries its hypotheses (Tyne's valuation and residue properties, MMS Thms. 4.11–4.12, and others; see [REUSE.md](REUSE.md)) |
 

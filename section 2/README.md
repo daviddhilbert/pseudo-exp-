@@ -225,6 +225,44 @@ Compactness gives the quantifier-free equivalent. The first stage of the paper (
 `K(𝕊) = acπ(Γ(𝕊))` by one-generator `T_exp`-steps) is not run separately: `ρ` and (★) carry it
 out.
 
+### Lemma 2.18, Definition 2.19, Lemma 2.20 and Remark 2.21
+
+Each result below compiles without `sorry`, and `#print axioms` shows only `propext`,
+`Classical.choice` and `Quot.sound`. **Lemma 2.20 and Remark 2.21 (a) are conditional** on the
+open obligation `GenericPointKΔ` (see below).
+
+| Manuscript | Lean (`PseudoExp.Section2.TKVFModel`) | Module |
+| --- | --- | --- |
+| Lemma 2.18: for `A` definable, a definable `p : VF^n → KΔ^m` whose fibers lie in `A` or outside it, and an `L_TΓ`-formula defining the fibers; assumes the cited hypotheses of Theorem 2.13 | `lemma_2_18` (with `FForm.IsTΓ`) | `Lemma218` |
+| Proof of Lemma 2.18: representing terms and formulas on refinements of a part; `lg(u) = w` is `rv(u) = rv(w)` for `w ∈ KΔ`; `ζ(t)` is constant where `lg(t)` and `[t = lg(t)]` are | `Part`, `Part.exists_ext_repT`, `Part.exists_ext_repF`, `Part.exists_ext_zeta`, `SignedValuedData.lg_eq_iff`, `zeta_eq_of_lg_eq` | `Lemma218` |
+| Definition 2.19: `K`-partitions, `p̄ = av ∘ p`, `dim(p̄)` | `KPartition`, `KPartition.bar`, `KPartition.dim` | `KPartition` |
+| Lemma 2.20: two `K`-partitions of `A` have the same dimension; **conditional on `GenericPointKΔ`** | `lemma_2_20` (through `KPartition.dim_eq_rdim`) | `KPartition` |
+| Remark 2.21 (a): `dim(A)` is the dimension of any `K`-partition; partitions exist by Lemma 2.18; **conditional on `GenericPointKΔ`** | `dimDef`, `remark_2_21_a`, `nonempty_kPartition` | `KPartition` |
+| Remark 2.21 (d): `dim_K(A)` is well defined: two definable injections of `A` into powers of `K` have images of the same dimension in `K`; assumes the cited inputs of Remark 2.14 and `OminimalDimInvariant` | `remark_2_21_d` | `Remark221` |
+
+The `L_TΓ`-formulas produced by Lemma 2.18 use `L_T` on `VF`, `vv`, and the order of `Γ`, with no
+group operation of `Γ` (`FForm.IsTΓ`), so they lie in the two-sorted `L_TΓ`. The proof follows the
+paper's induction on the complexity `μ`, organized as an induction on terms. For each innermost
+`ζ(F)`, with `ζ` one of `vv`, `ac`, `π`, `exp`, `log`, the map `p` gets the coordinates `lg(F)`,
+the indicator of `F = lg(F)`, and `ζ(F)`. These are the tuples `w_x`, `e_x`, `y_x` of the paper.
+The base case adds the characteristic function of `A`.
+
+`dim_VF` of a subset of `VF^n` is generalized Euler's `projectionDimension` (Yin I,
+Definition 2.25, for sets without `RV`-coordinates). `dim(p̄)` is `⊥` for `A = ∅`.
+
+**The open obligation `GenericPointKΔ`.** Lemma 2.20 uses the claim that parameters from `K ∪ Δ`
+cannot alter the `VF`-dimension of an `L_TΓ`-definable set. It is stated as `GenericPointKΔ D`:
+an `L_TΓ`-definable set `B`, over parameters `s` and points of `KΔ`, has a point `a` such that every
+`L_TΓ`-definable set over `s` and points of `KΔ` containing `a` has `VF`-dimension at least
+`dim_VF(B)`. The paper proves this at the end of the proof of Lemma 2.20, in a saturated model,
+from statement (\*) and the rank characterization of `dim_VF`. Both are checked by hand only and
+not formalized. Given the claim, the rest of the paper's proof (`dim(p̄) = dim(r̄) = dim(q̄)` with
+`r̄ = (p̄, q̄)`) is formalized.
+
+Remark 2.21 (d) assumes definable injections of `A` into powers of `K`. The paper's hypothesis
+`dim(A) = 0` gives them through the direction of Remark 2.21 (c) that decision D7 leaves open.
+(b) and the other direction of (c) are not targets (D7).
+
 ### General model theory
 
 | Use in the paper | Lean (`PseudoExp.Section2`) | Module |
@@ -283,7 +321,7 @@ van den Dries (including joint work) may be taken as given.
 | van den Dries 1997, Proposition 5.8, second half (definable maps from the value group to the residue field have finite image) | Proposition 2.9, finiteness claim | `Prop58b` (`Prop29Cited`) | stated, used |
 | van den Dries 1998, Chapters 3–4 (cell decomposition: a definable set with empty interior is covered by finitely many graphs) | Proposition 2.9, `lemmaV` | `CellCover` (`Prop29Cited`) | stated, used |
 | Yin I, Lemma 3.28 (`rv`-contractibility away from a set of lower dimension), for `L_T`-terms on polydiscs over nonzero residues | Proposition 2.9, `lemmaV` | `Lemma328` (`Prop29Cited`) | stated, used |
-| van den Dries 1998, Chapter 4 (invariance of o-minimal dimension) | Remark 2.21 | `OminimalDimInvariant` (new) | planned |
+| van den Dries 1998, Chapter 4 (invariance of o-minimal dimension under definable bijections; o-minimal dimension is the projection dimension) | Remark 2.21 (d) | `OminimalDimInvariant` (`Remark221`) | stated, used |
 
 The formulations of `ResidualStep` and `ValuationalStep` are ours. **The author should check
 them.** Both are stated in models of `TKVF`, for an `L_T`-substructure `D` of `N` and an
@@ -329,17 +367,20 @@ Lemma 2.20, are not used yet.
 - **Done in this round (28 November 2026):** Theorem 2.13 in full (QE, completeness, prime model),
   Corollary 2.15 for `TKVF` (with and without parameters), Notation 2.16 (a) with Lemma P,
   Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, Proposition 2.9 (core, with
-  the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5 and Corollary 2.6. All rest
-  on the cited
+  the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5, Corollary 2.6, Lemma 2.18,
+  Definition 2.19, Remark 2.21 (d), and, conditionally on `GenericPointKΔ`, Lemma 2.20 and
+  Remark 2.21 (a). All rest on the cited
   hypotheses listed above. The author should check the formulations of `ResidualStep`,
-  `ValuationalStep`, `TheoremA`, `Prop58b`, `CellCover` and `Lemma328`.
+  `ValuationalStep`, `TheoremA`, `Prop58b`, `CellCover`, `Lemma328` and `OminimalDimInvariant`,
+  and confirm the representation of `TCVF^♭` through `TKVF`.
 - **Next steps, each a larger piece of work:**
-  - Lemma 2.18 and Definition 2.19 use `L_TΓ`-formulas, so they need the two-sorted language
-    (or the `L_TΓ`-reduct of `M^♭`) and the complexity `μ` over all five symbols. Remark 2.17,
-    which they use, is done.
-  - Lemma 2.20 rests on statement (\*), checked by hand only. Remark 2.21 (a) and (d) follow
-    Lemmas 2.18 and 2.20. For (b) and (c), the author's decision D7 is still needed: are they
-    targets?
+  - The open obligation `GenericPointKΔ` of Lemma 2.20 (the claim about `K ∪ Δ`, from (\*)). It
+    needs: compactness and an `ω`-chain of saturated extensions; immediate extensions of `T_convex`
+    and their expansion to models of `TKVF` with the same `K` and `π`; Yin I, Corollary 3.16
+    (formalized in generalized Euler, through a bridge); and `dim_VF` as the maximal `T`-rank
+    (generalized Euler's `vfDimension_eq_max_fiber_rank`, with its cited hypothesis).
+  - The converse direction of the representation of `TCVF^♭`: every model of the axioms
+    (Ax♭ 1)–(Ax♭ 6) is isomorphic to some `M^♭` along `acπ`.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.
@@ -350,7 +391,8 @@ Lemma 2.20, are not used yet.
     `ValuationalStep`; see above);
   - the finiteness claim at the end of the proof of Proposition 2.9 (now formalized, under
     `TheoremA` and `Prop58b`; see above);
-  - statement (\*) in the proof of Lemma 2.20, with its use there and in Remark 2.21;
+  - statement (\*) in the proof of Lemma 2.20, with its use there and in Remark 2.21 (not
+    formalized; Lemma 2.20 is proved conditionally on its consequence `GenericPointKΔ`);
   - the expansion of the Hahn field after Definition 2.2.
 
   A failure of any of these in Lean is reported to the author. The target is not changed.
