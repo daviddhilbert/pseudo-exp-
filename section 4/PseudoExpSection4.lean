@@ -15,6 +15,7 @@ public import PseudoExpSection4.VFCat
 public import PseudoExpSection4.Tags
 public import PseudoExpSection4.OneAddSplit
 public import PseudoExpSection4.Lift
+public import PseudoExpSection4.Lift2
 
 /-!
 # Section 4: Universal additive invariant
