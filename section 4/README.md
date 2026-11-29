@@ -100,7 +100,8 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
 - **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
   4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
   invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
-  dimension `i`. Section 2 does not prove these (Remark 2.21 (b), (c) were left open, decision D7).
-  The semiring statements for `VF_*` do not need them. A decision of the author is needed.
+  dimension `i`. The author decided on 29 November 2026 to keep the dimension index; Section 2 is
+  proving Remark 2.21 (b), (c) and the behaviour of `dim` under definable bijections and over
+  fibrations, and the graded statements will be built on those results.
 - **Fubini over definable families in `K`.** The assembly in Lemma 4.21 (decision U6) uses the
   cited `VdDFamily` (`VdDFamily.lean`) together with `VdDEuler.fiber` on its level sets.
