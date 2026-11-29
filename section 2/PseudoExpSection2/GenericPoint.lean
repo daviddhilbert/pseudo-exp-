@@ -27,11 +27,11 @@ both reductions.
   elementary extension `N` with a point of `𝔪(N)` outside `dcl_T(K(N) ∪ Δ(N) ∪ M)`
   (`HasNewPointExtension`). The paper builds such an `N` (an `ω`-chain of saturated elementary
   extensions, nested discs, an immediate extension by Yin I, Corollary 3.16, with the same `K` and
-  `π`, elementary by Theorem 2.13). **That construction is not formalized**: `HasNewPointExtension`
-  is the remaining open obligation.
+  `π`, elementary by Theorem 2.13). `NewPointExtension` constructs it (`hasNewPointExtension`).
 
 Together (`lemma_2_20_of_isSat`, `remark_2_21_a_of_isSat`): in an `ω`-saturated model of `TKVF`,
-Lemma 2.20 and Remark 2.21 (a) hold, assuming `HasNewPointExtension` and `VFDimRankBound`.
+Lemma 2.20 and Remark 2.21 (a) hold, assuming `HasNewPointExtension` and `VFDimRankBound`; with
+`NewPointExtension`, they rest on cited hypotheses only (`lemma_2_20_saturated`).
 -/
 
 set_option linter.style.haveILetI false
@@ -365,13 +365,14 @@ theorem realize_notAcπTermF (v : α → M) (xs : Fin 1 → M) {m : ℕ}
   rw [Formula.realize_equal, realize_acπTerm]
   rfl
 
-/-- The open obligation behind (*): an elementary extension `N` of `M` with a point of `𝔪(N)`
+/-- The extension behind (*): an elementary extension `N` of `M` with a point of `𝔪(N)`
 outside `dcl_T(K(N) ∪ Δ(N) ∪ M)`. The paper constructs it in the proof of (*): `M = 𝕄₀ ≼ 𝕄₁`,
 the union of an `ω`-chain of saturated elementary extensions, a point `x` in a nested sequence of
 open discs `𝔟ₙ ⊆ 𝔪` with no common point in `𝕄₁`, and `N = 𝕄₂`, the immediate extension
 `VF(𝕄₁)⟨x⟩` (Yin I, Corollary 3.16) expanded to a model of `TKVF` with `K(𝕄₂) = K(𝕄₁)` and the
 same `π`, elementary over `𝕄₁` by Theorem 2.13. Then `dcl_T(K(N) ∪ Δ(N) ∪ M) ⊆ VF(𝕄₁) ∌ x`.
-**Not formalized: open obligation.** -/
+It is constructed in `NewPointExtension` (`hasNewPointExtension`), with the discs chosen by
+saturation instead of Yin I, Corollary 3.16. -/
 @[expose] def HasNewPointExtension (D : TKVFModel hT hexp M) : Prop :=
   ∃ (N : Type u) (_ : Field N) (_ : LinearOrder N) (_ : IsStrictOrderedRing N)
     (_ : TopologicalSpace N) (_ : OrderTopology N) (_ : L.Structure N)
@@ -437,7 +438,7 @@ theorem maxIdealNotInDcl_of_isSat
 
 /-! ### Lemma 2.20 and Remark 2.21 (a) in saturated models -/
 
-/-- The claim about `K ∪ Δ` in an `ω`-saturated model, from the open obligation
+/-- The claim about `K ∪ Δ` in an `ω`-saturated model, from the extension
 `HasNewPointExtension` and the cited `VFDimRankBound`. -/
 theorem genericPointKΔ_of_isSat
     (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M Cardinal.aleph0)
@@ -453,7 +454,7 @@ theorem lemma_2_20_of_maxIdealNotInDcl (hstar : D.MaxIdealNotInDcl) (hrank : D.V
   lemma_2_20 (D.genericPointKΔ_of_maxIdealNotInDcl hstar hrank) P Q
 
 /-- **Lemma 2.20** in an `ω`-saturated model of `TKVF`: two `K`-partitions of `A` have the same
-dimension. Assumes the open obligation `HasNewPointExtension` (the extension built in the proof of
+dimension. Assumes `HasNewPointExtension` (the extension built in the proof of
 (*)) and the cited `VFDimRankBound`. -/
 theorem lemma_2_20_of_isSat
     (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M Cardinal.aleph0)

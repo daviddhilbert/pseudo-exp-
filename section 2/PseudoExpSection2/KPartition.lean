@@ -17,7 +17,7 @@ public import Section2.Dimension
   proves that claim at the end of the proof of Lemma 2.20, in a saturated model, from the statement
   (*) and the rank characterization of `dim_VF`; both were checked by hand only. Here the claim is
   a hypothesis of the theorem. The module `GenericPoint` derives it in `ω`-saturated models from
-  the open obligation `HasNewPointExtension` and the cited `VFDimRankBound`.
+  `HasNewPointExtension` (proved in `NewPointExtension`) and the cited `VFDimRankBound`.
 * **Remark 2.21 (a)** (`dimDef`, `remark_2_21_a`): the dimension of a definable set is the
   dimension of any of its `K`-partitions; `K`-partitions exist by Lemma 2.18
   (`nonempty_kPartition`).
@@ -111,7 +111,8 @@ parameters `s` and points of `KΔ`, has a point `a` such that every `L_TΓ`-defi
 and points of `KΔ` that contains `a` has `VF`-dimension at least `dim_VF(B)`. The paper proves it
 in a saturated model from (*) (checked by hand only). `GenericPoint` derives it from (*) and the
 cited `VFDimRankBound` (`genericPointKΔ_of_maxIdealNotInDcl`), and (*) from `ω`-saturation and the
-open obligation `HasNewPointExtension` (`maxIdealNotInDcl_of_isSat`). -/
+extension `HasNewPointExtension` (`maxIdealNotInDcl_of_isSat`), which `NewPointExtension`
+constructs. -/
 @[expose] def GenericPointKΔ (D : TKVFModel hT hexp M) : Prop :=
   ∀ {n k q : ℕ} (θ : FForm L (n + k + q) 0), θ.IsTΓ → ∀ (b : Fin k → M), (∀ j, b j ∈ D.KΔ) →
     ∀ (s : Fin q → M) (x₀ : Fin n → M),

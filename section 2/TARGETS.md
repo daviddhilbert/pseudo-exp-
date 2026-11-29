@@ -449,12 +449,11 @@ Motivation only, with no formal content. No target.
 ## Lemma 2.20 · independence of the `K`-partition
 
 - **Statement.** If `p̄`, `q̄` are `K`-partitions of `A`, then `dim(p̄) = dim(q̄)`.
-- **Lean.** `TKVFModel.lemma_2_20_of_isSat`, in an `ω`-saturated model (explicit hypothesis
+- **Lean.** `TKVFModel.lemma_2_20_saturated`, in an `ω`-saturated model (explicit hypothesis
   `SaturatedExtension.IsSat M ℵ₀`).
 - **Prerequisites:**
-  - **(\*)** For every finite tuple `s` in `VF`, `MM ⊄ dcl_T(K ∪ Δ ∪ s)`. **plan (hand)**; the
-    compactness step is formalized, the construction of the extension is not (see the status). The
-    argument uses:
+  - **(\*)** For every finite tuple `s` in `VF`, `MM ⊄ dcl_T(K ∪ Δ ∪ s)`. **plan (hand)**, now
+    formalized, with one step done differently (see the status). The paper's argument uses:
     - compactness and saturation, needing `κ > |L_T|` (**bridge**);
     - an `ω`-chain of saturated elementary extensions (**import**, `SaturatedExtension.chain`,
       then **bridge**);
@@ -469,10 +468,12 @@ Motivation only, with no formal content. No target.
   - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**plan (hand)**).
 - Saturation: used in (\*), as `ω`-saturation (`SaturatedExtension.IsSat M ℵ₀`): the type used is
   over a finite set.
-- **Status: proved in `ω`-saturated models, from one open obligation and one cited hypothesis**
-  (`GenericPoint`):
-  - `TKVFModel.lemma_2_20_of_isSat` and `TKVFModel.lemma_2_20_of_maxIdealNotInDcl`, through
-    `TKVFModel.lemma_2_20`, which assumes the claim about `K ∪ Δ` (`GenericPointKΔ`).
+- **Status: proved in `ω`-saturated models from cited hypotheses only** (`GenericPoint`,
+  `NewPointExtension`): `TKVFModel.lemma_2_20_saturated`, assuming the cited hypotheses of
+  Theorem 2.13 (`TConvexQE`, `ResidualStep`, `ValuationalStep`), `TermContinuity` and
+  `VFDimRankBound`. The steps:
+  - `TKVFModel.lemma_2_20`: the paper's `dim(p̄) = dim(r̄) = dim(q̄)`, given the claim about
+    `K ∪ Δ` (`GenericPointKΔ`).
   - The claim from (\*): `genericPointKΔ_of_maxIdealNotInDcl` (**proved**, the paragraph after the
     proof of (\*); with boxes of open intervals in place of products of open discs). (\*) is
     `MaxIdealNotInDcl`, with `D_S = dcl_T(K ∪ Δ ∪ S)` read as the `L_T`-substructure generated
@@ -484,12 +485,19 @@ Motivation only, with no formal content. No target.
     28 November 2026**.
   - (\*) from saturation: `maxIdealNotInDcl_of_isSat` (**proved**: the compactness step "by
     saturation there are terms `τ_1, …, τ_N` …", and the transfer of this first-order property of
-    `s` to an elementary extension).
-  - **Open obligation** `HasNewPointExtension`: an elementary extension `N` of `M` with a point of
-    `𝔪(N)` outside `dcl_T(K(N) ∪ Δ(N) ∪ M)`. This is the construction in the proof of (\*): the
-    `ω`-chain of saturated elementary extensions, the nested discs, the point in a
-    `T_convex`-elementary extension, [Yin I, Cor. 3.16], the expansion of the immediate extension
-    to a `TKVF`-model with the same `K` and `π`, and Theorem 2.13. **Not formalized.**
+    `s` to an elementary extension `HasNewPointExtension`).
+  - The extension: `hasNewPointExtension` (**proved**). The `ω`-chain of saturated elementary
+    extensions and its union (generalized Euler's direct limit), the nested discs, the common
+    point `x` in a saturated elementary extension, the `L_T`-closure of `𝕄_ω ∪ {x}` as an
+    immediate extension, closed under the symbols of `L_TK`, and Theorem 2.13 for elementarity.
+    **Different from the paper:** immediacy is not taken from [Yin I, Cor. 3.16]. Each disc
+    `𝔟ₙ₊₁` is chosen by saturation so that `rv ∘ t` is constant on it for every `L_T`-term `t`
+    with parameters in `𝕄ₙ` (`exists_next`). This needs only that a term function is continuous
+    on a subinterval of each interval (the monotonicity theorem [van den Dries 1998, Ch. 3, (1.2)],
+    cited as `TermContinuity`, decision D8). The expansion of the immediate extension to a
+    `TKVF`-model is the substructure it generates in the saturated model.
+  - `maxIdealNotInDcl_saturated`, `genericPointKΔ_saturated`: (\*) and the claim about `K ∪ Δ`
+    in `ω`-saturated models.
 
 ## Remark 2.21 · dimension of definable sets
 
@@ -506,9 +514,9 @@ Motivation only, with no formal content. No target.
   - Well-definedness needs invariance of o-minimal dimension under definable bijections in the
     `T_exp`-model `K` [van den Dries 1998, Ch. 4]: **cited**.
 - **Decision D7:** (a) and (d) are targets; (b) and the open direction of (c) are not scheduled.
-- **Status:** (a) **proved conditionally** on `GenericPointKΔ` (`dimDef`, `remark_2_21_a`,
-  `nonempty_kPartition`), and in `ω`-saturated models from `HasNewPointExtension` and the cited
-  `VFDimRankBound` (`remark_2_21_a_of_isSat`), as Lemma 2.20. (d) **proved** as
+- **Status:** (a) **proved in `ω`-saturated models from cited hypotheses only**
+  (`remark_2_21_a_saturated`, with `dimDef` and `nonempty_kPartition`; same hypotheses as
+  Lemma 2.20). `remark_2_21_a` is the form that assumes the claim about `K ∪ Δ`. (d) **proved** as
   `remark_2_21_d`, assuming the cited inputs of Remark 2.14 and `OminimalDimInvariant`, for sets
   with given definable injections into powers of `K`.
 
@@ -526,7 +534,8 @@ Motivation only, with no formal content. No target.
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
 | Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
 | Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
-| Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) | not used yet: it enters only the open obligation `HasNewPointExtension` (bridge to generalized Euler not built) |
+| van den Dries 1998, Ch. 3, (1.2) (monotonicity theorem) | Lemma 2.20, proof of (\*): the discs | `TermContinuity` (stated, through its consequence: a term function is continuous on a subinterval of every interval) |
+| Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) in the paper | not used: the discs are chosen by saturation instead (`exists_next`) |
 
 These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,
 *Integration in ACVF with sections*, Def. 2.16 and Lemmas 4.4–4.5, which serve only as proof
