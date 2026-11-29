@@ -348,7 +348,9 @@ theorem Good.residual (hstep : ResidualStep hT hexp) (hρ : KElem DN DV ρ) {R :
 theorem Good.valuational (hstep : ValuationalStep hT hexp) (hρ : KElem DN DV ρ)
     (gN : NamedFieldPowers N hT.graph) (gV : NamedFieldPowers V hT.graph) {R : Set (N × V)}
     (hR : Good DN DV ρ R) {c : N} (hc : c ∈ DN.K) (hc0 : 0 < c) (hcR : DN.π c ∉ Dom R) :
-    ∃ R', Good DN DV ρ R' ∧ R ⊆ R' ∧ DN.π c ∈ Dom R' := by
+    ∃ R', Good DN DV ρ R' ∧ R ⊆ R' ∧ DN.π c ∈ Dom R' ∧
+      (∀ k ∈ Dom R', k ∈ DN.K → k ∈ Dom R) ∧
+      (∀ y ∈ Dom R', y ≠ 0 → ∃ w ∈ Dom R, ∃ e : E, w ≠ 0 ∧ |DN.vv y| = |DN.vv w| * pw gN e c) := by
   have : N ⊨ T := DN.models_T
   have : V ⊨ T := DV.models_T
   have hFN := DN.interprets_terms
@@ -413,18 +415,22 @@ theorem Good.valuational (hstep : ValuationalStep hT hexp) (hρ : KElem DN DV ρ
     refine ⟨w, e, hw0, hyw, ?_⟩
     rw [hyw, DN.π_mul _ (DN.abs_vv_mem_K hw0) _ (DN.pw_mem_K gN e hc)
       (DN.abs_vv_pos hw0).ne' (pw_pos gN e hc0).ne', DN.π_pw gN e hc hc0]
-  refine ⟨graphOf f', ⟨hR'c, ?_, ?_, ?_, ?_, ?_⟩, hRR', hDom' ▸ hπcD'⟩
-  · rintro _ ⟨z, rfl⟩
-    exact hf'O z
-  · intro k hk hkK
+  -- the new points of `K`: none
+  have hKnew : ∀ k ∈ Dom (graphOf f'), k ∈ DN.K → k ∈ Dom R := by
+    intro k hk hkK
     rw [hDom'] at hk
     by_cases hk0 : k = 0
     · subst hk0
-      exact hRR' (hR.K 0 hR.zero_mem_Dom DN.K.zero_mem)
+      exact hR.zero_mem_Dom
     obtain ⟨k', hk', hk'K, hkk'⟩ := hunit ⟨k, hk⟩ (DN.abs_vv_of_mem hkK hk0)
     have : k = k' := DN.eq_of_close_K hkK hk'K hkk'
     rw [this]
-    exact hRR' (hR.K k' hk' hk'K)
+    exact hk'
+  refine ⟨graphOf f', ⟨hR'c, ?_, ?_, ?_, ?_, ?_⟩, hRR', hDom' ▸ hπcD', hKnew, ?_⟩
+  · rintro _ ⟨z, rfl⟩
+    exact hf'O z
+  · intro k hk hkK
+    exact hRR' (hR.K k (hKnew k hk hkK) hkK)
   · intro c₀ hc₀ hc₀0 hπ
     rw [hDom'] at hπ
     obtain ⟨w, e, hw0, hv, hπv⟩ := hvals ⟨_, hπ⟩ (DN.π_pos hc₀ hc₀0).ne'
@@ -457,6 +463,10 @@ theorem Good.valuational (hstep : ValuationalStep hT hexp) (hρ : KElem DN DV ρ
     have hπa := hRR' (hR.π _ (DN.abs_vv_mem_K hw0) (DN.abs_vv_pos hw0) (hR.val w w.2 hw0))
     have hpw := hR'c.pw_mem hT gN gV e hπcR'
     exact mem_Dom (hR'c.mul_mem hFN hFV hπa hpw)
+  · intro y hy hy0
+    rw [hDom'] at hy
+    obtain ⟨w, e, hw0, hv, -⟩ := hvals ⟨y, hy⟩ hy0
+    exact ⟨w, w.2, e, hw0, hv⟩
 
 /-! ### The construction -/
 
@@ -482,7 +492,7 @@ theorem star_construction (hres : ResidualStep hT hexp) (hval : ValuationalStep 
     exact hcR (Dom_mono (hmax.2 ⟨hR', hGR.trans hRR'⟩ hRR') hcR')
   · intro c hc hc0
     by_contra hcR
-    obtain ⟨R', hR', hRR', hcR'⟩ := hR.valuational hval hρ gN gV hc hc0 hcR
+    obtain ⟨R', hR', hRR', hcR', -, -⟩ := hR.valuational hval hρ gN gV hc hc0 hcR
     exact hcR (Dom_mono (hmax.2 ⟨hR', hGR.trans hRR'⟩ hRR') hcR')
 
 /-- The output of (★) gives the hypotheses of the final stage: `R` is defined on `K(N)` with values

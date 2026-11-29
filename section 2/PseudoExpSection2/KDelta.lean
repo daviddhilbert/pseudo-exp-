@@ -30,7 +30,7 @@ namespace SignedValuedData
 variable {M : Type*} [Field M] [LinearOrder M] [IsStrictOrderedRing M] (D : SignedValuedData M)
 
 /-- `KΔ`: the products of an element of `K` and an element of `Δ = π(K)`. -/
-def KΔ : Set M := {x | ∃ k ∈ D.K, ∃ c ∈ D.K, x = k * D.π c}
+@[expose] def KΔ : Set M := {x | ∃ k ∈ D.K, ∃ c ∈ D.K, x = k * D.π c}
 
 /-- `Λ₀ = (K⁺ × K⁺) ∪ (K⁻ × K⁻) ∪ {(0, 0)}`. -/
 def Λ₀ : Set (M × M) :=
@@ -41,7 +41,7 @@ def Λ₀ : Set (M × M) :=
 def av (x : M) : M × M := (D.ac x, D.vv x)
 
 /-- `lg a = π(ä) · ȧ / ä`. At `0` this is `0`, as in the paper. -/
-def lg (x : M) : M := D.π (D.vv x) * (D.ac x / D.vv x)
+@[expose] def lg (x : M) : M := D.π (D.vv x) * (D.ac x / D.vv x)
 
 theorem lg_zero : D.lg 0 = 0 := by simp [lg, D.vv_zero, D.π_zero]
 

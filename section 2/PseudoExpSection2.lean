@@ -25,6 +25,7 @@ public import PseudoExpSection2.Star
 public import PseudoExpSection2.KEmbedding
 public import PseudoExpSection2.QECore
 public import PseudoExpSection2.Completeness
+public import PseudoExpSection2.LemmaP
 
 /-!
 # Section 2: Quantifier elimination
