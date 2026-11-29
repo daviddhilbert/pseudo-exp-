@@ -44,6 +44,8 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.20 | `Hyp4K.lemma_4_20` (via `Hyp4K.liftOne_blowup`: `𝕃_{j+1}(C) ≅ 𝕃_{j+1}(C × Q) ⊔ 𝕃_j(C)`) | `Lift3`, `Lemma420` |
 | Proposition 4.25, "if" | `Hyp4K.lift_iso_of_isp` | `Lemma420` |
 | Lemma 4.14, for `RV`-pullbacks: a special bijection on an `S`-definable `RV`-pullback `X` changes the class of its graded `lg`-data by blowups (one component: blowups at the codes of its locus in degrees `1, …, N`); so `τ = toDE2 ∘ gcls ∘ pullbackG` does not change | `Hyp4K.cbstar_comp`, `Hyp4K.cbstar_chain`, `Hyp4K.toDE2_chain` | `CompFrozen`, `CompClass` |
+| `𝕃U` is an `RV`-pullback whose graded `lg`-data has the class of `U` | `isRVPullback_liftG`, `Hyp4K.gcls_pullbackG_liftG` | `LiftPullback` |
+| Lemma 4.14: for a special bijection `T` on `𝕃U`, `U_T` has the class of (is isomorphic in `Λ[*]` to) a blowup of `U` | `Hyp4K.lemma_4_14` | `LiftPullback` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
 
@@ -91,9 +93,8 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
 
 ## Open
 
-- Lemma 4.13; Lemma 4.14 in the form "`U_T` is isomorphic to a blowup of `U`" (needs the reading of
-  `𝕃U` as an `RV`-pullback whose graded `lg`-data has the class of `U`); Definition 4.15 to Lemma
-  4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if"); Theorem 4.26.
+- Lemma 4.13; Definition 4.15 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
+  Theorem 4.26.
 - **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
   4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
   invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
