@@ -4,6 +4,11 @@ public import PseudoExpSection3.Basic
 public import PseudoExpSection3.Geometry
 public import PseudoExpSection3.Definability
 public import PseudoExpSection3.Special
+public import PseudoExpSection3.Calculus
+public import PseudoExpSection3.TKCalc
+public import PseudoExpSection3.Compactness
+public import PseudoExpSection3.RelNotation
+public import PseudoExpSection3.Lemma36
 
 /-!
 # Section 3: Special bijections
