@@ -13,8 +13,9 @@ the graph of `λ_i` under `R̂_{i-1}⁻¹`. If `T(𝔭) ∖ T(A_i)` is an `RV`-p
 The statement is purely geometric: only the conditions `GeoValid` of Definition 3.2 are used.
 
 * The disc is `disc w = {a | lg a = w}` with `w ∈ KΔ`, `w ≠ 0`. A special bijection on it works in
-  the ambient arity `N + 1`, on `padSet N w = {(a, 0, …, 0) | a ∈ disc w}`: coordinate `0` is the
-  `VF`-coordinate, the others are slots.
+  the ambient arity `N + 1`, on `padSet k w = {(a, k) | a ∈ disc w}`: coordinate `0` is the
+  `VF`-coordinate, the others are constant `KΔ`-coordinates `k` (slots, `k = 0`, in the paper's
+  statement; further constant `KΔ`-coordinates are allowed, as the proof of Theorem 3.8 uses).
 * `focusPts R j` is `A_{j+1}` of the paper (indices from `0`): the points `a` of the disc such that
   `R̂_j(a)` lies in the locus of the `(j+1)`-st component and on the graph of its focus.
 
@@ -169,45 +170,48 @@ variable (D) in
 /-- The `RV`-disc `{a | lg a = w}`. -/
 @[expose] def disc (w : M) : Set M := {a | D.lg a = w}
 
-variable (N) in
-/-- A point of `VF`, padded with zero slots. -/
-@[expose] def pad (a : M) : Fin (N + 1) → M := Fin.cons a 0
+/-- A point of `VF`, followed by the constant coordinates `k` (zero slots, or further
+`KΔ`-coordinates). -/
+@[expose] def pad (k : Fin N → M) (a : M) : Fin (N + 1) → M := Fin.cons a k
 
-variable (D N) in
-/-- The disc, padded with zero slots. -/
-@[expose] def padSet (w : M) : Set (Fin (N + 1) → M) := pad N '' D.disc w
+variable (D) in
+/-- The disc, followed by the constant coordinates `k`. -/
+@[expose] def padSet (k : Fin N → M) (w : M) : Set (Fin (N + 1) → M) := pad k '' D.disc w
 
-@[simp] theorem pad_zero (a : M) : pad N a 0 = a := rfl
+@[simp] theorem pad_zero (k : Fin N → M) (a : M) : pad k a 0 = a := rfl
 
-theorem pad_of_ne (a : M) {j : Fin (N + 1)} (hj : j ≠ 0) : pad N a j = 0 := by
+theorem pad_of_ne (k : Fin N → M) (a : M) {j : Fin (N + 1)} (hj : j ≠ 0) :
+    pad k a j = k (j.pred hj) := by
   obtain ⟨j', rfl⟩ := Fin.exists_succ_eq.mpr hj
-  rfl
+  simp [pad]
 
-theorem pad_injective : Function.Injective (pad N : M → Fin (N + 1) → M) :=
+theorem pad_injective (k : Fin N → M) : Function.Injective (pad k : M → Fin (N + 1) → M) :=
   fun a b h => by simpa using congrFun h 0
 
-theorem oneVF_padSet (w : M) : D.OneVF (D.padSet N w) := by
+theorem oneVF_padSet {k : Fin N → M} (hk : ∀ j, D.lg (k j) = k j) (w : M) :
+    D.OneVF (D.padSet k w) := by
   rintro _ ⟨a, -, rfl⟩ j hj
-  rw [pad_of_ne a hj, D.lg_zero]
+  rw [pad_of_ne k a hj, hk]
 
-theorem isRVPullback_padSet {w : M} (_hw : w ∈ D.KΔ) : D.IsRVPullback (D.padSet N w) := by
+theorem isRVPullback_padSet {k : Fin N → M} (hk : ∀ j, D.lg (k j) = k j) {w : M}
+    (_hw : w ∈ D.KΔ) : D.IsRVPullback (D.padSet k w) := by
   rintro _ ⟨a, ha, rfl⟩
   refine ⟨{j | j ≠ 0}, ?_⟩
   ext z
   constructor
   · rintro ⟨⟨a', ha', rfl⟩, hz⟩
     refine ⟨hz, fun j hj => ?_⟩
-    rw [pad_of_ne a' hj]
-    show 0 = D.lg (pad N a j)
-    rw [pad_of_ne a hj, D.lg_zero]
+    rw [pad_of_ne k a' hj]
+    show k (j.pred hj) = D.lg (pad k a j)
+    rw [pad_of_ne k a hj, hk]
   · rintro ⟨hz, hfr⟩
-    have hz0 : ∀ j, j ≠ 0 → z j = 0 := fun j hj => by
-      rw [hfr j hj]; show D.lg (pad N a j) = 0; rw [pad_of_ne a hj, D.lg_zero]
-    have hzpad : z = pad N (z 0) := by
+    have hz0 : ∀ j (hj : j ≠ 0), z j = k (j.pred hj) := fun j hj => by
+      rw [hfr j hj]; show D.lg (pad k a j) = _; rw [pad_of_ne k a hj, hk]
+    have hzpad : z = pad k (z 0) := by
       funext j
       by_cases hj : j = 0
       · subst hj; rfl
-      · rw [hz0 j hj, pad_of_ne _ hj]
+      · rw [hz0 j hj, pad_of_ne _ _ hj]
     refine ⟨⟨z 0, ?_, hzpad.symm⟩, hz⟩
     show D.lg (z 0) = w
     have := congrFun hz 0
@@ -235,40 +239,42 @@ theorem GeoValid.getElem {A : Set (Fin N → M)} {cs : List (SComp M N)} (h : D.
 
 /-! ### The preimage of a fiber -/
 
-variable (D N) in
+variable (D) in
 /-- `A_{j+1}` of the paper: the points of the disc that `R̂_j` sends onto the graph of the focus of
 the `(j+1)`-st component, inside its locus. -/
-@[expose] def focusPts (w : M) (Rc : List (SComp M (N + 1))) (j : ℕ) : Set M :=
+@[expose] def focusPts (k : Fin N → M) (w : M) (Rc : List (SComp M (N + 1))) (j : ℕ) :
+    Set M :=
   {a | a ∈ D.disc w ∧ ∃ h : j < Rc.length,
-    D.chainFun (Rc.take j) (pad N a) ∈ Rc[j].locus ∧
-    D.chainFun (Rc.take j) (pad N a) Rc[j].coord = Rc[j].focus (D.chainFun (Rc.take j) (pad N a))}
+    D.chainFun (Rc.take j) (pad k a) ∈ Rc[j].locus ∧
+    D.chainFun (Rc.take j) (pad k a) Rc[j].coord = Rc[j].focus (D.chainFun (Rc.take j) (pad k a))}
 
 /-- The points of the disc that `T` sends into one `RV`-polydisc of `T(𝔭)` form a point or an open
 disc. -/
-theorem preimage_fiber_cases {w : M} (hw : w ∈ D.KΔ) {Tc : List (SComp M (N + 1))}
-    (hT : D.GeoValid (D.padSet N w) Tc) {a₀ : M} (ha₀ : a₀ ∈ D.disc w) :
-    (∀ a ∈ D.disc w, D.lgv (D.chainFun Tc (pad N a)) = D.lgv (D.chainFun Tc (pad N a₀)) →
+theorem preimage_fiber_cases {k : Fin N → M} (hk : ∀ j, D.lg (k j) = k j) {w : M}
+    (hw : w ∈ D.KΔ) {Tc : List (SComp M (N + 1))}
+    (hT : D.GeoValid (D.padSet k w) Tc) {a₀ : M} (ha₀ : a₀ ∈ D.disc w) :
+    (∀ a ∈ D.disc w, D.lgv (D.chainFun Tc (pad k a)) = D.lgv (D.chainFun Tc (pad k a₀)) →
       a = a₀) ∨
     ∃ c v : M, v ≠ 0 ∧ ∀ a, (a ∈ D.disc w ∧
-      D.lgv (D.chainFun Tc (pad N a)) = D.lgv (D.chainFun Tc (pad N a₀))) ↔
+      D.lgv (D.chainFun Tc (pad k a)) = D.lgv (D.chainFun Tc (pad k a₀))) ↔
         |D.vv (a - c)| < |D.vv v| := by
   classical
-  set B := D.padSet N w
+  set B := D.padSet k w
   set I := D.chainFun Tc '' B
-  have hBpb := isRVPullback_padSet (D := D) (N := N) hw
+  have hBpb := isRVPullback_padSet (D := D) hk hw
   have hIpb : D.IsRVPullback I := hT.isRVPullback_image hBpb
-  have hIone : D.OneVF I := hT.oneVF_image (oneVF_padSet w)
-  have hpadB : ∀ a ∈ D.disc w, pad N a ∈ B := fun a ha => ⟨a, ha, rfl⟩
-  set y₀ := D.chainFun Tc (pad N a₀)
+  have hIone : D.OneVF I := hT.oneVF_image (oneVF_padSet hk w)
+  have hpadB : ∀ a ∈ D.disc w, pad k a ∈ B := fun a ha => ⟨a, ha, rfl⟩
+  set y₀ := D.chainFun Tc (pad k a₀)
   have hy₀ : y₀ ∈ I := ⟨_, hpadB a₀ ha₀, rfl⟩
   have hfib := hIpb.lgFiber_eq hy₀
   by_cases h0 : (0 : Fin (N + 1)) ∈ D.frozen I (D.lgv y₀)
   · left
     intro a ha he
-    have hya : D.chainFun Tc (pad N a) ∈ I := ⟨_, hpadB a ha, rfl⟩
-    have h1 : D.chainFun Tc (pad N a) 0 = D.lgv y₀ 0 := h0 _ hya he
-    have h2 : D.chainFun Tc (pad N a₀) 0 = D.lgv y₀ 0 := h0 _ hy₀ rfl
-    obtain ⟨ht, -⟩ := hT.translate (oneVF_padSet w) (hpadB a ha) (hpadB a₀ ha₀) he
+    have hya : D.chainFun Tc (pad k a) ∈ I := ⟨_, hpadB a ha, rfl⟩
+    have h1 : D.chainFun Tc (pad k a) 0 = D.lgv y₀ 0 := h0 _ hya he
+    have h2 : D.chainFun Tc (pad k a₀) 0 = D.lgv y₀ 0 := h0 _ hy₀ rfl
+    obtain ⟨ht, -⟩ := hT.translate (oneVF_padSet hk w) (hpadB a ha) (hpadB a₀ ha₀) he
     simp only [pad_zero] at ht
     rw [h1, h2, sub_self] at ht
     linarith
@@ -287,11 +293,11 @@ theorem preimage_fiber_cases {w : M} (hw : w ∈ D.KΔ) {Tc : List (SComp M (N +
       rw [← D.lg_eq_lg_iff hv0, D.lg_of_mem_KΔ hvK]
     constructor
     · rintro ⟨ha, he⟩
-      obtain ⟨ht, -⟩ := hT.translate (oneVF_padSet w) (hpadB a ha) (hpadB a₀ ha₀) he
+      obtain ⟨ht, -⟩ := hT.translate (oneVF_padSet hk w) (hpadB a ha) (hpadB a₀ ha₀) he
       simp only [pad_zero] at ht
-      have hl : D.lg (D.chainFun Tc (pad N a) 0) = v := congrFun he 0
+      have hl : D.lg (D.chainFun Tc (pad k a) 0) = v := congrFun he 0
       have := (key _).mp hl
-      have e : D.chainFun Tc (pad N a) 0 - v = a - (v + κ) := by
+      have e : D.chainFun Tc (pad k a) 0 - v = a - (v + κ) := by
         simp only [κ]; linarith
       rwa [e] at this
     · intro ha
@@ -311,8 +317,8 @@ theorem preimage_fiber_cases {w : M} (hw : w ∈ D.KΔ) {Tc : List (SComp M (N +
           simp only [z, Function.update_of_ne hj0]
           exact hj y₀ hy₀ rfl
       obtain ⟨⟨_, ⟨a', ha', rfl⟩, hza'⟩, hzl⟩ := hz
-      have he' : D.lgv (D.chainFun Tc (pad N a')) = D.lgv y₀ := by rw [hza']; exact hzl
-      obtain ⟨ht, -⟩ := hT.translate (oneVF_padSet w) (hpadB a' ha') (hpadB a₀ ha₀) he'
+      have he' : D.lgv (D.chainFun Tc (pad k a')) = D.lgv y₀ := by rw [hza']; exact hzl
+      obtain ⟨ht, -⟩ := hT.translate (oneVF_padSet hk w) (hpadB a' ha') (hpadB a₀ ha₀) he'
       simp only [pad_zero, hza', z, Function.update_self] at ht
       have : a' = a := by simp only [u, κ] at ht; linarith
       exact ⟨this ▸ ha', this ▸ he'⟩
@@ -352,24 +358,25 @@ theorem exists_three_of_disc {c v : M} (hv0 : v ≠ 0) :
 chains `Tc`, `Rc` (in ambient arities `N₁ + 1`, `N₂ + 1`). If `T(𝔭) ∖ T(A_i)` is an `RV`-pullback
 for every component of `R`, then `R ∘ T⁻¹` is `rv`-contractible: points of `𝔭` whose images under
 `T` have the same `lg`-data have images under `R` with the same `lg`-data. -/
-theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp M (N₁ + 1))}
-    {Rc : List (SComp M (N₂ + 1))} (hT : D.GeoValid (D.padSet N₁ w) Tc)
-    (hR : D.GeoValid (D.padSet N₂ w) Rc)
-    (hyp : ∀ j < Rc.length, D.IsRVPullback (D.chainFun Tc '' D.padSet N₁ w \
-      D.chainFun Tc '' (pad N₁ '' D.focusPts N₂ w Rc j))) :
+theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {k₁ : Fin N₁ → M} {k₂ : Fin N₂ → M}
+    (hk₁ : ∀ j, D.lg (k₁ j) = k₁ j) (hk₂ : ∀ j, D.lg (k₂ j) = k₂ j) {Tc : List (SComp M (N₁ + 1))}
+    {Rc : List (SComp M (N₂ + 1))} (hT : D.GeoValid (D.padSet k₁ w) Tc)
+    (hR : D.GeoValid (D.padSet k₂ w) Rc)
+    (hyp : ∀ j < Rc.length, D.IsRVPullback (D.chainFun Tc '' D.padSet k₁ w \
+      D.chainFun Tc '' (pad k₁ '' D.focusPts k₂ w Rc j))) :
     ∀ a ∈ D.disc w, ∀ a' ∈ D.disc w,
-      D.lgv (D.chainFun Tc (pad N₁ a)) = D.lgv (D.chainFun Tc (pad N₁ a')) →
-      D.lgv (D.chainFun Rc (pad N₂ a)) = D.lgv (D.chainFun Rc (pad N₂ a')) := by
+      D.lgv (D.chainFun Tc (pad k₁ a)) = D.lgv (D.chainFun Tc (pad k₁ a')) →
+      D.lgv (D.chainFun Rc (pad k₂ a)) = D.lgv (D.chainFun Rc (pad k₂ a')) := by
   classical
   intro a₀ ha₀ a₁ ha₁ h01
   -- `Z`: the points sent by `T` into the polydisc of `T(a₀)`
   let Z : Set M := {a | a ∈ D.disc w ∧
-    D.lgv (D.chainFun Tc (pad N₁ a)) = D.lgv (D.chainFun Tc (pad N₁ a₀))}
-  have hpadT : ∀ a ∈ D.disc w, pad N₁ a ∈ D.padSet N₁ w := fun a ha => ⟨a, ha, rfl⟩
-  have hpadR : ∀ a ∈ D.disc w, pad N₂ a ∈ D.padSet N₂ w := fun a ha => ⟨a, ha, rfl⟩
+    D.lgv (D.chainFun Tc (pad k₁ a)) = D.lgv (D.chainFun Tc (pad k₁ a₀))}
+  have hpadT : ∀ a ∈ D.disc w, pad k₁ a ∈ D.padSet k₁ w := fun a ha => ⟨a, ha, rfl⟩
+  have hpadR : ∀ a ∈ D.disc w, pad k₂ a ∈ D.padSet k₂ w := fun a ha => ⟨a, ha, rfl⟩
   have hZ₀ : a₀ ∈ Z := ⟨ha₀, rfl⟩
   suffices key : ∀ j, j ≤ Rc.length → ∀ a ∈ Z,
-      D.lgv (D.chainFun (Rc.take j) (pad N₂ a)) = D.lgv (D.chainFun (Rc.take j) (pad N₂ a₀)) by
+      D.lgv (D.chainFun (Rc.take j) (pad k₂ a)) = D.lgv (D.chainFun (Rc.take j) (pad k₂ a₀)) by
     have := key Rc.length le_rfl a₁ ⟨ha₁, h01.symm⟩
     rw [List.take_length] at this
     exact this.symm
@@ -382,21 +389,21 @@ theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp
     funext i
     by_cases hi : i = 0
     · subst hi; exact congrFun h1 0
-    · simp only [lgv, pad_of_ne _ hi]
+    · simp only [lgv, pad_of_ne _ _ hi]
   | succ j ih =>
     intro hj a ha
     have hjlt : j < Rc.length := hj
     have ihj := ih hjlt.le
     set c := Rc[j]
-    set Bj := D.chainFun (Rc.take j) '' D.padSet N₂ w
+    set Bj := D.chainFun (Rc.take j) '' D.padSet k₂ w
     have hc : D.GeoComp Bj c := hR.getElem hjlt
-    have hBjone : D.OneVF Bj := (hR.take j).oneVF_image (oneVF_padSet w)
-    let y : M → Fin (N₂ + 1) → M := fun a => D.chainFun (Rc.take j) (pad N₂ a)
+    have hBjone : D.OneVF Bj := (hR.take j).oneVF_image (oneVF_padSet hk₂ w)
+    let y : M → Fin (N₂ + 1) → M := fun a => D.chainFun (Rc.take j) (pad k₂ a)
     have hyB : ∀ a ∈ D.disc w, y a ∈ Bj := fun a ha => ⟨_, hpadR a ha, rfl⟩
     -- on `Z`, `R̂_j` is a translation
     have htr : ∀ a ∈ Z, y a 0 - y a₀ 0 = a - a₀ ∧ ∀ i, i ≠ 0 → y a i = y a₀ i := by
       intro a ha
-      have := (hR.take j).translate (oneVF_padSet w) (hpadR a ha.1) (hpadR a₀ ha₀) (ihj a ha)
+      have := (hR.take j).translate (oneVF_padSet hk₂ w) (hpadR a ha.1) (hpadR a₀ ha₀) (ihj a ha)
       simpa only [pad_zero] using this
     have hloc : ∀ a ∈ Z, (y a ∈ c.locus ↔ y a₀ ∈ c.locus) := fun a ha =>
       ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull _ (hyB a ha.1))
@@ -419,7 +426,7 @@ theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp
       by_contra hne
       push Not at hne
       obtain ⟨a₂, ha₂, hne₂⟩ := hne
-      rcases preimage_fiber_cases hw hT ha₀ with hsing | ⟨c₀, v, hv0, hZdisc⟩
+      rcases preimage_fiber_cases hk₁ hw hT ha₀ with hsing | ⟨c₀, v, hv0, hZdisc⟩
       · have : a₂ = a₀ := hsing a₂ ha₂.1 ha₂.2
         exact hne₂ (by rw [this])
       set κ := a₀ - y a₀ 0
@@ -446,13 +453,13 @@ theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp
           rw [e]
           exact (D.lg_add_eq_iff hc₀x).mpr hlt
         exact hne₂ ((hall a₂ ha₂).trans (hall a₀ hZ₀).symm)
-      have hxsF : xs ∈ D.focusPts N₂ w Rc j := by
+      have hxsF : xs ∈ D.focusPts k₂ w Rc j := by
         refine ⟨hxsZ.1, hjlt, (hloc xs hxsZ).mpr hin, ?_⟩
         show y xs c.coord = c.focus (y xs)
         rw [hc0, hyκ xs hxsZ, hfoc xs hxsZ]
         simp only [xs]; ring
       -- `Z` meets the focus points only in `xs`
-      have huniq : ∀ a ∈ Z, a ∈ D.focusPts N₂ w Rc j → a = xs := by
+      have huniq : ∀ a ∈ Z, a ∈ D.focusPts k₂ w Rc j → a = xs := by
         rintro a ha ⟨-, _, -, hfa⟩
         have : y a 0 = ℓ := by
           have h1 : y a c.coord = c.focus (y a) := hfa
@@ -470,24 +477,24 @@ theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp
         by_cases h2 : p₂ = xs
         · exact ⟨p₁, p₃, hpZ _ hp₁, hpZ _ hp₃, h13, h1, fun h => h23 (h2.trans h.symm)⟩
         · exact ⟨p₁, p₂, hpZ _ hp₁, hpZ _ hp₂, h12, h1, h2⟩
-      set Dset := D.chainFun Tc '' D.padSet N₁ w \ D.chainFun Tc '' (pad N₁ '' D.focusPts N₂ w Rc j)
-      have hmemD : ∀ b ∈ Z, b ≠ xs → D.chainFun Tc (pad N₁ b) ∈ Dset := by
+      set Dset := D.chainFun Tc '' D.padSet k₁ w \ D.chainFun Tc '' (pad k₁ '' D.focusPts k₂ w Rc j)
+      have hmemD : ∀ b ∈ Z, b ≠ xs → D.chainFun Tc (pad k₁ b) ∈ Dset := by
         intro b hb hbx
         refine ⟨⟨_, hpadT b hb.1, rfl⟩, ?_⟩
         rintro ⟨_, ⟨a', ha', rfl⟩, he⟩
         have := hT.injOn (hpadT a' ha'.1) (hpadT b hb.1) he
-        have hab : a' = b := pad_injective this
+        have hab : a' = b := pad_injective k₁ this
         exact hbx (huniq b hb (hab ▸ ha'))
       obtain ⟨F', hF'⟩ := hyp j hjlt _ (hmemD b₁ hb₁ hb₁x)
-      have hlv : ∀ b ∈ Z, D.lgv (D.chainFun Tc (pad N₁ b)) =
-          D.lgv (D.chainFun Tc (pad N₁ b₁)) := fun b hb => hb.2.trans hb₁.2.symm
-      have hfib : ∀ b ∈ Z, b ≠ xs → D.chainFun Tc (pad N₁ b) ∈ D.rvPolydisc
-          (D.lgv (D.chainFun Tc (pad N₁ b₁))) F' := fun b hb hbx => by
+      have hlv : ∀ b ∈ Z, D.lgv (D.chainFun Tc (pad k₁ b)) =
+          D.lgv (D.chainFun Tc (pad k₁ b₁)) := fun b hb => hb.2.trans hb₁.2.symm
+      have hfib : ∀ b ∈ Z, b ≠ xs → D.chainFun Tc (pad k₁ b) ∈ D.rvPolydisc
+          (D.lgv (D.chainFun Tc (pad k₁ b₁))) F' := fun b hb hbx => by
         rw [← hF']; exact ⟨hmemD b hb hbx, hlv b hb⟩
-      have htrT : ∀ b ∈ Z, D.chainFun Tc (pad N₁ b) 0 - D.chainFun Tc (pad N₁ b₁) 0 = b - b₁ ∧
-          ∀ i, i ≠ 0 → D.chainFun Tc (pad N₁ b) i = D.chainFun Tc (pad N₁ b₁) i := by
+      have htrT : ∀ b ∈ Z, D.chainFun Tc (pad k₁ b) 0 - D.chainFun Tc (pad k₁ b₁) 0 = b - b₁ ∧
+          ∀ i, i ≠ 0 → D.chainFun Tc (pad k₁ b) i = D.chainFun Tc (pad k₁ b₁) i := by
         intro b hb
-        have := hT.translate (oneVF_padSet w) (hpadT b hb.1) (hpadT b₁ hb₁.1) (hlv b hb)
+        have := hT.translate (oneVF_padSet hk₁ w) (hpadT b hb.1) (hpadT b₁ hb₁.1) (hlv b hb)
         simpa only [pad_zero] using this
       by_cases h0F : (0 : Fin (N₁ + 1)) ∈ F'
       · have e1 := (hfib b₁ hb₁ hb₁x).2 0 h0F
@@ -496,14 +503,14 @@ theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp
         rw [e1, e2, sub_self] at this
         exact hb12 (by linarith)
       · -- the focus point would lie in `Dset`
-        have hxs : D.chainFun Tc (pad N₁ xs) ∈ D.lgFiber Dset
-            (D.lgv (D.chainFun Tc (pad N₁ b₁))) := by
+        have hxs : D.chainFun Tc (pad k₁ xs) ∈ D.lgFiber Dset
+            (D.lgv (D.chainFun Tc (pad k₁ b₁))) := by
           rw [hF']
           refine ⟨hlv xs hxsZ, fun i hi => ?_⟩
           have hi0 : i ≠ 0 := fun e => h0F (e ▸ hi)
           rw [(htrT xs hxsZ).2 i hi0]
           exact (hfib b₁ hb₁ hb₁x).2 i hi
-        exact hxs.1.2 ⟨pad N₁ xs, ⟨xs, hxsF, rfl⟩, rfl⟩
+        exact hxs.1.2 ⟨pad k₁ xs, ⟨xs, hxsF, rfl⟩, rfl⟩
     · have hnina : y a ∉ c.locus := fun h' => hin ((hloc a ha).mp h')
       rw [lgv_compFun_of_not_mem hc hnina, lgv_compFun_of_not_mem hc hin, ihj a ha]
       rw [show D.lg (y a c.coord) = D.lg (y a₀ c.coord) from congrFun (ihj a ha) c.coord]
