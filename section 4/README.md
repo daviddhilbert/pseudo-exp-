@@ -43,6 +43,9 @@ proved in this sense, under the cited hypotheses listed further down.
 | An `RV`-pullback is isomorphic to `𝕃` of its graded `lg`-data (the reading of an `RV`-pullback as an object of `Λ[≤ n]`) | `pullback_iso`, `pullbackG` | `Pullback`, `PullbackIso` |
 | Lemma 4.20 | `Hyp4K.lemma_4_20` (via `Hyp4K.liftOne_blowup`: `𝕃_{j+1}(C) ≅ 𝕃_{j+1}(C × Q) ⊔ 𝕃_j(C)`) | `Lift3`, `Lemma420` |
 | Proposition 4.25, "if" | `Hyp4K.lift_iso_of_isp` | `Lemma420` |
+| Lemma 4.14, for `RV`-pullbacks: a special bijection on an `S`-definable `RV`-pullback `X` changes the class of its graded `lg`-data by blowups (one component: blowups at the codes of its locus in degrees `1, …, N`); so `τ = toDE2 ∘ gcls ∘ pullbackG` does not change | `Hyp4K.cbstar_comp`, `Hyp4K.cbstar_chain`, `Hyp4K.toDE2_chain` | `CompFrozen`, `CompClass` |
+| Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
+| Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
 
 Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 
@@ -55,6 +58,7 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` | Section 2: the cited hypotheses of Remark 2.14 | `edef_toK` (Theorem 4.2) |
 
 | `YinCor56` | Section 3: Yin I, Corollary 5.6 | Proposition 4.6 (through Corollary 3.5) |
+| `YinLemma324` | Section 3: Yin I, Lemma 3.24 | Lemma 4.19 (through Lemma 3.9); an explicit argument of `Hyp4.lemma_4_19` |
 
 They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`; `Hyp4` adds those of
 Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
@@ -71,12 +75,25 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
   first (`lemma_4_9_alg`, following the author's proof with the approved corrections) and each step
   is then realized by a blowup of objects, the loci being found with prescribed classes by the
   realization lemma `Hyp4K.exists_sub` (Theorem 4.2 and the surjectivity of the classes).
+- **Lemma 4.14** is proved for any `S`-definable `RV`-pullback `X`, not only for `𝕃U`: for one
+  component `c`, the codes of `c(X)` in degree `k` are, up to `S`-definable bijections, the codes of
+  `X ∖ L` in degree `k`, `C_k × Q` and `C_{k+1}`, where `C_k` are the codes of the locus `L` in
+  degree `k` (the points with `x_i ≠ λ(x)` go to `C_k × Q` through `(ac, vv)` of
+  `(x_i − λ(x)) / x_i`; those with `x_i = λ(x)` lose a degree). This is a chain of blowups at
+  `C_1, …, C_N` in increasing degree (`cbstar_of_coeffs`).
+- **Lemma 4.19** is proved with the invariant `τ` instead of an isomorphism `U_T ≅ V_R`: Lemma 3.9
+  gives special bijections whose images correspond fiber by fiber, with the same degenerate fibers;
+  with one `VF`-coordinate the degree of a polydisc is `0` or `1`, and `0` exactly on points, so the
+  graded classes agree (`gcls_eq_of_span`), and Lemma 4.14 (for `RV`-pullbacks) compares with any
+  other special bijections.
 - **Remark 4.12** is proved as: `(U, V) ∈ isp` iff `U`, `V` have the same image in `𝒪 ⌞ 𝒪`
   (`isp_iff`). Lemma 4.10 gives the converse direction in positive top degree.
 
 ## Open
 
-- Lemma 4.13, Lemmas 4.14–4.19 and 4.21–4.24, Proposition 4.25 ("only if"), Theorem 4.26.
+- Lemma 4.13; Lemma 4.14 in the form "`U_T` is isomorphic to a blowup of `U`" (needs the reading of
+  `𝕃U` as an `RV`-pullback whose graded `lg`-data has the class of `U`); Definition 4.15 to Lemma
+  4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if"); Theorem 4.26.
 - **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
   4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
   invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
