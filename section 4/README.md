@@ -65,7 +65,6 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `VdDFamily` | van den Dries, *Tame topology*, Chapter 4, (1.5) and (2.10): for a definable family in `K`, the sets of parameters whose fiber has a given dimension, or a given Euler characteristic, are definable, and the fibers have finitely many Euler characteristics (author's standing decision of 28 November 2026 on results of van den Dries) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` (for Lemma 4.21) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 | elementarity of `S`, Remark 2.14 |
 | `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` | Section 2: the cited hypotheses of Remark 2.14 | `edef_toK` (Theorem 4.2) |
-
 | `YinCor56` | Section 3: Yin I, Corollary 5.6 | Proposition 4.6 (through Corollary 3.5) |
 | `YinLemma324` | Section 3: Yin I, Lemma 3.24 | Lemma 4.19 (through Lemma 3.9); an explicit argument of `Hyp4.lemma_4_19` |
 
