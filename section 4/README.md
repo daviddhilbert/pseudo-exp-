@@ -100,3 +100,8 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
   invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
   dimension `i`. Section 2 does not prove these (Remark 2.21 (b), (c) were left open, decision D7).
   The semiring statements for `VF_*` do not need them. A decision of the author is needed.
+- **Fubini over definable families in `K`.** The assembly in Lemma 4.21 (decision U6: on invariants,
+  since `isp` is the equality in `𝒪 ⌞ 𝒪`) needs that, for a definable family in `K`, the fiber
+  dimension and Euler characteristic take finitely many values on definable level sets (van den
+  Dries, *Tame topology*, Chapter 4, (1.5) and (2.10)). `VdDEuler.fiber` covers only families with a
+  constant fiber invariant. Proposed: a cited hypothesis for these level sets, with that source.
