@@ -260,10 +260,11 @@ out.
 ### Lemma 2.18, Definition 2.19, Lemma 2.20 and Remark 2.21
 
 Each result below compiles without `sorry`, and `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`. **Lemma 2.20 and Remark 2.21 (a) are proved in
+`Classical.choice` and `Quot.sound`. **Lemma 2.20 and Remark 2.21 (a), (b), (c) are proved in
 `ω`-saturated models from cited hypotheses only**: those of Theorem 2.13 (`TConvexQE`,
 `ResidualStep`, `ValuationalStep`), the monotonicity theorem (`TermContinuity`) and the rank
-characterization of `dim_VF` (`VFDimRankBound`). See below.
+characterization of `dim_VF` (`VFDimRankBound`). See below. For Remark 2.21 (b), (c) and the
+behaviour of `dim`, these hypotheses and `ω`-saturation are bundled as `DimHyp`.
 
 | Manuscript | Lean (`PseudoExp.Section2.TKVFModel`) | Module |
 | --- | --- | --- |
@@ -284,6 +285,11 @@ characterization of `dim_VF` (`VFDimRankBound`). See below.
 | **Lemma 2.20** in an `ω`-saturated model; assumes only cited hypotheses (those of Theorem 2.13, `TermContinuity`, `VFDimRankBound`) | `lemma_2_20_saturated` | `NewPointExtension` |
 | **Remark 2.21 (a)** in an `ω`-saturated model; same cited hypotheses | `remark_2_21_a_saturated` | `NewPointExtension` |
 | Remark 2.21 (d): `dim_K(A)` is well defined: two definable injections of `A` into powers of `K` have images of the same dimension in `K`; assumes the cited inputs of Remark 2.14 and `OminimalDimInvariant` | `remark_2_21_d` | `Remark221` |
+| Rank toolkit for `cl_S = dcl_T(K ∪ Δ ∪ S ∪ -)`: exchange and Steinitz (from `VFDimRankBound`; `cl_S` is a pregeometry), the rank bound, generic points (from (\*)), spanning sequences, definable closure | `Indep`, `exchange`, `indep_le`, `KPartition.indep_le_fiber`, `indep_le_projectionDimension`, `exists_indep`, `exists_span`, `mem_dclKΔ_of_unique` | `DimensionRank` |
+| `dim = dim_VF`: for a nonempty definable `A`, `dim(A)` is the projection dimension of `A`; `dim(∅) = ⊥` | `dimDef_eq_projectionDimension`, `dimDef_eq_bot_of_eq_empty`, `dimDef_eq_bot_iff` (with `DimHyp`) | `DimensionTheory` |
+| **Remark 2.21 (b)**: `dim(A)` is the least `k` with a definable injection `A → VF^k × K^l` (`IsDefInj`); the lower bound and the upper bound separately | `remark_2_21_b`; `dimDef_le_of_isDefInj`, `exists_isDefInj` | `DimensionUpper`, `DimensionTheory` |
+| **Remark 2.21 (c)**: a nonempty definable `A` has `dim(A) = 0` if and only if it has a definable injection into some `K^l` | `remark_2_21_c` | `DimensionUpper` |
+| Behaviour of `dim`: under definable maps, injections and bijections; monotone; unions; fibrations (bound and additivity); products | `dimDef_image_le`, `dimDef_le_of_injOn`, `dimDef_eq_of_bijOn`, `dimDef_mono`, `dimDef_union`, `dimDef_fibration_le`, `dimDef_fibration_eq`, `dimDef_prod` (with `fiberSet`, `prodSet`) | `DimensionTheory` |
 
 The `L_TΓ`-formulas produced by Lemma 2.18 use `L_T` on `VF`, `vv`, and the order of `Γ`, with no
 group operation of `Γ` (`FForm.IsTΓ`), so they lie in the two-sorted `L_TΓ`. The proof follows the
@@ -355,9 +361,25 @@ Marker and Steinhorn as a hypothesis (`vfDimension_eq_max_fiber_rank`). The form
 It is not a result of van den Dries alone; **the author approved it as a cited hypothesis on
 28 November 2026.**
 
-Remark 2.21 (d) assumes definable injections of `A` into powers of `K`. The paper's hypothesis
-`dim(A) = 0` gives them through the direction of Remark 2.21 (c) that decision D7 leaves open.
-(b) and the other direction of (c) are not targets (D7).
+**Remark 2.21 (b), (c) and the behaviour of `dim`** (decision D7 reversed by the author on
+29 November 2026). The paper gives no proof; it refers to Yin I, Lemma 2.26. The proof follows
+the rank route of generalized Euler's `isLeast_definableMixedEmbeddingArities` and is written out
+in [TARGETS.md](TARGETS.md). It needs no new cited hypothesis. `cl_S(X) = dcl_T(K ∪ Δ ∪ S ∪ X)`
+has the exchange property because of `VFDimRankBound`: otherwise a point of the graph of an
+`L_T`-term function would have two independent coordinates, and the graph, which has empty
+interior in `VF^2`, would have projection dimension `2`. So `cl_S` is a pregeometry (generalized
+Euler's `matroidOfExchangeClosure`). A generic point of a definable set (from (\*)) then shows that
+`dim(A)` is the projection dimension of `A` itself, and that a definable injection
+`A → VF^k × K^l` forces `dim(A) ≤ k`. Conversely, if `dim(A) ≤ d`, every point `x` of `A` is
+`t(c, p(x), x_e)` for a `K`-partition `p` with parameters `c`, a tuple `t` of `L_T`-terms and at
+most `d` coordinates `x_e`. By `ω`-saturation finitely many `(e, t)` suffice, and
+`x ↦ (x_e, K-coordinates of p(x), index of (e, t))` is the injection. A definable injection is a
+total map `f : VF^n → VF^k × VF^l` with `L_TK`-definable graph, injective on `A`, with
+`f(A) ⊆ VF^k × K^l`. The behaviour of `dim` is stated for maps with definable graph
+`{(x, y) | y = f(x)}` in coordinates `Fin n ⊕ Fin n'`, the form of Section 3's `DefFun`.
+
+Remark 2.21 (d) assumes definable injections of `A` into powers of `K`. By Remark 2.21 (c)
+(`remark_2_21_c`), `dim(A) = 0` provides them.
 
 ### General model theory
 
@@ -418,7 +440,7 @@ van den Dries (including joint work) may be taken as given.
 | van den Dries 1998, Chapters 3–4 (cell decomposition: a definable set with empty interior is covered by finitely many graphs) | Proposition 2.9, `lemmaV` | `CellCover` (`Prop29Cited`) | stated, used |
 | Yin I, Lemma 3.28 (`rv`-contractibility away from a set of lower dimension), for `L_T`-terms on polydiscs over nonzero residues | Proposition 2.9, `lemmaV` | `Lemma328` (`Prop29Cited`) | stated, used |
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension under definable bijections; o-minimal dimension is the projection dimension) | Remark 2.21 (d) | `OminimalDimInvariant` (`Remark221`) | stated, used |
-| Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (`GenericPoint`) | stated, used; approved by the author (28 November 2026) |
+| Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` (through exchange for `cl_S` and the rank bound) | `VFDimRankBound` (`GenericPoint`) | stated, used; approved by the author (28 November 2026) |
 | van den Dries 1998, Chapter 3, (1.2) (the monotonicity theorem), through its consequence: a function given by an `L_T`-term in one variable, with parameters, is continuous on some open subinterval of every nonempty open interval | Lemma 2.20, proof of (\*): the discs | `TermContinuity` (`NewPointExtension`) | stated, used |
 
 The formulations of `ResidualStep` and `ValuationalStep` are ours. On the author's instruction
@@ -476,8 +498,14 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
   models are shown to be those of `TKVF` (`exists_flatIso_of_models`). The formulations of the
   cited hypotheses from van den Dries were reviewed and kept; `VFDimRankBound`, which is not a
   result of van den Dries alone, was approved by the author.
-- **Next steps:** none open for Lemma 2.20 and Remark 2.21 (a); they rest on cited hypotheses
-  only.
+- **Done on 29 November 2026** (decision D7 reversed by the author): Remark 2.21 (b), both
+  directions of (c), `dim = dim_VF` for definable sets, and the behaviour of `dim` that Section 4
+  needs (images, injections, bijections, inclusion, unions, fibrations, products), in
+  `ω`-saturated models under `DimHyp` (modules `DimensionRank`, `DimensionTheory`,
+  `DimensionUpper`). No new cited hypothesis.
+- **Next steps:** none open for Lemma 2.20 and Remark 2.21 (a)–(c); they rest on cited hypotheses
+  only. Remark 2.21 (d) still takes the injections into powers of `K` as hypotheses; with
+  `remark_2_21_c` it can be restated for `dim(A) = 0` if a later section needs that form.
 - **Reported to the author:** the proof of (\*) chooses the discs by saturation instead of using
   Yin I, Corollary 3.16 (see "The extension" above). The cited monotonicity theorem
   `TermContinuity` (van den Dries 1998) is new; it falls under decision D8.

@@ -219,6 +219,7 @@ end Maps
 
 /-! ### Remark 2.21 (b), lower bound -/
 
+variable (D) in
 /-- `f` is a **definable injection** of `A ⊆ VF^n` into `VF^k × K^l`: the graph of
 `f : VF^n → VF^k × VF^l` is `L_TK`-definable, `f` is injective on `A`, and the last `l`
 coordinates of `f(x)`, `x ∈ A`, are in `K`. -/

@@ -569,7 +569,19 @@ Motivation only, with no formal content. No target.
   (`remark_2_21_a_saturated`, with `dimDef` and `nonempty_kPartition`; same hypotheses as
   Lemma 2.20). `remark_2_21_a` is the form that assumes the claim about `K ∪ Δ`. (d) **proved** as
   `remark_2_21_d`, assuming the cited inputs of Remark 2.14 and `OminimalDimInvariant`, for sets
-  with given definable injections into powers of `K`.
+  with given definable injections into powers of `K`; by (c) such injections exist when
+  `dim(A) = 0`.
+  (b) and (c) **proved in `ω`-saturated models from cited hypotheses only**, following the plan
+  above, with the same hypotheses as Lemma 2.20 bundled with `ω`-saturation as `DimHyp`:
+  `remark_2_21_b`, `remark_2_21_c` (`DimensionUpper`), with `IsDefInj`, `dimDef_le_of_isDefInj`,
+  `exists_isDefInj`. Steps 1–6 of the plan are `KPartition.indep_le_fiber`,
+  `indep_le_projectionDimension`, `exists_indep`, `dimDef_eq_projectionDimension`, `exchange` with
+  `indep_le`, `exists_span` and `mem_dclKΔ_of_unique` (`DimensionRank`, `DimensionTheory`); step 8
+  is `exists_isDefInj_of_projectionDimension_le`, through `KPartition.exists_span_fiber`. The
+  behaviour of `dim` (step 10) is `dimDef_image_le`, `dimDef_le_of_injOn`, `dimDef_eq_of_bijOn`,
+  `dimDef_mono`, `dimDef_union`, `dimDef_fibration_le`, `dimDef_fibration_eq` and `dimDef_prod`
+  (`DimensionTheory`). Exchange for `cl_S` (step 4) is derived from `VFDimRankBound`; it is not a
+  new cited hypothesis.
 
 ## Summary of cited inputs (named hypotheses)
 
@@ -584,7 +596,7 @@ Motivation only, with no formal content. No target.
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
 | Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
-| Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
+| Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
 | van den Dries 1998, Ch. 3, (1.2) (monotonicity theorem) | Lemma 2.20, proof of (\*): the discs | `TermContinuity` (stated, through its consequence: a term function is continuous on a subinterval of every interval) |
 | Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) in the paper | not used: the discs are chosen by saturation instead (`exists_next`) |
 
