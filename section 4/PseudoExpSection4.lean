@@ -12,6 +12,7 @@ public import PseudoExpSection4.Theorem42
 public import PseudoExpSection4.KGroth
 public import PseudoExpSection4.Blowups
 public import PseudoExpSection4.VFCat
+public import PseudoExpSection4.Tags
 
 /-!
 # Section 4: Universal additive invariant
