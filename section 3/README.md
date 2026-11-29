@@ -34,10 +34,9 @@ proved in this sense, under the cited hypotheses listed further down.
 | The paragraph after Corollary 3.5: if `dim(A) = 0` then `A♯` is a set in `KΔ` | `cor_3_5_dim_zero` | `Cor35Dim` |
 | Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
 | Lemma 3.7 | `lemma_3_7` | `Lemma37` |
-| Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base` | `Thm38Slice`, `Thm38One`, `Thm38Base` |
+| Theorem 3.8 | `theorem_3_8`, `Hyp38.theorem_3_8` | `Thm38Hyp`, `Thm38Glue`, `Thm38Fiber`, `Thm38Fam`, `Thm38Param`, `Thm38Sch`, `Thm38Comp`, `Thm38Blocks`, `Thm38Data`, `Thm38T1`, `Thm38GlueV`, `Thm38Lift`, `Thm38Split`, `Thm38GlueC`, `Thm38` |
+| Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base`, `Hyp34.base_list` | `Thm38Slice`, `Thm38One`, `Thm38Base`, `Thm38Data` |
 | Lemma 3.9 | `lemma_3_9`, `Hyp34.lemma39` | `Disc`, `Mirror`, `Dtdp`, `Lemma39Prep`, `Lemma39Dtdp`, `Lemma39` |
-
-Not yet formalized: Theorem 3.8 for `n ≥ 2` (the inductive step of its proof).
 
 Remark 3.3 (2), the extension of each component by the identity outside the `RV`-hull of its
 domain, is built into the representation: a component is a map on all of `VF^N`, and the conditions
@@ -62,15 +61,17 @@ of Definition 3.2 are read on the `RV`-hull of its domain.
 
 | Hypothesis | Source | Used in |
 | --- | --- | --- |
-| `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7 |
+| `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7, Theorem 3.8 |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 (van den Dries–Lewenberg; van den Dries) | quantifier elimination (Corollary 3.5), Corollary 2.15 and Notation 2.16 (a) (Lemmas 3.4, 3.7) |
 | `YinLemma324` | Yin, *T-convex valued fields* I, Lemma 3.24 (disc-to-disc property on the pieces of a finite partition, Definition 3.23), for a bijection between subsets of `VF`, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` | Lemma 3.9 |
-| `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`) | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`); the paragraph after Corollary 3.5 |
+| `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`) | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`; the inductive step uses the base case); the paragraph after Corollary 3.5 |
 | `VFDimRankBound` | Section 2: the rank characterization of `dim_VF` (cited hypothesis of Remark 2.21 (a); Macpherson–Marker–Steinhorn, van den Dries–Lewenberg) | the paragraph after Corollary 3.5 |
 
-Standing hypotheses of Lemmas 3.4, 3.7, 3.9 and Corollary 3.5, stated in each theorem: the base `S` is
-closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1`), and the model is
-`κ`-saturated (`SaturatedExtension.IsSat`) with `#S < κ`.
+Standing hypotheses of Lemmas 3.4, 3.7, 3.9, Corollary 3.5 and Theorem 3.8, stated in each theorem:
+the base `S` is closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1`), and
+the model is `κ`-saturated (`SaturatedExtension.IsSat`) with `#S < κ`. Theorem 3.8 asks moreover
+that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by decision S6,
+`κ > |S| + |L| + ℵ₀`; the regularity of `κ` is not used), so that the bases `𝕊⟨a⟩ = tkClosure (S ∪ {a})` of its inductive step have cardinality `< κ`.
 
 ## Notes on the statements
 
@@ -83,6 +84,30 @@ closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1
   formal proof shows that each point of `T(ran λ)` is alone in its `rv`-fiber: otherwise an open disc
   would lie in `ran λ ⊆ dcl_T(K ∪ Δ ∪ s₀)` for a finite `s₀ ⊆ S`, against statement (*) of
   Section 2. This brings in Section 2's cited `TermContinuity`.
+
+- **Theorem 3.8, inductive step.** The formal proof follows the revised proof, organized as
+  follows. `Thm38Prop n` is the statement for `R` the identity and an `S`-definable `RV`-polydisc
+  with at most `n` coordinates not frozen, over every base satisfying `Hyp38`; it is proved by
+  induction on `n` (`thm38Prop`). In the step, a coordinate `i` that is not frozen is chosen (the
+  manuscript takes the first one). For each `a` in the `rv`-disc `𝔡` of the coordinate `i`, the
+  inductive hypothesis over `𝕊⟨a⟩` gives `R_a` on the polydisc `𝔭'` of the other coordinates
+  (`fiber_chain`). `R_a` is described by a *scheme* (`Sch`): families of loci and foci definable over
+  `S` in the parameter `a`, and, per component, finitely many *options*, `L_TRV`-formulas whose
+  parameters are `L_TK`-terms in `S`, `a` and the `lg`-data (they play the role of `E(a, d)` and
+  `χ_k`). Compactness gives finitely many schemes, combined by cases into one that works at every
+  `a ∈ 𝔡` (`exists_sch_global`). Its data (indicators of the polydiscs, frozen coordinates and loci
+  of its stages, of where each option works, the values of the `ζ`-subterms of the parameters of the
+  options, and the contraction `G(a, d, c)`) are definable functions of `a` and of parameters in
+  `KΔ`. The base case, for finitely many functions at once (`Hyp34.base_list`), gives `T_1` on `𝔡`
+  after which all of them are constant on the preimages of polydiscs (`exists_T1`). `T_1` is lifted
+  to `𝔭` (`lift_T1`) and the scheme is glued over `T_1(𝔡)` (`glue_sch_valid`). The glued foci are
+  `L_TRV`-definable over `S` and `KΔ` of the product polydisc (`locDef_sch`): on that polydisc one
+  option works throughout, the values of its `ζ`-subterms are constant there and hence lie in `KΔ` of
+  the polydisc (`Hyp34.const_mem`), and `a = T_1⁻¹(u)` is `L_TRV`-definable there by Remark 3.3 (4).
+- **Theorem 3.8 for a general `R`** follows from the case `R = id` (`thm38Prop`, on `𝔭`) and
+  Lemma 3.4 for a vector of functions (`Hyp34.contractV`), applied on `A = R(𝔭)` to the composite of
+  `R⁻¹` with the special bijections found on `𝔭`. As in the base case, `𝔭` is `S`-definable and
+  `τ` takes its parameters from `S`.
 
 - **Lemmas 3.4 and 3.7** are stated for an `S`-definable `RV`-pullback `X` in place of the
   `RV`-polydisc `𝔭`, since the proof of Corollary 3.5 applies Lemma 3.4 with `VF^n`. The form with

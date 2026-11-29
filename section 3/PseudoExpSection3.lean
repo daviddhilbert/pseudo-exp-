@@ -46,6 +46,21 @@ public import PseudoExpSection3.Lemma39Prep
 public import PseudoExpSection3.Lemma39Dtdp
 public import PseudoExpSection3.Lemma39
 public import PseudoExpSection3.Cor35Dim
+public import PseudoExpSection3.Thm38Hyp
+public import PseudoExpSection3.Thm38Glue
+public import PseudoExpSection3.Thm38Fiber
+public import PseudoExpSection3.Thm38Fam
+public import PseudoExpSection3.Thm38Param
+public import PseudoExpSection3.Thm38Sch
+public import PseudoExpSection3.Thm38Comp
+public import PseudoExpSection3.Thm38Blocks
+public import PseudoExpSection3.Thm38Data
+public import PseudoExpSection3.Thm38T1
+public import PseudoExpSection3.Thm38GlueV
+public import PseudoExpSection3.Thm38Lift
+public import PseudoExpSection3.Thm38Split
+public import PseudoExpSection3.Thm38GlueC
+public import PseudoExpSection3.Thm38
 
 /-!
 # Section 3: Special bijections

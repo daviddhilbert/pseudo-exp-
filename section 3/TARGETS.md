@@ -240,9 +240,13 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 - **Statement.** Let `τ : VF^n × KΔ^m → VF` be definable, `𝔭 ⊆ VF^n` an `RV`-polydisc and
   `R : 𝔭 → A` a special bijection. Then there is a special bijection `T` on `A` such that, for every
   `c ∈ KΔ^m`, `τ(-, c) ∘ R⁻¹ ∘ T⁻¹` is `rv`-contractible.
-- **Lean.** `theorem_3_8 (hτ : definable over S) (R : SpecialChain n 𝔭) :
-  ∃ T, ∀ c, (∀ j, c j ∈ D.KΔ) → RvContractible (fun x => τ (R⁻¹ (T⁻¹ x)) c) T.target`. The
-  special bijection `T` does not depend on `c`.
+- **Lean.** `theorem_3_8` (proved; see README.md), and `Hyp38.theorem_3_8` with the hypotheses
+  bundled: for an `S`-definable `RV`-polydisc `𝔭 = rvPolydisc w F ⊆ VF^N` (`w` in `KΔ`), a
+  special bijection `R` valid over `S` on `padTo ℓ 𝔭`, and `τ : VF^N × VF^m → VF` definable over
+  `S`, there is a special bijection `Tc` on `padTo ℓ' (R(padTo ℓ 𝔭))`, in append form and valid
+  over `S`, such that for every `c ∈ KΔ^m`, `lg τ(z, c) = lg τ(z', c)` whenever `Tc(R(z))` and
+  `Tc(R(z'))` have the same `lg`-data. `Tc` does not depend on `c`. The base case alone is
+  `theorem_3_8_base`.
 - **Proof plan (the corrected proof, checked by hand only).** Finitely many `τ` at once. Induction on `n`.
   - *Base case `n = 1`.* Lemma 3.7 gives, for each `c`, a `KΔ(c)`-definable `T_c` making
     `rv ∘ f_c ∘ T_c⁻¹` constant on polydiscs, `f_c = τ(-, c) ∘ R⁻¹`, uniformly in `c` by
@@ -317,10 +321,11 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 
 | Source | Use | Lean (proposed) |
 | --- | --- | --- |
-| Yin I, Corollary 5.6, applied in the `T_convex`-reduct over parameters (a `TCVF`-model with `Γ` of the base nontrivial) | Lemma 3.4, hence everything after it | `YinCor56` (to be stated), or a bridge to generalized Euler (decision S1) |
-| Yin I, Definition 3.23 and Lemma 3.24 (finite partition into pieces with the disc-to-disc property), in the `T_convex`-reduct over parameters | Lemma 3.9 | `YinLemma324` (to be stated), or a bridge (decision S1) |
+| Yin I, Corollary 5.6, applied in the `T_convex`-reduct over parameters (a `TCVF`-model with `Γ` of the base nontrivial) | Lemma 3.4, hence everything after it | `YinCor56` (stated in `Cited`; decision S1) |
+| Yin I, Definition 3.23 and Lemma 3.24 (finite partition into pieces with the disc-to-disc property), in the `T_convex`-reduct over parameters | Lemma 3.9 | `YinLemma324` (stated in `Dtdp`; decision S1) |
 | The cited hypotheses of Theorem 2.13 (`TConvexQE`, `ResidualStep`, `ValuationalStep`) | quantifier elimination, Corollary 2.15, Lemma 2.18 | Section 2 |
-| Those of Remark 2.21 (a) (`TermContinuity`, `VFDimRankBound`) | only the paragraph after Corollary 3.5 | Section 2 |
+| `TermContinuity`, a cited hypothesis of Remark 2.21 (a) | Theorem 3.8 (statement (*) of Section 2) and the paragraph after Corollary 3.5 | Section 2 |
+| `VFDimRankBound`, a cited hypothesis of Remark 2.21 (a) | only the paragraph after Corollary 3.5 | Section 2 |
 
 Yin I, Theorem 5.5 is not used: the corrected manuscript replaced it by Corollary 5.6. Yin I, Lemma 5.10 is not
 cited as a result: its argument is reproduced in Lemma 3.9, because Definition 3.2 adds a
