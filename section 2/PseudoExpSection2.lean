@@ -42,6 +42,7 @@ public import PseudoExpSection2.Prop29Flat
 public import PseudoExpSection2.FlatInterpret
 public import PseudoExpSection2.Lemma218
 public import PseudoExpSection2.KPartition
+public import PseudoExpSection2.GenericPoint
 public import PseudoExpSection2.Remark221
 
 /-!

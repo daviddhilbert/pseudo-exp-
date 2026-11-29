@@ -441,9 +441,11 @@ Motivation only, with no formal content. No target.
 ## Lemma 2.20 · independence of the `K`-partition
 
 - **Statement.** If `p̄`, `q̄` are `K`-partitions of `A`, then `dim(p̄) = dim(q̄)`.
-- **Lean.** `KPartition.dim_eq`, in `𝕌` with an explicit saturation hypothesis.
+- **Lean.** `TKVFModel.lemma_2_20_of_isSat`, in an `ω`-saturated model (explicit hypothesis
+  `SaturatedExtension.IsSat M ℵ₀`).
 - **Prerequisites:**
-  - **(\*)** For every finite tuple `s` in `VF`, `MM ⊄ dcl_T(K ∪ Δ ∪ s)`. **plan (hand)**. The
+  - **(\*)** For every finite tuple `s` in `VF`, `MM ⊄ dcl_T(K ∪ Δ ∪ s)`. **plan (hand)**; the
+    compactness step is formalized, the construction of the extension is not (see the status). The
     argument uses:
     - compactness and saturation, needing `κ > |L_T|` (**bridge**);
     - an `ω`-chain of saturated elementary extensions (**import**, `SaturatedExtension.chain`,
@@ -457,10 +459,28 @@ Motivation only, with no formal content. No target.
     [Yin I, Def. 2.25]): **import**, generalized Euler's `vfDimension_eq_max_fiber_rank`, with
     its cited hypothesis [Macpherson–Marker–Steinhorn 2000, Thm. 4.12];
   - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**plan (hand)**).
-- Saturation: used in (\*).
-- **Status: proved conditionally** as `TKVFModel.lemma_2_20`, assuming `GenericPointKΔ`: the claim
-  about `K ∪ Δ` at the end of the paper's proof, which the paper derives from (\*) in a saturated
-  model. (\*) and that derivation are **not formalized** (open obligation).
+- Saturation: used in (\*), as `ω`-saturation (`SaturatedExtension.IsSat M ℵ₀`): the type used is
+  over a finite set.
+- **Status: proved in `ω`-saturated models, from one open obligation and one cited hypothesis**
+  (`GenericPoint`):
+  - `TKVFModel.lemma_2_20_of_isSat` and `TKVFModel.lemma_2_20_of_maxIdealNotInDcl`, through
+    `TKVFModel.lemma_2_20`, which assumes the claim about `K ∪ Δ` (`GenericPointKΔ`).
+  - The claim from (\*): `genericPointKΔ_of_maxIdealNotInDcl` (**proved**, the paragraph after the
+    proof of (\*); with boxes of open intervals in place of products of open discs). (\*) is
+    `MaxIdealNotInDcl`, with `D_S = dcl_T(K ∪ Δ ∪ S)` read as the `L_T`-substructure generated
+    (`dclKΔ`). The rank characterization of `dim_VF` enters as the cited hypothesis
+    `VFDimRankBound` (the paper cites the discussion after [Yin I, Def. 2.25]; sources
+    [Macpherson–Marker–Steinhorn 2000, Thm. 4.12] for the weakly o-minimal `T_convex`
+    [van den Dries–Lewenberg 1995, Cor. 3.14], with `dcl` in `T_convex` equal to `dcl_T`).
+    **Formulation ours, to be approved by the author** (not a result of van den Dries alone).
+  - (\*) from saturation: `maxIdealNotInDcl_of_isSat` (**proved**: the compactness step "by
+    saturation there are terms `τ_1, …, τ_N` …", and the transfer of this first-order property of
+    `s` to an elementary extension).
+  - **Open obligation** `HasNewPointExtension`: an elementary extension `N` of `M` with a point of
+    `𝔪(N)` outside `dcl_T(K(N) ∪ Δ(N) ∪ M)`. This is the construction in the proof of (\*): the
+    `ω`-chain of saturated elementary extensions, the nested discs, the point in a
+    `T_convex`-elementary extension, [Yin I, Cor. 3.16], the expansion of the immediate extension
+    to a `TKVF`-model with the same `K` and `π`, and Theorem 2.13. **Not formalized.**
 
 ## Remark 2.21 · dimension of definable sets
 
@@ -478,9 +498,10 @@ Motivation only, with no formal content. No target.
     `T_exp`-model `K` [van den Dries 1998, Ch. 4]: **cited**.
 - **Decision D7:** (a) and (d) are targets; (b) and the open direction of (c) are not scheduled.
 - **Status:** (a) **proved conditionally** on `GenericPointKΔ` (`dimDef`, `remark_2_21_a`,
-  `nonempty_kPartition`). (d) **proved** as `remark_2_21_d`, assuming the cited inputs of
-  Remark 2.14 and `OminimalDimInvariant`, for sets with given definable injections into powers
-  of `K`.
+  `nonempty_kPartition`), and in `ω`-saturated models from `HasNewPointExtension` and the cited
+  `VFDimRankBound` (`remark_2_21_a_of_isSat`), as Lemma 2.20. (d) **proved** as
+  `remark_2_21_d`, assuming the cited inputs of Remark 2.14 and `OminimalDimInvariant`, for sets
+  with given definable injections into powers of `K`.
 
 ## Summary of cited inputs (named hypotheses)
 
@@ -495,7 +516,8 @@ Motivation only, with no formal content. No target.
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
 | Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
-| Yin I, Cor. 3.16, Def. 2.25 | Lemma 2.20 | **import** from generalized Euler; carries its hypotheses (Tyne's valuation and residue properties, MMS Thms. 4.11–4.12, and others; see [REUSE.md](REUSE.md)) |
+| Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (stated; formulation for the author to check and approve) |
+| Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) | not used yet: it enters only the open obligation `HasNewPointExtension` (bridge to generalized Euler not built) |
 
 These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,
 *Integration in ACVF with sections*, Def. 2.16 and Lemmas 4.4–4.5, which serve only as proof
