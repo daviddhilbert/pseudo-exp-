@@ -24,6 +24,9 @@ public import PseudoExpSection3.KeyLemma
 public import PseudoExpSection3.KeyLemma2
 public import PseudoExpSection3.KeyLemma3
 public import PseudoExpSection3.KeyLemma4
+public import PseudoExpSection3.Lift
+public import PseudoExpSection3.Dcl
+public import PseudoExpSection3.Reach
 
 /-!
 # Section 3: Special bijections
