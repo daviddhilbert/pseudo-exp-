@@ -30,6 +30,7 @@ public import PseudoExpSection3.Reach
 public import PseudoExpSection3.Flatten
 public import PseudoExpSection3.Lemma34
 public import PseudoExpSection3.Cor35
+public import PseudoExpSection3.Lemma37
 
 /-!
 # Section 3: Special bijections
