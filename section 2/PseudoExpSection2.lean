@@ -51,6 +51,8 @@ public import PseudoExpSection2.FlatModels
 public import PseudoExpSection2.Lemma218KDelta
 public import PseudoExpSection2.PowerRemarks
 public import PseudoExpSection2.KPartitionImage
+public import PseudoExpSection2.DimensionRank
+public import PseudoExpSection2.DimensionTheory
 
 /-!
 # Section 2: Quantifier elimination

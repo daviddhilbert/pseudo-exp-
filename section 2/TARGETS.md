@@ -505,15 +505,66 @@ Motivation only, with no formal content. No target.
   - Lean: `dim A`. It is well defined by Lemma 2.20, and partitions exist by Lemma 2.18. **plan**.
 - **(b)** `dim(A)` is the least `k` such that there is a definable injection
   `A → VF^k × K^l`, similarly to [Yin I, Lemma 2.26].
-  - **open**: the paper gives no proof. A plan could follow generalized Euler's
-    `leastVFArity_of_vfProjectionRank` (section 5) and `isLeast_definableMixedEmbeddingArities`.
 - **(c)** `A` is definably bijective to a set in `K` if and only if `dim A = 0`.
-  - **open** in the direction from right to left. The direction from left to right is
-    **plan (hand)**, using (\*).
+- **Proof plan for (b), (c) and the behaviour of `dim`** (ours; the paper gives no proof). It
+  follows the rank route of generalized Euler's `isLeast_definableMixedEmbeddingArities` (rank
+  bounds the arity from below, charts from above), adapted to the `K` sort. It uses no new cited
+  hypothesis: only `VFDimRankBound`, (\*) (so `ω`-saturation and `HasNewPointExtension`), Lemma
+  2.18 and the cited hypotheses of Theorem 2.13. "Definable" is `L_TK`-definable with parameters.
+  A definable injection of `A ⊆ VF^n` into `VF^k × K^l` is a map `f : VF^n → VF^k × VF^l` with
+  `L_TK`-definable graph, injective on `A`, with `f(A) ⊆ VF^k × K^l`. For a finite `S ⊆ VF` write
+  `cl_S(X) = dcl_T(K ∪ Δ ∪ S ∪ X)` (`dclKΔ`); a sequence of coordinates `x_{e(0)}, …, x_{e(d-1)}`
+  of `x` is independent over `S` if `x_{e(j)} ∉ cl_S(x_{e(i)} : i < j)` for every `j`.
+  1. *Rank bound* (every model). If `A` is definable over `S` and `x ∈ A` has `d` coordinates
+     independent over `S`, then `d ≤ dim_VF(F)` for the fiber `F ∋ x` of the `K`-partition of
+     Lemma 2.18 (same parameters), hence `d ≤ dim_VF(A)`. The fiber is `L_TΓ`-definable over `S`
+     and `p(x) ∈ KΔ ⊆ cl_S(∅)`, so this is `VFDimRankBound`.
+  2. *Generic points* (from (\*)). For any finite `S`, a nonempty `A ⊆ VF^n` has a point with
+     `dim_VF(A)` coordinates independent over `S`: a box in a coordinate projection, and
+     `exists_generic_in_box`, as at the end of the proof of Lemma 2.20.
+  3. *`dim = dim_VF`.* For definable nonempty `A`, `dim(A) = dim_VF(A)`, the projection dimension
+     of `A` itself: `≤` since the fibers of a `K`-partition lie in `A`; `≥` by 2 and 1 applied to
+     the fiber through the generic point.
+  4. *Exchange and Steinitz.* `cl_S` has exchange: if `y ∈ cl_S(X ∪ {z}) ∖ cl_S(X)` and
+     `z ∉ cl_S(X ∪ {y})`, then `y = t(z, c)` with `c` in `cl_S(X)`, and `(z, y)` has two
+     coordinates independent over `c` in the graph of `t(·, c)`; by `VFDimRankBound` the graph
+     would have projection dimension `2`, but a graph in `VF^2` has empty interior. So `cl_S` is a
+     pregeometry (generalized Euler's `matroidOfExchangeClosure`), and if the coordinates of `u`
+     are independent over `S` and lie in `cl_S(w_1, …, w_k)`, then `u` has at most `k` of them.
+  5. *Maximal sequences.* By 1, a point `x` of `A` (definable over `S`) has a sequence of at most
+     `dim_VF(A)` coordinates, independent over `S`, with every coordinate of `x` in `cl_S` of it
+     (a longest independent sequence).
+  6. *Definable closure.* If `G` is definable over `S` and `y` is the only point with `(x, y) ∈ G`,
+     then the coordinates of `y` lie in `cl_S(x)`: the singleton is definable over `S ∪ x` and has
+     projection dimension `0`, so by 1 no coordinate of `y` is independent over `S ∪ x`.
+  7. *(b), lower bound.* A definable injection `f : A → VF^k × K^l` gives `dim(A) ≤ k`: by 2 a
+     point `x` with `dim(A)` coordinates independent over `S`; by 6 (with `G` the inverse graph)
+     they lie in `cl_S(f(x))`, which is `cl_S` of the `k` field coordinates of `f(x)`, since
+     `K ⊆ cl_S(∅)`; by 4, `dim(A) ≤ k`.
+  8. *(b), upper bound* (`ω`-saturation). If `dim(A) ≤ d`, there is a definable injection
+     `A → VF^d × K^{2m+1}`. Take the `K`-partition `p` of Lemma 2.18, with parameters `c`. For
+     `x ∈ A`, a longest sequence `e` of coordinates of `x` independent over `c, p(x)` in the
+     `L_T`-closure has length at most `d` (`VFDimRankBound` on the fiber), and by maximality
+     `x = t(c, p(x), x_e)` for a tuple `t` of `L_T`-terms. The sets
+     `A_{e,t} = {x ∈ A : x = t(c, p(x), x_e)}` are definable over one finite set of parameters and
+     cover `A`; by `ω`-saturation finitely many cover it, `A_1, …, A_N`. Then
+     `x ↦ (x_e padded to length d, ac(w)/vv(w) and vv(w) for the entries w of p(x), j)`, with `j`
+     least such that `x ∈ A_j`, is a definable injection: `p(x)` is recovered from its
+     `K`-coordinates (`w = (ac w / vv w) π(vv w)`), and then `x = t_j(c, p(x), x_e)`.
+  9. *(c).* `dim(A) = 0` if and only if `A` admits a definable injection into some `K^l`: 7 and 8
+     with `k = 0`.
+  10. *Behaviour of `dim`*, all by 2, 4, 5 and 6: `dim f(A) ≤ dim A` for a definable map `f`;
+     `dim A ≤ dim B` if a definable map is injective on `A` with image in `B`, so `dim` is
+     invariant under definable bijections; monotone under inclusion; `dim(A ∪ B) = max`;
+     `dim(A × B) ≤ dim A + dim B`; for `C ⊆ VF^{n+n'}` over `A = pr(C)` with `dim A ≤ l` and all
+     fibers of dimension `≤ k`, `dim C ≤ k + l`; and if all fibers have dimension `k`,
+     `dim C = dim A + k`.
 - **(d)** `dim_K(A)`, the o-minimal dimension, for `dim A = 0`.
   - Well-definedness needs invariance of o-minimal dimension under definable bijections in the
     `T_exp`-model `K` [van den Dries 1998, Ch. 4]: **cited**.
 - **Decision D7:** (a) and (d) are targets; (b) and the open direction of (c) are not scheduled.
+  **Reversed by the author on 29 November 2026:** (b), the open direction of (c), and the behaviour
+  of `dim` that Section 4 needs are targets.
 - **Status:** (a) **proved in `ω`-saturated models from cited hypotheses only**
   (`remark_2_21_a_saturated`, with `dimDef` and `nonempty_kPartition`; same hypotheses as
   Lemma 2.20). `remark_2_21_a` is the form that assumes the claim about `K ∪ Δ`. (d) **proved** as
