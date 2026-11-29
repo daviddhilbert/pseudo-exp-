@@ -10,15 +10,72 @@ lake build
 The package uses the Lean and Mathlib revisions of the sibling projects and requires Section 2 by
 path. Import `PseudoExpSection3` for the public declarations.
 
+[TARGETS.md](TARGETS.md) lists every item of the section with its intended statement and
+prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions S1–S6 that the author
+approved.
+
 ## Status
 
-Nothing of this section is formalized yet. [TARGETS.md](TARGETS.md) lists every item of the
-section with its intended Lean statement and its prerequisites. [REUSE.md](REUSE.md) holds the reuse
-survey and the decisions S1–S6 proposed to the author.
+A result counts as proved when it compiles without `sorry`, its full type has been inspected, and
+`#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. All results below are
+proved in this sense, under the cited hypotheses listed further down.
 
-The module `PseudoExpSection3.Basic` only imports Section 2, to check that the package builds
-against it.
+| Item | Lean | Module |
+| --- | --- | --- |
+| Definition 3.2: components, special bijections (chains), validity over the base `S` | `SComp`, `compFun`, `chainFun`, `GeoComp`, `GeoValid`, `IsComp`, `Valid`, `AppendForm` | `Special`, `Cited` |
+| Remark 3.3, first sentence: the image of an `RV`-pullback is an `RV`-pullback | `GeoValid.isRVPullback_image` | `Special` |
+| Remark 3.3 (3): `KΔ(𝔮) ⊆ KΔ(𝔭)` along a special bijection | `KΔof_mono_chainFun` | `Remark33` |
+| Remark 3.3 (4): the inverse on a polydisc of the image is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph` | `Remark33` |
+| Notation 2.16 (a), relative to the base `S` | `relNotation_2_16_a` | `RelNotation` |
+| Notation 2.16 (a) with the definable closure (via Corollary 2.15) | `mem_KΔof_of_tkDef` | `Dcl` |
+| Lemma 3.4 | `lemma_3_4`, `lemma_3_4_polydisc` | `Lemma34` |
+| Corollary 3.5, ambient form | `cor_3_5_ambient`, `cor_3_5_univ` | `Cor35` |
+| Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
+| Lemma 3.7 | `lemma_3_7` | `Lemma37` |
+
+Not yet formalized: Theorem 3.8, Lemma 3.9, the paragraph after Corollary 3.5, and Corollary 3.5 in
+the literal form (see the notes below).
+
+Remark 3.3 (2), the extension of each component by the identity outside the `RV`-hull of its
+domain, is built into the representation: a component is a map on all of `VF^N`, and the conditions
+of Definition 3.2 are read on the `RV`-hull of its domain.
+
+## Representation
+
+- Points of `VF^N` are `Fin N → M`. `RV`-fibers are `lg`-fibers (`rv x = rv y ↔ lg x = lg y`).
+  An `RV`-polydisc is `rvPolydisc w F`: the points with `lg`-data `w`, with the coordinates in `F`
+  frozen at `w`.
+- A component (`SComp`) moves one coordinate by its focus on its locus and writes `lg` of the moved
+  coordinate into a slot coordinate that was `0` (Convention 3.1, decision S3). A special bijection
+  of length `ℓ` on `A ⊆ VF^N` is a list `cs` of components valid on `padTo ℓ A` (`A` followed by
+  `ℓ` zero slots); in append form (`AppendForm`), component `k` writes into the coordinate
+  `N + k`.
+- `L_TRV`-definable over `B` means definable in the `T_convex`-reduct `(VF, 𝒪)` over `S ∪ B`
+  (`CDefOn`); definable means `L_TK`-definable over `S` (`TKDef`). `KΔ(𝔭)` for a polydisc with
+  `lg`-data `w` is `KΔof S w`, Section 2's `KΔrel (S ∪ range w)`.
+- The base `S` is a set closed under the symbols of `L_TK` (`TKClosed`).
 
 ## Cited hypotheses
 
-None yet. The proposed ones (Yin I, Corollary 5.6 and Lemma 3.24) are listed in TARGETS.md.
+| Hypothesis | Source | Used in |
+| --- | --- | --- |
+| `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7 |
+| `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 (van den Dries–Lewenberg; van den Dries) | quantifier elimination (Corollary 3.5), Corollary 2.15 and Notation 2.16 (a) (Lemmas 3.4, 3.7) |
+
+Standing hypotheses of Lemmas 3.4, 3.7 and Corollary 3.5, stated in each theorem: the base `S` is
+closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1`), and the model is
+`κ`-saturated (`SaturatedExtension.IsSat`) with `#S < κ`.
+
+## Notes on the statements
+
+- **Lemmas 3.4 and 3.7** are stated for an `S`-definable `RV`-pullback `X` in place of the
+  `RV`-polydisc `𝔭`, since the proof of Corollary 3.5 applies Lemma 3.4 with `VF^n`. The form with
+  an `RV`-polydisc is `lemma_3_4_polydisc`; it asks that `𝔭` be `S`-definable, as the domain of a
+  special bijection is. The term `τ` takes its parameters from `S`.
+- **Corollary 3.5.** The proof in the manuscript builds a special bijection `T` on `VF^n` such that
+  each polydisc of `T(VF^n)` lies in `T(A)` or misses it, and then restricts `T` to `A`. The first
+  part is `cor_3_5_ambient` (for any `S`-definable `RV`-pullback in place of `VF^n`; also
+  `T(B ∩ X)` and `T(B ∖ X)` are `RV`-pullbacks). It is the form that Lemma 3.7 and Theorem 3.8 use.
+  Whether `T ↾ A` is a special bijection on `A` in the sense of Definition 3.2 is open: a component
+  of `T` may move a coordinate that is frozen in the trace of `A`. This was reported to the author;
+  the literal statement is not formalized until the author decides.

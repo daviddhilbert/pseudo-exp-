@@ -8,6 +8,10 @@ author's approval. [REUSE.md](REUSE.md) is the reuse survey; the open decisions 
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 
+Progress is recorded in [README.md](README.md) (status table, cited hypotheses, notes on the
+statements). The Lean sketches below predate the representation that was built; the README gives
+the names actually used.
+
 ## How prerequisites are marked
 
 | Mark | Meaning |
