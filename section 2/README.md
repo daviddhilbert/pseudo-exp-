@@ -214,13 +214,29 @@ be imported, together with the hypotheses they carry there.
 
 ## Hand-over
 
-- **Next steps:**
-  - Proposition 2.9 (`K` is stably embedded). It needs QE (now available for `TKVF`, Remark
-    2.14), the bridge to Yin I, Lemma 3.28 (in generalized Euler), and the cited Theorem A and
-    Proposition 5.8 of van den Dries 1997.
-  - Lemma 2.18 to Remark 2.21.
+- **Done in this round (28 November 2026):** Theorem 2.13 in full (QE, completeness, prime model),
+  Corollary 2.15 for `TKVF` (with and without parameters), Notation 2.16 (a) with Lemma P,
+  Remark 2.17 (top terms), and Remark 2.3 (a) as an `L_T`-isomorphism. All rest on the cited
+  hypotheses listed above. The author should check the formulations of `ResidualStep` and
+  `ValuationalStep`.
+- **Next steps, each a larger piece of work:**
+  - Proposition 2.9 (`K` is stably embedded) and Remark 2.14. QE is available (Theorem 2.13), and
+    the base case of the induction is Lemma 2.8. The inductive step needs Yin I, Lemma 3.28, which
+    generalized Euler formalizes in its sorted `(VF, RV)` setting
+    (`DefinableContraction.definable_almost_contraction`, with hypotheses of its own). It also
+    needs a bridge from a model of `TKVF` to generalized Euler's canonical `(VF, RV)` structure, and
+    the cited Theorem A and Proposition 5.8 of van den Dries 1997. The finiteness claim at the end
+    of the proof is about `L_TRV`-definable maps, so it also lives in that setting.
+  - Lemma 2.18 and Definition 2.19 use `L_TΓ`-formulas, so they need the two-sorted language
+    (or the `L_TΓ`-reduct of `M^♭`) and the complexity `μ` over all five symbols. Remark 2.17,
+    which they use, is done.
+  - Lemma 2.20 rests on statement (\*), checked by hand only. Remark 2.21 (a) and (d) follow
+    Lemmas 2.18 and 2.20. For (b) and (c), the author's decision D7 is still needed: are they
+    targets?
   - A sorted syntax over an arbitrary sort type for `L_TΓ` and `L_TΓ^♭` (Definitions 2.1 and
-    2.2), for Theorem 2.5 and Corollary 2.6 themselves.
+    2.2), for Theorem 2.5 and Corollary 2.6 themselves. Since `TKVF` and `TCVF^♭` are
+    interpretable in each other (`Γ ≅ K` via `acπ`), Theorem 2.5 may be derived from Theorem 2.13
+    instead of rerunning its proof.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.
