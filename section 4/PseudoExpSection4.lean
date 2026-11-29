@@ -26,6 +26,7 @@ public import PseudoExpSection4.CompFrozen
 public import PseudoExpSection4.CompClass
 public import PseudoExpSection4.Lemma419
 public import PseudoExpSection4.LiftPullback
+public import PseudoExpSection4.Lemma413
 
 /-!
 # Section 4: Universal additive invariant

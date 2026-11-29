@@ -36,6 +36,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.9 (`l ≥ 3`) | `Hyp4K.lemma_4_9` (on classes: `lemma_4_9_alg`) | `Blowups`, `BlowupAlg` |
 | Lemma 4.10, and the observation after it | `Hyp4K.lemma_4_10`, `Hyp4K.not_isp_of_topFull` | `Blowups` |
 | Definition 4.11: `isp` | `Hyp4K.Isp` | `Blowups` |
+| Lemma 4.13 (blowups of exact length `m`: `BlowupN`) | `Hyp4K.lemma_4_13` (on classes: `cstepLe_diamond`, `diamond_same`, with `Generic.blowup_exact_grid`) | `Lemma413` |
 | Remark 4.12: `isp` is the kernel of the semiring map `gsk Λ[*] → 𝒪 ⌞ 𝒪`, which is onto; hence `gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪` and `ggk Λ[*] / isp ≅ ℤ` | `Hyp4K.isp_iff`, `toDE2`, `ispCon`, `ispQuotEquiv`, `DimEuler2.groupEquiv` | `Blowups`, `GradedAlg`, `Groupification` |
 | Definition 4.1: `VF_*` (objects, definable bijections), `VF_n` (`InDim`); the iso classes form an additive monoid under disjoint union | `VFObj`, `VFObj.Iso`, `VFObj.InDim`, `GVF` | `VFCat`, `Lift` |
 | Definition 4.5: `𝕃_i(X) = (1 + 𝔪)^i × X`, `𝕃U = ∐ 𝕃_i(U_i)`; on classes `𝒪[X] → gsk VF_*`, additive | `liftOne`, `liftG`, `Hyp4K.lbar`, `Hyp4K.lift_class` | `Lift2`, `Lemma420` |
@@ -90,12 +91,16 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
   with one `VF`-coordinate the degree of a polydisc is `0` or `1`, and `0` exactly on points, so the
   graded classes agree (`gcls_eq_of_span`), and Lemma 4.14 (for `RV`-pullbacks) compares with any
   other special bijections.
+- **Lemma 4.13** is proved on classes: two steps from one class are completed to a common class by
+  one step each, in the same degrees (steps in different degrees commute; in the same degree the
+  complements are chosen by dimension and Euler characteristic), then the exact-length grid, and
+  each step is realized by a blowup of objects.
 - **Remark 4.12** is proved as: `(U, V) ∈ isp` iff `U`, `V` have the same image in `𝒪 ⌞ 𝒪`
   (`isp_iff`). Lemma 4.10 gives the converse direction in positive top degree.
 
 ## Open
 
-- Lemma 4.13; Definition 4.15 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
+- Definition 4.15 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
   Theorem 4.26.
 - **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
   4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
