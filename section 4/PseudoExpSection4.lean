@@ -16,6 +16,7 @@ public import PseudoExpSection4.Tags
 public import PseudoExpSection4.OneAddSplit
 public import PseudoExpSection4.Lift
 public import PseudoExpSection4.Lift2
+public import PseudoExpSection4.Lift3
 
 /-!
 # Section 4: Universal additive invariant
