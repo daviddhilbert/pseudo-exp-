@@ -67,8 +67,8 @@ instance : One DimEuler := ⟨fin 0⟩
 instance : Add DimEuler := ⟨DimEuler.add⟩
 instance : Mul DimEuler := ⟨DimEuler.mul⟩
 
-@[simp] theorem zero_def : (0 : DimEuler) = zero := rfl
-@[simp] theorem one_def : (1 : DimEuler) = fin 0 := rfl
+theorem zero_def : (0 : DimEuler) = zero := rfl
+theorem one_def : (1 : DimEuler) = fin 0 := rfl
 theorem add_def (x y : DimEuler) : x + y = DimEuler.add x y := rfl
 theorem mul_def (x y : DimEuler) : x * y = DimEuler.mul x y := rfl
 
@@ -158,7 +158,7 @@ theorem dim_mul (x y : DimEuler) : dim (x * y) = dim x + dim y := by
     first | rfl | (rw [← WithBot.coe_add]; congr 1; omega)
 
 theorem eq_zero_iff_dim (x : DimEuler) : x = 0 ↔ dim x = ⊥ := by
-  cases x <;> simp [dim]
+  cases x <;> simp [dim, zero_def]
 
 /-- The finite classes `{0} × ℕ`: `b ↦ (0, b)`, an injective semiring homomorphism `ℕ → 𝒪`. -/
 def ofNat : ℕ → DimEuler
@@ -239,8 +239,8 @@ instance : One DimEuler2 := ⟨ofDE 1⟩
 instance : Add DimEuler2 := ⟨DimEuler2.add⟩
 instance : Mul DimEuler2 := ⟨DimEuler2.mul⟩
 
-@[simp] theorem zero_def : (0 : DimEuler2) = ofDE .zero := rfl
-@[simp] theorem one_def : (1 : DimEuler2) = ofDE (.fin 0) := rfl
+theorem zero_def : (0 : DimEuler2) = ofDE .zero := rfl
+theorem one_def : (1 : DimEuler2) = ofDE (.fin 0) := rfl
 theorem add_def (x y : DimEuler2) : x + y = DimEuler2.add x y := rfl
 theorem mul_def (x y : DimEuler2) : x * y = DimEuler2.mul x y := rfl
 

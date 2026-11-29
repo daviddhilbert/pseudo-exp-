@@ -220,73 +220,80 @@ theorem Hyp4K.cls_union (H : D.Hyp4K S) {m : ℕ} {A B : Set (Fin m → M)} (hA 
   exact H.vdd.union (H.edef hA) (H.edef hB)
     (Set.disjoint_left.mpr fun y hyA hyB => Set.disjoint_left.mp hAB hyA hyB)
 
+/-- The left summand of a disjoint union, as an object. -/
+@[expose] def Hyp4K.sumLObj (H : D.Hyp4K S) (U V : D.KObj S) : D.KObj S :=
+  ⟨_, sumL U V, H.tkDef_sumL U V, fun z hz => (H.sum U V).subK z (Or.inl hz)⟩
+
+/-- The right summand of a disjoint union, as an object. -/
+@[expose] def Hyp4K.sumRObj (H : D.Hyp4K S) (U V : D.KObj S) : D.KObj S :=
+  ⟨_, sumR U V, H.tkDef_sumR U V, fun z hz => (H.sum U V).subK z (Or.inr hz)⟩
+
+theorem Hyp4K.iso_sumLObj (H : D.Hyp4K S) (U V : D.KObj S) : U.Iso (H.sumLObj U V) := by
+  refine ⟨fun x => Fin.snoc (α := fun _ => M) (Fin.append x 0) 0, ?_,
+    ⟨fun x hx => ?_, fun x _ x' _ e => ?_, fun z hz => ?_⟩⟩
+  · let _ := D.toLTKStructure
+    refine FirstOrder.Language.Calc.defFun_of_coords fun i => ?_
+    refine Fin.lastCases ?_ (fun i => ?_) i
+    · simp only [Fin.snoc_last]
+      exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.zero_mem
+    · simp only [Fin.snoc_castSucc]
+      refine Fin.addCases (fun i => ?_) (fun j => ?_) i
+      · simp only [Fin.append_left]
+        exact FirstOrder.Language.Calc.defFun1_var (L' := LTK L) i
+      · simp only [Fin.append_right, Pi.zero_apply]
+        exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.zero_mem
+  · refine ⟨by simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using hx, fun j => by simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply],
+      by simp only [Fin.snoc_last]⟩
+  · funext i
+    have := congrFun e (Fin.castSucc (Fin.castAdd V.m i))
+    simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using this
+  · refine ⟨fun i => z (Fin.castSucc (Fin.castAdd V.m i)), hz.1, ?_⟩
+    funext k
+    refine Fin.lastCases ?_ (fun k => ?_) k
+    · simp [hz.2.2]
+    · refine Fin.addCases (fun i => ?_) (fun j => ?_) k
+      · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply]
+      · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply, hz.2.1 j]
+
+theorem Hyp4K.iso_sumRObj (H : D.Hyp4K S) (U V : D.KObj S) : V.Iso (H.sumRObj U V) := by
+  refine ⟨fun y => Fin.snoc (α := fun _ => M) (Fin.append 0 y) 1, ?_,
+    ⟨fun y hy => ?_, fun y _ y' _ e => ?_, fun z hz => ?_⟩⟩
+  · let _ := D.toLTKStructure
+    refine FirstOrder.Language.Calc.defFun_of_coords fun i => ?_
+    refine Fin.lastCases ?_ (fun i => ?_) i
+    · simp only [Fin.snoc_last]
+      exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.one_mem
+    · simp only [Fin.snoc_castSucc]
+      refine Fin.addCases (fun i => ?_) (fun j => ?_) i
+      · simp only [Fin.append_left, Pi.zero_apply]
+        exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.zero_mem
+      · simp only [Fin.append_right]
+        exact FirstOrder.Language.Calc.defFun1_var (L' := LTK L) j
+  · refine ⟨fun i => by simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply], by simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using hy,
+      by simp⟩
+  · funext j
+    have := congrFun e (Fin.castSucc (Fin.natAdd U.m j))
+    simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using this
+  · refine ⟨fun j => z (Fin.castSucc (Fin.natAdd U.m j)), hz.2.1, ?_⟩
+    funext k
+    refine Fin.lastCases ?_ (fun k => ?_) k
+    · simp [hz.2.2]
+    · refine Fin.addCases (fun i => ?_) (fun j => ?_) k
+      · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply, hz.1 i]
+      · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply]
+
+theorem Hyp4K.disjoint_sumL_sumR (U V : D.KObj S) : Disjoint (sumL U V) (sumR U V) := by
+  refine Set.disjoint_left.mpr fun z hL hR => ?_
+  have := hL.2.2.symm.trans hR.2.2
+  exact zero_ne_one this
+
 theorem Hyp4K.kcls_sum (H : D.Hyp4K S) (U V : D.KObj S) :
     H.kcls (H.sum U V) = H.kcls U + H.kcls V := by
-  classical
-  have hdisj : Disjoint (sumL U V) (sumR U V) := by
-    refine Set.disjoint_left.mpr fun z hL hR => ?_
-    have := hL.2.2.symm.trans hR.2.2
-    exact zero_ne_one this
   show H.vdd.cls (m := U.m + V.m + 1) (D.toK (sumL U V ∪ sumR U V)) = H.kcls U + H.kcls V
-  rw [H.cls_union (H.tkDef_sumL U V) (H.tkDef_sumR U V) hdisj]
-  -- each summand is isomorphic to the original object
-  let UL : D.KObj S := ⟨_, sumL U V, H.tkDef_sumL U V, fun z hz => (H.sum U V).subK z (Or.inl hz)⟩
-  let VR : D.KObj S := ⟨_, sumR U V, H.tkDef_sumR U V, fun z hz => (H.sum U V).subK z (Or.inr hz)⟩
-  have hU : U.Iso UL := by
-    refine ⟨fun x => Fin.snoc (α := fun _ => M) (Fin.append x 0) 0, ?_,
-      ⟨fun x hx => ?_, fun x _ x' _ e => ?_, fun z hz => ?_⟩⟩
-    · let _ := D.toLTKStructure
-      refine FirstOrder.Language.Calc.defFun_of_coords fun i => ?_
-      refine Fin.lastCases ?_ (fun i => ?_) i
-      · simp only [Fin.snoc_last]
-        exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.zero_mem
-      · simp only [Fin.snoc_castSucc]
-        refine Fin.addCases (fun i => ?_) (fun j => ?_) i
-        · simp only [Fin.append_left]
-          exact FirstOrder.Language.Calc.defFun1_var (L' := LTK L) i
-        · simp only [Fin.append_right, Pi.zero_apply]
-          exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.zero_mem
-    · refine ⟨by simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using hx, fun j => by simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply],
-        by simp only [Fin.snoc_last]⟩
-    · funext i
-      have := congrFun e (Fin.castSucc (Fin.castAdd V.m i))
-      simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using this
-    · refine ⟨fun i => z (Fin.castSucc (Fin.castAdd V.m i)), hz.1, ?_⟩
-      funext k
-      refine Fin.lastCases ?_ (fun k => ?_) k
-      · simp [hz.2.2]
-      · refine Fin.addCases (fun i => ?_) (fun j => ?_) k
-        · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply]
-        · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply, hz.2.1 j]
-  have hV : V.Iso VR := by
-    refine ⟨fun y => Fin.snoc (α := fun _ => M) (Fin.append 0 y) 1, ?_,
-      ⟨fun y hy => ?_, fun y _ y' _ e => ?_, fun z hz => ?_⟩⟩
-    · let _ := D.toLTKStructure
-      refine FirstOrder.Language.Calc.defFun_of_coords fun i => ?_
-      refine Fin.lastCases ?_ (fun i => ?_) i
-      · simp only [Fin.snoc_last]
-        exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.one_mem
-      · simp only [Fin.snoc_castSucc]
-        refine Fin.addCases (fun i => ?_) (fun j => ?_) i
-        · simp only [Fin.append_left, Pi.zero_apply]
-          exact FirstOrder.Language.Calc.defFun1_const (L' := LTK L) H.zero_mem
-        · simp only [Fin.append_right]
-          exact FirstOrder.Language.Calc.defFun1_var (L' := LTK L) j
-    · refine ⟨fun i => by simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply], by simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using hy,
-        by simp⟩
-    · funext j
-      have := congrFun e (Fin.castSucc (Fin.natAdd U.m j))
-      simpa only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply] using this
-    · refine ⟨fun j => z (Fin.castSucc (Fin.natAdd U.m j)), hz.2.1, ?_⟩
-      funext k
-      refine Fin.lastCases ?_ (fun k => ?_) k
-      · simp [hz.2.2]
-      · refine Fin.addCases (fun i => ?_) (fun j => ?_) k
-        · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply, hz.1 i]
-        · simp only [Fin.snoc_castSucc, Fin.snoc_last, Fin.append_left, Fin.append_right, Pi.zero_apply]
-  rw [show H.vdd.cls (D.toK (sumL U V)) = H.kcls UL from rfl,
-    show H.vdd.cls (D.toK (sumR U V)) = H.kcls VR from rfl,
-    ← H.kcls_eq_of_iso hU, ← H.kcls_eq_of_iso hV]
+  rw [H.cls_union (H.tkDef_sumL U V) (H.tkDef_sumR U V) (Hyp4K.disjoint_sumL_sumR U V)]
+  rw [show H.vdd.cls (D.toK (sumL U V)) = H.kcls (H.sumLObj U V) from rfl,
+    show H.vdd.cls (D.toK (sumR U V)) = H.kcls (H.sumRObj U V) from rfl,
+    ← H.kcls_eq_of_iso (H.iso_sumLObj U V), ← H.kcls_eq_of_iso (H.iso_sumRObj U V)]
 
 /-! ### Surjectivity -/
 

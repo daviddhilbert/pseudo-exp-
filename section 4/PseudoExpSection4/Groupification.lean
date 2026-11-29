@@ -67,7 +67,7 @@ theorem addHom_eq {G : Type*} [AddCommGroup G] (f : DimEuler →+ G) (x : DimEul
     exact left_eq_add.mp this.symm
   have hfin : ∀ b : ℕ, f (fin b) = ((b : ℤ) + 1) • f 1 := fun b => by
     induction b with
-    | zero => simp
+    | zero => simp; rfl
     | succ b ih =>
       have h : fin (b + 1) = fin b + 1 := rfl
       rw [h, map_add, ih]; push_cast; simp only [add_smul, one_smul]

@@ -4,6 +4,7 @@ public import PseudoExpSection4.DimEuler
 public import PseudoExpSection4.GenericInduction
 public import PseudoExpSection4.Groupification
 public import PseudoExpSection4.GradedAlg
+public import PseudoExpSection4.BlowupAlg
 public import PseudoExpSection4.Elementary
 public import PseudoExpSection4.KTransfer
 public import PseudoExpSection4.DefK
