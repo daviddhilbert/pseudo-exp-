@@ -56,6 +56,7 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | Hypothesis | Source | Used in |
 | --- | --- | --- |
 | `VdDEuler` | van den Dries, *Tame topology*, Chapter 4, §§1–2 (dimension and Euler characteristic of definable sets and of definable families) and Chapter 8, (2.11) (classification up to definable bijection), for the o-minimal `T_exp`-model `K` (decision U2) | Theorem 4.2 and everything after it |
+| `VdDFamily` | van den Dries, *Tame topology*, Chapter 4, (1.5) and (2.10): for a definable family in `K`, the sets of parameters whose fiber has a given dimension, or a given Euler characteristic, are definable, and the fibers have finitely many Euler characteristics (author's standing decision of 28 November 2026 on results of van den Dries) | Lemma 4.21 (Fubini over families in `K`), not yet used |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 | elementarity of `S`, Remark 2.14 |
 | `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` | Section 2: the cited hypotheses of Remark 2.14 | `edef_toK` (Theorem 4.2) |
 
@@ -63,7 +64,8 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `YinLemma324` | Section 3: Yin I, Lemma 3.24 | Lemma 4.19 (through Lemma 3.9); an explicit argument of `Hyp4.lemma_4_19` |
 
 They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`; `Hyp4` adds those of
-Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
+Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). `YinLemma324` and
+`VdDFamily` are separate arguments of the results that use them.
 
 ## Notes on the statements
 
@@ -100,8 +102,5 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`).
   invariant under definable bijections and that an `RV`-polydisc with `i` coordinates not frozen has
   dimension `i`. Section 2 does not prove these (Remark 2.21 (b), (c) were left open, decision D7).
   The semiring statements for `VF_*` do not need them. A decision of the author is needed.
-- **Fubini over definable families in `K`.** The assembly in Lemma 4.21 (decision U6: on invariants,
-  since `isp` is the equality in `𝒪 ⌞ 𝒪`) needs that, for a definable family in `K`, the fiber
-  dimension and Euler characteristic take finitely many values on definable level sets (van den
-  Dries, *Tame topology*, Chapter 4, (1.5) and (2.10)). `VdDEuler.fiber` covers only families with a
-  constant fiber invariant. Proposed: a cited hypothesis for these level sets, with that source.
+- **Fubini over definable families in `K`.** The assembly in Lemma 4.21 (decision U6) uses the
+  cited `VdDFamily` (`VdDFamily.lean`) together with `VdDEuler.fiber` on its level sets.
