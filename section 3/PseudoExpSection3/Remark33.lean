@@ -11,7 +11,8 @@ Let `T` be a special bijection on `A` with components `T_i`.
 1. If `A` is an `RV`-pullback then so is `T(A)` (`GeoValid.isRVPullback_image`, in `Special`).
 2. Each component is the restriction of one on `RVH(dom T_i)`, extended by the identity outside.
    In the formalization a component is a map on all of `VF^N`, and its validity conditions refer to
-   the hull of its domain (`GeoComp.locus_sub`, `locus_sat`), so this holds by construction.
+   the hull of its domain (`GeoComp.locus_sat`, read on `c.locus ∩ RVH(A)`), so this holds by
+   construction.
 3. Regularization keeps the `lg`-data of the earlier stages, so `KΔ(𝔮) ⊆ KΔ(𝔭)` whenever
    `𝔭 ⊆ T_i(𝔮)` (`KΔof_mono_compFun`, `KΔof_mono_chainFun`).
 4. For every `RV`-polydisc `𝔭` of `T(A)`, the inverse of `T` on `𝔭` is `L_TRV`-definable over
@@ -157,8 +158,8 @@ theorem IsComp.compFun_eq_on {S : Set M} {A : Set (Fin N → M)} {c : SComp M N}
   have hxA : x ∈ A := hA.hullPolydisc_subset hx₀ hx
   have hl : D.lgv x = D.lgv x₀ := hx.1
   have hloc : x ∈ c.locus ↔ x₀ ∈ c.locus :=
-    ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hx₀) hl.symm,
-      fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hxA) hl⟩
+    ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hxA) (D.subset_rvHull A hx₀) hl.symm,
+      fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hx₀) (D.subset_rvHull A hxA) hl⟩
   funext j
   by_cases hjs : j = c.slot
   · subst hjs
@@ -193,7 +194,7 @@ theorem IsComp.cDefOn_stepGraph {S : Set M} {A : Set (Fin N → M)} {c : SComp M
       (x₀ ∈ c.locus → D.CDefOn P {w : Fin (N + 1) → M |
         Fin.init w ∈ D.hullPolydisc A x₀ ∧ w (Fin.last N) = μ (Fin.init w)}) := by
     by_cases hin : x₀ ∈ c.locus
-    · obtain ⟨μ, h1, -, -, h4⟩ := hc.local_def x₀ hin
+    · obtain ⟨μ, h1, -, -, h4⟩ := hc.local_def x₀ hin (D.subset_rvHull A hx₀)
       exact ⟨μ, fun _ => h1, fun _ => h4.mono (Set.union_subset_union_right S hmono)⟩
     · exact ⟨fun _ => 0, fun h => absurd h hin, fun h => absurd h hin⟩
   let upd : (Fin N → M) → Fin N → M := fun x j => if j = c.slot then D.lgv x₀ c.coord else

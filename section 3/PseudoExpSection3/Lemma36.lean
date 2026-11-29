@@ -60,15 +60,15 @@ theorem OneVF.eq_of_lgv_eq (hA : D.OneVF A) {x y : Fin (N + 1) → M} (hx : x �
   exact congrFun h j
 
 theorem GeoComp.coord_eq_zero (hc : D.GeoComp A c) (hA : D.OneVF A) {z : Fin (N + 1) → M}
-    (hz : z ∈ c.locus) : c.coord = 0 := by
+    (hz : z ∈ c.locus) (hzA : z ∈ A) : c.coord = 0 := by
   by_contra h
-  apply hc.not_frozen z hz
+  apply hc.not_frozen z hz (D.subset_rvHull A hzA)
   intro y hy hyz
   rw [hA y hy c.coord h]
   exact congrFun hyz c.coord
 
 theorem GeoComp.not_mem_locus (hc : D.GeoComp A c) (hA : D.OneVF A) (h : c.coord ≠ 0)
-    (z : Fin (N + 1) → M) : z ∉ c.locus := fun hz => h (hc.coord_eq_zero hA hz)
+    {z : Fin (N + 1) → M} (hzA : z ∈ A) : z ∉ c.locus := fun hz => h (hc.coord_eq_zero hA hz hzA)
 
 theorem GeoComp.oneVF_image (hc : D.GeoComp A c) (hA : D.OneVF A) :
     D.OneVF (D.compFun c '' A) := by
@@ -78,7 +78,7 @@ theorem GeoComp.oneVF_image (hc : D.GeoComp A c) (hA : D.OneVF A) :
     rw [compFun_slot, lg_lg]
   by_cases hjc : j = c.coord
   · subst hjc
-    rw [compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hj z)]
+    rw [compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hj hz)]
     exact hA z hz _ hj
   · rw [compFun_of_ne c z hjc hjs]
     exact hA z hz j hj
@@ -91,8 +91,8 @@ theorem GeoComp.translate (hc : D.GeoComp A c) (hA : D.OneVF A) {x y : Fin (N + 
   have e : ∀ j, j ≠ 0 → x j = y j := fun j hj => hA.eq_of_lgv_eq hx hy h hj
   have hlc : D.lg (x c.coord) = D.lg (y c.coord) := congrFun h c.coord
   have hloc : x ∈ c.locus ↔ y ∈ c.locus :=
-    ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hy) h.symm,
-      fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hx) h⟩
+    ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hx) (D.subset_rvHull A hy) h.symm,
+      fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hy) (D.subset_rvHull A hx) h⟩
   by_cases hs0 : c.slot = 0
   · have hc0 : c.coord ≠ 0 := fun h' => hc.slot_ne (hs0.trans h'.symm)
     have hx0 : x 0 = 0 := hs0 ▸ hc.slot_zero x hx
@@ -101,8 +101,8 @@ theorem GeoComp.translate (hc : D.GeoComp A c) (hA : D.OneVF A) {x y : Fin (N + 
     · rw [← hs0, compFun_slot, compFun_slot, hlc, hs0, hx0, hy0, sub_self, sub_self]
     · by_cases hjc : j = c.coord
       · subst hjc
-        rw [compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 x),
-          compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 y), e _ hj]
+        rw [compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 hx),
+          compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 hy), e _ hj]
       · have hjs : j ≠ c.slot := fun h' => hj (h'.trans hs0)
         rw [compFun_of_ne c x hjc hjs, compFun_of_ne c y hjc hjs, e j hj]
   by_cases hc0 : c.coord = 0
@@ -125,8 +125,8 @@ theorem GeoComp.translate (hc : D.GeoComp A c) (hA : D.OneVF A) {x y : Fin (N + 
       · subst hjs; rw [compFun_slot, compFun_slot, hlc]
       by_cases hjc : j = c.coord
       · subst hjc
-        rw [compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 x),
-          compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 y), e _ hj]
+        rw [compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 hx),
+          compFun_coord_of_not_mem c hc.slot_ne (hc.not_mem_locus hA hc0 hy), e _ hj]
       · rw [compFun_of_ne c x hjc hjs, compFun_of_ne c y hjc hjs, e j hj]
 
 end OneVF
@@ -399,12 +399,14 @@ theorem lemma_3_6 {w : M} (hw : w ∈ D.KΔ) {N₁ N₂ : ℕ} {Tc : List (SComp
       have := (hR.take j).translate (oneVF_padSet w) (hpadR a ha.1) (hpadR a₀ ha₀) (ihj a ha)
       simpa only [pad_zero] using this
     have hloc : ∀ a ∈ Z, (y a ∈ c.locus ↔ y a₀ ∈ c.locus) := fun a ha =>
-      ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull _ (hyB a₀ ha₀)) (ihj a ha).symm,
-        fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull _ (hyB a ha.1)) (ihj a ha)⟩
+      ⟨fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull _ (hyB a ha.1))
+          (D.subset_rvHull _ (hyB a₀ ha₀)) (ihj a ha).symm,
+        fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull _ (hyB a₀ ha₀))
+          (D.subset_rvHull _ (hyB a ha.1)) (ihj a ha)⟩
     rw [chainFun_take_succ Rc hjlt, chainFun_take_succ Rc hjlt]
     show D.lgv (D.compFun c (y a)) = D.lgv (D.compFun c (y a₀))
     by_cases hin : y a₀ ∈ c.locus
-    · have hc0 : c.coord = 0 := hc.coord_eq_zero hBjone hin
+    · have hc0 : c.coord = 0 := hc.coord_eq_zero hBjone hin (hyB a₀ ha₀)
       have hina : y a ∈ c.locus := (hloc a ha).mpr hin
       set ℓ := c.focus (y a₀)
       have hfoc : ∀ a ∈ Z, c.focus (y a) = ℓ := fun a ha =>

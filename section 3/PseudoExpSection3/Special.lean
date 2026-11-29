@@ -17,9 +17,11 @@ the same map as appending (`IsSpecialOn`). Slot coordinates are `0` before they 
 * `SComp`: the data of a component: the targeted coordinate, the slot, the locus, the focus.
 * `compFun`: `z ↦ z` with `z_i` replaced by `z_i - λ(z)` on the locus, and `lg(z_i)` written into
   the slot.
-* `GeoComp A c`: the geometric conditions of Definition 3.2 on `A`. The locus is a union of
-  polydiscs of `RVH(A)` in which the targeted coordinate is not frozen; the focus depends only on
-  the other coordinates and on `lg` of the targeted one, and lies in the same `rv`-fiber.
+* `GeoComp A c`: the geometric conditions of Definition 3.2 on `A`. The locus of the paper is
+  `c.locus ∩ RVH(A)` (the field `locus` may contain other points, which play no role on `A`); it is
+  a union of polydiscs of `RVH(A)` in which the targeted coordinate is not frozen. The focus
+  depends only on the other coordinates and on `lg` of the targeted one, and lies in the same
+  `rv`-fiber.
 * `IsComp S A c`: in addition, the locus and the focus are definable over `S`, and on each polydisc
   `𝔭` of the locus the component agrees on `𝔭 ∩ A` with a centripetal transformation on all of `𝔭`
   whose focus is `L_TRV`-definable over `S ∪ KΔ(𝔭)`.
@@ -72,12 +74,11 @@ followed by regularization into the slot. -/
 structure GeoComp (A : Set (Fin N → M)) (c : SComp M N) : Prop where
   slot_ne : c.slot ≠ c.coord
   slot_zero : ∀ z ∈ A, z c.slot = 0
-  locus_sub : c.locus ⊆ D.rvHull A
-  locus_sat : ∀ z ∈ c.locus, D.hullPolydisc A z ⊆ c.locus
-  not_frozen : ∀ z ∈ c.locus, c.coord ∉ D.frozen A (D.lgv z)
+  locus_sat : ∀ z ∈ c.locus, z ∈ D.rvHull A → D.hullPolydisc A z ⊆ c.locus
+  not_frozen : ∀ z ∈ c.locus, z ∈ D.rvHull A → c.coord ∉ D.frozen A (D.lgv z)
   focus_dep : ∀ z z' : Fin N → M, (∀ j, j ≠ c.coord → j ≠ c.slot → z j = z' j) →
     D.lg (z c.coord) = D.lg (z' c.coord) → c.focus z = c.focus z'
-  focus_mem : ∀ z ∈ c.locus, D.lg (c.focus z) = D.lg (z c.coord)
+  focus_mem : ∀ z ∈ c.locus, z ∈ D.rvHull A → D.lg (c.focus z) = D.lg (z c.coord)
 
 variable {D}
 
@@ -162,9 +163,8 @@ theorem GeoComp.lgv_eq_of_lgv_compFun_eq (hc : D.GeoComp A c) {z z' : Fin N → 
 
 /-- A point of the hull with the `lg`-data of a point of the locus lies in the locus. -/
 theorem GeoComp.mem_locus_of_lgv_eq (hc : D.GeoComp A c) {z z' : Fin N → M} (hz : z ∈ c.locus)
-    (hz' : z' ∈ D.rvHull A) (h : D.lgv z' = D.lgv z) : z' ∈ c.locus := by
-  apply hc.locus_sat z hz
-  have hzH : z ∈ D.rvHull A := hc.locus_sub hz
+    (hzH : z ∈ D.rvHull A) (hz' : z' ∈ D.rvHull A) (h : D.lgv z' = D.lgv z) : z' ∈ c.locus := by
+  apply hc.locus_sat z hz hzH
   obtain ⟨x, hx, hzx, hfr⟩ := hzH
   obtain ⟨x', hx', hzx', hfr'⟩ := hz'
   refine ⟨h, fun i hi => ?_⟩
@@ -191,11 +191,11 @@ theorem GeoComp.injOn (hc : D.GeoComp A c) : Set.InjOn (D.compFun c) A := by
     rw [compFun_coord c hc.slot_ne, compFun_coord c hc.slot_ne] at hcoord
     by_cases hzC : z ∈ c.locus
     · have hz'C : z' ∈ c.locus :=
-        hc.mem_locus_of_lgv_eq hzC (D.subset_rvHull A hz') hl.symm
+        hc.mem_locus_of_lgv_eq hzC (D.subset_rvHull A hz) (D.subset_rvHull A hz') hl.symm
       simp only [hzC, hz'C, ↓reduceIte, hfoc] at hcoord
       linarith
     · have hz'C : z' ∉ c.locus := fun h' =>
-        hzC (hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hz) hl)
+        hzC (hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hz') (D.subset_rvHull A hz) hl)
       simpa only [hzC, hz'C, ↓reduceIte] using hcoord
   · exact hother j hjc hjs
 
@@ -242,14 +242,15 @@ theorem GeoComp.same_fiber (hc : D.GeoComp A c) {z z' : Fin N → M} (hz : z ∈
     (h : D.lgv (D.compFun c z') = D.lgv (D.compFun c z)) :
     D.lgv z' = D.lgv z ∧ (z' ∈ c.locus ↔ z ∈ c.locus) := by
   have hl := hc.lgv_eq_of_lgv_compFun_eq hz' hz h
-  refine ⟨hl, fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hz) hl.symm,
-    fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hz') hl⟩
+  refine ⟨hl, fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hz') (D.subset_rvHull A hz) hl.symm,
+    fun h' => hc.mem_locus_of_lgv_eq h' (D.subset_rvHull A hz) (D.subset_rvHull A hz') hl⟩
 
 /-- The targeted coordinate of a point of the locus is not `0`. -/
-theorem GeoComp.coord_ne_zero (hc : D.GeoComp A c) {z : Fin N → M} (hz : z ∈ c.locus) :
+theorem GeoComp.coord_ne_zero (hc : D.GeoComp A c) {z : Fin N → M} (hz : z ∈ c.locus)
+    (hzH : z ∈ D.rvHull A) :
     z c.coord ≠ 0 := by
   intro h0
-  apply hc.not_frozen z hz
+  apply hc.not_frozen z hz hzH
   intro y _ hyz
   have h1 : D.lg (y c.coord) = D.lg (z c.coord) := congrFun hyz c.coord
   rw [h0, D.lg_zero] at h1
@@ -276,7 +277,7 @@ theorem GeoComp.isRVPullback_image (hc : D.GeoComp A c) (hA : D.IsRVPullback A) 
     have : x ∈ D.lgFiber A (D.lgv z) := by rw [hfibA]; exact ⟨hx, hfr⟩
     exact this.1
   by_cases hzC : z ∈ c.locus
-  · have hz0 : z c.coord ≠ 0 := hc.coord_ne_zero hzC
+  · have hz0 : z c.coord ≠ 0 := hc.coord_ne_zero hzC (D.subset_rvHull A hz)
     refine ⟨{j | j ≠ c.coord ∧ j ∈ D.frozen A (D.lgv z)} ∪
       {j | j = c.coord ∧ D.lg (z c.coord - c.focus z) = 0} ∪ {c.slot}, ?_⟩
     ext y
@@ -330,14 +331,14 @@ theorem GeoComp.isRVPullback_image (hc : D.GeoComp A c) (hA : D.IsRVPullback A) 
         · subst hjs; rw [Function.update_self, lgv, hzs, D.lg_zero]
         rw [Function.update_of_ne hjs]
         by_cases hjc : j = c.coord
-        · exact absurd (hjc ▸ hj) (hc.not_frozen z hzC)
+        · exact absurd (hjc ▸ hj) (hc.not_frozen z hzC (D.subset_rvHull A hz))
         rw [Function.update_of_ne hjc, hfr j (Or.inl (Or.inl ⟨hjc, hj⟩))]
         simp only [lgv, compFun_of_ne c _ hjc hjs]
       have hz''A : z'' ∈ A := memA z'' hz''l hz''fr
-      have hz''C : z'' ∈ c.locus := hc.mem_locus_of_lgv_eq hzC (D.subset_rvHull A hz''A) hz''l
+      have hz''C : z'' ∈ c.locus := hc.mem_locus_of_lgv_eq hzC (D.subset_rvHull A hz) (D.subset_rvHull A hz''A) hz''l
       set μ := c.focus z'' with hμ
       have hμl : D.lg μ = D.lg (z c.coord) := by
-        rw [hμ, hc.focus_mem z'' hz''C]
+        rw [hμ, hc.focus_mem z'' hz''C (D.subset_rvHull A hz''A)]
         simp only [z'', Function.update_of_ne hc.slot_ne.symm, Function.update_self]
       have hμ0 : μ ≠ 0 := by
         intro h0; rw [h0, D.lg_zero] at hμl; exact D.lg_ne_zero hz0 hμl.symm
@@ -346,7 +347,7 @@ theorem GeoComp.isRVPullback_image (hc : D.GeoComp A c) (hA : D.IsRVPullback A) 
         simp only [lgv] at h1
         rw [compFun_coord_of_mem c hc.slot_ne hzC] at h1
         rw [abs_vv_eq_of_lg_eq h1, abs_vv_eq_of_lg_eq hμl]
-        exact abs_vv_sub_focus_lt hz0 (hc.focus_mem z hzC)
+        exact abs_vv_sub_focus_lt hz0 (hc.focus_mem z hzC (D.subset_rvHull A hz))
       let z' : Fin N → M := Function.update z'' c.coord (y c.coord + μ)
       have hz'l : D.lgv z' = D.lgv z := by
         funext j
@@ -358,11 +359,11 @@ theorem GeoComp.isRVPullback_image (hc : D.GeoComp A c) (hA : D.IsRVPullback A) 
           exact congrFun hz''l j
       have hz'fr : ∀ j ∈ D.frozen A (D.lgv z), z' j = D.lgv z j := by
         intro j hj
-        have hjc : j ≠ c.coord := fun e => hc.not_frozen z hzC (e ▸ hj)
+        have hjc : j ≠ c.coord := fun e => hc.not_frozen z hzC (D.subset_rvHull A hz) (e ▸ hj)
         simp only [z', Function.update_of_ne hjc]
         exact hz''fr j hj
       have hz'A : z' ∈ A := memA z' hz'l hz'fr
-      have hz'C : z' ∈ c.locus := hc.mem_locus_of_lgv_eq hzC (D.subset_rvHull A hz'A) hz'l
+      have hz'C : z' ∈ c.locus := hc.mem_locus_of_lgv_eq hzC (D.subset_rvHull A hz) (D.subset_rvHull A hz'A) hz'l
       have hfoc : c.focus z' = μ := by
         refine hc.focus_dep z' z'' (fun j hjc _ => ?_) ?_
         · simp only [z', Function.update_of_ne hjc]
@@ -433,7 +434,7 @@ theorem GeoComp.isRVPullback_image (hc : D.GeoComp A c) (hA : D.IsRVPullback A) 
           · rw [compFun_of_ne c _ hjc hjs]
       have hz'A : z' ∈ A := memA z' hz'l hz'fr
       have hz'C : z' ∉ c.locus := fun h =>
-        hzC (hc.mem_locus_of_lgv_eq h (D.subset_rvHull A hz) hz'l.symm)
+        hzC (hc.mem_locus_of_lgv_eq h (D.subset_rvHull A hz'A) (D.subset_rvHull A hz) hz'l.symm)
       refine ⟨⟨z', hz'A, ?_⟩, hy⟩
       funext j
       by_cases hjs : j = c.slot
@@ -550,7 +551,7 @@ structure IsComp (S : Set M) (A : Set (Fin N → M)) (c : SComp M N) : Prop
     extends D.GeoComp A c where
   def_locus : D.TKDef S c.locus
   def_focus : D.TKDef S {w : Fin (N + 1) → M | w (Fin.last N) = c.focus (Fin.init w)}
-  local_def : ∀ z ∈ c.locus, ∃ μ : (Fin N → M) → M,
+  local_def : ∀ z ∈ c.locus, z ∈ D.rvHull A → ∃ μ : (Fin N → M) → M,
     (∀ y ∈ D.hullPolydisc A z ∩ A, μ y = c.focus y) ∧
     (∀ y ∈ D.hullPolydisc A z, D.lg (μ y) = D.lg (y c.coord)) ∧
     (∀ y ∈ D.hullPolydisc A z, ∀ y' ∈ D.hullPolydisc A z,
