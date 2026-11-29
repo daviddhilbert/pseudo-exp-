@@ -45,6 +45,7 @@ public import PseudoExpSection3.Dtdp
 public import PseudoExpSection3.Lemma39Prep
 public import PseudoExpSection3.Lemma39Dtdp
 public import PseudoExpSection3.Lemma39
+public import PseudoExpSection3.Cor35Dim
 
 /-!
 # Section 3: Special bijections
