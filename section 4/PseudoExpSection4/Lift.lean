@@ -293,6 +293,83 @@ instance : AddCommMonoid (GVF hS) where
   add_comm a b := Quotient.inductionOn₂ a b fun A B => Quotient.sound (vsum_comm A B)
   nsmul := nsmulRec
 
+/-! ### Classes of finite unions -/
+
+include hS in
+theorem VFObj.iso_empty_of_eq (A B : D.VFObj S) (hA : A.carrier = ∅) (hB : B.carrier = ∅) :
+    A.Iso B := by
+  refine ⟨fun _ _ => 0, ?_, ?_⟩
+  · let _ := D.toLTKStructure
+    exact FirstOrder.Language.Calc.defFun_of_coords fun j =>
+      FirstOrder.Language.Calc.defFun1_const (zero_mem_of_closed hS)
+  · rw [hA, hB]; exact Set.bijOn_empty _
+
+/-- The class of a finite disjoint union is the sum of the classes. -/
+theorem GVF.mk_sigma : ∀ {r : ℕ} (F : Fin r → D.VFObj S),
+    (⟦VFObj.sigma hS F⟧ : GVF hS) = ∑ i, ⟦F i⟧
+  | 0, F => by
+    rw [Finset.univ_eq_empty, Finset.sum_empty]
+    exact Quotient.sound (VFObj.iso_empty_of_eq hS (VFObj.sigma hS F) (VFObj.empty 0)
+      (Set.iUnion_of_empty _) rfl)
+  | r + 1, F => by
+    have hS0 := zero_mem_of_closed hS
+    rw [Fin.sum_univ_succ, ← GVF.mk_sigma (fun j => F j.succ), GVF.mk_add]
+    apply Quotient.sound
+    set A := maxArity fun i => (F i).m
+    set A' := maxArity fun j : Fin r => (F j.succ).m
+    set G := VFObj.sigma hS (fun j => F j.succ)
+    have hGc : G.carrier = ⋃ j : Fin r, tagEmb (A := A') (F j.succ).m j '' (F j.succ).carrier :=
+      rfl
+    refine VFObj.iso_of_pieces hS0
+      (fun k => tagEmb (A := A) (F k).m k '' (F k).carrier)
+      (fun k => Fin.cases (jL (F 0).m G.m '' (F 0).carrier)
+        (fun j => (jR (F 0).m G.m ∘ tagEmb (A := A') (F j.succ).m j) '' (F j.succ).carrier) k)
+      (VFObj.sigma_pieces hS F) rfl ?_ ?_ ?_ ?_
+    · ext z
+      refine (mem_vsum_iff (F 0) G z).trans ?_
+      simp only [Set.mem_iUnion]
+      constructor
+      · rintro (⟨x, hx, rfl⟩ | ⟨y, hy, rfl⟩)
+        · exact ⟨0, x, hx, rfl⟩
+        · rcases hy with ⟨_, ⟨j, rfl⟩, hj⟩
+          obtain ⟨y', hy', rfl⟩ := hj
+          exact ⟨j.succ, y', hy', rfl⟩
+      · rintro ⟨k, hk⟩
+        rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨j, rfl⟩
+        · obtain ⟨x, hx, rfl⟩ := hk
+          exact Or.inl ⟨x, hx, rfl⟩
+        · obtain ⟨y, hy, rfl⟩ := hk
+          exact Or.inr ⟨_, Set.mem_iUnion.mpr ⟨j, y, hy, rfl⟩, rfl⟩
+    · exact fun i j hij => tagEmb_disjoint (le_maxArity _ i) (le_maxArity _ j)
+        (fun h => hij (Fin.ext h)) _ _
+    · intro k k' hk
+      rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨j, rfl⟩ <;>
+        rcases Fin.eq_zero_or_eq_succ k' with rfl | ⟨j', rfl⟩
+      · exact absurd rfl hk
+      · refine Set.disjoint_left.mpr ?_
+        rintro _ ⟨x, -, rfl⟩ ⟨y, -, e⟩
+        exact jL_ne_jR _ _ e.symm
+      · refine Set.disjoint_left.mpr ?_
+        rintro _ ⟨x, -, rfl⟩ ⟨y, -, e⟩
+        exact jL_ne_jR _ _ e
+      · refine Set.disjoint_left.mpr ?_
+        rintro _ ⟨x, -, rfl⟩ ⟨y, -, e⟩
+        have e' := congrFun (jR_inj _ _ e) (Fin.last A')
+        simp only [Function.comp_apply] at e'
+        rw [tagEmb_last (le_maxArity (fun j : Fin r => (F j.succ).m) j'),
+          tagEmb_last (le_maxArity (fun j : Fin r => (F j.succ).m) j)] at e'
+        exact hk (by rw [Fin.ext (Nat.cast_injective e').symm])
+    · intro k
+      rcases Fin.eq_zero_or_eq_succ k with rfl | ⟨j, rfl⟩
+      · exact piece_iso hS0 (F 0).tkDef (tkFunV_tagEmb hS _) (jL_tk hS _ _)
+          (tagEmb_injective (le_maxArity (fun i => (F i).m) 0) _).injOn (jL_inj _ _).injOn
+      · have := piece_iso hS0 (F j.succ).tkDef (tkFunV_tagEmb hS (A := A) (j.succ : ℕ))
+          ((tkFunV_tagEmb hS (A := A') (j : ℕ)).comp (jR_tk hS (F 0).m G.m))
+          (tagEmb_injective (le_maxArity (fun i => (F i).m) j.succ) _).injOn
+          ((jR_inj _ _).comp (tagEmb_injective (le_maxArity (fun j : Fin r => (F j.succ).m) j)
+            _)).injOn
+        exact this
+
 end TKVFModel
 
 end PseudoExp.Section2
