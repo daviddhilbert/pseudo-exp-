@@ -365,6 +365,308 @@ theorem padPt_not_range_eR {N ℓ₁ ℓ₂ : ℕ} (q : Fin (N + (ℓ₁ + ℓ�
   · intro hq; exact absurd ⟨Fin.castAdd ℓ₂ i, by simp⟩ hq
   · intro _; simp [padPt]
 
+/-! ### Combining two schemes -/
+
+namespace Sch
+
+variable {N ℓ₁ ℓ₂ m : ℕ}
+
+/-- **The combination of two schemes**: the first where it works (`W₁`), the second where the first
+does not work and the second does (`W₂ \ W₁`). -/
+@[expose] noncomputable def comb (ρ₁ : D.Sch S N ℓ₁) (ρ₂ : D.Sch S N ℓ₂) (W₁ W₂ : Set (Fin 1 → M))
+    (hW₁ : D.TKDef S W₁) (hW₂ : D.TKDef S W₂) : D.Sch S N (ℓ₁ + ℓ₂) where
+  comps := Fin.append
+    (fun k => guardC W₁ (eL N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.castAdd ℓ₂ k)) (ρ₁.comps k))
+    (fun k => guardC (W₂ \ W₁) (eR N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.natAdd ℓ₁ k)) (ρ₂.comps k))
+  slot_eq := by
+    intro q
+    refine Fin.addCases (fun k => ?_) (fun k => ?_) q
+    · simp only [Fin.append_left, guardC]
+    · simp only [Fin.append_right, guardC]
+  hne := by
+    intro q
+    refine Fin.addCases (fun k => ?_) (fun k => ?_) q
+    · simp only [Fin.append_left, guardC]
+      intro h
+      apply ρ₁.hne k
+      apply eL_injective N ℓ₁ ℓ₂
+      rw [h, eL_natAdd]
+    · simp only [Fin.append_right, guardC]
+      intro h
+      apply ρ₂.hne k
+      apply eR_injective N ℓ₁ ℓ₂
+      rw [h, eR_natAdd]
+  loc_def := by
+    intro q
+    refine Fin.addCases (fun k => ?_) (fun k => ?_) q
+    · simp only [Fin.append_left]; exact tkDef_guardC_loc hW₁ _ _ (ρ₁.loc_def k)
+    · simp only [Fin.append_right]; exact tkDef_guardC_loc (hW₂.diff hW₁) _ _ (ρ₂.loc_def k)
+  foc_def := by
+    intro q
+    refine Fin.addCases (fun k => ?_) (fun k => ?_) q
+    · simp only [Fin.append_left]; exact tkFun1_guardC_foc hW₁ _ _ (ρ₁.foc_def k)
+    · simp only [Fin.append_right]; exact tkFun1_guardC_foc (hW₂.diff hW₁) _ _ (ρ₂.foc_def k)
+  opts := Fin.append (fun k => (ρ₁.opts k).map (Opt.lift (eL N ℓ₁ ℓ₂)))
+    (fun k => (ρ₂.opts k).map (Opt.lift (eR N ℓ₁ ℓ₂)))
+
+variable {ρ₁ : D.Sch S N ℓ₁} {ρ₂ : D.Sch S N ℓ₂} {W₁ W₂ : Set (Fin 1 → M)}
+  {hW₁ : D.TKDef S W₁} {hW₂ : D.TKDef S W₂}
+
+theorem comb_inst (u : Fin 1 → M) :
+    (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).inst u =
+      List.ofFn (fun k => (guardC W₁ (eL N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.castAdd ℓ₂ k))
+        (ρ₁.comps k)).at' u) ++
+      List.ofFn (fun k => (guardC (W₂ \ W₁) (eR N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.natAdd ℓ₁ k))
+        (ρ₂.comps k)).at' u) := by
+  simp only [inst, list, comb, List.map_ofFn]
+  rw [← List.ofFn_fin_append]
+  congr 1
+  funext q
+  refine Fin.addCases (fun k => ?_) (fun k => ?_) q <;> simp
+
+theorem fib_comb_img (P' : Set (Fin N → M)) (q : ℕ) (u : Fin 1 → M) :
+    fib ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).img P' q) u =
+      D.chainFun (((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).inst u).take q) '' padTo (ℓ₁ + ℓ₂) P' :=
+  fib_img _ P' q u
+
+theorem comb_W_left {P' : Set (Fin N → M)} {τ' : M → (Fin N → M) → (Fin m → M) → M} {w0 : M}
+    {u : Fin 1 → M} (hu : u ∈ W₁) (h₁ : ρ₁.W P' τ' w0 u) :
+    (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).W P' τ' w0 u := by
+  obtain ⟨hlg, hgeo0, hcov, hcontr⟩ := h₁
+  rw [famGeoValid_iff, fib_fam0] at hgeo0
+  have hgeo : D.GeoValid (padTo ℓ₁ P') (ρ₁.inst u) := hgeo0
+  have hu' : u ∉ W₂ \ W₁ := fun h => h.2 hu
+  -- the two blocks at `u`
+  set B₁ := (ρ₁.inst u).map (liftComp (eL N ℓ₁ ℓ₂)) with hB₁
+  set ds : List (SComp M (N + (ℓ₁ + ℓ₂))) := List.ofFn fun k : Fin ℓ₂ =>
+    ⟨eR N ℓ₁ ℓ₂ (ρ₂.comps k).coord, Fin.natAdd N (Fin.natAdd ℓ₁ k), ∅, fun _ => 0⟩ with hds
+  have hinst : (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).inst u = B₁ ++ ds := by
+    rw [comb_inst]
+    congr 1
+    · rw [hB₁, inst, list, List.map_ofFn, List.map_ofFn]
+      congr 1
+      funext k
+      exact guardC_at_mem hu (by rw [ρ₁.slot_eq, eL_natAdd])
+    · rw [hds]
+      congr 1
+      funext k
+      exact guardC_at_nmem hu'
+  have hcorr0 : D.Corresp (eL N ℓ₁ ℓ₂) (padTo (ℓ₁ + ℓ₂) P') (padTo ℓ₁ P') :=
+    corresp_pad_block (eL_injective N ℓ₁ ℓ₂) P' padPt_comp_eL padPt_not_range_eL
+  obtain ⟨hv1, hc1, hf1⟩ := hcorr0.geoValid_liftChain hgeo
+  have hdsc : ∀ d ∈ ds, d.locus = ∅ ∧ d.slot ≠ d.coord ∧
+      d.slot ∉ Set.range (eL N ℓ₁ ℓ₂) ∧ ∀ z z', d.focus z = d.focus z' := by
+    intro d hd
+    obtain ⟨k, rfl⟩ := List.mem_ofFn.mp hd
+    refine ⟨rfl, fun h => ρ₂.hne k ?_, natAdd_natAdd_not_mem_eL N ℓ₁ ℓ₂ k, fun _ _ => rfl⟩
+    apply eR_injective N ℓ₁ ℓ₂
+    rw [eR_natAdd]; exact h.symm
+  have hdnd : (ds.map SComp.slot).Nodup := by
+    rw [hds, List.map_ofFn]
+    refine List.nodup_ofFn.mpr fun a b h => ?_
+    simpa [Fin.ext_iff] using h
+  have hdz : ∀ d ∈ ds, ∀ z ∈ D.chainFun B₁ '' padTo (ℓ₁ + ℓ₂) P', z d.slot = 0 := by
+    rintro d hd _ ⟨_, ⟨y, -, rfl⟩, rfl⟩
+    rw [hB₁, chainFun_liftComp_extra (D := D.toSignedValuedData) _ _ (hdsc d hd).2.2.1]
+    exact padPt_not_range_eL _ (hdsc d hd).2.2.1 y
+  have hd := dummies_geoValid ds hc1 hdsc hdnd hdz
+  have hgeoC : D.GeoValid (padTo (ℓ₁ + ℓ₂) P') ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).inst u) := by
+    rw [hinst, geoValid_append]; exact ⟨hv1, hd.1⟩
+  refine ⟨hlg, ?_, ?_, ?_⟩
+  · rw [famGeoValid_iff, fib_fam0]; exact hgeoC
+  · -- the options
+    intro q z hz hzH
+    revert hz hzH
+    refine Fin.addCases (fun k => ?_) (fun k => ?_) q
+    · intro hz hzH
+      have hc : (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).comps (Fin.castAdd ℓ₂ k) =
+          guardC W₁ (eL N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.castAdd ℓ₂ k)) (ρ₁.comps k) := by
+        simp [comb]
+      have hat : ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).comps (Fin.castAdd ℓ₂ k)).at' u =
+          liftComp (eL N ℓ₁ ℓ₂) ((ρ₁.comps k).at' u) := by
+        rw [hc]; exact guardC_at_mem hu (by rw [ρ₁.slot_eq, eL_natAdd])
+      have himg : fib ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).img P' (Fin.castAdd ℓ₂ k : ℕ)) u =
+          D.chainFun (((ρ₁.inst u).take k).map (liftComp (eL N ℓ₁ ℓ₂))) ''
+            padTo (ℓ₁ + ℓ₂) P' := by
+        rw [fib_comb_img, hinst, Fin.coe_castAdd, List.take_append_of_le_length
+          (by rw [hB₁, List.length_map]; simp [inst, list]), hB₁, List.map_take]
+      have hcorr := (hcorr0.geoValid_liftChain (hgeo.take k)).2.1
+      rw [himg] at hzH
+      have hzl : z ∘ eL N ℓ₁ ℓ₂ ∈ fib (ρ₁.comps k).loc u := by
+        have := hz
+        rw [hc] at this
+        exact this.2
+      have hzH' : z ∘ eL N ℓ₁ ℓ₂ ∈ D.rvHull (fib (ρ₁.img P' k) u) := by
+        rw [fib_img]
+        obtain ⟨x, hx, -, hze⟩ := hcorr.mem_rvHull_comp hzH
+        exact hullPolydisc_subset (hcorr.maps x hx) hze
+      obtain ⟨o, ho, hw⟩ := hcov k _ hzl hzH'
+      refine ⟨o.lift (eL N ℓ₁ ℓ₂), ?_, ?_⟩
+      · simp only [comb, Fin.append_left]; exact List.mem_map_of_mem ho
+      · rw [hat, himg]
+        rw [fib_img] at hw
+        exact optWorks_lift hcorr hzH hw
+    · intro hz
+      have hc : (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).comps (Fin.natAdd ℓ₁ k) =
+          guardC (W₂ \ W₁) (eR N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.natAdd ℓ₁ k)) (ρ₂.comps k) := by
+        simp [comb]
+      rw [hc] at hz
+      exact absurd hz.1 hu'
+  · -- the contraction
+    intro c hc y hy y' hy' hl
+    rw [hinst, chainFun_append, chainFun_append] at hl
+    have hm : ∀ y ∈ P', D.chainFun B₁ (padPt (ℓ₁ + ℓ₂) y) ∈ D.chainFun B₁ '' padTo (ℓ₁ + ℓ₂) P' :=
+      fun y hy => ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    have hl1 := hd.1.lgv_eq_of_lgv_eq (hm y hy) (hm y' hy') hl
+    have hf : ∀ y ∈ P', D.chainFun B₁ (padPt (ℓ₁ + ℓ₂) y) ∘ eL N ℓ₁ ℓ₂ =
+        D.chainFun (ρ₁.inst u) (padPt ℓ₁ y) := fun y hy => by
+      rw [hf1 _ ⟨y, hy, rfl⟩, padPt_comp_eL]
+    have hl2 : D.lgv (D.chainFun (ρ₁.inst u) (padPt ℓ₁ y)) =
+        D.lgv (D.chainFun (ρ₁.inst u) (padPt ℓ₁ y')) := by
+      rw [← hf y hy, ← hf y' hy', lgv_comp, lgv_comp, hl1]
+    exact hcontr c hc y hy y' hy' hl2
+
+theorem comb_W_right {P' : Set (Fin N → M)} {τ' : M → (Fin N → M) → (Fin m → M) → M} {w0 : M}
+    {u : Fin 1 → M} (hu₁ : u ∉ W₁) (hu₂ : u ∈ W₂) (h₂ : ρ₂.W P' τ' w0 u) :
+    (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).W P' τ' w0 u := by
+  obtain ⟨hlg, hgeo0, hcov, hcontr⟩ := h₂
+  rw [famGeoValid_iff, fib_fam0] at hgeo0
+  have hgeo : D.GeoValid (padTo ℓ₂ P') (ρ₂.inst u) := hgeo0
+  have hu : u ∈ W₂ \ W₁ := ⟨hu₂, hu₁⟩
+  set ds : List (SComp M (N + (ℓ₁ + ℓ₂))) := List.ofFn fun k : Fin ℓ₁ =>
+    ⟨eL N ℓ₁ ℓ₂ (ρ₁.comps k).coord, Fin.natAdd N (Fin.castAdd ℓ₂ k), ∅, fun _ => 0⟩ with hds
+  set B₂ := (ρ₂.inst u).map (liftComp (eR N ℓ₁ ℓ₂)) with hB₂
+  have hinst : (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).inst u = ds ++ B₂ := by
+    rw [comb_inst]
+    congr 1
+    · rw [hds]
+      congr 1
+      funext k
+      exact guardC_at_nmem hu₁
+    · rw [hB₂, inst, list, List.map_ofFn, List.map_ofFn]
+      congr 1
+      funext k
+      exact guardC_at_mem hu (by rw [ρ₂.slot_eq, eR_natAdd])
+  have hcorr0 : D.Corresp (eR N ℓ₁ ℓ₂) (padTo (ℓ₁ + ℓ₂) P') (padTo ℓ₂ P') :=
+    corresp_pad_block (eR_injective N ℓ₁ ℓ₂) P' padPt_comp_eR padPt_not_range_eR
+  have hdsc : ∀ d ∈ ds, d.locus = ∅ ∧ d.slot ≠ d.coord ∧
+      d.slot ∉ Set.range (eR N ℓ₁ ℓ₂) ∧ ∀ z z', d.focus z = d.focus z' := by
+    intro d hd
+    obtain ⟨k, rfl⟩ := List.mem_ofFn.mp hd
+    refine ⟨rfl, fun h => ρ₁.hne k ?_, natAdd_castAdd_not_mem_eR N ℓ₁ ℓ₂ k, fun _ _ => rfl⟩
+    apply eL_injective N ℓ₁ ℓ₂
+    rw [eL_natAdd]; exact h.symm
+  have hdnd : (ds.map SComp.slot).Nodup := by
+    rw [hds, List.map_ofFn]
+    refine List.nodup_ofFn.mpr fun a b h => ?_
+    simpa [Fin.ext_iff] using h
+  have hdz : ∀ d ∈ ds, ∀ z ∈ padTo (ℓ₁ + ℓ₂) P', z d.slot = 0 := by
+    rintro d hd _ ⟨y, -, rfl⟩
+    exact padPt_not_range_eR _ (hdsc d hd).2.2.1 y
+  obtain ⟨hvd, hcd, hfd⟩ := dummies_geoValid ds hcorr0 hdsc hdnd hdz
+  obtain ⟨hv2, -, hf2⟩ := hcd.geoValid_liftChain hgeo
+  have hgeoC : D.GeoValid (padTo (ℓ₁ + ℓ₂) P') ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).inst u) := by
+    rw [hinst, geoValid_append]; exact ⟨hvd, hv2⟩
+  have hlen : ds.length = ℓ₁ := by rw [hds, List.length_ofFn]
+  refine ⟨hlg, ?_, ?_, ?_⟩
+  · rw [famGeoValid_iff, fib_fam0]; exact hgeoC
+  · intro q z hz hzH
+    revert hz hzH
+    refine Fin.addCases (fun k => ?_) (fun k => ?_) q
+    · intro hz
+      have hc : (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).comps (Fin.castAdd ℓ₂ k) =
+          guardC W₁ (eL N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.castAdd ℓ₂ k)) (ρ₁.comps k) := by
+        simp [comb]
+      rw [hc] at hz
+      exact absurd hz.1 hu₁
+    · intro hz hzH
+      have hc : (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).comps (Fin.natAdd ℓ₁ k) =
+          guardC (W₂ \ W₁) (eR N ℓ₁ ℓ₂) (Fin.natAdd N (Fin.natAdd ℓ₁ k)) (ρ₂.comps k) := by
+        simp [comb]
+      have hat : ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).comps (Fin.natAdd ℓ₁ k)).at' u =
+          liftComp (eR N ℓ₁ ℓ₂) ((ρ₂.comps k).at' u) := by
+        rw [hc]; exact guardC_at_mem hu (by rw [ρ₂.slot_eq, eR_natAdd])
+      have himg : fib ((comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).img P' (Fin.natAdd ℓ₁ k : ℕ)) u =
+          D.chainFun (((ρ₂.inst u).take k).map (liftComp (eR N ℓ₁ ℓ₂))) ''
+            (D.chainFun ds '' padTo (ℓ₁ + ℓ₂) P') := by
+        rw [fib_comb_img, hinst, Fin.val_natAdd, List.take_append,
+          List.take_of_length_le (by rw [hlen]; omega), hlen, Nat.add_sub_cancel_left, hB₂,
+          List.map_take, Set.image_image]
+        congr 1
+        funext z
+        rw [chainFun_append]
+      have hcorr := (hcd.geoValid_liftChain (hgeo.take k)).2.1
+      rw [himg] at hzH
+      have hzl : z ∘ eR N ℓ₁ ℓ₂ ∈ fib (ρ₂.comps k).loc u := by
+        have := hz
+        rw [hc] at this
+        exact this.2
+      have hzH' : z ∘ eR N ℓ₁ ℓ₂ ∈ D.rvHull (fib (ρ₂.img P' k) u) := by
+        rw [fib_img]
+        obtain ⟨x, hx, -, hze⟩ := hcorr.mem_rvHull_comp hzH
+        exact hullPolydisc_subset (hcorr.maps x hx) hze
+      obtain ⟨o, ho, hw⟩ := hcov k _ hzl hzH'
+      refine ⟨o.lift (eR N ℓ₁ ℓ₂), ?_, ?_⟩
+      · simp only [comb, Fin.append_right]; exact List.mem_map_of_mem ho
+      · rw [hat, himg]
+        rw [fib_img] at hw
+        exact optWorks_lift hcorr hzH hw
+  · intro c hc y hy y' hy' hl
+    rw [hinst, chainFun_append, chainFun_append] at hl
+    have hm : ∀ y ∈ P', D.chainFun ds (padPt (ℓ₁ + ℓ₂) y) ∈ D.chainFun ds '' padTo (ℓ₁ + ℓ₂) P' :=
+      fun y hy => ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    have hf : ∀ y ∈ P', D.chainFun B₂ (D.chainFun ds (padPt (ℓ₁ + ℓ₂) y)) ∘ eR N ℓ₁ ℓ₂ =
+        D.chainFun (ρ₂.inst u) (padPt ℓ₂ y) := fun y hy => by
+      rw [hB₂, hf2 _ (hm y hy), hfd _ ⟨y, hy, rfl⟩, padPt_comp_eR]
+    have hl2 : D.lgv (D.chainFun (ρ₂.inst u) (padPt ℓ₂ y)) =
+        D.lgv (D.chainFun (ρ₂.inst u) (padPt ℓ₂ y')) := by
+      rw [← hf y hy, ← hf y' hy', lgv_comp, lgv_comp, hl]
+    exact hcontr c hc y hy y' hy' hl2
+
+theorem comb_W {P' : Set (Fin N → M)} {τ' : M → (Fin N → M) → (Fin m → M) → M} {w0 : M}
+    (h₁ : ∀ u ∈ W₁, ρ₁.W P' τ' w0 u) (h₂ : ∀ u ∈ W₂, ρ₂.W P' τ' w0 u) :
+    ∀ u ∈ W₁ ∪ W₂, (comb ρ₁ ρ₂ W₁ W₂ hW₁ hW₂).W P' τ' w0 u := by
+  rintro u (hu | hu)
+  · exact comb_W_left hu (h₁ u hu)
+  · by_cases hu₁ : u ∈ W₁
+    · exact comb_W_left hu₁ (h₁ u hu₁)
+    · exact comb_W_right hu₁ hu (h₂ u hu)
+
+end Sch
+
+/-- The scheme of length `0`. -/
+@[expose] def Sch.empty (N : ℕ) : D.Sch S N 0 :=
+  ⟨Fin.elim0, fun k => k.elim0, fun k => k.elim0, fun k => k.elim0, fun k => k.elim0,
+    Fin.elim0⟩
+
+/-- **One scheme works on the whole `rv`-disc.** -/
+theorem exists_sch_global (H : D.Hyp38 S) {N m : ℕ} {P' : Set (Fin N → M)}
+    (hP' : D.TKDef S P') {τ' : M → (Fin N → M) → (Fin m → M) → M}
+    (hτ' : D.TKFun1 S fun v : (Fin 1 ⊕ Fin N) ⊕ Fin m → M =>
+      τ' (v (Sum.inl (Sum.inl 0))) (v ∘ Sum.inl ∘ Sum.inr) (v ∘ Sum.inr))
+    {w0 : M} (hdisc : D.TKDef S {v : Fin 1 → M | D.lg (v 0) = w0})
+    (hex : ∀ a, D.lg a = w0 → ∃ ℓ, ∃ ρ : D.Sch S N ℓ, ρ.W P' τ' w0 (fun _ => a)) :
+    ∃ ℓ, ∃ ρ : D.Sch S N ℓ, ∀ a, D.lg a = w0 → ρ.W P' τ' w0 (fun _ => a) := by
+  obtain ⟨p, ℓs, ρs, hcov⟩ := exists_finite_schs H hP' hτ' hdisc hex
+  -- combine the schemes of a list one by one
+  have key : ∀ l : List (Σ ℓ, D.Sch S N ℓ), ∃ ℓ, ∃ ρ : D.Sch S N ℓ,
+      ∀ u, (∃ x ∈ l, x.2.W P' τ' w0 u) → ρ.W P' τ' w0 u := by
+    intro l
+    induction l with
+    | nil => exact ⟨0, Sch.empty N, fun u ⟨x, hx, _⟩ => absurd hx List.not_mem_nil⟩
+    | cons x l ih =>
+      obtain ⟨ℓ', ρ', hρ'⟩ := ih
+      refine ⟨x.1 + ℓ', Sch.comb x.2 ρ' {u | x.2.W P' τ' w0 u} {u | ρ'.W P' τ' w0 u}
+        (x.2.tkDef_W hP' hτ' hdisc) (ρ'.tkDef_W hP' hτ' hdisc), fun u ⟨y, hy, hw⟩ => ?_⟩
+      refine Sch.comb_W (fun u h => h) (fun u h => h) u ?_
+      rcases List.mem_cons.mp hy with rfl | hy
+      · exact Or.inl hw
+      · exact Or.inr (hρ' u ⟨y, hy, hw⟩)
+  obtain ⟨ℓ, ρ, hρ⟩ := key (List.ofFn fun j => ⟨ℓs j, ρs j⟩)
+  refine ⟨ℓ, ρ, fun a ha => hρ _ ?_⟩
+  obtain ⟨j, hj⟩ := hcov a ha
+  exact ⟨⟨ℓs j, ρs j⟩, List.mem_ofFn.mpr ⟨j, rfl⟩, hj⟩
+
 end TKVFModel
 
 end PseudoExp.Section2
