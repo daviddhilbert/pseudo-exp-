@@ -19,6 +19,11 @@ public import PseudoExpSection3.Correspond
 public import PseudoExpSection3.ChainCorr
 public import PseudoExpSection3.Recipe
 public import PseudoExpSection3.Scheme
+public import PseudoExpSection3.Glue
+public import PseudoExpSection3.KeyLemma
+public import PseudoExpSection3.KeyLemma2
+public import PseudoExpSection3.KeyLemma3
+public import PseudoExpSection3.KeyLemma4
 
 /-!
 # Section 3: Special bijections
