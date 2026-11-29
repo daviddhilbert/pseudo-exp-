@@ -476,7 +476,8 @@ Motivation only, with no formal content. No target.
     `VFDimRankBound` (the paper cites the discussion after [Yin I, Def. 2.25]; sources
     [Macpherson–Marker–Steinhorn 2000, Thm. 4.12] for the weakly o-minimal `T_convex`
     [van den Dries–Lewenberg 1995, Cor. 3.14], with `dcl` in `T_convex` equal to `dcl_T`).
-    **Formulation ours, to be approved by the author** (not a result of van den Dries alone).
+    Formulation ours; not a result of van den Dries alone; **approved by the author on
+    28 November 2026**.
   - (\*) from saturation: `maxIdealNotInDcl_of_isSat` (**proved**: the compactness step "by
     saturation there are terms `τ_1, …, τ_N` …", and the transfer of this first-order property of
     `s` to an elementary extension).
@@ -520,7 +521,7 @@ Motivation only, with no formal content. No target.
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
 | Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
-| Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (stated; formulation for the author to check and approve) |
+| Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
 | Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) | not used yet: it enters only the open obligation `HasNewPointExtension` (bridge to generalized Euler not built) |
 
 These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,

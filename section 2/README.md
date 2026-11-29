@@ -314,8 +314,9 @@ o-minimal theories), applied to the weakly o-minimal `T_convex` (van den Dries�
 Corollary 3.14), together with two facts: `L_TΓ`-definable sets are definable in `(VF, 𝒪)` over the
 same parameters (the `Γ`-quantifiers range over `vv(VF) = K`, and `vv x ≤ vv y` is definable from
 `𝒪`), and `dcl` in `T_convex` is `dcl_T`. generalized Euler takes the same theorem of Macpherson,
-Marker and Steinhorn as a hypothesis (`vfDimension_eq_max_fiber_rank`). **The formulation is ours,
-and it is not a result of van den Dries alone, so the author should check and approve it.**
+Marker and Steinhorn as a hypothesis (`vfDimension_eq_max_fiber_rank`). The formulation is ours.
+It is not a result of van den Dries alone; **the author approved it as a cited hypothesis on
+28 November 2026.**
 
 Remark 2.21 (d) assumes definable injections of `A` into powers of `K`. The paper's hypothesis
 `dim(A) = 0` gives them through the direction of Remark 2.21 (c) that decision D7 leaves open.
@@ -380,7 +381,7 @@ van den Dries (including joint work) may be taken as given.
 | van den Dries 1998, Chapters 3–4 (cell decomposition: a definable set with empty interior is covered by finitely many graphs) | Proposition 2.9, `lemmaV` | `CellCover` (`Prop29Cited`) | stated, used |
 | Yin I, Lemma 3.28 (`rv`-contractibility away from a set of lower dimension), for `L_T`-terms on polydiscs over nonzero residues | Proposition 2.9, `lemmaV` | `Lemma328` (`Prop29Cited`) | stated, used |
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension under definable bijections; o-minimal dimension is the projection dimension) | Remark 2.21 (d) | `OminimalDimInvariant` (`Remark221`) | stated, used |
-| Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (`GenericPoint`) | stated, used; **needs the author's approval** |
+| Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (`GenericPoint`) | stated, used; approved by the author (28 November 2026) |
 
 The formulations of `ResidualStep` and `ValuationalStep` are ours. On the author's instruction
 (28 November 2026) they were reviewed against the sources in the formalization and kept. Both are
@@ -434,8 +435,8 @@ obligation `HasNewPointExtension` and is not used yet.
   the claim about `K ∪ Δ` to (\*), and of (\*) to `HasNewPointExtension`, is formalized). All rest
   on the cited hypotheses listed above. The theory `TCVF^♭` is built as in the paper, and its
   models are shown to be those of `TKVF` (`exists_flatIso_of_models`). The formulations of the
-  cited hypotheses from van den Dries were reviewed and kept; `VFDimRankBound` is not a result of
-  van den Dries alone and needs the author's approval.
+  cited hypotheses from van den Dries were reviewed and kept; `VFDimRankBound`, which is not a
+  result of van den Dries alone, was approved by the author.
 - **Next steps, each a larger piece of work:**
   - The open obligation `HasNewPointExtension` of Lemma 2.20 (the extension in the proof of
     (\*)). It needs: an `ω`-chain of saturated elementary extensions and its union (generalized
