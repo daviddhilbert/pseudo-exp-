@@ -33,6 +33,7 @@ public import PseudoExpSection2.KModel
 public import PseudoExpSection2.ResidueDefinable
 public import PseudoExpSection2.Prop29Cited
 public import PseudoExpSection2.FinitenessClaim
+public import PseudoExpSection2.LemmaV
 
 /-!
 # Section 2: Quantifier elimination
