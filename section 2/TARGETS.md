@@ -344,6 +344,11 @@ Motivation only, with no formal content. No target.
 - **Statement.** Viewing `𝕌` as a saturated `TKVF`-model, Proposition 2.9 holds in `TKVF`.
 - **Lean.** `stablyEmbedded_K_TKVF`.
 - **Prerequisites:** definable sets correspond under `M ↔ M^♭` (**bridge**).
+- **Status: proved** as `TKVFModel.remark_2_14`, assuming the cited inputs of Proposition 2.9:
+  every subset of `K^m` defined by an `L_TK`-formula with parameters from `VF` is
+  `L_exp(K)`-definable in `K`. The translation `toFlat` sends an `L_TK`-formula to an
+  equivalent `L_TΓ^♭`-formula (`toFlat_spec`); `z = π(y)` becomes
+  `(K(y) ∧ ∃γ (ac(π γ) = y ∧ z = π γ)) ∨ (¬K(y) ∧ z = 0)`. Saturation is not needed.
 
 ## Corollary 2.15 · definable functions are piecewise terms
 

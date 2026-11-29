@@ -39,6 +39,7 @@ public import PseudoExpSection2.FlatSyntax
 public import PseudoExpSection2.FlatCompactness
 public import PseudoExpSection2.FlatQE
 public import PseudoExpSection2.Prop29Flat
+public import PseudoExpSection2.FlatInterpret
 
 /-!
 # Section 2: Quantifier elimination

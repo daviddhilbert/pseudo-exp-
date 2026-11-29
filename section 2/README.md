@@ -161,9 +161,9 @@ in `TCVF^♭` produces. Two pieces remain for the full statement and for Remark 
 * the translation of `L_TΓ^♭`-formulas into `L_TK`-formulas (the interpretation of Theorem 2.13,
   at the level of syntax).
 
-Both are now done (see the next section): `TKVFModel.prop_2_9` is Proposition 2.9 for `TCVF^♭`.
-Remark 2.14 (the same for `TKVF`-formulas) needs, in addition, the translation of
-`L_TK`-formulas into `L_TΓ^♭`-formulas.
+Both are now done (see the next section): `TKVFModel.prop_2_9` is Proposition 2.9 for `TCVF^♭`,
+and `TKVFModel.remark_2_14` is Remark 2.14, through the translation of `L_TK`-formulas into
+`L_TΓ^♭`-formulas (`toFlat`).
 
 The proof follows the paper's induction, organized differently. It inducts on terms. Each piece
 carries a representation `t = u(X, g(X), c)` with `u` an `L_T`-term, `g` an `L_exp(K)`-definable
@@ -195,6 +195,8 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Proof of Theorem 2.5: tuples with the same quantifier-free `L_TΓ^♭`-type are matched by an embedding into a saturated model | `exists_embedding_of_sameFQF`, `realize_iff_of_sameFQF`, `exists_rho_of_set` | `FlatQE` |
 | Corollary 2.6: any two models satisfy the same sentences; the prime model; same cited hypotheses | `corollary_2_6_complete`, `corollary_2_6_prime` | `FlatQE` |
 | Proposition 2.9: a subset of `K^m` definable in `M^♭` with parameters is `L_exp(K)`-definable in `K`; assumes the cited inputs of the core and of Theorem 2.5 | `TKVFModel.prop_2_9` | `Prop29Flat` |
+| Remark 2.14: the same for subsets of `K^m` definable by `L_TK`-formulas in a model of `TKVF`; same cited inputs | `TKVFModel.remark_2_14` | `FlatInterpret` |
+| Proof of Theorem 2.13 and Remark 2.14: every `L_TK`-formula is equivalent in `M^♭` to an `L_TΓ^♭`-formula; `π` of `L_TK` is unnested through `∃γ` | `toFlat`, `TKVFModel.toFlat_spec`, `thetaT`, `TKVFModel.thetaT_spec` | `FlatInterpret` |
 
 **How `TCVF^♭` is represented.** A model `M` of `TKVF` carries the `TCVF^♭`-model `M^♭` with
 sorts `VF = M` and `Γ = K`, with `vv` and `π` those of `M` and `acπ = id`. This is the
@@ -327,13 +329,11 @@ Lemma 2.20, are not used yet.
 - **Done in this round (28 November 2026):** Theorem 2.13 in full (QE, completeness, prime model),
   Corollary 2.15 for `TKVF` (with and without parameters), Notation 2.16 (a) with Lemma P,
   Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, Proposition 2.9 (core, with
-  the finiteness claim, and for `TCVF^♭`), Theorem 2.5 and Corollary 2.6. All rest on the cited
+  the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5 and Corollary 2.6. All rest
+  on the cited
   hypotheses listed above. The author should check the formulations of `ResidualStep`,
   `ValuationalStep`, `TheoremA`, `Prop58b`, `CellCover` and `Lemma328`.
 - **Next steps, each a larger piece of work:**
-  - Remark 2.14: Proposition 2.9 for `TKVF`-formulas. It needs the translation of
-    `L_TK`-formulas into `L_TΓ^♭`-formulas, which unnests `π`: `z = π(t)` becomes
-    `(K(t) ∧ ∃γ (ac(π γ) = t ∧ z = π γ)) ∨ (¬K(t) ∧ z = 0)`.
   - Lemma 2.18 and Definition 2.19 use `L_TΓ`-formulas, so they need the two-sorted language
     (or the `L_TΓ`-reduct of `M^♭`) and the complexity `μ` over all five symbols. Remark 2.17,
     which they use, is done.
