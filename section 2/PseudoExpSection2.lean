@@ -44,6 +44,9 @@ public import PseudoExpSection2.Lemma218
 public import PseudoExpSection2.KPartition
 public import PseudoExpSection2.GenericPoint
 public import PseudoExpSection2.Remark221
+public import PseudoExpSection2.FlatStructure
+public import PseudoExpSection2.FlatTheory
+public import PseudoExpSection2.FlatModels
 
 /-!
 # Section 2: Quantifier elimination

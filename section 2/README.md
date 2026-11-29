@@ -197,15 +197,35 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Proposition 2.9: a subset of `K^m` definable in `M^♭` with parameters is `L_exp(K)`-definable in `K`; assumes the cited inputs of the core and of Theorem 2.5 | `TKVFModel.prop_2_9` | `Prop29Flat` |
 | Remark 2.14: the same for subsets of `K^m` definable by `L_TK`-formulas in a model of `TKVF`; same cited inputs | `TKVFModel.remark_2_14` | `FlatInterpret` |
 | Proof of Theorem 2.13 and Remark 2.14: every `L_TK`-formula is equivalent in `M^♭` to an `L_TΓ^♭`-formula; `π` of `L_TK` is unnested through `∃γ` | `toFlat`, `TKVFModel.toFlat_spec`, `thetaT`, `TKVFModel.thetaT_spec` | `FlatInterpret` |
+| Two-sorted `L_TΓ^♭`-structures, satisfaction, isomorphisms | `FlatData`, `FForm.Sat`, `FlatIso`, `FlatIso.sat_iff` | `FlatStructure` |
+| Definition 2.2: the theory `TCVF^♭` as sentences of `L_TΓ^♭`; its models are the structures with the properties of Definition 2.2 | `TCVFflat`, `FlatProps`, `modelsTheory_TCVFflat_iff` | `FlatTheory` |
+| The models of `TCVF^♭` are those of `TKVF`: `M^♭` is a model, and every model is isomorphic to some `M^♭` (identity on `VF`, `acπ` on `Γ`) | `TKVFModel.flat_modelsTheory`, `TKVFModel.sat_flat_iff`, `exists_flatIso_of_models` | `FlatModels` |
+| Theorem 2.5, Corollary 2.6 (completeness) and Proposition 2.9 for all models of `TCVF^♭` | `theorem_2_5_flat`, `corollary_2_6_complete_flat`, `prop_2_9_flat` | `FlatModels` |
 
-**How `TCVF^♭` is represented.** A model `M` of `TKVF` carries the `TCVF^♭`-model `M^♭` with
-sorts `VF = M` and `Γ = K`, with `vv` and `π` those of `M` and `acπ = id`. This is the
-interpretation in the proof of Theorem 2.13. Formulas of `L_TΓ^♭` are interpreted in `M^♭`: the
-`Γ`-variables range over `K`, and the symbols of sort `Γ` are read in the `T_exp`-model `K`.
-Theorem 2.5, Corollary 2.6 and Proposition 2.9 are proved for these models. **Not formalized:**
-the converse, that every model of `TCVF^♭` is isomorphic to some `M^♭` along `acπ`. It is a
-direct check from the axioms, with `vv' = acπ ∘ vv` and `π' = π ∘ acπ⁻¹`. **The author should
-confirm that this representation is acceptable.**
+**The theory `TCVF^♭`.** `TCVFflat hT Texp` is a set of sentences of `L_TΓ^♭`, following
+Definition 2.2. Its models are two-sorted structures (`FlatData`: carriers for `VF` and `Γ`, each
+with its `L_T`-structure, and the other symbols). The axioms are:
+* the `L_TΓ`-part of `TCVF`: the sentences of `T` on `VF`, `vv` a signed valuation onto `Γ`
+  (`vv(0) = 0`, `vv(x) ≠ 0` for `x ≠ 0`, multiplicative, increasing), and the T-convexity scheme
+  for its valuation ring;
+* (Ax♭ 1)–(Ax♭ 6): `K ⊆ 𝒪` closed under `L_T`; `ac` an angular component map; `π` a cross-section
+  with the power scheme; `Γ ⊨ T_exp`; `exp`, `log` vanishing off `K` with `K ⊨ T_exp`; and
+  `acπ = ac ∘ π` an `L_exp`-isomorphism `Γ → K`.
+
+The `L_TΓ`-reduct of Yin I's `TCVF` is not spelled out in the paper. The reading above is that of
+Definition 2.11 (Ax. 2): the valuation is surjective by (Ax♭ 3). `modelsTheory_TCVFflat_iff`
+translates the sentences into these properties. When `ℰ = ℚ` the paper notes that the power
+scheme follows from the other axioms; it is kept as an axiom here.
+
+**Its models are those of `TKVF`.** A model `M` of `TKVF` gives the model `M^♭` of `TCVF^♭`, with
+`Γ = K` and `acπ = id` (`flat_modelsTheory`). Conversely, a model `S` of `TCVF^♭` gives the model of
+`TKVF` on its `VF`-sort with `vv = acπ ∘ vv` and `π = π ∘ acπ⁻¹`, and `S` is isomorphic to its
+`M^♭` by the identity on `VF` and `acπ` on `Γ` (`exists_flatIso_of_models`). This is the
+interpretation in the proof of Theorem 2.13. The earlier results, proved in `M^♭`, therefore hold
+in all models of `TCVF^♭` (`theorem_2_5_flat`, `corollary_2_6_complete_flat`, `prop_2_9_flat`).
+The prime model of Corollary 2.6 is the one of `TKVF` (`corollary_2_6_prime`), read through the
+same isomorphism. The models are taken with the ordered field structures given by the terms of
+`T` on both sorts, as for `models_TKVF_iff`.
 
 **The proof of Theorem 2.5.** Quantifier elimination for `TKVF` (Theorem 2.13) does not give
 Theorem 2.5. In `L_TK` the symbol `π` applies to all of `K`, whereas in `L_TΓ^♭` it applies only
@@ -362,8 +382,9 @@ van den Dries (including joint work) may be taken as given.
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension under definable bijections; o-minimal dimension is the projection dimension) | Remark 2.21 (d) | `OminimalDimInvariant` (`Remark221`) | stated, used |
 | Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ` | `VFDimRankBound` (`GenericPoint`) | stated, used; **needs the author's approval** |
 
-The formulations of `ResidualStep` and `ValuationalStep` are ours. **The author should check
-them.** Both are stated in models of `TKVF`, for an `L_T`-substructure `D` of `N` and an
+The formulations of `ResidualStep` and `ValuationalStep` are ours. On the author's instruction
+(28 November 2026) they were reviewed against the sources in the formalization and kept. Both are
+stated in models of `TKVF`, for an `L_T`-substructure `D` of `N` and an
 `L_T`-embedding `f : D ↪ V` that preserves and reflects the valuation ring. `K` serves as the lift
 of the residue field.
 
@@ -380,8 +401,9 @@ of the residue field.
 The Wilkie inequality enters only through these two statements. generalized Euler's
 `OneGeneratorWilkieBounds` is not used.
 
-The formulations of `TheoremA`, `Prop58b`, `CellCover` and `Lemma328` are ours. **The author
-should check them.** In a model of `TKVF`, residues are points of `K` and values are positive
+The formulations of `TheoremA`, `Prop58b`, `CellCover`, `Lemma328` and `OminimalDimInvariant`
+are ours. On the author's instruction (28 November 2026) they were reviewed against the sources in
+the formalization and kept. In a model of `TKVF`, residues are points of `K` and values are positive
 points of `K` (through `|vv|`). A set of such tuples is "definable in `(VF, 𝒪)`" when the set of
 `VF`-tuples lying over it is definable in the `T_convex`-reduct (`SDef`; `KDef` for residues
 only).
@@ -410,10 +432,10 @@ obligation `HasNewPointExtension` and is not used yet.
   Definition 2.19, Remark 2.21 (d), and, in `ω`-saturated models, Lemma 2.20 and Remark 2.21 (a)
   (from the open obligation `HasNewPointExtension` and the cited `VFDimRankBound`; the reduction of
   the claim about `K ∪ Δ` to (\*), and of (\*) to `HasNewPointExtension`, is formalized). All rest
-  on the cited hypotheses listed above. The author should check the formulations of
-  `ResidualStep`, `ValuationalStep`, `TheoremA`, `Prop58b`, `CellCover`, `Lemma328`,
-  `OminimalDimInvariant` and `VFDimRankBound` (the last is not a result of van den Dries alone and
-  needs approval), and confirm the representation of `TCVF^♭` through `TKVF`.
+  on the cited hypotheses listed above. The theory `TCVF^♭` is built as in the paper, and its
+  models are shown to be those of `TKVF` (`exists_flatIso_of_models`). The formulations of the
+  cited hypotheses from van den Dries were reviewed and kept; `VFDimRankBound` is not a result of
+  van den Dries alone and needs the author's approval.
 - **Next steps, each a larger piece of work:**
   - The open obligation `HasNewPointExtension` of Lemma 2.20 (the extension in the proof of
     (\*)). It needs: an `ω`-chain of saturated elementary extensions and its union (generalized
@@ -422,10 +444,6 @@ obligation `HasNewPointExtension` and is not used yet.
     Corollary 3.16, for the immediacy of `VF(𝕄₁)⟨x⟩` (formalized in generalized Euler, through a
     bridge to models of `TKVF`); the expansion of that immediate extension to a `TKVFModel` with the
     same `K`, `π`, `exp`, `log` (checking every axiom); and Theorem 2.13 for elementarity.
-  - The converse direction of the representation of `TCVF^♭`: every model of the axioms
-    (Ax♭ 1)–(Ax♭ 6) is isomorphic to some `M^♭` along `acπ`. Stating it needs a semantic form of
-    the `L_TΓ`-axioms of `TCVF` (Yin I, Definition 2.7), which the author would check in place of
-    the present representation.
   - The paragraph after Definition 2.2: (a) the power scheme for `ℰ = ℚ`, and (b)
     `vv(x^r) = vv(x)^r`, `ac(x^r) = ac(x)^r`. Both need that the definable power functions are
     strictly increasing for `r > 0` (o-minimality), which generalized Euler takes as a hypothesis
