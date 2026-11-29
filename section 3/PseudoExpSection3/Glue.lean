@@ -312,6 +312,88 @@ theorem tkFun1_rawGlobal_focus (hS : TKClosed D S) (σ : Scheme (L := L) S N ℓ
 
 end Definability
 
+/-! ### The local focus of a global instance -/
+
+theorem CFunV.preimage' {P : Set M} {α β : Type*} [Finite α] [Finite β] {F : (α → M) → (β → M)}
+    (hF : D.CFunV P F) {Y : Set (β → M)} (hY : D.CDefOn P Y) : D.CDefOn P (F ⁻¹' Y) := by
+  let _ := convexStructure D.valuationSubring L; exact DefFun.preimage hF hY
+
+theorem cFunV_of_coords {P : Set M} {α β : Type*} [Finite α] [Finite β] {F : (α → M) → (β → M)}
+    (h : ∀ j, D.CFun1 P fun u => F u j) : D.CFunV P F := by
+  let _ := convexStructure D.valuationSubring L; exact defFun_of_coords h
+
+/-- Store coordinates that are `KΔ`-coordinates on `Y` are frozen in the hull of `Y`. -/
+theorem storeC_eq_of_mem_rvHull {Lb : ℕ} {Y : Set (Fin (N + (N + Lb)) → M)}
+    (hQY : ∀ y ∈ Y, ∀ i, D.lg (y (storeC N Lb i)) = y (storeC N Lb i)) {z : Fin (N + (N + Lb)) → M}
+    (hzH : z ∈ D.rvHull Y) {y : Fin (N + (N + Lb)) → M} (hy : y ∈ D.hullPolydisc Y z) (i : Fin N) :
+    y (storeC N Lb i) = D.lgv z (storeC N Lb i) := by
+  obtain ⟨x, hx, hzx, -⟩ := hzH
+  have hfr : storeC N Lb i ∈ D.frozen Y (D.lgv z) := by
+    rw [hzx]
+    intro y' hy' hyx
+    rw [← hQY y' hy' i]
+    exact congrFun hyx (storeC N Lb i)
+  exact hy.2 _ hfr
+
+theorem localFocus_rawGlobal {S : Set M} (hS : TKClosed D S) {ℓ Lb : ℕ} (σ : Scheme (L := L) S N ℓ)
+    {emb : Fin (N + ℓ) → Fin (N + (N + Lb))} (hemb : ∀ a i, emb a ≠ storeC N Lb i) (k : Fin ℓ)
+    {Y : Set (Fin (N + (N + Lb)) → M)}
+    (hQY : ∀ y ∈ Y, ∀ i, D.lg (y (storeC N Lb i)) = y (storeC N Lb i))
+    {z : Fin (N + (N + Lb)) → M} (hzH : z ∈ D.rvHull Y) :
+    D.LocalFocus S Y (emb (σ.coord k)) (emb (Fin.natAdd N k))
+      (fun z => σ.focFun D k (recOf Lb z) (z ∘ emb)) z := by
+  classical
+  set d := recOf Lb z
+  have hzz : z ∈ D.hullPolydisc Y z := mem_hullPolydisc_of_mem_rvHull hzH
+  have hd : ∀ i, d i = D.lgv z (storeC N Lb i) := fun i => storeC_eq_of_mem_rvHull hQY hzH hzz i
+  set P := S ∪ D.KΔof S (D.lgv z)
+  have hKd : D.KΔof S d ⊆ D.KΔof S (D.lgv z) := KΔof_mono fun i => Or.inr ⟨_, hd i⟩
+  set p : Fin (σ.focK k) → M := fun j => Recipe.val D d (σ.focR k j)
+  have hp : ∀ j, p j ∈ P := fun j => by
+    rcases Recipe.val_mem (D := D) d (σ.focR k j) with h | h
+    · exact Or.inl h
+    · exact Or.inr (hKd h)
+  have h0 : (0 : M) ∈ P := Or.inr (zero_mem_KΔof S _)
+  -- the graph of `σ.focFun k d` is definable over `P`
+  let Ψ : (Fin (N + ℓ) ⊕ Unit → M) → (Fin (σ.focK k) ⊕ Fin (N + ℓ + 1) → M) := fun w =>
+    Sum.elim p (Fin.snoc (w ∘ Sum.inl) (w (Sum.inr ())))
+  have hΨ : D.CFunV P Ψ := cFunV_of_coords fun a => by
+    rcases a with j | a
+    · exact (cFun1_const (hp j)).congr fun w => rfl
+    · refine Fin.lastCases ?_ (fun b => ?_) a
+      · exact (cFun1_var (Sum.inr ())).congr fun w => by simp [Ψ]
+      · exact (cFun1_var (Sum.inl b)).congr fun w => by simp [Ψ]
+  have hR : D.CDefOn P (Ψ ⁻¹' {v | (letI := convexStructure D.valuationSubring L;
+      (σ.focF k).Realize v)}) :=
+    hΨ.preimage' ((cdefOn_iff_exists_params (D := D)).mpr ⟨0, Fin.elim0, fun k => k.elim0,
+      (σ.focF k).relabel (Sum.inr), by ext v; simp [Formula.realize_relabel]⟩)
+  have hf : D.CFun1 P fun y : Fin (N + ℓ) → M => σ.focFun D k d y := by
+    let _ := convexStructure D.valuationSubring L
+    have := defFun1_uniqueOrZero hR (cFun1_const (α := Fin (N + ℓ)) h0)
+    refine CFun1.congr this fun u => ?_
+    simp only [Scheme.focFun, Scheme.focRel, Set.mem_preimage, Set.mem_ofPred_eq, Ψ]
+    rfl
+  -- the witness graph
+  let G : Set (Fin (N + (N + Lb) + 1) → M) :=
+    {w | w (Fin.last _) = σ.focFun D k d (Fin.init w ∘ emb)}
+  refine ⟨G, ?_, fun y hy v => ?_⟩
+  · let Φ : (Fin (N + (N + Lb) + 1) → M) → (Fin (N + ℓ) ⊕ Unit → M) := fun w =>
+      Sum.elim (Fin.init w ∘ emb) (fun _ => w (Fin.last _))
+    have hΦ : D.CFunV P Φ := cFunV_of_coords fun a => by
+      rcases a with a | _
+      · exact (cFun1_var (Fin.castSucc (emb a))).congr fun w => rfl
+      · exact (cFun1_var (Fin.last _)).congr fun w => rfl
+    have hgraph : D.CDefOn P {u : Fin (N + ℓ) ⊕ Unit → M |
+        u (Sum.inr ()) = σ.focFun D k d (u ∘ Sum.inl)} := hf
+    exact (hΦ.preimage' hgraph).congr (by ext w; simp [G, Φ])
+  · simp only [G, Set.mem_ofPred_eq, Fin.snoc_last, Fin.init_snoc]
+    have hrec : recOf Lb (D.normz (emb (σ.coord k)) (emb (Fin.natAdd N k)) y) = d := by
+      funext i
+      simp only [recOf]
+      rw [normz_extra _ _ (hemb _ i).symm (hemb _ i).symm, hd i]
+      exact storeC_eq_of_mem_rvHull hQY hzH hy i
+    rw [hrec]
+
 end TKVFModel
 
 end PseudoExp.Section2
