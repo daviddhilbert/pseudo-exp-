@@ -11,6 +11,9 @@ public import PseudoExpSection3.RelNotation
 public import PseudoExpSection3.Lemma36
 public import PseudoExpSection3.CCalc
 public import PseudoExpSection3.Remark33
+public import PseudoExpSection3.Correct
+public import PseudoExpSection3.GeoDef
+public import PseudoExpSection3.CorrectValid
 
 /-!
 # Section 3: Special bijections
