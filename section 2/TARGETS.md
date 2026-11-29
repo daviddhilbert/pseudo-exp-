@@ -439,12 +439,12 @@ Motivation only, with no formal content. No target.
   properties of Lemma 2.18. `KPartition.dim`, using generalized Euler's `vfDimension` and
   `dimensionWithBot`.
 - **Claim.** `p̄(A)` is in bijection with `p(A)` via `av`, and it is `L_exp`-definable by
-  Remark 2.14. **plan**.
+  Remark 2.14. **proved**: `KPartition.bijOn_bar`, and, for definable `A`,
+  `KPartition.edef_bar_image` (assuming the cited inputs of Remark 2.14).
 - **Prerequisites:** `dim_VF` [Yin I, Def. 2.25], which is generalized Euler's `Dimension` and
   topological (**import**).
-- **Status: done** (`KPartition`, `KPartition.bar`, `KPartition.dim`, with `projectionDimension`).
-  The claim that `p̄(A)` is `L_exp`-definable is not formalized separately; it follows from
-  Remark 2.14.
+- **Status: done** (`KPartition`, `KPartition.bar`, `KPartition.dim`, with `projectionDimension`),
+  and the claim is proved (`KPartitionImage`).
 
 ## Lemma 2.20 · independence of the `K`-partition
 

@@ -270,6 +270,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Proof of Lemma 2.18: representing terms and formulas on refinements of a part; `lg(u) = w` is `rv(u) = rv(w)` for `w ∈ KΔ`; `ζ(t)` is constant where `lg(t)` and `[t = lg(t)]` are | `Part`, `Part.exists_ext_repT`, `Part.exists_ext_repF`, `Part.exists_ext_zeta`, `SignedValuedData.lg_eq_iff`, `zeta_eq_of_lg_eq` | `Lemma218` |
 | Observation after Lemma 2.18: `p` with values in `K ∪ Δ`, each `w ∈ KΔ` recorded as `ac(w)/vv(w) ∈ K` and `π(vv(w)) ∈ Δ` | `lemma_2_18_KΔ` (with `kco`, `dco`, `kco_mul_dco`) | `Lemma218KDelta` |
 | Definition 2.19: `K`-partitions, `p̄ = av ∘ p`, `dim(p̄)` | `KPartition`, `KPartition.bar`, `KPartition.dim` | `KPartition` |
+| Definition 2.19, the claim: `av` is a bijection `p(A) → p̄(A)`; for definable `A`, `p̄(A) ⊆ K^(2m)` is `L_exp(K)`-definable (by Remark 2.14, with its cited inputs) | `KPartition.bijOn_bar`, `KPartition.edef_bar_image` (with `KPartition.barImage`, `KPartition.definable_barImage`) | `KPartitionImage` |
 | Lemma 2.20: two `K`-partitions of `A` have the same dimension, given the claim about `K ∪ Δ` | `lemma_2_20` (through `KPartition.dim_eq_rdim`) | `KPartition` |
 | Remark 2.21 (a): `dim(A)` is the dimension of any `K`-partition, given the claim about `K ∪ Δ`; partitions exist by Lemma 2.18 | `dimDef`, `remark_2_21_a`, `nonempty_kPartition` | `KPartition` |
 | Proof of Lemma 2.20, last paragraph: the claim about `K ∪ Δ` from statement (\*) and the rank characterization of `dim_VF`; assumes `VFDimRankBound` | `genericPointKΔ_of_maxIdealNotInDcl` (with `dclKΔ`, `MaxIdealNotInDcl`, `exists_generic_in_box`) | `GenericPoint` |
@@ -444,9 +445,10 @@ obligation `HasNewPointExtension` and is not used yet.
   Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, Proposition 2.9 (core, with
   the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5, Corollary 2.6, Lemma 2.18 and
   the observation after it, the paragraph after Definition 2.2 ((a) and (b)),
-  Definition 2.19, Remark 2.21 (d), and, in `ω`-saturated models, Lemma 2.20 and Remark 2.21 (a)
-  (from the open obligation `HasNewPointExtension` and the cited `VFDimRankBound`; the reduction of
-  the claim about `K ∪ Δ` to (\*), and of (\*) to `HasNewPointExtension`, is formalized). All rest
+  Definition 2.19 with its claim, Remark 2.21 (d), and, in `ω`-saturated models, Lemma 2.20 and
+  Remark 2.21 (a) (from the open obligation `HasNewPointExtension` and the cited `VFDimRankBound`;
+  the reduction of the claim about `K ∪ Δ` to (\*), and of (\*) to `HasNewPointExtension`, is
+  formalized). All rest
   on the cited hypotheses listed above. The theory `TCVF^♭` is built as in the paper, and its
   models are shown to be those of `TKVF` (`exists_flatIso_of_models`). The formulations of the
   cited hypotheses from van den Dries were reviewed and kept; `VFDimRankBound`, which is not a
