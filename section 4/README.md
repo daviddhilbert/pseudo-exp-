@@ -51,6 +51,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.14: for a special bijection `T` on `𝕃U`, `U_T` has the class of (is isomorphic in `Λ[*]` to) a blowup of `U` | `Hyp4K.lemma_4_14` | `LiftPullback` |
 | Fubini over definable families in `K`: the base is cut into definable pieces where all fiber classes are constant; graded families with fiberwise equal classes in `𝒪 ⌞ 𝒪` have equal classes in `𝒪 ⌞ 𝒪` (the assembly step of Lemma 4.21, decision U6) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` | `KFubini` |
 | Definition 4.15: relatively unary and relatively special bijections (ambient arity kept, decision U8; a fiber is read through the chart `x ↦ (x_i, KΔ-coordinates)`, its special bijection is a chain valid over `tkClosure (S ∪ range a)`); the inverse of a relatively unary bijection is relatively unary | `KDTail`, `prOther`, `vfFiber`, `vfChart`, `RelUnary`, `RelSpecial`, `RelUnary.symm` | `RelUnary` |
+| Example 4.16, **for `RV`-pullbacks** (a change from the paper; see the notes): a special bijection of length `1` on an `S`-definable `RV`-pullback `A ⊆ VF^(k+1) × KΔ^(N − k − 1)` that targets the `VF`-coordinate `i` is relatively special in the `(i, i)`-coordinate. On the way: a component on an `RV`-pullback restricts to a component on each slice (other coordinates fixed), over any base containing the constants of the slice | `example_4_16`, `IsComp.slice` (with `sliceEmb`, `frozen_slice_iff`, `hullPolydisc_slice`, `compFun_slice`) | `Example416` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
 
@@ -99,21 +100,42 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
   one step each, in the same degrees (steps in different degrees commute; in the same degree the
   complements are chosen by dimension and Euler characteristic), then the exact-length grid, and
   each step is realized by a blowup of objects.
+- **Example 4.16 is stated for `RV`-pullbacks** (author's decision of 29 November 2026). The
+  paper states it for every definable `A`, and in that generality it fails, in the paper's own
+  definitions as well as in this representation. Counterexample: `N = 2`, `k = 1`, `t ≠ 0`, and
+  `A = {(x, x) : rv(x) = t}`, the diagonal of `rv⁻¹(t)²`. No coordinate of `A` is frozen, so
+  `RVH(A) = rv⁻¹(t)²`. The centripetal transformation `T(x₁, x₂) = (x₁ − x₂, x₂)` with focus map
+  `λ(x₂) = x₂` (followed by regularization) is a special bijection of length `1` on `A`. Take the
+  `(1, 1)`-coordinate and the fiber over `a = sn(t)`. That fiber is the single point `sn(t)`, which
+  is an `RV`-polydisc (`{sn(t)} = sn({t})`, its coordinate frozen at `sn(t)`). So `RVH(A_a) = A_a`
+  and the coordinate is frozen there. A special bijection on `A_a` keeps frozen coordinates, since
+  they are counted among the `KΔ`-coordinates of the polydisc. But `T` sends `sn(t)` to `0`. So
+  `T ↾ A_a` is not a special bijection and `T` is not relatively special. Over `a ≠ sn(t)` nothing
+  goes wrong: the hull of the fiber is the disc `rv⁻¹(t)`, and the focus `a` is definable over
+  `S⟨a⟩`.
+
+  The reading of the paper's definitions behind this is confirmed:
+  1. the `RV`-hull is the intersection of the `RV`-pullbacks containing the set, and is itself an
+     `RV`-pullback;
+  2. a single point `sn(t)` is its own `RV`-polydisc, with its coordinate frozen, so it is its own
+     `RV`-hull;
+  3. a special bijection of length `1` acts, on each polydisc `rv⁻¹(t) × a` of `RVH(A)`, by an
+     `L_TRV`-definable special bijection on the whole of `rv⁻¹(t)` that targets a coordinate not
+     frozen there.
+
+  One precision: a point `c` not of the form `sn(t)` is not an `RV`-polydisc, and its hull is the
+  whole disc `rv⁻¹(rv c)`. So the gap appears exactly when the trace of a fiber on an `rv`-fiber is
+  frozen in the moved coordinate while that coordinate is not frozen in `RVH(A)`. For an
+  `RV`-pullback this cannot happen. The trace of `A` on an `rv`-fiber is a polydisc, so the fiber's
+  trace is a slice of it, with the same frozen coordinates (`frozen_slice_iff`). The restriction of
+  the component to the slice is then a component over `S⟨a⟩` (`IsComp.slice`).
 - **Remark 4.12** is proved as: `(U, V) ∈ isp` iff `U`, `V` have the same image in `𝒪 ⌞ 𝒪`
   (`isp_iff`). Lemma 4.10 gives the converse direction in positive top degree.
 
 ## Open
 
-- **Example 4.16, to be decided by the author.** In Section 3's representation a component is
-  saturated with respect to the `RV`-hull of the set, not the set itself. For a set `A` that is not
-  an `RV`-pullback, a fiber `A_a` can be a single point in the moved coordinate `i` while `i` is not
-  frozen in `A`; a special bijection of length `1` then moves that point, and no valid component on
-  the fiber can (a frozen coordinate cannot be moved). So "every special bijection of length `1` is
-  relatively special" holds for `RV`-pullbacks but not for every definable set in this
-  representation. Proposed: state Example 4.16 for `RV`-pullbacks.
-
-- Example 4.16 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
-  Theorem 4.26.
+- Lemma 4.17; the standard contractions (Definition 4.18); Lemmas 4.21–4.24;
+  Proposition 4.25 ("only if"); Theorem 4.26.
 - **Dimension of `VF`-sets.** Section 2's dimension theory (Remark 2.21, under its bundle
   `DimHyp`: `ω`-saturation and the cited hypotheses of Remark 2.21 (a); no new cited hypothesis) is
   used for Proposition 4.6 for `VF_n`. Lemma 4.21's index `k + l` and Theorem 4.26 for `VF_n` will

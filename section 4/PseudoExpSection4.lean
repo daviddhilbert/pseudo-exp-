@@ -29,6 +29,7 @@ public import PseudoExpSection4.LiftPullback
 public import PseudoExpSection4.Lemma413
 public import PseudoExpSection4.KFubini
 public import PseudoExpSection4.RelUnary
+public import PseudoExpSection4.Example416
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 
