@@ -258,6 +258,74 @@ theorem DefFun1.ite {X : Set (α → M)} (hX : P.Definable L' X) {f g : (α → 
 
 end Functions
 
+section UniqueOrZero
+
+variable {α : Type*} [Finite α]
+
+/-- The function "the unique `v` with `R(u, v)`, else `0`" has a definable graph if `R` is definable
+and `0` is a definable constant. -/
+theorem defFun1_uniqueOrZero [Zero M] {R : Set (α ⊕ Unit → M)} (hR : P.Definable L' R)
+    (h0 : DefFun1 L' P fun _ : α → M => (0 : M)) [∀ u, Decidable (∃! v, Sum.elim u (fun _ => v) ∈ R)] :
+    DefFun1 L' P fun u => if h : ∃! v, Sum.elim u (fun _ => v) ∈ R then h.exists.choose else 0 := by
+  classical
+  -- `∃! v, R(u, v)` as a definable set of `u`
+  have hRv : P.Definable L' {w : (α ⊕ Unit) ⊕ Unit → M | Sum.elim (w ∘ Sum.inl ∘ Sum.inl)
+      (fun _ => w (Sum.inr ())) ∈ R} := by
+    refine definable_congr (hR.preimage_comp (Sum.elim (Sum.inl ∘ Sum.inl) (fun _ => Sum.inr ()) :
+      α ⊕ Unit → (α ⊕ Unit) ⊕ Unit)) fun w => ?_
+    simp only [mem_ofPred_eq, mem_preimage]
+    constructor <;> intro h <;> convert h using 2 <;> funext x <;> rcases x with x | x <;> rfl
+  have hRu : P.Definable L' {w : (α ⊕ Unit) ⊕ Unit → M | Sum.elim (w ∘ Sum.inl ∘ Sum.inl)
+      (fun _ => w (Sum.inl (Sum.inr ()))) ∈ R} := by
+    refine definable_congr (hR.preimage_comp (Sum.elim (Sum.inl ∘ Sum.inl)
+      (fun _ => Sum.inl (Sum.inr ())) : α ⊕ Unit → (α ⊕ Unit) ⊕ Unit)) fun w => ?_
+    simp only [mem_ofPred_eq, mem_preimage]
+    constructor <;> intro h <;> convert h using 2 <;> funext x <;> rcases x with x | x <;> rfl
+  -- `∀ v', R(u, v') → v' = v`, with `v` the graph coordinate
+  have hall : P.Definable L' {w : α ⊕ Unit → M | ∀ v' : Unit → M,
+      Sum.elim (w ∘ Sum.inl) (fun _ => v' ()) ∈ R → v' () = w (Sum.inr ())} := by
+    have := definable_forall' (R := fun (w : α ⊕ Unit → M) (v' : Unit → M) =>
+      Sum.elim (w ∘ Sum.inl) (fun _ => v' ()) ∈ R → v' () = w (Sum.inr ()))
+      (definable_imp hRv (definable_eq_var (Sum.inr ()) (Sum.inl (Sum.inr ()))))
+    exact definable_congr this fun w => Iff.rfl
+  have huniq : P.Definable L' {w : α ⊕ Unit → M | ∃ v' : Unit → M,
+      Sum.elim (w ∘ Sum.inl) (fun _ => v' ()) ∈ R ∧ ∀ v'' : Unit → M,
+        Sum.elim (w ∘ Sum.inl) (fun _ => v'' ()) ∈ R → v'' () = v' ()} := by
+    have h1 : P.Definable L' {w : (α ⊕ Unit) ⊕ Unit → M | ∀ v'' : Unit → M,
+        Sum.elim (w ∘ Sum.inl ∘ Sum.inl) (fun _ => v'' ()) ∈ R → v'' () = w (Sum.inr ())} := by
+      refine definable_congr (hall.preimage_comp (Sum.elim (Sum.inl ∘ Sum.inl) (fun _ => Sum.inr ()) :
+        α ⊕ Unit → (α ⊕ Unit) ⊕ Unit)) fun w => ?_
+      simp only [mem_ofPred_eq, mem_preimage]
+      rfl
+    have := definable_exists' (R := fun (w : α ⊕ Unit → M) (v' : Unit → M) =>
+      Sum.elim (w ∘ Sum.inl) (fun _ => v' ()) ∈ R ∧ ∀ v'' : Unit → M,
+        Sum.elim (w ∘ Sum.inl) (fun _ => v'' ()) ∈ R → v'' () = v' ()) (hRv.inter h1)
+    exact definable_congr this fun w => Iff.rfl
+  have hRw : P.Definable L' {w : α ⊕ Unit → M | Sum.elim (w ∘ Sum.inl) (fun _ => w (Sum.inr ())) ∈ R} :=
+    definable_congr hR fun w => by
+      simp only [mem_ofPred_eq]
+      constructor <;> intro h <;> convert h using 2 <;> funext x <;> rcases x with x | x <;> rfl
+  have hzero : P.Definable L' {w : α ⊕ Unit → M | w (Sum.inr ()) = 0} := h0
+  refine definable_congr ((huniq.inter hRw).union (huniq.compl.inter hzero)) fun w => ?_
+  simp only [mem_ofPred_eq, mem_union, mem_inter_iff, mem_compl_iff]
+  have hiff : (∃ v' : Unit → M, Sum.elim (w ∘ Sum.inl) (fun _ => v' ()) ∈ R ∧ ∀ v'' : Unit → M,
+      Sum.elim (w ∘ Sum.inl) (fun _ => v'' ()) ∈ R → v'' () = v' ()) ↔
+      ∃! v, Sum.elim (w ∘ Sum.inl) (fun _ => v) ∈ R := by
+    constructor
+    · rintro ⟨v', h1, h2⟩
+      exact ⟨v' (), h1, fun y hy => h2 (fun _ => y) hy⟩
+    · rintro ⟨v, h1, h2⟩
+      exact ⟨fun _ => v, h1, fun v'' h => h2 _ h⟩
+  rw [hiff]
+  by_cases hu : ∃! v, Sum.elim (w ∘ Sum.inl) (fun _ => v) ∈ R
+  · simp only [hu, dite_true, true_and, not_true_eq_false, false_and, or_false]
+    constructor
+    · intro h; rw [h]; exact hu.exists.choose_spec
+    · intro h; exact hu.unique h hu.exists.choose_spec
+  · simp only [hu, dite_false, false_and, false_or, not_false_eq_true, true_and]
+
+end UniqueOrZero
+
 end Calc
 
 end FirstOrder.Language

@@ -42,8 +42,8 @@ theorem tkFunV_of_coords {β : Type*} [Finite β] {F : (α → M) → (β → M)
     (h : ∀ j, D.TKFun1 P fun u => F u j) : D.TKFunV P F := by
   let _ := D.toLTKStructure; exact defFun_of_coords h
 
-theorem TKFunV.preimage {F : (α → M) → (Fin N → M)} (hF : D.TKFunV P F) {Y : Set (Fin N → M)}
-    (hY : D.TKDef P Y) : D.TKDef P (F ⁻¹' Y) := by
+theorem TKFunV.preimage {β : Type*} [Finite β] {F : (α → M) → (β → M)} (hF : D.TKFunV P F)
+    {Y : Set (β → M)} (hY : D.TKDef P Y) : D.TKDef P (F ⁻¹' Y) := by
   let _ := D.toLTKStructure; exact DefFun.preimage hF hY
 
 theorem TKFunV.image {F : (Fin N → M) → (Fin N → M)} (hF : D.TKFunV P F) {X : Set (Fin N → M)}
