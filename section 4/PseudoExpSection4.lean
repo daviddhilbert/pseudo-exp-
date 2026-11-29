@@ -28,6 +28,7 @@ public import PseudoExpSection4.Lemma419
 public import PseudoExpSection4.LiftPullback
 public import PseudoExpSection4.Lemma413
 public import PseudoExpSection4.KFubini
+public import PseudoExpSection4.RelUnary
 
 /-!
 # Section 4: Universal additive invariant

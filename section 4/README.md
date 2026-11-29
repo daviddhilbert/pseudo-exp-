@@ -48,6 +48,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | `𝕃U` is an `RV`-pullback whose graded `lg`-data has the class of `U` | `isRVPullback_liftG`, `Hyp4K.gcls_pullbackG_liftG` | `LiftPullback` |
 | Lemma 4.14: for a special bijection `T` on `𝕃U`, `U_T` has the class of (is isomorphic in `Λ[*]` to) a blowup of `U` | `Hyp4K.lemma_4_14` | `LiftPullback` |
 | Fubini over definable families in `K`: the base is cut into definable pieces where all fiber classes are constant; graded families with fiberwise equal classes in `𝒪 ⌞ 𝒪` have equal classes in `𝒪 ⌞ 𝒪` (the assembly step of Lemma 4.21, decision U6) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` | `KFubini` |
+| Definition 4.15: relatively unary and relatively special bijections (ambient arity kept, decision U8; a fiber is read through the chart `x ↦ (x_i, KΔ-coordinates)`, its special bijection is a chain valid over `tkClosure (S ∪ range a)`); the inverse of a relatively unary bijection is relatively unary | `KDTail`, `prOther`, `vfFiber`, `vfChart`, `RelUnary`, `RelSpecial`, `RelUnary.symm` | `RelUnary` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
 
@@ -101,7 +102,15 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
 
 ## Open
 
-- Definition 4.15 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
+- **Example 4.16, to be decided by the author.** In Section 3's representation a component is
+  saturated with respect to the `RV`-hull of the set, not the set itself. For a set `A` that is not
+  an `RV`-pullback, a fiber `A_a` can be a single point in the moved coordinate `i` while `i` is not
+  frozen in `A`; a special bijection of length `1` then moves that point, and no valid component on
+  the fiber can (a frozen coordinate cannot be moved). So "every special bijection of length `1` is
+  relatively special" holds for `RV`-pullbacks but not for every definable set in this
+  representation. Proposed: state Example 4.16 for `RV`-pullbacks.
+
+- Example 4.16 to Lemma 4.18; Lemmas 4.21–4.24; Proposition 4.25 ("only if");
   Theorem 4.26.
 - **Dimension of `VF`-sets.** Definition 4.1 asks for `dim ≤ n`. The graded statements (Proposition
   4.6 for `VF_n`, the index `k + l` in Lemma 4.21, Theorem 4.26 for `VF_n`) need that `dim` is
