@@ -19,6 +19,7 @@ public import PseudoExpSection4.Lift2
 public import PseudoExpSection4.Lift3
 public import PseudoExpSection4.Lemma420
 public import PseudoExpSection4.Pullback
+public import PseudoExpSection4.PullbackIso
 
 /-!
 # Section 4: Universal additive invariant
