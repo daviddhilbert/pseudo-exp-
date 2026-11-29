@@ -28,6 +28,7 @@ public import PseudoExpSection2.Completeness
 public import PseudoExpSection2.LemmaP
 public import PseudoExpSection2.TopTerms
 public import PseudoExpSection2.ResidueBridge
+public import PseudoExpSection2.DefinableFunctions
 
 /-!
 # Section 2: Quantifier elimination

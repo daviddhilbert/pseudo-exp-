@@ -324,8 +324,9 @@ Motivation only, with no formal content. No target.
 - **Status:** the general form is **proved**: `exists_terms_cover` and `exists_term_eq_of_unique`,
   for theories whose substructures of models are models and that eliminate quantifiers. The
   instance for `TKVF` is **proved** for parameter-free definitions: `terms_cover_TKVF` and
-  `exists_term_eq_TKVF`, under the cited hypotheses of Theorem 2.13. The version with parameters
-  needs the expansion by constants (**plan**).
+  `exists_term_eq_TKVF`, under the cited hypotheses of Theorem 2.13; with parameters,
+  **proved** as `terms_cover_params_TKVF` (parameters become variables after the defining
+  formula is made total).
 - **Prerequisites:**
   - pointwise term representation `exists_term_of_uniquely_definable` and
     `mem_termClosure_iff_definable_singleton` (**import**, from generalized Euler's
