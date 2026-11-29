@@ -48,6 +48,7 @@ public import PseudoExpSection2.FlatStructure
 public import PseudoExpSection2.FlatTheory
 public import PseudoExpSection2.FlatModels
 public import PseudoExpSection2.Lemma218KDelta
+public import PseudoExpSection2.PowerRemarks
 
 /-!
 # Section 2: Quantifier elimination

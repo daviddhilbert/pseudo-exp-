@@ -67,6 +67,17 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Proof of Lemma 2.7: `K` is tame in `VF` (standard parts exist) | `isTameIn_K` | `KTraces` |
 | Lemma 2.8: the trace on `K^m` of a quantifier-free formula of `L_T + K + exp + log`, with parameters from `VF`, is `L_exp(K)`-definable in `K`; it assumes the cited Marker–Steinhorn theorem | `TKVFModel.lemma_2_8` | `ExpTraces` |
 | Proof of Lemma 2.8: every term of `L_T + K + exp + log` is, on `K^m`, an `L_T`-term at `(x, g(x))` with `g` `L_exp(K)`-definable | `nonempty_termDecomp`, `definable_eval`, `defFun_snoc` | `ExpTraces` |
+| Paragraph after Definition 2.2 (a): when `ℰ = ℚ` (every exponent a quotient of integers), the power scheme follows from the other axioms | `power_scheme_of_rat` | `PowerRemarks` |
+| Paragraph after Definition 2.2 (b): `vv(x^r) = vv(x)^r` and `ac(x^r) = ac(x)^r` for `x ∈ VF⁺`, `r ∈ ℰ` | `TKVFModel.vv_pw`, `TKVFModel.ac_pw` | `PowerRemarks` |
+| Proof of (b): each named power with `r ≠ 0` is strictly monotone on `VF⁺` (o-minimality of `T`); the powers map `1 + 𝔪` into `1 + 𝔪`, that is, `res(u^r) = res(u)^r` | `pw_strictMonoOn_or_strictAntiOn`, `TKVFModel.abs_vv_pw_sub_one_lt` | `PowerRemarks` |
+
+The paragraph after Definition 2.2 is stated in a model of `TKVF`, where `Γ` is `K` and the power
+of `Γ` is that of the `T`-model `K`. (b) follows the paper: `x = π(vv x) · u` with `u` a positive
+unit, the scheme for `π(vv x)`, and `res(u^r) = res(u)^r`. The last step needs the strict
+monotonicity of the powers. Generalized Euler takes that as a hypothesis (`hmono`); here it is
+derived from the cell form of o-minimality. A multiplicatively closed definable subset of `(1, ∞)`
+containing an interval `(1, ε)` is all of `(1, ∞)` (`Ioi_one_subset_of_mul_closed`). No cited input
+is used.
 
 ### Theorem 2.13 and Corollary 2.15 for `TKVF`
 
@@ -215,7 +226,8 @@ with its `L_T`-structure, and the other symbols). The axioms are:
 The `L_TΓ`-reduct of Yin I's `TCVF` is not spelled out in the paper. The reading above is that of
 Definition 2.11 (Ax. 2): the valuation is surjective by (Ax♭ 3). `modelsTheory_TCVFflat_iff`
 translates the sentences into these properties. When `ℰ = ℚ` the paper notes that the power
-scheme follows from the other axioms; it is kept as an axiom here.
+scheme follows from the other axioms. It is kept as an axiom here; the derivation is proved in its
+`TKVF` form (`power_scheme_of_rat`).
 
 **Its models are those of `TKVF`.** A model `M` of `TKVF` gives the model `M^♭` of `TCVF^♭`, with
 `Γ = K` and `acπ = id` (`flat_modelsTheory`). Conversely, a model `S` of `TCVF^♭` gives the model of
@@ -256,6 +268,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | --- | --- | --- |
 | Lemma 2.18: for `A` definable, a definable `p : VF^n → KΔ^m` whose fibers lie in `A` or outside it, and an `L_TΓ`-formula defining the fibers; assumes the cited hypotheses of Theorem 2.13 | `lemma_2_18` (with `FForm.IsTΓ`) | `Lemma218` |
 | Proof of Lemma 2.18: representing terms and formulas on refinements of a part; `lg(u) = w` is `rv(u) = rv(w)` for `w ∈ KΔ`; `ζ(t)` is constant where `lg(t)` and `[t = lg(t)]` are | `Part`, `Part.exists_ext_repT`, `Part.exists_ext_repF`, `Part.exists_ext_zeta`, `SignedValuedData.lg_eq_iff`, `zeta_eq_of_lg_eq` | `Lemma218` |
+| Observation after Lemma 2.18: `p` with values in `K ∪ Δ`, each `w ∈ KΔ` recorded as `ac(w)/vv(w) ∈ K` and `π(vv(w)) ∈ Δ` | `lemma_2_18_KΔ` (with `kco`, `dco`, `kco_mul_dco`) | `Lemma218KDelta` |
 | Definition 2.19: `K`-partitions, `p̄ = av ∘ p`, `dim(p̄)` | `KPartition`, `KPartition.bar`, `KPartition.dim` | `KPartition` |
 | Lemma 2.20: two `K`-partitions of `A` have the same dimension, given the claim about `K ∪ Δ` | `lemma_2_20` (through `KPartition.dim_eq_rdim`) | `KPartition` |
 | Remark 2.21 (a): `dim(A)` is the dimension of any `K`-partition, given the claim about `K ∪ Δ`; partitions exist by Lemma 2.18 | `dimDef`, `remark_2_21_a`, `nonempty_kPartition` | `KPartition` |
@@ -429,7 +442,8 @@ obligation `HasNewPointExtension` and is not used yet.
 - **Done in this round (28 November 2026):** Theorem 2.13 in full (QE, completeness, prime model),
   Corollary 2.15 for `TKVF` (with and without parameters), Notation 2.16 (a) with Lemma P,
   Remark 2.17 (top terms), Remark 2.3 (a) as an `L_T`-isomorphism, Proposition 2.9 (core, with
-  the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5, Corollary 2.6, Lemma 2.18,
+  the finiteness claim, and for `TCVF^♭`), Remark 2.14, Theorem 2.5, Corollary 2.6, Lemma 2.18 and
+  the observation after it, the paragraph after Definition 2.2 ((a) and (b)),
   Definition 2.19, Remark 2.21 (d), and, in `ω`-saturated models, Lemma 2.20 and Remark 2.21 (a)
   (from the open obligation `HasNewPointExtension` and the cited `VFDimRankBound`; the reduction of
   the claim about `K ∪ Δ` to (\*), and of (\*) to `HasNewPointExtension`, is formalized). All rest
@@ -445,13 +459,6 @@ obligation `HasNewPointExtension` and is not used yet.
     Corollary 3.16, for the immediacy of `VF(𝕄₁)⟨x⟩` (formalized in generalized Euler, through a
     bridge to models of `TKVF`); the expansion of that immediate extension to a `TKVFModel` with the
     same `K`, `π`, `exp`, `log` (checking every axiom); and Theorem 2.13 for elementarity.
-  - The paragraph after Definition 2.2: (a) the power scheme for `ℰ = ℚ`, and (b)
-    `vv(x^r) = vv(x)^r`, `ac(x^r) = ac(x)^r`. Both need that the definable power functions are
-    strictly increasing for `r > 0` (o-minimality), which generalized Euler takes as a hypothesis
-    (`hmono` in `leadingTermPower_positive_exponent`). Neither is used in the proofs above.
-  - The observation after Lemma 2.18 (the codomain of `p` in `K ∪ Δ`), with each `w_i` recorded
-    through `ac(w_i)/vv(w_i) ∈ K` and `π(vv(w_i)) ∈ Δ`, whose product is `w_i`, an `L_T`-term. Not
-    formalized.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.

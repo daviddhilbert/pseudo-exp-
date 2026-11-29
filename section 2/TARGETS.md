@@ -103,12 +103,14 @@ The statements follow the corrected manuscript that the author approved. Notatio
 ### Unnumbered paragraph after Definition 2.2
 
 - **(a)** If `ℰ = ℚ`, the power scheme follows from the other axioms.
-  - Lean: `powerScheme_of_rat`. **plan**: `π` is a homomorphism, and positive roots are unique.
+  - **Status: proved** as `power_scheme_of_rat`, with `ℰ = ℚ` read as: every exponent is a
+    quotient of integers. The other axioms are those of `SignedValuedData` and `K` closed under
+    `L_T`. The proof uses that `π` is a homomorphism and that positive roots are unique.
 - **(b)** For `x ∈ VF⁺` and `r ∈ ℰ`, `vv(x^r) = vv(x)^r` and `ac(x^r) = ac(x)^r`.
-  - Lean: `vv_rpow`, `ac_rpow`. **plan**: write `x = π(vv x)·u` with `u ∈ UU⁺`, and use
-    `res(u^r) = res(u)^r`.
-  - Needs that powers commute with the residue map: **import** from generalized Euler
-    (`LeadingTermPower`, `AgreesWithFieldPower`), then **bridge**.
+  - **Status: proved** as `TKVFModel.vv_pw`, `TKVFModel.ac_pw`, in a model of `TKVF` (`Γ = K`).
+    The proof writes `x = π(vv x)·u` with `u` a positive unit, and uses `res(u^r) = res(u)^r`
+    (`abs_vv_pw_sub_one_lt`). That comes from the strict monotonicity of the powers, derived from
+    o-minimality (`pw_strictMonoOn_or_strictAntiOn`). No cited input is used.
 - **(c)** The Hahn field `ℝ((t^ℝ))` has an expansion to a model of `T` that satisfies the power
   scheme.
   - **plan (hand)**. Cited inputs: Kaplansky, the Wilkie inequality [vdD 1997, §5], and
@@ -425,7 +427,9 @@ Motivation only, with no formal content. No target.
   quantifier elimination in `TKVF`). The `L_TΓ`-formula lies in the fragment `FForm.IsTΓ` (`L_T`
   on `VF`, `vv`, the order of `Γ`). The proof is an induction on terms with the characteristic
   function, the tuples `w_x = lg(F)`, `e_x = [F = lg(F)]` and `y_x = ζ(F)`; see the README.
-- **Observation after the lemma.** The codomain can be taken in `K ∪ Δ`. **plan** (not done).
+- **Observation after the lemma.** The codomain can be taken in `K ∪ Δ`.
+  - **Status: proved** as `TKVFModel.lemma_2_18_KΔ`. Each `w ∈ KΔ` is recorded as
+    `ac(w)/vv(w) ∈ K` and `π(vv(w)) ∈ Δ`, whose product is `w`.
 
 ## Definition 2.19 · `K`-partitions and their dimension
 
