@@ -29,6 +29,10 @@ public import PseudoExpSection2.LemmaP
 public import PseudoExpSection2.TopTerms
 public import PseudoExpSection2.ResidueBridge
 public import PseudoExpSection2.DefinableFunctions
+public import PseudoExpSection2.KModel
+public import PseudoExpSection2.ResidueDefinable
+public import PseudoExpSection2.Prop29Cited
+public import PseudoExpSection2.FinitenessClaim
 
 /-!
 # Section 2: Quantifier elimination
