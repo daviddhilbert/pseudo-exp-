@@ -41,6 +41,10 @@ public import PseudoExpSection3.Cor35Lit
 public import PseudoExpSection3.Dcl2
 public import PseudoExpSection3.Disc
 public import PseudoExpSection3.Mirror
+public import PseudoExpSection3.Dtdp
+public import PseudoExpSection3.Lemma39Prep
+public import PseudoExpSection3.Lemma39Dtdp
+public import PseudoExpSection3.Lemma39
 
 /-!
 # Section 3: Special bijections

@@ -269,11 +269,12 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   bijection. Then there are special bijections `T_A : A → A^♯`, `T_B : B → B^♯` and a bijection
   `f^♯_↓ : lg(A^♯) → lg(B^♯)` such that `A^♯`, `B^♯` are `RV`-pullbacks and the diagram
   `lg ∘ T_B ∘ f = f^♯_↓ ∘ lg ∘ T_A` commutes (with `f^♯ = T_B ∘ f ∘ T_A⁻¹`).
-- **Lean.** `lemma_3_9 (hA hB hf) : ∃ (TA : SpecialChain (1 + m) A) (TB : SpecialChain (1 + m') B)
-  (g : (Fin _ → M) → (Fin _ → M)), IsRVPullback TA.target ∧ IsRVPullback TB.target ∧
-  Set.BijOn g (lg '' TA.target) (lg '' TB.target) ∧ ∀ x ∈ A, lg ∘ TB (f x) = g (lg ∘ TA x)`, and the
-  addendum that `f^♯_↓` respects the two degrees (degenerate polydiscs go to degenerate polydiscs),
-  which Section 4 uses.
+- **Lean.** `lemma_3_9` (proved; see README.md): for `A : Set (Fin (m + 1) → M)` with coordinates
+  `j ≠ 0` in `KΔ` (likewise `B`), `f` definable with `Set.BijOn f A B`, there are special bijections
+  `TA` on `padTo ℓA A`, `TB` on `padTo ℓB B` (append form, valid over `S`) with `RV`-pullback images,
+  a bijection `g` from `lgv '' A♯` onto `lgv '' B♯` with `lgv (TB (f a)) = g (lgv (TA a))` on `A`,
+  the equivalence of `lg`-data behind it, and the addendum that degenerate polydiscs (points)
+  correspond.
 - **Proof plan (the corrected proof).**
   1. Corollary 3.5 and Lemma 3.7: `A`, `B` are `RV`-pullbacks and `f` is `rv`-contractible.
   2. A `K`-partition `p` of the graph of `f` (Lemma 2.18, Section 2, **import**); each fiber

@@ -34,9 +34,10 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
 | Lemma 3.7 | `lemma_3_7` | `Lemma37` |
 | Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base` | `Thm38Slice`, `Thm38One`, `Thm38Base` |
+| Lemma 3.9 | `lemma_3_9`, `Hyp34.lemma39` | `Disc`, `Mirror`, `Dtdp`, `Lemma39Prep`, `Lemma39Dtdp`, `Lemma39` |
 
-Not yet formalized: Theorem 3.8 for `n ≥ 2` (the inductive step of its proof), Lemma 3.9, and the
-paragraph after Corollary 3.5.
+Not yet formalized: Theorem 3.8 for `n ≥ 2` (the inductive step of its proof) and the paragraph
+after Corollary 3.5.
 
 Remark 3.3 (2), the extension of each component by the identity outside the `RV`-hull of its
 domain, is built into the representation: a component is a map on all of `VF^N`, and the conditions
@@ -63,9 +64,10 @@ of Definition 3.2 are read on the `RV`-hull of its domain.
 | --- | --- | --- |
 | `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7 |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 (van den Dries–Lewenberg; van den Dries) | quantifier elimination (Corollary 3.5), Corollary 2.15 and Notation 2.16 (a) (Lemmas 3.4, 3.7) |
+| `YinLemma324` | Yin, *T-convex valued fields* I, Lemma 3.24 (disc-to-disc property on the pieces of a finite partition, Definition 3.23), for a bijection between subsets of `VF`, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` | Lemma 3.9 |
 | `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`) | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`) |
 
-Standing hypotheses of Lemmas 3.4, 3.7 and Corollary 3.5, stated in each theorem: the base `S` is
+Standing hypotheses of Lemmas 3.4, 3.7, 3.9 and Corollary 3.5, stated in each theorem: the base `S` is
 closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1`), and the model is
 `κ`-saturated (`SaturatedExtension.IsSat`) with `#S < κ`.
 
@@ -95,3 +97,18 @@ closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1
   run on `A` with the polydiscs where this happens dropped from its loci (`modChain`); the points
   never dropped end in an `RV`-pullback, and the dropped ones have fewer non-frozen coordinates and
   are treated by induction on that number. The statement is the paper's.
+- **Lemma 3.9** is stated as revised: `A ⊆ VF × KΔ^m`, `B ⊆ VF × KΔ^{m'}`, `f` a bijection, all
+  `S`-definable. The conclusion gives `T_A`, `T_B` (append form, valid over `S`), `A♯`, `B♯`
+  `RV`-pullbacks, and the bijection `f♯_↓ : lg(A♯) → lg(B♯)` making the diagram commute; it also
+  states the equivalence of `lg`-data behind it (`T_B ∘ f ∘ T_A⁻¹` and its inverse are
+  `rv`-contractible), and the addendum of the revised proof that degenerate polydiscs (points) of
+  `A♯` and `B♯` correspond. In the proof the
+  manuscript takes a `K`-partition of `f` and applies [Yin I, Lemma 3.24] to each piece. The formal
+  proof instead uses that `f` is, after Lemma 3.4, locally `L_TRV`-definable (on each polydisc `𝔮`
+  over `S ∪ KΔ(𝔮)`): the cited lemma is applied on each polydisc, and the partitions are made
+  uniform by compactness (finitely many partition schemes, with parameters given by recipes in the
+  `lg`-data, as in the proof of Lemma 3.4). The disc-to-disc property is then used on each polydisc
+  in the form needed by the construction of [Yin I, Lemma 5.10]: the image of a polydisc is an open
+  disc, and `rv` of differences is preserved (`Dtdp.lg_sub_iff`). The focus of a mirrored component
+  is definable over `S` and the `lg`-data of its polydisc, hence `L_T`-definable over `S` and `KΔ`
+  of the polydisc (`cFun1_const_of_mem_tkClosure`), as the revised proof says.
