@@ -9,6 +9,8 @@ public import PseudoExpSection3.TKCalc
 public import PseudoExpSection3.Compactness
 public import PseudoExpSection3.RelNotation
 public import PseudoExpSection3.Lemma36
+public import PseudoExpSection3.CCalc
+public import PseudoExpSection3.Remark33
 
 /-!
 # Section 3: Special bijections
