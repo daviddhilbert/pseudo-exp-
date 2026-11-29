@@ -359,8 +359,9 @@ Motivation only, with no formal content. No target.
   the forms `F = 0`, `F ≤ 0` or `K(F)`. Moreover `K(x) ↔ ac x = x`.
 - **Lean:**
   - `mem_K_iff_ac_eq : x ∈ K ↔ ac x = x`: **proved**;
-  - a syntactic normal form for atomic formulas.
-- **Prerequisites:** the functional-language hypothesis (**D1**). **plan**.
+  - a syntactic normal form for atomic formulas: **proved**, `remark_2_17` (atomic) and
+    `remark_2_17_qf` (quantifier-free, atom by atom), with `K` eliminated.
+- **Prerequisites:** the functional-language hypothesis (**D1**).
 
 ## Lemma 2.18 · fibers defined by `L_TΓ`-formulas
 
