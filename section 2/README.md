@@ -434,8 +434,9 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 * **Open: the `L_TΓ`-theory whose models expand uniquely to `TCVF`** (setting paragraph). Not
   formalized; `TCVF^♭` is axiomatized directly, and no later result uses the `L_TΓ`-reduct.
   Generalized Euler v1.0.2 now proves the existence and uniqueness of the expansion for its
-  `T`-convex pairs (`PaperTCVFBridge`, `PaperTCVFConverse`); TARGETS has the plan. For the author
-  to schedule.
+  `T`-convex pairs (`PaperTCVFBridge`, `PaperTCVFConverse`); TARGETS has the plan. Using them
+  needs inputs that would be new cited hypotheses (among them van den Dries–Lewenberg's
+  residue-model theorem and the continuity of the named powers), so the author decides first.
 * **Remark 2.3 (a).** The `L_T`-structure of `𝕜` is van den Dries–Lewenberg's residue structure,
   cited through generalized Euler's `TConvexResidueModel`; without it the claim would be about the
   structure transported from `K` and trivial. **(e)**: only the `TKVF` form is formalized

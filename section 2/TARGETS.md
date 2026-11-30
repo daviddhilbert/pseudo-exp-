@@ -59,7 +59,11 @@ The statements follow the corrected manuscript that the author approved. Notatio
   expansion of its `T`-convex pair (`PaperTCVFBridge`), and that canonical expansions are models
   (`PaperTCVFConverse`). Plan: take for the models of the `L_TΓ`-theory the `T`-convex pairs with a
   signed valuation onto `Γ`, and obtain existence and uniqueness of the expansion from these two
-  results. For the author to schedule.
+  results. `TCVFAxioms.exists_canonicalQEModel` takes as inputs a continuous presentation of the
+  `L_T`-functions (Yin I, Remark 2.3), that order is the only relation symbol of `L_T`, the
+  residue-model theorem (van den Dries–Lewenberg, Remark 2.16), continuity of the named powers,
+  and `T_convex` as the theory of proper `T`-convex pairs. Some of these would be new cited
+  hypotheses, so the author decides first.
 
 ## Definition 2.1 · the language `L_TΓ^♭`
 
