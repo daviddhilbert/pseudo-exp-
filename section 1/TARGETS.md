@@ -321,7 +321,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      `logU_expO`, `expO_logU`, `logU_C` (**plan**).
   6. `powU a b := expO (a * logU b)`, with the laws `powU_mul`, `powU_add` and `powU_powU`
      (**plan**).
-- **Status.** Not started.
+- **Status.** **Proved** (2–6): `expRA`, `hE` and its transferred properties (module `RestrictedExp`); `expO`, `expO_add`, `bijOn_expO`, `expO_of_isInf`, `expO_eq_hE`, `expO_hC`, `logU`, `logU_hC`, `powU` and its laws (module `ExpO`). `log` is the inverse of `exp` (`Function.invFunOn`), so no restricted logarithm is needed. 1: not formalized (S6).
 
 ### P9. `Δ`, the diagonal cross-section `π`, `acπ`, and `Γ_0 ≅ K`
 
@@ -363,7 +363,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      - the derivative of `u ↦ u^c` at `u ∈ U⁺` is `c u^{c-1}`. The derivative of
        `x ↦ (1 + x/2)^c` on `[-1, 1]` (a restricted analytic function) is transferred from `ℝ`;
      - `acπ(γ - 1) = acπ(γ) - 1`, since `acπ = id` (**plan**).
-- **Status.** Not started.
+- **Status.** **Proved**: `varpi`, `vv_varpi`, `hac_varpi_hπ`, `varpi_mul`, `varpi_varpi`, `hasOrderDerivativeAt_varpi` (module `Tempered`), for `γ = hC g ∈ K`.
 
 ### P12. "Idempotence"
 
@@ -371,7 +371,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
 - **Lean.** `SignedValuedData.vv_add_of_vv_eq`, which holds in every model of `TKVF`
   (**plan**): `b'/b` is a positive unit, and so is `1 + b'/b`. Then `varpi_vv_add` for the Hahn
   model.
-- **Status.** **Proved**: `SignedValuedData.vv_add_of_vv_eq` (module `Remarks`); the statement for `ϖ` waits for P11.
+- **Status.** **Proved**: `SignedValuedData.vv_add_of_vv_eq` (module `Remarks`) and `varpi_vv_add` (module `Tempered`).
 
 ### P13. Warped cross-sections `ϱ_a`
 
@@ -385,14 +385,14 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   1. `rho a : Multiplicative K →* VF⁺` (on `K = Γ_0`) and `rho_injective` (**plan**).
   2. `vv_bijOn_rho : Set.BijOn vv (Δ a) (K⁺)`, multiplicative (**plan**).
   3. `Δ_eq_of_mem_K : a ∈ K → 0 < a → a ≠ 1 → Δ a = K⁺` (**plan**).
-- **Status.** Not started.
+- **Status.** **Proved**: `rho`, `rho_add`, `rho_zero`, `rho_injective`, `bijOn_hvv_rho`, `range_rho_of_mem` (module `Tempered`).
 
 ### P14. The tempered exponential function
 
 - **Statement.** For `a ∈ VF⁺`, `a ≠ 1`, `exp̄_a : VF → VF⁺`, `x ↦ a^{vv(x)}`.
 - **Lean.** `tempExp a x := varpi (vv x) a`, with `0 < tempExp a x` (**plan**). Only the
   definition is in the paper.
-- **Status.** Not started.
+- **Status.** **Proved**: `tempExp`, `tempExp_pos` (module `Tempered`).
 
 ### P15. "Not further studied"
 

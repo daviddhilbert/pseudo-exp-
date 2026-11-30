@@ -39,7 +39,7 @@ lake build
 ### The model of the setting (M1–M5): proved
 
 Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`; a check of all 522 declarations of the library finds no other
+`Classical.choice` and `Quot.sound`; a check of all 712 declarations of the library finds no other
 axiom. The main statement is:
 
 ```lean
@@ -82,6 +82,14 @@ Other parts of Section 1 proved along the way:
 | P5: the Hahn field is a `TCVF`-model (Yin I, Example 2.10), through Section 2's `exists_canonical_TCVF`; assumes Section 2's cited `TConvexQE`, `TCVFExpansionInputs` | `hahn_TCVF` | `HahnRV` |
 | P10: the reduced angular component induced by `π` is `1` on `π(Γ)`, while `ac(π(γ)) = γ` (every model of `TKVF`) | `SignedValuedData.div_π_vv_π`, `SignedValuedData.ac_π` | `Remarks` |
 | P12: if `vv(b) = vv(b')` then `vv(b + b') = vv(b)` (every model of `TKVF`) | `SignedValuedData.vv_add_of_vv_eq` | `Remarks` |
+| P8: the restricted exponential `E = exp ↾ [-1, 1]` is a restricted analytic function; on `ℝ((t^ℝ))` it satisfies `E(x + y) = E(x) E(y)`, `|E(x) - 1 - x| ≤ x²`, `E > 0` on `[-1, 1]`, and `E([-1, 1]) ⊇ [1/2, 2]` (by elementarity) | `expRA`, `hE`, `hE_add`, `abs_hE_sub_one_sub_le`, `hE_pos`, `exists_hE_eq`, `hE_hC` | `RestrictedExp` |
+| P8 (1.1): `exp(a) = exp(cst a) · E(a - cst a)` on `𝒪`; additive to multiplicative, a bijection of `𝒪` onto `U⁺`; `E` alone on `𝔪`; agrees with `E` on `[-1, 1]`; extends the real `exp` | `expO`, `expO_add`, `bijOn_expO`, `expO_of_isInf`, `expO_eq_hE`, `expO_hC` | `ExpO` |
+| P8: `log : U⁺ → 𝒪` inverse to `exp`, extending the real `log`; (1.2) the powers `b^a = exp(a log b)` with their laws, and on `K` the real powers | `logU`, `logU_expO`, `expO_logU`, `logU_hC`, `powU`, `powU_mul_right`, `powU_add_left`, `powU_powU`, `powU_hC_hC` | `ExpO` |
+| P11 (1.3): the tempered power `ϖ_γ(a) = π(vv(a)^γ) (a / π(vv a))^γ` and its four identities | `varpi`, `vv_varpi`, `hac_varpi_hπ`, `varpi_mul`, `varpi_varpi` | `Tempered` |
+| P11: `ϖ_γ` is differentiable at every `a > 0`, with `d/dx ϖ_γ(a) = acπ(γ) ϖ_{γ-1}(a)` (ε–δ derivative in the order topology, generalized Euler's `HasOrderDerivativeAt`); through `|(1 + ε)^c - 1 - cε| ≤ (4|c| + 4c²) ε²` on `𝔪` | `hasOrderDerivativeAt_varpi`, `varpi_sub_one`, `abs_powU_one_add_sub_le` | `Tempered`, `ExpO` |
+| P12 for `ϖ`: `ϖ_{vv(b+b')} = ϖ_{vv(b)}` when `vv(b) = vv(b')` | `varpi_vv_add` | `Tempered` |
+| P13: `ϱ_a : γ ↦ a^γ` is a monomorphism `(K, +) → (VF⁺, ·)` for `a ≠ 1`; if `vv(a) ≠ 1`, `vv` maps `Δ_a` bijectively onto `K⁺`; if `a ∈ K⁺`, `Δ_a = K⁺` (corrected statement) | `rho`, `rho_add`, `rho_zero`, `rho_injective`, `bijOn_hvv_rho`, `range_rho_of_mem` | `Tempered` |
+| P14: the tempered exponential `exp̄_a(x) = a^{vv(x)}` | `tempExp`, `tempExp_pos` | `Tempered` |
 | P16, the first highlighted result: `ℝ((t^ℝ)) ⊨ TKVF`, `TKVF` is universal, eliminates quantifiers and axiomatizes the complete theory of `ℝ((t^ℝ))`; assumes Section 2's cited hypotheses of Theorem 2.13 | `highlight_1` | `Highlights` |
 
 **Construction.** `T` is the set of universal sentences of `L_an^D` true in `ℝ_an^D` (`TanD`).
@@ -127,18 +135,19 @@ checked against the paper yet.
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
 | `TConvexQE`, `TCVFExpansionInputs` | Section 2's cited inputs of the expansion to `TCVF` | see Section 2's README | P5: `hahn_TCVF` |
 
-`DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
+P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
+extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
+further citation. `DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
 Knight–Pillay–Steinhorn 1986, Miller 1996 and, for a later target, Engler–Prestel. The author
 approved them on 30 November 2026 where the bibliography does not cover the need.
 
 ## Hand-over
 
 - **Done (30 November 2026):** M1–M5. The setting of Sections 2–4 has a model for the intended
-  theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above. Also P4, P5, P10,
-  P12 and P16.
+  theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above. Also P4, P5, P8 and
+  P10–P16.
 - **Next:**
   - P2: the residue section, real closedness from the expansion, and henselianity.
-  - P8, P11, P13, P14: `exp` on `𝒪`, tempered powers and their derivative, `ϱ_a`, `exp̄_a`.
   - M6 and P17: the saturated extension, the correspondence of `𝕄`-definable sets of `𝕌` with
     definable sets of `𝕄`, and the second highlighted result. P17 imports Section 4.
   - S7: the paper's definition of "hypogenous".
