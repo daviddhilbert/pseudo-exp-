@@ -27,8 +27,8 @@ proved in this sense, under the cited hypotheses listed further down.
 | The same paragraph: an `rv`-fiber contains more than one `RV`-polydisc | `rvPolydisc_ne_of_mem_diff` (any arity), `rvPolydisc_empty_ne_univ` | `Geometry` |
 | Convention 3.1 (regularization) | built into `compFun`: a component writes `lg` of the moved coordinate into its slot (see Representation) | `Special` |
 | Remark 3.3, first sentence: the image of an `RV`-pullback is an `RV`-pullback | `GeoValid.isRVPullback_image` | `Special` |
-| Remark 3.3 (2), corrected: the extensions `R_i` (on each polydisc with the `lg`-data of a locus polydisc `𝔮` of `T_i`, a focus on `𝔮` after resetting the coordinates frozen in `𝔮`; the identity elsewhere) restrict to the `T_i` and compose to a special bijection on `RVH(A)`, valid over `S`, agreeing with `T` on `A`, with `R(RVH(A)) ⊇ RVH(A♯)` | `remark_3_3_two`, `remark_3_3_two_appendForm`, `HullExt`, `CompAgree` | `Remark33Hull` |
-| Remark 3.3 (2), as revised (extension by the identity outside `RVH(dom T_i)`): **fails**, counterexample | `remark_3_3_two_counterexample` | `Remark33Hull` |
+| Remark 3.3 (2), corrected (the form the paper now states): the extensions `R_i` (on each polydisc with the `lg`-data of a locus polydisc `𝔮` of `T_i`, a focus on `𝔮` after resetting the coordinates frozen in `𝔮`; the identity elsewhere) restrict to the `T_i` and compose to a special bijection on `RVH(A)`, valid over `S`, agreeing with `T` on `A`, with `R(RVH(A)) ⊇ RVH(A♯)` | `remark_3_3_two`, `remark_3_3_two_appendForm`, `HullExt`, `CompAgree` | `Remark33Hull` |
+| Remark 3.3 (2) as it stood before the correction (extension by the identity outside `RVH(dom T_i)`): **fails**, counterexample | `remark_3_3_two_counterexample` | `Remark33Hull` |
 | Remark 3.3 (3): `KΔ(𝔮) ⊆ KΔ(𝔭)` along a special bijection | `KΔof_mono_chainFun` | `Remark33` |
 | Remark 3.3 (4), for `A` an `RV`-pullback (`R = T`): the graph of `R` between a polydisc of `A` and the polydisc `𝔭` of its image is `L_TRV`-definable over `S ∪ KΔ(𝔭)`; `R⁻¹(B)` lies in one polydisc; `R⁻¹(B)` is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph`, `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage` | `Remark33`, `Remark33Inv` |
 | Remark 3.3 (4), first two claims, for any definable `A`, with `R` the special bijection on `RVH(A)` of the corrected item (2): for every polydisc `𝔭` of `RVH(A♯)` and every `B ⊆ 𝔭` that is `L_TRV`-definable over `S ∪ KΔ(𝔭)`, `R⁻¹(B)` lies in one polydisc of `RVH(A)` and is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `remark_3_3_four` | `Remark33Hull` |
@@ -92,7 +92,9 @@ Not formalized, with the reason in the notes below:
   Corollary 3.5, which builds a special bijection on `VF^n`, would break down. Corollary 3.5 itself
   would fail, for instance for `A = rv⁻¹(1) ∖ {1 + d}` with `d ∈ KΔ` definable and
   `0 < |vv d| < 1`: `A` contains the point `1` of `KΔ`, so no component could move it, and `A` is
-  not an `RV`-pullback.
+  not an `RV`-pullback. Definition 3.2 was corrected in the paper with the author's approval on 30
+  November 2026: it now quantifies over the polydiscs of `RVH(A)`, the traces of `RVH(A)` on the
+  `rv`-fibers.
 
 ## Cited hypotheses
 
@@ -120,7 +122,10 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   separates it; Lemma 3.6 concludes. Where the paper says that `T(ran λ)` has dimension `0`, the
   formal proof shows that each point of `T(ran λ)` is alone in its `rv`-fiber: otherwise an open disc
   would lie in `ran λ ⊆ dcl_T(K ∪ Δ ∪ s₀)` for a finite `s₀ ⊆ S`, against statement (*) of
-  Section 2. This brings in Section 2's cited `TermContinuity`.
+  Section 2. This brings in Section 2's cited `TermContinuity`, from which Section 2 derives (*).
+  The paper's proof was corrected with the author's approval on 30 November 2026: it now justifies
+  the dimension `0` by this argument through (*), whose proof in the paper is its own, so no new
+  hypothesis enters the paper.
 
 - **Theorem 3.8, inductive step.** The formal proof follows the revised proof, organized as
   follows. `Thm38Prop n` is the statement for `R` the identity and an `S`-definable `RV`-polydisc
@@ -141,15 +146,24 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   `L_TRV`-definable over `S` and `KΔ` of the product polydisc (`locDef_sch`): on that polydisc one
   option works throughout, the values of its `ζ`-subterms are constant there and hence lie in `KΔ` of
   the polydisc (`Hyp34.const_mem`), and `a = T_1⁻¹(u)` is `L_TRV`-definable there by Remark 3.3 (4).
+  The base `𝕊⟨a⟩` is small because the saturation exceeds the number of function symbols of `L_TK`
+  (`Hyp38`); the paper's proof was corrected with the author's approval on 30 November 2026 to say
+  so (`|𝕊⟨a⟩| ≤ |𝕊| + |L_TK| + ℵ₀`).
 - **Theorem 3.8 for a general `R`** follows from the case `R = id` (`thm38Prop`, on `𝔭`) and
   Lemma 3.4 for a vector of functions (`Hyp34.contractV`), applied on `A = R(𝔭)` to the composite of
   `R⁻¹` with the special bijections found on `𝔭`. As in the base case, `𝔭` is `S`-definable and
-  `τ` takes its parameters from `S`.
+  `τ` takes its parameters from `S`. The paper was corrected with the author's approval on 30
+  November 2026: Theorem 3.8 asks for a definable `RV`-polydisc `𝔭` (implicit before, as the domain
+  of `R`), and its inductive step reduces to `R = id` in this way, by Lemma 3.7 applied to the
+  coordinate functions of the special bijection found on `𝔭`.
 
 - **Lemmas 3.4 and 3.7** are stated for an `S`-definable `RV`-pullback `X` in place of the
   `RV`-polydisc `𝔭`, since the proof of Corollary 3.5 applies Lemma 3.4 with `VF^n`. The form with
   an `RV`-polydisc is `lemma_3_4_polydisc`; it asks that `𝔭` be `S`-definable, as the domain of a
-  special bijection is. The term `τ` takes its parameters from `S`.
+  special bijection is. The term `τ` takes its parameters from `S`. The paper was corrected with the
+  author's approval on 30 November 2026: Lemma 3.4 is stated for a definable `RV`-pullback (Lemma
+  3.7 follows it), and the proof of Lemma 3.7 cites the proof of Corollary 3.5 for the subsets
+  `R(B_i)` of `A`.
 - **Remark 3.3, last sentence and item (2).** The proofs of Section 3 use neither the last claim
   of the remark nor item (2) (a component is a map on all of `VF^N`, and the conditions of
   Definition 3.2 are read on the polydiscs of the `RV`-hull of its domain; see Representation).
@@ -174,8 +188,10 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
     `GeoValid.chainFun_point`). This is not a counterexample to the claim: in Yin I the `RV`-hull of
     `{1}` is `rv⁻¹(1)`, and the translation is a special bijection there.
   - *Item (2), with each `R_i` extended by the identity outside `RVH(dom T_i)`, fails*
-    (`remark_3_3_two_counterexample`). In `VF²` (with two slots), let `A = {w, b} × rv⁻¹(1)` with
-    `w = 1`, `b = 1 + d`, `d ∈ KΔ`, `0 < |vv d| < 1`. `T_1` moves the first coordinate by the focus
+    (`remark_3_3_two_counterexample`). This was the statement before item (2) was corrected in the
+    paper with the author's approval on 30 November 2026. In `VF²` (with two slots), let
+    `A = {w, b} × rv⁻¹(1)` with `w = 1`, `b = 1 + d`, `d ∈ KΔ`, `0 < |vv d| < 1`. `T_1` moves the
+    first coordinate by the focus
     `w`; `T_2` moves the second coordinate by the focus `1` on the polydisc `{d} × rv⁻¹(1)` of
     `RVH(T_1(A)) = T_1(A)`. Any `R_1` valid on `RVH(A)` that agrees with `T_1` on `A` sends `RVH(A)`
     onto a set containing the polydisc `rv⁻¹(d) × rv⁻¹(1)`. There an `R_2` that agrees with `T_2` on
@@ -190,12 +206,15 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
     on `RVH(A)` valid over `S`, it agrees with `T` on `A`, and `R(RVH(A)) ⊇ RVH(A♯)`. The statement
     assumes the base `S` closed under `L_TK` and `κ`-saturation with `#S < κ`, and slots that are
     pairwise distinct and `0` on `A`, as for a special bijection in append form
-    (`remark_3_3_two_appendForm`).
+    (`remark_3_3_two_appendForm`). This is the form of item (2) that the paper now states (corrected
+    with the author's approval on 30 November 2026); there the slot condition holds automatically,
+    since regularization appends new coordinates, and the uniform choice is made by compactness in
+    the saturated `𝕌`.
   - The two examples (`remark_3_3_two_counterexample`, `exists_restriction_to_point_not_geoValid`)
     take the base `S = VF` (`Set.univ`), over which every set is definable. Their content is
     geometric: the failing condition is one of `GeoComp`/`GeoValid`, which do not involve the base.
-- **Corollary 3.5.** The proof in the manuscript builds a special bijection `T` on `VF^n` such that
-  each polydisc of `T(VF^n)` lies in `T(A)` or misses it, and then restricts `T` to `A`. The first
+- **Corollary 3.5.** The proof in the manuscript built a special bijection `T` on `VF^n` such that
+  each polydisc of `T(VF^n)` lies in `T(A)` or misses it, and then restricted `T` to `A`. The first
   part is `cor_3_5_ambient` (for any `S`-definable `RV`-pullback in place of `VF^n`; also
   `T(B ∩ X)` and `T(B ∖ X)` are `RV`-pullbacks), the form that Lemma 3.7 and Theorem 3.8 use. The
   restriction `T ↾ A` need not be a special bijection on `A` in the sense of Definition 3.2: a
@@ -203,8 +222,11 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   statement `cor_3_5` is proved with a repaired argument: `T` is built on the `RV`-hull of `A` and
   run on `A` with the polydiscs where this happens dropped from its loci (`modChain`); the points
   never dropped end in an `RV`-pullback, and the dropped ones have fewer non-frozen coordinates and
-  are treated by induction on that number. The statement is the paper's; the manuscript's proof,
-  which restricts `T` to `A`, needs this repair.
+  are treated by induction on that number. The statement is the paper's. The paper's proof was
+  corrected with the author's approval on 30 November 2026: it now builds `T` on a definable
+  `RV`-pullback containing `A` (the form that Lemma 3.7 and Theorem 3.8 cite) and replaces the
+  restriction by this argument, by induction on the largest number of coordinates that are not
+  frozen in a polydisc of `RVH(A)`.
 - **Lemma 3.9** is stated as revised: `A ⊆ VF × KΔ^m`, `B ⊆ VF × KΔ^{m'}`, `f` a bijection, all
   `S`-definable. The conclusion gives `T_A`, `T_B` (append form, valid over `S`), `A♯`, `B♯`
   `RV`-pullbacks, and the bijection `f♯_↓ : lg(A♯) → lg(B♯)` making the diagram commute; it also
@@ -237,12 +259,12 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   (Remark 2.21 (a)), under the cited hypotheses of Remark 2.21 (a) (decision S5). The proof uses
   `VFDimRankBound` to place the points of a set of dimension `0` in `dcl_T(K ∪ Δ ∪ c)`, and statement
   (*) to exclude an `rv`-disc there, as in the base case of Theorem 3.8.
-  The second clause, "`A` is definably bijective to a set in `K` or, equivalently, `KΔ` if and only
-  if `dim(A) = 0`", is Section 2's Remark 2.21 (c) in its setting `DimHyp` (definability with
-  parameters, as there); `dimDef_eq_zero_iff_KΔ` adds the form with `KΔ`. Both assume `A`
+  The second clause, that `A` is definably bijective to a set in `K`, or equivalently in `KΔ`, if
+  and only if `dim(A) = 0`, is Section 2's Remark 2.21 (c) in its setting `DimHyp` (definability
+  with parameters, as there); `dimDef_eq_zero_iff_KΔ` adds the form with `KΔ`. Both assume `A`
   nonempty, as `remark_2_21_c` does: `dimDef ∅ = ⊥`, while `∅` is definably bijective to the empty
-  subset of `K^0`. `cor_3_5_dim_zero` does not
-  assume Yin I, Corollary 5.6.
+  subset of `K^0`. The paper was corrected with the author's approval on 30 November 2026: this
+  clause now asks for `A` nonempty. `cor_3_5_dim_zero` does not assume Yin I, Corollary 5.6.
 
 ## The cited results of Yin I as translations
 

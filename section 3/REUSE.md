@@ -105,8 +105,9 @@ they were carried out.
   proof, `T(A_{i+1}) ∩ 𝔮` is a single point: the focus `λ_{i+1}` is a function of the
   `KΔ`-coordinates, and these are constant on `(R̂_i ∘ T⁻¹)(𝔮)`. An `RV`-disc minus one point is
   neither empty, nor a point, nor the disc. No dimension theory is needed.
-- **Compactness and gluing.** The paper says "by compactness" and "glued in the obvious way". They are
-  formalized once, as general lemmas: a compactness cover in a saturated model, schemes of special
+- **Compactness and gluing.** The paper appeals to compactness and glues special bijections without
+  further detail. These steps are formalized once, as general lemmas: a compactness cover in a
+  saturated model, schemes of special
   bijections given uniformly by formulas with parameters from `KΔ` of the polydisc, and gluing with
   padding by identities.
 
