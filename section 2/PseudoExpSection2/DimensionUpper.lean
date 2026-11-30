@@ -261,7 +261,7 @@ theorem exists_isDefInj_of_projectionDimension_le (H : D.DimHyp) {A : Set (Fin n
   obtain ⟨_, hTc⟩ := H.qe
   obtain ⟨A0, hA0, hA0d⟩ := D.exists_finite_of_definable hA
   obtain ⟨P, hP⟩ := D.exists_kPartition_of_definable hTc H.res H.val hA0 hA0d
-  obtain ⟨A1, hA1, hA1d⟩ := D.exists_finite_of_definable P.definable
+  obtain ⟨A1, hA1, hA1d⟩ := D.exists_finite_of_definable (P.definable.mono (Set.subset_univ _))
   set Sp : Set M := insert 0 (A0 ∪ A1) with hSp
   have hSpfin : Sp.Finite := (hA0.union hA1).insert 0
   have hA0Sp : A0 ⊆ Sp := Set.subset_union_left.trans (Set.subset_insert _ _)

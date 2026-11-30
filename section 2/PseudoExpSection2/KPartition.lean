@@ -7,8 +7,9 @@ public import Section2.Dimension
 # Definition 2.19, Lemma 2.20 and Remark 2.21 (a): `K`-partitions and dimension
 
 * **Definition 2.19** (`KPartition`, `KPartition.bar`, `KPartition.dim`): a `K`-partition of
-  `A ⊆ VF^n` is the data of Lemma 2.18 for `A`: a definable `p : VF^n → KΔ^m` with fibers inside or
-  outside `A`, and the `L_TΓ`-formula `φ` defining the fibers. `p̄ = av ∘ p`, and `dim(p̄)` is the
+  `A ⊆ VF^n` is the data of Lemma 2.18 for `A`: a map `p : VF^n → KΔ^m`, definable over parameters
+  `c`, with fibers inside or outside `A`, and the `L_TΓ`-formula `φ` defining the fibers.
+  `p̄ = av ∘ p`, and `dim(p̄)` is the
   maximum of `dim_VF(p̄⁻¹(b))` over `b ∈ p̄(A)`. `dim_VF` of a subset of `VF^n` is generalized
   Euler's `projectionDimension` [Yin I, Definition 2.25].
 * **Lemma 2.20** (`lemma_2_20`): two `K`-partitions of `A` have the same dimension. The proof is the
@@ -65,9 +66,9 @@ namespace TKVFModel
 
 variable (D : TKVFModel hT hexp M)
 
-/-- **Definition 2.19**: a `K`-partition of `A ⊆ VF^n`: a map `p : VF^n → KΔ^m`, definable with
-parameters, whose fibers lie inside or outside `A`, with an `L_TΓ`-formula `φ(X, Y, c)` defining
-the fibers. -/
+/-- **Definition 2.19**: a `K`-partition of `A ⊆ VF^n`: a map `p : VF^n → KΔ^m`, definable over
+parameters `c`, whose fibers lie inside or outside `A`, with an `L_TΓ`-formula `φ(X, Y, c)`
+defining the fibers. -/
 structure KPartition {n : ℕ} (A : Set (Fin n → M)) where
   m : ℕ
   p : (Fin n → M) → Fin m → M
@@ -76,7 +77,7 @@ structure KPartition {n : ℕ} (A : Set (Fin n → M)) where
   φ : FForm L (n + m + q) 0
   isTΓ : φ.IsTΓ
   mem : ∀ x j, p x j ∈ D.KΔ
-  definable : letI := D.toLTKStructure; (Set.univ : Set M).Definable (LTK L)
+  definable : letI := D.toLTKStructure; (Set.range c).Definable (LTK L)
     {z : Fin (n + m) → M | (fun j => z (Fin.natAdd n j)) = p (fun i => z (Fin.castAdd m i))}
   uniform : ∀ x x', p x' = p x → (x' ∈ A ↔ x ∈ A)
   fib : ∀ x x', (letI := D.toLTKStructure;

@@ -96,7 +96,8 @@ theorem KPartition.definable_barImage (P : D.KPartition A)
       ((⋂ j, {w | w (zc j) = tkFun L .ac (w (pw j))}) ∩
         ⋂ j, {w | w (zv j) = tkFun L .vv (w (pw j))})
   have hS : (Set.univ : Set M).Definable (LTK L) S :=
-    ((P.definable.preimage_comp Sum.inr).inter (hA.preimage_comp _)).inter
+    (((P.definable.mono (Set.subset_univ _)).preimage_comp Sum.inr).inter
+      (hA.preimage_comp _)).inter
       ((Set.definable_iInter_of_finite fun j => hcoord .ac _ _).inter
         (Set.definable_iInter_of_finite fun j => hcoord .vv _ _))
   have heq : P.barImage = {z | ∃ u : Fin (n + P.m) → M, Sum.elim z u ∈ S} := by

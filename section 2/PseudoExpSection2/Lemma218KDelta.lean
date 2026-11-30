@@ -84,7 +84,7 @@ theorem lemma_2_18_KΔ {Tconvex : (convexLanguage L).Theory} (hTc : TConvexQE hT
     ∃ (m : ℕ) (p : (Fin n → M) → Fin (m + m) → M) (φ : FForm L (n + (m + m) + q) 0),
       φ.IsTΓ ∧ (∀ x (j : Fin m), p x (Fin.castAdd m j) ∈ D.K ∧
         ∃ k ∈ D.K, p x (Fin.natAdd m j) = D.π k) ∧
-      (letI := D.toLTKStructure; (Set.univ : Set M).Definable (LTK L)
+      (letI := D.toLTKStructure; (Set.range c).Definable (LTK L)
         {z : Fin (n + (m + m)) → M |
           (fun j => z (Fin.natAdd n j)) = p (fun i => z (Fin.castAdd (m + m) i))}) ∧
       (∀ x x', p x' = p x → ((letI := D.toLTKStructure; ψ.Realize (Sum.elim x' c)) ↔
@@ -140,8 +140,8 @@ theorem lemma_2_18_KΔ {Tconvex : (convexLanguage L).Theory} (hTc : TConvexQE hT
               (invT hT.terms (appT .vv (Term.var (Fin.castAdd (m + m) (Fin.natAdd n j)))))) ⊓
           (Term.var (Fin.natAdd (n + m) (Fin.natAdd m j))).equal
             (appT .π (appT .vv (Term.var (Fin.castAdd (m + m) (Fin.natAdd n j)))))).Realize v}
-    have hS : (Set.univ : Set M).Definable (LTK L) S :=
-      (hdef.preimage_comp _).inter (definable_formula_noparams _)
+    have hS : (Set.range c).Definable (LTK L) S :=
+      (hdef.preimage_comp _).inter (definable_formula_noparams_over _ _)
     let f : Fin (n + (m + m)) → Fin ((n + m) + (m + m)) :=
       Fin.append (fun i => Fin.castAdd (m + m) (Fin.castAdd m i)) (Fin.natAdd (n + m))
     convert hS.image_comp f using 1

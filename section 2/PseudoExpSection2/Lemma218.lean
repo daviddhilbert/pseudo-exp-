@@ -7,9 +7,10 @@ import all Section2.ConvexLanguage
 /-!
 # Lemma 2.18: fibers defined by `L_TΓ`-formulas
 
-**Lemma 2.18** (`TKVFModel.lemma_2_18`): for a definable `A ⊆ VF^n` there are a definable
-`p : VF^n → KΔ^m` and an `L_TΓ`-formula `φ(X, Y)` such that every fiber `p⁻¹(a)` lies in `A` or is
-disjoint from it, and for `a ∈ p(VF^n)` the fiber `p⁻¹(a)` is defined by `φ(X, a)`.
+**Lemma 2.18** (`TKVFModel.lemma_2_18`): for `A ⊆ VF^n` defined by a formula with parameters `c`
+there are a map `p : VF^n → KΔ^m`, definable over `c`, and an `L_TΓ`-formula `φ(X, Y, c)` such
+that every fiber `p⁻¹(a)` lies in `A` or is disjoint from it, and for `a ∈ p(VF^n)` the fiber
+`p⁻¹(a)` is defined by `φ(X, a, c)`.
 
 `L_TΓ`-formulas are the formulas of `L_TΓ^♭` in the symbols of `L_TΓ`: `L_T` on `VF`, `vv` and the
 order of `Γ` (`FForm.IsTΓ`). The formulas produced use no operation of the group `Γ`, so they lie in
@@ -895,6 +896,27 @@ theorem Part.exists_ext_repF {ψ : (LTK L).Formula (Fin n ⊕ Fin q)} (hψ : ψ.
 
 end TKVFModel
 
+/-- A formula with parameters `b` defines a set that is definable over the parameters `b`. -/
+theorem definable_formula_params_range {L' : Language} {N : Type*} [L'.Structure N] {n q : ℕ}
+    (b : Fin q → N) (θ : L'.Formula (Fin n ⊕ Fin q)) :
+    (Set.range b).Definable L' {z | θ.Realize (Sum.elim z b)} := by
+  rw [Set.definable_iff_exists_formula_sum]
+  refine ⟨θ.relabel (Sum.elim Sum.inr (fun j => Sum.inl ⟨b j, j, rfl⟩)), ?_⟩
+  ext z
+  simp only [Set.mem_ofPred_eq, Formula.realize_relabel]
+  apply iff_of_eq
+  congr 1
+  funext w
+  rcases w with i | j <;> rfl
+
+/-- A parameter-free formula defines a set that is definable over any set of parameters. -/
+theorem definable_formula_noparams_over {L' : Language} {N : Type*} [L'.Structure N] {n : ℕ}
+    (A : Set N) (θ : L'.Formula (Fin n)) : A.Definable L' {z | θ.Realize z} := by
+  rw [Set.definable_iff_exists_formula_sum]
+  refine ⟨θ.relabel Sum.inr, ?_⟩
+  ext z
+  simp only [Set.mem_ofPred_eq, Formula.realize_relabel, Sum.elim_comp_inr]
+
 /-! ### Lemma 2.18 -/
 
 namespace TKVFModel
@@ -911,7 +933,7 @@ theorem lemma_2_18 {Tconvex : (convexLanguage L).Theory} (hTc : TConvexQE hT Tco
     (D : TKVFModel hT hexp M) {n q : ℕ} (ψ : (LTK L).Formula (Fin n ⊕ Fin q)) (c : Fin q → M) :
     ∃ (m : ℕ) (p : (Fin n → M) → Fin m → M) (φ : FForm L (n + m + q) 0),
       φ.IsTΓ ∧ (∀ x j, p x j ∈ D.KΔ) ∧
-      (letI := D.toLTKStructure; (Set.univ : Set M).Definable (LTK L)
+      (letI := D.toLTKStructure; (Set.range c).Definable (LTK L)
         {z : Fin (n + m) → M | (fun j => z (Fin.natAdd n j)) = p (fun i => z (Fin.castAdd m i))}) ∧
       (∀ x x', p x' = p x → ((letI := D.toLTKStructure; ψ.Realize (Sum.elim x' c)) ↔
         (letI := D.toLTKStructure; ψ.Realize (Sum.elim x c)))) ∧
@@ -982,7 +1004,7 @@ theorem lemma_2_18 {Tconvex : (convexLanguage L).Theory} (hTc : TConvexQE hT Tco
   let PA := P.snoc gA hmemA ΓA hΓA χA hχA hχAs
   refine ⟨PA.m, PA.p, PA.φ, PA.isTΓ, PA.mem, ?_, ?_, PA.fib⟩
   · -- `p` is definable
-    have hdef := definable_formula_params c
+    have hdef := definable_formula_params_range c
       (PA.Ψ.relabel (Sum.map (Sum.elim (Fin.castAdd PA.m) (Fin.natAdd n)) id))
     convert hdef using 1
     ext z

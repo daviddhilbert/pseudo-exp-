@@ -16,7 +16,7 @@ import all Section2.ConvexLanguage
   interpretation in the proof of Theorem 2.13.
 
 Consequently Theorem 2.5, Corollary 2.6 and Proposition 2.9 hold for all models of `TCVF^♭`
-(`FlatTransfer`).
+(section `Transfer`: `theorem_2_5_flat`, `corollary_2_6_complete_flat`, `prop_2_9_flat`).
 -/
 
 public section

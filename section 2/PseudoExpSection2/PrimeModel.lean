@@ -97,6 +97,16 @@ theorem corollary_2_6_unique (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.t
     rwa [← hzy']
   rw [Hom.range_eq_map, htop, Substructure.map_bot]
 
+/-- A `TKVFModel` is a model of the sentences `TKVF`, so `TKVF` is satisfiable once a `TKVFModel`
+exists. That one exists is not shown in Section 2; Section 1 is to build it on the Hahn field. -/
+theorem TKVFModel.isSatisfiable {M : Type u} [Field M] [LinearOrder M] [IsStrictOrderedRing M]
+    [TopologicalSpace M] [OrderTopology M] [L.Structure M] (D : TKVFModel hT hexp M) :
+    (TKVF hT Texp).IsSatisfiable := by
+  let _ := D.toLTKStructure
+  have : M ⊨ TKVF hT Texp := D.models_TKVF
+  have : Nonempty M := ⟨0⟩
+  exact Theory.Model.isSatisfiable M
+
 /-- **Theorem 2.13, prime model**: once `TKVF` has a model, it has a prime model, one that embeds
 elementarily into every model. Assumes the cited hypotheses of `eliminatesQuantifiers_TKVF`. That
 `TKVF` has a model needs a model, and is left to Section 1. -/

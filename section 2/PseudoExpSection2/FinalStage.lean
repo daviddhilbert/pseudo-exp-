@@ -12,7 +12,7 @@ This file proves the algebraic heart of that claim, for two models of `TKVF` giv
 `D₁` on `N` and `D₂` on `V`. Suppose `f : N → V` is an injective, order-preserving ring map that
 preserves and reflects the valuation ring, and agrees on `K` with `π` (and maps `K` into `K`).
 Then `f` commutes with `vv`, `ac` and `π`, and preserves and reflects `K`
-(`SignedValuedData.Preserves`, `preserves_of_ringMap`). If it also commutes with `exp` and `log`
+(`SignedValuedData.Preserves`, `preserves_of_finalStageMap`). If it also commutes with `exp` and `log`
 on `K`, it commutes with them everywhere, since they vanish off `K`.
 -/
 

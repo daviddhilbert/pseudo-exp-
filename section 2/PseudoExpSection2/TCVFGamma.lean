@@ -1,6 +1,7 @@
 module
 
 public import PseudoExpSection2.QEFinalStage
+public import PseudoExpSection2.PowerRemarks
 public import Section2.PaperTCVFBridge
 public import Section2.PaperTCVFConverse
 
@@ -15,17 +16,25 @@ paper calls this theory `TCVF` as well.
   of `L_T`, and a `T`-convex valuation ring `O` with a nontrivial valuation. The signed valuation
   `vv : VF → Γ₀` of the paper is determined by `O`, up to isomorphism of `Γ`, so the model is
   presented by `O`. These are the proper `T`-convex pairs, the models of `T_convex`
-  [van den Dries–Lewenberg 1995], which is first-order in the language of `O`.
+  [van den Dries–Lewenberg 1995], which is first-order in the language of `O`. The reading is
+  semantic: `TCVFΓModel` has no sort `Γ` and is not given by sentences of a two-sorted `L_TΓ`, and
+  its link with the `L_TΓ`-part of `TCVF^♭` (`TCVFflat`) is not formalized.
 * **The models of `TCVF`** are generalized Euler's `TCVFAxioms` (Yin I, Definition 2.7, axioms
   (Ax. 1)–(Ax. 10)). An expansion of `(K, O)` is such a model on the sorts `K` and `R`, for some
   ordered group with zero `R`, with valuation ring `O` (`PresentedSort K R`).
-* **Existence** (`exists_canonical_TCVF`): the canonical expansion of `(K, O)` on
-  `(K, RV₀ O)`, built from van den Dries–Lewenberg's residue structure and the named powers, is a
-  model of `TCVFAxioms` with valuation ring `O`.
+* **The order on `E`** (`PowersMatchOrder`). The axioms of `TCVF` use the order of the field of
+  exponents `E` only through `0 < e`: for `e > 0`, `P_e` preserves strict order on `RV⁺`. That
+  order must agree with the powers: `e > 0` exactly when `x ^ e > 1` for `x > 1`. Then the powers
+  with positive exponent are strictly increasing (`strictMono_pow_of_powersMatchOrder`), by the
+  o-minimality of `T` (`pw_strictMonoOn_or_strictAntiOn`), with no cited input.
+* **Existence** (`exists_canonical_TCVF`): when the order on `E` agrees with the powers, the
+  canonical expansion of `(K, O)` on `(K, RV₀ O)`, built from van den Dries–Lewenberg's residue
+  structure and the named powers, is a model of `TCVFAxioms` with valuation ring `O`.
 * **Uniqueness** (`tcvf_expansion_unique`, `tcvf_expansions_iso`): every expansion is isomorphic to
-  the canonical one by a map that is the identity on `VF`; so any two are. A canonical model that
-  satisfies `TCVF` is determined by its field, order, `L_T`-structure and valuation ring
-  (`canonicalQEModel_eq`): the residue structure by generalized Euler's
+  the canonical one by a map that is the identity on `VF`; so any two are. Uniqueness holds for
+  any order on `E`. A canonical model that satisfies `TCVF` is determined by its field, order,
+  `L_T`-structure and valuation ring (`canonicalQEModel_eq`): the residue structure by generalized
+  Euler's
   `residueStructure_eq_of_continuousPresentation`, the named powers by their defining formulas,
   and the powers on `RV₀` by their agreement with them.
 
@@ -56,8 +65,6 @@ structure TCVFΓModel (hT : Hypogenous T E) (K : Type u) [Field K] [LinearOrder 
   tConvex : letI := Preorder.topology K; IsTConvex L O
   proper : O.valuation.IsNontrivial
 
-variable [LinearOrder E]
-
 /-- Cited inputs of the expansion to `TCVF` (approved by the author, 30 November 2026), as
 generalized Euler states them:
 * `presentation`: the function symbols of `L_T` have definitions, uniform in the models of `T`,
@@ -66,9 +73,11 @@ generalized Euler states them:
   continuous functions matching and residue sections (van den Dries–Lewenberg 1995, Theorem 2.12
   and Remark 2.16);
 * `powers`: the named power functions of a model of `T` are continuous (van den Dries 1998, the
-  monotonicity theorem);
-* `mono`: the power functions with positive exponent are strictly increasing (van den Dries,
-  power-bounded theories, §3). -/
+  monotonicity theorem).
+
+Generalized Euler also takes, as an input, that the powers with positive exponent are strictly
+increasing. Here that is proved from the agreement of the order on `E` with the powers
+(`strictMono_pow_of_powersMatchOrder`). -/
 structure TCVFExpansionInputs (hT : Hypogenous T E) (G : ℕ → Type c) : Prop where
   presentation : Nonempty (ContinuousFieldPresentation.{u, u, c, u} T hT.terms G)
   residueModel : ∀ (K : Type u) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
@@ -80,9 +89,6 @@ structure TCVFExpansionInputs (hT : Hypogenous T E) (G : ℕ → Type c) : Prop 
     letI := Preorder.topology K
     InterpretsOrderedFieldTerms (A := K) hT.terms → K ⊨ T → ∃ pow : NamedFieldPowers K hT.graph,
       ∀ e, Continuous (fun x : PositiveField K => (pow.pow e x : K))
-  mono : ∀ (K : Type u) [Field K] [LinearOrder K] [IsStrictOrderedRing K] [L.Structure K],
-    InterpretsOrderedFieldTerms (A := K) hT.terms → K ⊨ T →
-    ∀ (g : NamedFieldPowers K hT.graph) (e : E), 0 < e → StrictMono (g.pow e)
 
 /-- A valuation ring with a nontrivial valuation is proper. -/
 theorem ne_top_of_valuation_isNontrivial {K : Type*} [Field K] {O : ValuationSubring K}
@@ -97,7 +103,6 @@ theorem ne_top_of_valuation_isNontrivial {K : Type*} [Field K] {O : ValuationSub
   have h3 := (inv_le_one₀ (zero_lt_iff.mpr hx0)).mp h2
   exact hx1 (le_antisymm h1 h3)
 
-omit [LinearOrder E] in
 set_option linter.style.haveILetI false in
 /-- A canonical model that satisfies `TCVF` is determined by its field, order, `L_T`-structure and
 valuation ring: the residue structure is determined by the continuous presentation (generalized
@@ -153,14 +158,48 @@ theorem canonicalQEModel_eq {Tconvex : (convexLanguage L).Theory} {F : OrderedFi
   subst hrp
   rfl
 
+variable [LinearOrder E]
+
+/-- **The order on `E` agrees with the powers**: in every model of `T`, an exponent `e` is positive
+exactly when `x ^ e > 1` for all `x > 1`. The axioms of `TCVF` use the order of `E` only through
+`0 < e`, so this fixes everything they use. In the intended setting `E` is a subfield of the field
+of exponents of `T`, which is a subfield of the models, with the order it inherits; there the
+condition holds, since `x ^ e` has derivative `e` at `1`. -/
+def PowersMatchOrder (hT : Hypogenous T E) : Prop :=
+  ∀ (K : Type u) [Field K] [LinearOrder K] [IsStrictOrderedRing K] [L.Structure K],
+    InterpretsOrderedFieldTerms (A := K) hT.terms → K ⊨ T →
+    ∀ (g : NamedFieldPowers K hT.graph) (e : E), 0 < e ↔ ∀ x : K, 1 < x → 1 < pw g e x
+
+/-- When the order on `E` agrees with the powers, the powers with positive exponent are strictly
+increasing. By o-minimality each power with nonzero exponent is strictly monotone or strictly
+antitone on `VF⁺` (`pw_strictMonoOn_or_strictAntiOn`), and `2 ^ e > 1 = 1 ^ e` rules out the
+second. -/
+theorem strictMono_pow_of_powersMatchOrder (hT : Hypogenous T E) (hE : PowersMatchOrder hT)
+    (K : Type u) [Field K] [LinearOrder K] [IsStrictOrderedRing K] [L.Structure K]
+    (hF : InterpretsOrderedFieldTerms (A := K) hT.terms) (hK : K ⊨ T)
+    (g : NamedFieldPowers K hT.graph) (e : E) (he : 0 < e) : StrictMono (g.pow e) := by
+  have : K ⊨ T := hK
+  have h2 : 1 < pw g e (2 : K) := (hE K hF hK g e).mp he 2 one_lt_two
+  rcases pw_strictMonoOn_or_strictAntiOn hT hF g he.ne' with hm | ha
+  · intro x y hxy
+    show (g.pow e x : K) < g.pow e y
+    rw [← pw_mk g e x.2, ← pw_mk g e y.2]
+    exact hm x.2 y.2 hxy
+  · exfalso
+    have h21 := ha (show (1 : K) ∈ Set.Ioi 0 from one_pos)
+      (show (2 : K) ∈ Set.Ioi 0 from two_pos) one_lt_two
+    rw [pw_at_one] at h21
+    exact lt_asymm h2 h21
+
 set_option linter.style.haveILetI false in
 /-- **The setting paragraph of Section 2, existence**: a model `(K, O)` of the `L_TΓ`-theory has an
 expansion to a model of `TCVF`, its canonical expansion on `(K, RV₀ O)`: a canonical model with
 the field, order and `L_T`-structure of `K` and valuation ring `O`, which satisfies `TCVF` and the
-axioms of Yin I, Definition 2.7. Assumes `TConvexQE` and the cited `TCVFExpansionInputs`. -/
+axioms of Yin I, Definition 2.7. Assumes `TConvexQE`, the cited `TCVFExpansionInputs`, and that the
+order on `E` agrees with the powers. -/
 theorem exists_canonical_TCVF (hT : Hypogenous T E) {Tconvex : (convexLanguage L).Theory}
     (hTc : TConvexQE hT Tconvex) {G : ℕ → Type c} (hin : TCVFExpansionInputs hT G)
-    {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [L.Structure K]
+    (hE : PowersMatchOrder hT) {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [L.Structure K]
     {O : ValuationSubring K} (hK : TCVFΓModel hT K O) :
     ∃ d : CanonicalQEModel T Tconvex hT.terms hT.graph K,
       d.field = ‹Field K› ∧ d.order = ‹LinearOrder K› ∧
@@ -198,7 +237,8 @@ theorem exists_canonical_TCVF (hT : Hypogenous T E) {Tconvex : (convexLanguage L
   have hd : d.satisfiesTCVF := ⟨⟨hK.models, residue.models, hK.proper, hK.tConvex,
     residue.matching, fun e => ⟨rvPowers.agrees e, rvPowers.offPositive e⟩⟩, residue.order,
     residue.sections⟩
-  exact ⟨d, rfl, rfl, rfl, fun _ => Iff.rfl, hd, d.tcvfAxioms_of_satisfiesTCVF hin.powers hin.mono hd⟩
+  exact ⟨d, rfl, rfl, rfl, fun _ => Iff.rfl, hd, d.tcvfAxioms_of_satisfiesTCVF hin.powers
+    (strictMono_pow_of_powersMatchOrder hT hE) hd⟩
 
 set_option linter.style.haveILetI false in
 /-- **The setting paragraph of Section 2, uniqueness**: every expansion of a model `(K, O)` of the
@@ -255,11 +295,12 @@ theorem tcvf_expansion_unique (hT : Hypogenous T E) {Tconvex : (convexLanguage L
 set_option linter.style.haveILetI false in
 /-- **The setting paragraph of Section 2, uniqueness up to isomorphism**: two expansions of a model
 `(K, O)` of the `L_TΓ`-theory to models of `TCVF` are isomorphic, by a map that is the identity on
-`VF`. Assumes `TConvexQE` and the cited `TCVFExpansionInputs`. -/
+`VF`. Assumes `TConvexQE` and the cited `TCVFExpansionInputs`; the canonical model compared with
+both is the one generalized Euler builds from the first. -/
 theorem tcvf_expansions_iso (hT : Hypogenous T E) {Tconvex : (convexLanguage L).Theory}
     (hTc : TConvexQE hT Tconvex) {G : ℕ → Type c} (hin : TCVFExpansionInputs hT G)
     {K : Type u} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [L.Structure K]
-    {O : ValuationSubring K} (hK : TCVFΓModel hT K O)
+    {O : ValuationSubring K}
     {R₁ R₂ : Type u} [CommGroupWithZero R₁] [LinearOrder R₁] [CommGroupWithZero R₂]
     [LinearOrder R₂] (M₁ : SortedStructure L E (PresentedSort K R₁))
     (M₂ : SortedStructure L E (PresentedSort K R₂))
@@ -278,7 +319,19 @@ theorem tcvf_expansions_iso (hT : Hypogenous T E) {Tconvex : (convexLanguage L).
       letI : LinearOrder (PresentedSort K R₂ .rv) := ‹LinearOrder R₂›
       TCVFAxioms T hT.terms hT.graph M₂ O) :
     ∃ e : SortedIsomorphism M₁ M₂, ∀ x : K, e.toEmbedding .vf x = x := by
-  obtain ⟨d, hdf, hdo, hdl, hdr, hd, -⟩ := exists_canonical_TCVF hT hTc hin hK
+  obtain ⟨presentation⟩ := hin.presentation
+  letI : Field (PresentedSort K R₁ .vf) := ‹Field K›
+  letI : LinearOrder (PresentedSort K R₁ .vf) := ‹LinearOrder K›
+  letI : IsStrictOrderedRing (PresentedSort K R₁ .vf) := ‹IsStrictOrderedRing K›
+  letI : L.Structure (PresentedSort K R₁ .vf) := ‹L.Structure K›
+  letI : CommGroupWithZero (PresentedSort K R₁ .rv) := ‹CommGroupWithZero R₁›
+  letI : LinearOrder (PresentedSort K R₁ .rv) := ‹LinearOrder R₁›
+  obtain ⟨d, hd, hdf, hdo, hdl, hdr, -⟩ := hM₁.exists_canonicalQEModel (Tconvex := Tconvex)
+    presentation (fun r => hT.functional _ r) hin.residueModel hin.powers
+    (fun K' _ _ _ _ O' hF hTK hconv hnt => by
+      letI := Preorder.topology K'
+      haveI : OrderTopology K' := ⟨rfl⟩
+      exact hTc.models K' hF O' hconv (ne_top_of_valuation_isNontrivial hnt))
   obtain ⟨e₁, he₁⟩ := tcvf_expansion_unique hT hTc hin d hdf hdo hdl hdr hd M₁ hM₁
   obtain ⟨e₂, he₂⟩ := tcvf_expansion_unique hT hTc hin d hdf hdo hdl hdr hd M₂ hM₂
   have hsymm : ∀ y : K, e₂.symm.toEmbedding .vf y = y := by
