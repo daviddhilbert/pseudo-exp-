@@ -55,14 +55,14 @@ path inside the same clone). Section 2 already imports `Section2.*` modules this
   residue field (here through Section 2's `resK`), the convex hull of `ℝ` for the valuation ring.
   The module docstrings of `HahnField`, `HahnRV` and `HahnRealClosed` name the generalized Euler
   result each part corresponds to.
-- **Not reused: `RestrictedAnalyticHahnFacts`.** Its field
-  `universal : (L.completeTheory ℝ).IsUniversal` cannot hold. Mathlib's `Theory.IsUniversal` asks
+- **Not reused: `RestrictedAnalyticHahnFacts`.** At v1.0.2 its field
+  `universal : (L.completeTheory ℝ).IsUniversal` could not hold. Mathlib's `Theory.IsUniversal` asks
   every sentence of the theory to be universal, and a complete theory contains `∃x, x = x`. This
   was checked in Lean (`not_isUniversal_completeTheory`, axioms clean). So
-  `existsUnique_restrictedAnalyticHahnExpansion` holds vacuously. The headline
+  `existsUnique_restrictedAnalyticHahnExpansion` held vacuously. The headline
   `restrictedAnalyticHahn_canonicalModel` uses `HahnAnalyticInterpretation` instead and is not
-  affected. This is worth an erratum in generalized Euler; it is reported to the author, and
-  nothing there is edited from here. The same defect would make the intended `T` fail
+  affected. This was reported to the author, and nothing there is edited from here; v1.0.4, the
+  present pin, repairs the field. The same defect would make the intended `T` fail
   `Hypogenous.universal`; see decision S1.
 - **The `TCVF`-model of P5.** Rather than port `restrictedAnalyticHahn_canonicalModel` and its
   ℚ-specific inputs, P5 applies Section 2's `exists_canonical_TCVF` to the proper `T`-convex pair
@@ -88,12 +88,11 @@ path inside the same clone). Section 2 already imports `Section2.*` modules this
 - **diamond integral**, `section 8` (`JetSeries`, `PuiseuxUniformizer`, …): Puiseux series
   `ℂ((t^ℚ))` for ACVF. Its `rvOfField_eq_iff` is the analogue of `hahn_rv_eq_iff_leading_pair`.
   Not a dependency.
-- **Pins.** generalized Euler is pinned at v1.0.2 (`1a631ea`). Upstream has v1.0.3 (`4347d96`,
-  30 November 2026). It adds errata and an example, `OMinimalFieldTheoryExample`, and repairs the
-  unused `IsPowerBoundedTheory`. No theorem changes, and nothing Section 1 uses changed. **No
-  reason to move the pin.** Its errata (the pre-v1.0.0 order predicates, `IsPowerBoundedTheory`)
-  do not affect anything listed above. `OMinimalFieldTheoryExample` is a useful template for the
-  language of M1, but it is not available at the pin, and it is not needed.
+- **Pins.** generalized Euler was pinned at v1.0.2 (`1a631ea`) when this survey was written. On
+  the author's instruction of 30 November 2026 the pin was moved to v1.0.4 (`fc88d5f`), together
+  with Sections 2–4. v1.0.4 repairs `RestrictedAnalyticHahnFacts.universal` (the misreading of
+  DMM94, Thm. 2.14, described in §2) and the Macpherson–Marker–Steinhorn statements without
+  density. Neither is reached from Sections 1–4. Mathlib and the toolchain are unchanged.
 
 ## 4. Decisions (settled by the author on 30 November 2026)
 
