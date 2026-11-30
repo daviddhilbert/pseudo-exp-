@@ -339,18 +339,16 @@ theorem Hyp4X.exists_liftG_class (H : D.Hyp4X S) (x : GVF H.closed) :
     obtain ⟨n, U, hU⟩ := H.toHyp4.exists_lift A
     exact ⟨n, U, Quotient.sound hU⟩
 
-theorem Hyp4X.integral_mul (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) (x y : GVF H.closed) :
-    H.integral hF hin3 hin7 (x * y) =
-      H.integral hF hin3 hin7 x * H.integral hF hin3 hin7 y := by
+theorem Hyp4X.integral_mul (H : D.Hyp4X S) (hbij : H.BijInv) (x y : GVF H.closed) :
+    H.integral hbij (x * y) =
+      H.integral hbij x * H.integral hbij y := by
   obtain ⟨n, U, rfl⟩ := H.exists_liftG_class x
   obtain ⟨n', V, rfl⟩ := H.exists_liftG_class y
   rw [H.toHyp4K.mk_liftG_mul, H.integral_lbar, map_mul, H.integral_mk_liftG,
     H.integral_mk_liftG]
 
-theorem Hyp4X.integral_one (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) :
-    H.integral hF hin3 hin7 1 = 1 := by
+theorem Hyp4X.integral_one (H : D.Hyp4X S) (hbij : H.BijInv) :
+    H.integral hbij 1 = 1 := by
   have e : (1 : GVF H.closed) = H.toHyp4K.lbar (C 1 * X ^ 0) := by
     rw [H.toHyp4K.lbar_monomial, ← H.toHyp4K.kcls_point, H.toHyp4K.lone_eq]
     rfl
@@ -358,15 +356,13 @@ theorem Hyp4X.integral_one (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
 
 /-- **Theorem 4.26**: the canonical isomorphism of Grothendieck semirings
 `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`. -/
-noncomputable def Hyp4X.integralRing (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) : GVF H.closed ≃+* DimEuler2 :=
-  { H.integral hF hin3 hin7 with map_mul' := H.integral_mul hF hin3 hin7 }
+noncomputable def Hyp4X.integralRing (H : D.Hyp4X S) (hbij : H.BijInv) : GVF H.closed ≃+* DimEuler2 :=
+  { H.integral hbij with map_mul' := H.integral_mul hbij }
 
 /-- **Theorem 4.26**, onto `gsk Λ[*] / isp` (Remark 4.12). -/
-noncomputable def Hyp4X.integralRingIsp (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) :
+noncomputable def Hyp4X.integralRingIsp (H : D.Hyp4X S) (hbij : H.BijInv) :
     GVF H.closed ≃+* ispCon.Quotient :=
-  (H.integralRing hF hin3 hin7).trans ispQuotEquiv.symm
+  (H.integralRing hbij).trans ispQuotEquiv.symm
 
 section Semiring
 
@@ -382,17 +378,16 @@ end Semiring
 
 /-- `gsk VF_*`, with the disjoint union and the product, is a commutative semiring (transported
 along `∫`, which is injective and preserves the operations). -/
-noncomputable def Hyp4X.gvfCommSemiring (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) :
+noncomputable def Hyp4X.gvfCommSemiring (H : D.Hyp4X S) (hbij : H.BijInv) :
     CommSemiring (GVF H.closed) :=
-  Function.Injective.commSemiring (H.integral hF hin3 hin7) (H.integral hF hin3 hin7).injective
-    (map_zero _) (H.integral_one hF hin3 hin7) (map_add _) (H.integral_mul hF hin3 hin7)
-    (fun n x => map_nsmul (H.integral hF hin3 hin7) n x)
+  Function.Injective.commSemiring (H.integral hbij) (H.integral hbij).injective
+    (map_zero _) (H.integral_one hbij) (map_add _) (H.integral_mul hbij)
+    (fun n x => map_nsmul (H.integral hbij) n x)
     (fun x n => by
       induction n with
-      | zero => exact H.integral_one hF hin3 hin7
+      | zero => exact H.integral_one hbij
       | succ n ih =>
-        show H.integral hF hin3 hin7 (npowRec n x * x) = _
+        show H.integral hbij (npowRec n x * x) = _
         rw [H.integral_mul, pow_succ]
         rw [← ih]
         rfl)
@@ -400,7 +395,7 @@ noncomputable def Hyp4X.gvfCommSemiring (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
       induction n with
       | zero => exact map_zero _
       | succ n ih =>
-        show H.integral hF hin3 hin7 (Nat.unaryCast n + 1) = _
+        show H.integral hbij (Nat.unaryCast n + 1) = _
         rw [map_add, H.integral_one, Nat.cast_succ, ← ih]
         rfl)
 

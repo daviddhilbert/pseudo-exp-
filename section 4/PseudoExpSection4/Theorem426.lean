@@ -54,86 +54,79 @@ theorem Hyp4K.gcls_gobjOf (H : D.Hyp4K S) {p : DimEuler[X]} {n : ℕ} (hp : p.na
   · exact (coeff_eq_zero_of_natDegree_lt (by omega)).symm
 
 /-- `𝕃 p = 𝕃 q` in `gsk VF_*` if and only if `p` and `q` have the same image in `𝒪 ⌞ 𝒪`. -/
-theorem Hyp4X.lbar_eq_iff (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) (p q : DimEuler[X]) :
+theorem Hyp4X.lbar_eq_iff (H : D.Hyp4X S) (hbij : H.BijInv) (p q : DimEuler[X]) :
     H.toHyp4K.lbar p = H.toHyp4K.lbar q ↔ toDE2 p = toDE2 q := by
   obtain ⟨n, hpn, hqn⟩ : ∃ n, p.natDegree ≤ n ∧ q.natDegree ≤ n :=
     ⟨_, le_max_left _ _, le_max_right _ _⟩
   obtain ⟨U, rfl⟩ : ∃ U : D.GObj S n, H.toHyp4K.gcls U = p := ⟨_, H.toHyp4K.gcls_gobjOf hpn⟩
   obtain ⟨V, rfl⟩ : ∃ V : D.GObj S n, H.toHyp4K.gcls V = q := ⟨_, H.toHyp4K.gcls_gobjOf hqn⟩
   rw [← H.toHyp4K.lift_class, ← H.toHyp4K.lift_class, ← H.toHyp4K.isp_iff,
-    ← H.prop_4_25 hF hin3 hin7]
+    ← H.prop_4_25 hbij]
   exact Quotient.eq
 
 /-- **Theorem 4.26**: the canonical isomorphism of Grothendieck semigroups
 `∫ : gsk VF_* → gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪`, `∫ 𝕃 p = p / isp`. -/
-noncomputable def Hyp4X.integral (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) : GVF H.closed ≃+ DimEuler2 where
+noncomputable def Hyp4X.integral (H : D.Hyp4X S) (hbij : H.BijInv) : GVF H.closed ≃+ DimEuler2 where
   toFun x := toDE2 (H.toHyp4.prop_4_6 x).choose
   invFun c := H.toHyp4K.lbar (toDE2_surjective c).choose
   left_inv x := by
     have h1 := (H.toHyp4.prop_4_6 x).choose_spec
     have h2 := (toDE2_surjective (toDE2 (H.toHyp4.prop_4_6 x).choose)).choose_spec
     refine Eq.trans ?_ h1
-    exact (H.lbar_eq_iff hF hin3 hin7 _ _).2 h2
+    exact (H.lbar_eq_iff hbij _ _).2 h2
   right_inv c := by
     have hq := (toDE2_surjective c).choose_spec
     have hp := (H.toHyp4.prop_4_6 (H.toHyp4K.lbar (toDE2_surjective c).choose)).choose_spec
     show toDE2 _ = c
-    rw [(H.lbar_eq_iff hF hin3 hin7 _ _).1 hp, hq]
+    rw [(H.lbar_eq_iff hbij _ _).1 hp, hq]
   map_add' x y := by
     have hx := (H.toHyp4.prop_4_6 x).choose_spec
     have hy := (H.toHyp4.prop_4_6 y).choose_spec
     have hxy := (H.toHyp4.prop_4_6 (x + y)).choose_spec
     show toDE2 _ = toDE2 _ + toDE2 _
     rw [← map_add]
-    refine (H.lbar_eq_iff hF hin3 hin7 _ _).1 ?_
+    refine (H.lbar_eq_iff hbij _ _).1 ?_
     rw [hxy, map_add, hx, hy]
 
-theorem Hyp4X.integral_lbar (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) (p : DimEuler[X]) :
-    H.integral hF hin3 hin7 (H.toHyp4K.lbar p) = toDE2 p :=
-  (H.lbar_eq_iff hF hin3 hin7 _ _).1 (H.toHyp4.prop_4_6 (H.toHyp4K.lbar p)).choose_spec
+theorem Hyp4X.integral_lbar (H : D.Hyp4X S) (hbij : H.BijInv) (p : DimEuler[X]) :
+    H.integral hbij (H.toHyp4K.lbar p) = toDE2 p :=
+  (H.lbar_eq_iff hbij _ _).1 (H.toHyp4.prop_4_6 (H.toHyp4K.lbar p)).choose_spec
 
-theorem Hyp4X.integral_mk_liftG (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) {n : ℕ} (U : D.GObj S n) :
-    H.integral hF hin3 hin7 ⟦liftG H.closed U⟧ = toDE2 (H.toHyp4K.gcls U) := by
+theorem Hyp4X.integral_mk_liftG (H : D.Hyp4X S) (hbij : H.BijInv) {n : ℕ} (U : D.GObj S n) :
+    H.integral hbij ⟦liftG H.closed U⟧ = toDE2 (H.toHyp4K.gcls U) := by
   rw [H.toHyp4K.lift_class, H.integral_lbar]
 
 /-- **Theorem 4.26**, the characterization: `∫ [A] = [U] / isp` if and only if `[A] = [𝕃U]`. -/
-theorem Hyp4X.integral_mk_eq_iff (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) (A : D.VFObj S) {n : ℕ}
+theorem Hyp4X.integral_mk_eq_iff (H : D.Hyp4X S) (hbij : H.BijInv) (A : D.VFObj S) {n : ℕ}
     (U : D.GObj S n) :
-    H.integral hF hin3 hin7 ⟦A⟧ = toDE2 (H.toHyp4K.gcls U) ↔ A.Iso (liftG H.closed U) := by
-  rw [← H.integral_mk_liftG hF hin3 hin7 U, (H.integral hF hin3 hin7).injective.eq_iff]
+    H.integral hbij ⟦A⟧ = toDE2 (H.toHyp4K.gcls U) ↔ A.Iso (liftG H.closed U) := by
+  rw [← H.integral_mk_liftG hbij U, (H.integral hbij).injective.eq_iff]
   exact Quotient.eq
 
 /-- **Theorem 4.26 for `VF_n`**: `∫` maps the classes of objects of `VF_n` bijectively onto the
 classes of objects of `Λ[≤ n]` modulo `isp` (as elements of `𝒪 ⌞ 𝒪`). -/
-theorem Hyp4X.integral_inDim (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) (hd : D.DimHyp) (n : ℕ) :
-    Set.BijOn (H.integral hF hin3 hin7) {x | ∃ A : D.VFObj S, A.InDim n ∧ ⟦A⟧ = x}
+theorem Hyp4X.integral_inDim (H : D.Hyp4X S) (hbij : H.BijInv) (hd : D.DimHyp) (n : ℕ) :
+    Set.BijOn (H.integral hbij) {x | ∃ A : D.VFObj S, A.InDim n ∧ ⟦A⟧ = x}
       {c | ∃ U : D.GObj S n, toDE2 (H.toHyp4K.gcls U) = c} := by
-  refine ⟨?_, (H.integral hF hin3 hin7).injective.injOn, ?_⟩
+  refine ⟨?_, (H.integral hbij).injective.injOn, ?_⟩
   · rintro _ ⟨A, hA, rfl⟩
     obtain ⟨U, hU⟩ := H.toHyp4.prop_4_6_graded hd A hA
-    exact ⟨U, ((H.integral_mk_eq_iff hF hin3 hin7 A U).2 hU).symm⟩
+    exact ⟨U, ((H.integral_mk_eq_iff hbij A U).2 hU).symm⟩
   · rintro _ ⟨U, rfl⟩
     exact ⟨⟦liftG H.closed U⟧, ⟨liftG H.closed U, liftG_inDim hd H.closed U, rfl⟩,
-      H.integral_mk_liftG hF hin3 hin7 U⟩
+      H.integral_mk_liftG hbij U⟩
 
 /-- **Theorem 4.26**, upon groupification: `ggk VF_* ≃+ ℤ`, through `∫` and the Euler
 characteristic. -/
-noncomputable def Hyp4X.groupEquiv (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) :
+noncomputable def Hyp4X.groupEquiv (H : D.Hyp4X S) (hbij : H.BijInv) :
     Algebra.GrothendieckAddGroup (GVF H.closed) ≃+ ℤ :=
   groupEquivOfFactor
-    (DimEuler2.euler.toAddMonoidHom.comp (H.integral hF hin3 hin7).toAddMonoidHom)
-    (fun z => ⟨(H.integral hF hin3 hin7).symm (DimEuler2.ofDE (.pos 0 z)), by simp; rfl⟩)
-    (fun f => ⟨zmultiplesHom _ (f ((H.integral hF hin3 hin7).symm 1)), by
+    (DimEuler2.euler.toAddMonoidHom.comp (H.integral hbij).toAddMonoidHom)
+    (fun z => ⟨(H.integral hbij).symm (DimEuler2.ofDE (.pos 0 z)), by simp; rfl⟩)
+    (fun f => ⟨zmultiplesHom _ (f ((H.integral hbij).symm 1)), by
       ext x
-      have := DimEuler2.addHom_eq (f.comp (H.integral hF hin3 hin7).symm.toAddMonoidHom)
-        (H.integral hF hin3 hin7 x)
+      have := DimEuler2.addHom_eq (f.comp (H.integral hbij).symm.toAddMonoidHom)
+        (H.integral hbij x)
       simp only [AddMonoidHom.coe_comp, AddEquiv.coe_toAddMonoidHom, Function.comp_apply,
         AddEquiv.symm_apply_apply] at this
       simp [this]⟩)

@@ -364,14 +364,17 @@ theorem Hyp4X.contrVal_iUnion (H : D.Hyp4X S) (hF : VdDFamily H.vdd) {n₀ m : �
 
 /-- **Standard contractions of definably bijective sets have the same class** (from Lemma 4.17:
 the pieces of the partition, the chains of relatively unary bijections, and additivity). -/
-theorem Hyp4X.contrVal_eq_of_bij (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) {n₀ m m' : ℕ}
-    {A : Set (Fin (n₀ + 1 + m) → M)} {B : Set (Fin (n₀ + 1 + m') → M)} (hA : D.TKDef S A)
+theorem Hyp4X.contrVal_eq_of_pieces (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
+    (hin3 : Lemma423Input D S H.vdd) {n₀ m m' : ℕ}
+    {A : Set (Fin (n₀ + 1 + m) → M)} {B : Set (Fin (n₀ + 1 + m') → M)}
     (hB : D.TKDef S B) (hKA : D.KTail A) (hKB : D.KTail B)
     {f : (Fin (n₀ + 1 + m) → M) → (Fin (n₀ + 1 + m') → M)} (hf : D.TKFunV S f)
-    (hbij : Set.BijOn f A B) {c c' : DimEuler2} (hc : ContrVal S H.vdd (n₀ + 1) m ∅ A c)
+    (hbij : Set.BijOn f A B) {r : ℕ} (P : Fin r → Set (Fin (n₀ + 1 + m) → M))
+    (hP : ∀ t, D.TKDef S (P t)) (hdisj : Pairwise (fun s t => Disjoint (P s) (P t)))
+    (hU : (⋃ t, P t) = A)
+    (hch : ∀ t, ∃ G, RUChainV D S (n₀ + 1) m m' (P t) (f '' P t) G ∧ Set.EqOn G f (P t))
+    {c c' : DimEuler2} (hc : ContrVal S H.vdd (n₀ + 1) m ∅ A c)
     (hc' : ContrVal S H.vdd (n₀ + 1) m' ∅ B c') : c = c' := by
-  obtain ⟨r, P, hP, hdisj, hU, hch⟩ := hin7 A B f hA hB hKA hKB hf hbij
   have hPs : ∀ t, P t ⊆ A := fun t => hU ▸ Set.subset_iUnion P t
   have hKP : ∀ t, D.KTail (P t) := fun t a z hz => hKA a z (hPs t hz)
   have hQ : ∀ t, D.TKDef S (f '' P t) := fun t => tkDef_image (hP t) hf
@@ -396,6 +399,33 @@ theorem Hyp4X.contrVal_eq_of_bij (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
   rw [H.contrVal_iUnion hF P hP hKP hdisj cs hc hcs,
     H.contrVal_iUnion hF _ hQ hKQ hQd cs' hc' hcs']
   exact Finset.sum_congr rfl fun t _ => e t
+
+/-- With Lemma 4.17 (as the input `Lemma417Input`), standard contractions of definably bijective
+sets have the same class. -/
+theorem Hyp4X.contrVal_eq_of_bij (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
+    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) {n₀ m m' : ℕ}
+    {A : Set (Fin (n₀ + 1 + m) → M)} {B : Set (Fin (n₀ + 1 + m') → M)} (hA : D.TKDef S A)
+    (hB : D.TKDef S B) (hKA : D.KTail A) (hKB : D.KTail B)
+    {f : (Fin (n₀ + 1 + m) → M) → (Fin (n₀ + 1 + m') → M)} (hf : D.TKFunV S f)
+    (hbij : Set.BijOn f A B) {c c' : DimEuler2} (hc : ContrVal S H.vdd (n₀ + 1) m ∅ A c)
+    (hc' : ContrVal S H.vdd (n₀ + 1) m' ∅ B c') : c = c' := by
+  obtain ⟨r, P, hP, hdisj, hU, hch⟩ := hin7 A B f hA hB hKA hKB hf hbij
+  exact H.contrVal_eq_of_pieces hF hin3 hB hKA hKB hf hbij P hP hdisj hU hch hc hc'
+
+/-- **Standard contractions of definably bijective sets have the same class** (the statement
+behind Proposition 4.25). It follows from Lemma 4.17 (`Hyp4X.bijInv_of_lemma417`) and from
+Yin I, Lemma 5.24 (`Hyp4X.bijInv_of_yin`). -/
+def Hyp4X.BijInv (H : D.Hyp4X S) : Prop :=
+  ∀ {n₀ m m' : ℕ} {A : Set (Fin (n₀ + 1 + m) → M)} {B : Set (Fin (n₀ + 1 + m') → M)},
+    D.TKDef S A → D.TKDef S B → D.KTail A → D.KTail B →
+    ∀ {f : (Fin (n₀ + 1 + m) → M) → (Fin (n₀ + 1 + m') → M)}, D.TKFunV S f → Set.BijOn f A B →
+    ∀ {c c' : DimEuler2}, ContrVal S H.vdd (n₀ + 1) m ∅ A c →
+      ContrVal S H.vdd (n₀ + 1) m' ∅ B c' → c = c'
+
+theorem Hyp4X.bijInv_of_lemma417 (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
+    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) : H.BijInv :=
+  fun hA hB hKA hKB _ hf hbij _ _ hc hc' =>
+    H.contrVal_eq_of_bij hF hin3 hin7 hA hB hKA hKB hf hbij hc hc'
 
 /-! ### The standard contraction of `𝕃U`, and Proposition 4.25 -/
 
@@ -459,8 +489,7 @@ theorem Hyp4X.contrVal_padN_liftG (H : D.Hyp4X S) {n : ℕ} (U : D.GObj S n) {�
 
 /-- **Proposition 4.25**: for `U, V ∈ Λ[≤ n]`, `[𝕃U] = [𝕃V]` if and only if
 `([U], [V]) ∈ isp`. -/
-theorem Hyp4X.prop_4_25 (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
-    (hin3 : Lemma423Input D S H.vdd) (hin7 : Lemma417Input D S) {n : ℕ} (U V : D.GObj S n) :
+theorem Hyp4X.prop_4_25 (H : D.Hyp4X S) (hbij : H.BijInv) {n : ℕ} (U V : D.GObj S n) :
     (liftG H.closed U).Iso (liftG H.closed V) ↔ H.toHyp4K.Isp U V := by
   refine ⟨fun hiso => ?_, H.toHyp4K.lift_iso_of_isp⟩
   rw [H.toHyp4K.isp_iff]
@@ -469,12 +498,12 @@ theorem Hyp4X.prop_4_25 (H : D.Hyp4X S) (hF : VdDFamily H.vdd)
       (liftG H.closed U).m + (liftG H.closed V).m + 1 := by omega
   have hV' : (liftG H.closed V).m + ((liftG H.closed U).m + 1) =
       (liftG H.closed U).m + (liftG H.closed V).m + 1 := by omega
-  obtain ⟨f, hf, hbij⟩ :=
+  obtain ⟨f, hf, hfb⟩ :=
     (((iso_padN (liftG H.closed U) hU').symm hS0).trans hiso).trans (iso_padN _ hV')
-  exact H.contrVal_eq_of_bij hF hin3 hin7 (n₀ := (liftG H.closed U).m + (liftG H.closed V).m)
+  exact hbij (n₀ := (liftG H.closed U).m + (liftG H.closed V).m)
     (m := 0) (m' := 0) (tkDef_padN hU' (liftG H.closed U).tkDef)
     (tkDef_padN hV' (liftG H.closed V).tkDef) (fun _ _ _ l => l.elim0) (fun _ _ _ l => l.elim0)
-    hf hbij (H.contrVal_padN_liftG U hU') (H.contrVal_padN_liftG V hV')
+    hf hfb (H.contrVal_padN_liftG U hU') (H.contrVal_padN_liftG V hV')
 
 end Lift
 
