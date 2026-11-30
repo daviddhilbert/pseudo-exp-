@@ -1,15 +1,23 @@
 # T-convex valued fields with tempered exponentiation
 
-A Lean 4 formalization, in progress, of Yimu Yin, *T-convex valued fields with tempered
-exponentiation*. The paper builds on *Generalized Euler characteristic in power-bounded T-convex
-valued fields* ([arXiv:1509.07695](https://arxiv.org/abs/1509.07695)), formalized in
-[generalized-Euler](https://github.com/daviddhilbert/generalized-Euler).
+A Lean 4 formalization of Yimu Yin, *T-convex valued fields with tempered exponentiation*. The
+paper builds on *Generalized Euler characteristic in power-bounded T-convex valued fields*
+([arXiv:1509.07695](https://arxiv.org/abs/1509.07695)), formalized in
+[generalized-Euler](https://github.com/daviddhilbert/generalized-Euler) (pinned at release v1.0.4).
 
 ## Status
 
-Sections 2, 3 and 4 are in progress, and Section 1, formalized after them, has started; each
-section's README lists what is proved and the cited results it assumes. Section 1 builds the
-paper's example, the Hahn field `ℝ((t^ℝ))`, as a model of the setting of Sections 2–4.
+All four sections are formalized. No declaration uses `sorry`, and none depends on an axiom
+other than `propext`, `Classical.choice` and `Quot.sound`. Results of the literature that are not
+formalized enter as explicit, named hypotheses. Each section's README lists:
+
+- what is proved;
+- the cited results it assumes;
+- the claims of the paper that are not formalized, with the reason;
+- the places where the formalization led to corrections of the paper.
+
+Section 1 builds the paper's example, the Hahn field `ℝ((t^ℝ))`, as a model of the setting of
+Sections 2–4 from cited results, so that their hypotheses can be met.
 
 ## Layout
 
