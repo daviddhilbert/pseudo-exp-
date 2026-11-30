@@ -55,6 +55,10 @@ public import PseudoExpSection4.YinCited
 public import PseudoExpSection4.Lemma423Derive
 public import PseudoExpSection4.Lemma417Derive
 public import PseudoExpSection4.MainYin
+public import PseudoExpSection4.ChainFam
+public import PseudoExpSection4.Lemma417Cert
+public import PseudoExpSection4.Lemma417Glue
+public import PseudoExpSection4.Lemma417Full
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 

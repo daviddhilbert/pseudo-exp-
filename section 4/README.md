@@ -1,8 +1,7 @@
 # Section 4 · Universal additive invariant
 
 Lean 4 formalization of Section 4 of the paper. All items are proved, under the cited hypotheses
-below, except the index of Lemma 4.21 and Lemma 4.17 in its general form (see Open). Run the
-following from this directory.
+below, except the index of Lemma 4.21 (see Open). Run the following from this directory.
 
 ```sh
 lake build
@@ -71,7 +70,8 @@ proved in this sense, under the cited hypotheses listed further down.
 | `KΔ`-coordinates copied in front as `VF`-coordinates keep the class; gluing classes over a `KΔ`-valued map; appended `KΔ`-coordinates; flags of constant degree | `Hyp4X.contrVal_frontJ`, `Hyp4X.glue_slices`, `Hyp4X.contrVal_appTail`, `Hyp4X.contrVal_flags_shift` | `ContrGlue`, `ContrTail` |
 | The fibers of a `K`-partition are definable in the `T_convex`-reduct (an `L_TΓ`-formula compares values of terms only by `=` and the order, since the language of `T` is functional) | `cDefOn_realize_isTΓ`, `KPartition.cDefOn_slice` | `KPartReduct` |
 | **Lemma 4.23** (from Yin I, Lemma 5.26, by a `K`-partition): the two orders of two coordinates give the same class; in the form `Lemma423Input` | `Hyp4X.swap2_of_yin`, `Hyp4X.lemma423Input_of_yin` | `Lemma423Derive` |
-| Standard contractions of definably bijective sets have the same class (the use of Lemma 4.17 in Proposition 4.25), from Yin I, Lemma 5.24, by a `K`-partition of the graph; also from Lemma 4.17 itself | `Hyp4X.BijInv`, `Hyp4X.bijInv_of_yin`, `Hyp4X.bijInv_of_lemma417` | `Lemma417Derive`, `Prop425` |
+| **Lemma 4.17** (from Yin I, Lemma 5.24, by a `K`-partition of the graph and compactness): a definable bijection is, on the pieces of a definable finite partition, a composition of relatively unary bijections; in the form `Lemma417Input` | `Hyp4X.lemma417Input_of_yin` (with `FChain`, `Cert`, `FChain.glue_chain`) | `ChainFam`, `Lemma417Cert`, `Lemma417Glue`, `Lemma417Full` |
+| Standard contractions of definably bijective sets have the same class (the use of Lemma 4.17 in Proposition 4.25): from Lemmas 4.17 and 4.23 (the paper's route), and directly from Yin I, Lemma 5.24 by gluing classes | `Hyp4X.BijInv`, `Hyp4X.bijInv_of_lemma417`, `Hyp4X.bijInv_of_lemmas_yin`, `Hyp4X.bijInv_of_yin` | `Prop425`, `Lemma417Full`, `Lemma417Derive` |
 | **Proposition 4.25** | `Hyp4X.prop_4_25`; from Yin I: `Hyp4X.prop_4_25_yin` | `Prop425`, `MainYin` |
 | **Theorem 4.26**: `∫ : gsk VF_* ≃+ 𝒪 ⌞ 𝒪`, with `∫ [A] = [U] / isp` iff `[A] = [𝕃U]`; for each `n`, `∫` maps the classes of `VF_n` bijectively onto those of `Λ[≤ n]` modulo `isp`; upon groupification `ggk VF_* ≃+ ℤ` | `Hyp4X.integral`, `Hyp4X.integral_mk_eq_iff`, `Hyp4X.integral_inDim`, `Hyp4X.groupEquiv`; from Yin I: `Hyp4X.integralRingYin_mk_eq_iff`, `Hyp4X.integral_inDim_yin`, `Hyp4X.groupEquivYin` | `Theorem426`, `MainYin` |
 | **Theorem 4.26**, semirings: the product of `VF_*` on classes, `𝕃` multiplicative, `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` and `≃+* gsk Λ[*] / isp`; `gsk VF_*` is a commutative semiring | `VFObj.prod_congr`, `VFObj.sigma_prod`, `liftOne_prod`, `Hyp4K.mk_liftG_mul`, `Hyp4X.integralRing`, `Hyp4X.integralRingIsp`, `Hyp4X.gvfCommSemiring`; from Yin I: `Hyp4X.integralRingYin` | `Theorem426Ring`, `MainYin` |
@@ -102,9 +102,8 @@ are the cited inputs, and Lemmas 4.17 and 4.23 are derived from them by `K`-part
 of a `K`-partition are definable in the `T_convex`-reduct with no new hypothesis: Section 2's
 `Hypogenous` already requires the language of `T` to be functional, with the order as its only
 relation symbol, so the `L_TΓ`-formula of a `K`-partition compares values of terms only by `=` and
-the order (`KPartReduct`). The earlier inputs `Lemma423Input` (now derived:
-`Hyp4X.lemma423Input_of_yin`) and `Lemma417Input` (now only one of two ways to `Hyp4X.BijInv`)
-remain as definitions.
+the order (`KPartReduct`). The statements `Lemma423Input` and `Lemma417Input` are
+derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
 
 ## Notes on the statements
 
@@ -184,17 +183,23 @@ remain as definitions.
   Lemma 5.26 applies in each fiber; and the classes are glued over the values of `p`
   (`glue_slices`: the values are copied in front as `VF`-coordinates and Lemma 4.21 compares the
   fibers). The paper glues the data of Yin I by compactness instead; gluing the classes avoids it.
-- **Lemma 4.17** is used in Proposition 4.25 only through `Hyp4X.BijInv` (definably bijective sets
-  have standard contractions with the same class). This is derived from Yin I, Lemma 5.24 in the
-  fibers of a `K`-partition of the graph, the classes being glued over its values
-  (`Hyp4X.bijInv_of_yin`). Lemma 4.17 itself, for every definable bijection (a definable partition
-  of `A` with a composition of relatively unary bijections on each piece), is not formalized: the
-  uniform choice of the pieces and chains over the values of the partition is not needed for the
-  later results. Within the fibers, the pieces given by Yin I are handled as follows. The remark
-  after Lemma 4.17 (a bijection that is piecewise such a composition is such a composition) is not
-  used: the pieces are separated by a tag in `K`, and the class of a standard contraction is
-  additive along a `KΔ`-coordinate (`TagAdd`), because a slice along a `KΔ`-coordinate is saturated
-  for the `lg`-data.
+- **Lemma 4.17** is proved as stated (`Hyp4X.lemma417Input_of_yin`), following the paper: a
+  `K`-partition of the graph; Yin I, Lemma 5.24 in each fiber, over the value `d` of the partition;
+  compactness. For compactness, the pieces and chains in a fiber are recorded as definable families
+  over the parameter `d` (`Cert`, `FChain`); the parameters at which such a certificate is valid
+  form a definable set (`Cert.tkDef_valid`), so finitely many certificates cover the values of the
+  partition. On each piece the chain is glued over `d` with `d` carried as a tag:
+  `x ↦ (x, d)`, then the chain of the certificate on the tagged points (`FChain.glue_chain`), then
+  `(y, d) ↦ y`. The parameters of the `K`-partition are then removed by elementarity: the data is a
+  certificate valid at those parameters, and the parameters at which it is valid form a definable
+  set over the base, which has a point in the base. The remark after Lemma 4.17 (a bijection that
+  is piecewise a composition of relatively unary bijections is such a composition) is not used:
+  in `contrVal_eq_of_pieces` the pieces are separated by a tag in `K`, and the class of a standard
+  contraction is additive along a `KΔ`-coordinate (`TagAdd`).
+- **Proposition 4.25** needs Lemma 4.17 only through `Hyp4X.BijInv` (definably bijective sets have
+  standard contractions with the same class). This follows from Lemmas 4.17 and 4.23
+  (`Hyp4X.bijInv_of_lemmas_yin`, the paper's route), and also directly from Yin I, Lemma 5.24 by
+  gluing the classes over the values of the partition (`Hyp4X.bijInv_of_yin`).
 - **Proposition 4.25** is proved through the stronger statement `Hyp4X.BijInv`, applied to `𝕃U`
   and `𝕃V` padded with zeros to a common arity, all coordinates read as `VF`-coordinates.
 - **Theorem 4.26** is stated with `gsk Λ[*] / isp` identified with `𝒪 ⌞ 𝒪` (Remark 4.12,
@@ -203,7 +208,6 @@ remain as definitions.
 
 ## Open
 
-- **Lemma 4.17 for every definable bijection** (see the notes); the later results do not need it.
 - **The index `k + l` of Lemma 4.21.** Lemma 4.21 is proved for the classes in `𝒪 ⌞ 𝒪`. The
   statement that the standard contractions are objects of `Λ[≤ k + l]`, with `l` the dimension of
   the base, is not formalized. It needs a lower bound for the dimension of a set in terms of its
