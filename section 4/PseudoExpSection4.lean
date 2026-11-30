@@ -34,6 +34,8 @@ public import PseudoExpSection4.Uniform
 public import PseudoExpSection4.Contraction
 public import PseudoExpSection4.ContrClass
 public import PseudoExpSection4.ContrFubini
+public import PseudoExpSection4.FCPoint
+public import PseudoExpSection4.FCGlue
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 

@@ -142,6 +142,33 @@ theorem Hyp4X.exists_finite_cover (H : D.Hyp4X S) {k : ℕ} {B : Set (Fin k → 
   rw [hj]
   exact hw
 
+/-- Compactness over families, with the arity of the families given by `ar`. -/
+theorem Hyp4X.exists_finite_cover' (H : D.Hyp4X S) {k : ℕ} {B : Set (Fin k → M)}
+    (hB : D.TKDef S B) (ar : ℕ → ℕ) (W : ∀ r : ℕ, Set (Fin k ⊕ Fin (ar r) → M) → Set (Fin k → M))
+    (hW : ∀ r Z, D.TKDef S Z → D.TKDef S (W r Z))
+    (hex : ∀ a ∈ B, ∃ r, ∃ Z : Set (Fin k ⊕ Fin (ar r) → M), D.TKDef S Z ∧ a ∈ W r Z) :
+    ∃ (p : ℕ) (r : Fin p → ℕ) (Z : ∀ j, Set (Fin k ⊕ Fin (ar (r j)) → M)),
+      (∀ j, D.TKDef S (Z j)) ∧ ∀ a ∈ B, ∃ j, a ∈ W (r j) (Z j) := by
+  classical
+  let ι := Σ r : ℕ, {Z : Set (Fin k ⊕ Fin (ar r) → M) // D.TKDef S Z}
+  have hV : ∀ i : ι, D.TKDef S (W i.1 i.2.1) := fun i => hW i.1 i.2.1 i.2.2
+  have hcov : B ⊆ ⋃ i : ι, W i.1 i.2.1 := by
+    intro a ha
+    obtain ⟨r, Z, hZ, haZ⟩ := hex a ha
+    exact Set.mem_iUnion.mpr ⟨⟨r, Z, hZ⟩, haZ⟩
+  obtain ⟨s, hs⟩ := (letI := D.toLTKStructure; exists_finite_subcover H.sat H.card hB hV hcov)
+  let e := s.equivFin
+  refine ⟨s.card, fun j => (e.symm j).1.1, fun j => (e.symm j).1.2.1,
+    fun j => (e.symm j).1.2.2, fun a ha => ?_⟩
+  have := hs ha
+  simp only [Set.mem_iUnion] at this
+  obtain ⟨i, hi, hw⟩ := this
+  obtain ⟨j, hj⟩ : ∃ j, e.symm j = ⟨i, hi⟩ := ⟨e ⟨i, hi⟩, e.symm_apply_apply _⟩
+  refine ⟨j, ?_⟩
+  beta_reduce
+  rw [hj]
+  exact hw
+
 /-- The first index of a finite cover: the definable pieces `W j ∖ ⋃_{j' < j} W j'`. -/
 def firstPiece {k p : ℕ} (W : Fin p → Set (Fin k → M)) (j : Fin p) : Set (Fin k → M) :=
   W j \ ⋃ j' : Fin p, ⋃ (_ : j' < j), W j'
