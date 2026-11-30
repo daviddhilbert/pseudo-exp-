@@ -52,18 +52,20 @@ The statements follow the corrected manuscript that the author approved. Notatio
   - the T-convex structure `IsTConvex`, `convexLanguage`, `canonicalStructure` (**import**);
   - the identification of `Γ` with signed values, `RV/K⁺`, via `SignedValue` (**import**, then **bridge**);
   - first-order axioms for the reduct (**bridge**).
-- **Status: open** (recorded on 30 November 2026). Not formalized. `TCVF^♭` is axiomatized directly
-  (Definition 2.2, with the `L_TΓ`-axioms read as Definition 2.11 (Ax. 2)), and no later result
-  uses the `L_TΓ`-reduct. Generalized Euler's release v1.0.2 now formalizes Yin I, Definition 2.7
-  (`TCVFAxioms`), proves that every model of it is isomorphic, over `VF`, to the canonical
-  expansion of its `T`-convex pair (`PaperTCVFBridge`), and that canonical expansions are models
-  (`PaperTCVFConverse`). Plan: take for the models of the `L_TΓ`-theory the `T`-convex pairs with a
-  signed valuation onto `Γ`, and obtain existence and uniqueness of the expansion from these two
-  results. `TCVFAxioms.exists_canonicalQEModel` takes as inputs a continuous presentation of the
-  `L_T`-functions (Yin I, Remark 2.3), that order is the only relation symbol of `L_T`, the
-  residue-model theorem (van den Dries–Lewenberg, Remark 2.16), continuity of the named powers,
-  and `T_convex` as the theory of proper `T`-convex pairs. Some of these would be new cited
-  hypotheses, so the author decides first.
+- **Status: proved** (30 November 2026), from generalized Euler's release v1.0.2, assuming
+  `TConvexQE` and the cited `TCVFExpansionInputs` (approved by the author on 30 November 2026)
+  (`TCVFGamma`). The models of the `L_TΓ`-theory are the proper `T`-convex pairs `(K, O)`
+  (`TCVFΓModel`): a model of `T` with a `T`-convex, nontrivially valued valuation ring `O`, which
+  determines `vv : VF → Γ₀` up to isomorphism of `Γ`; these are the models of `T_convex`. The
+  models of `TCVF` are generalized Euler's `TCVFAxioms` (Yin I, Definition 2.7). Existence: the
+  canonical expansion on `(K, RV₀ O)` is a model with valuation ring `O`
+  (`exists_canonical_TCVF`). Uniqueness: every expansion on sorts `K`, `R` with valuation ring `O`
+  is isomorphic to it by a map that is the identity on `VF` (`tcvf_expansion_unique`), so any two
+  are (`tcvf_expansions_iso`); a canonical model satisfying `TCVF` is determined by its field,
+  order, `L_T`-structure and ring (`canonicalQEModel_eq`). The proofs apply
+  `TCVFAxioms.exists_canonicalQEModel` and `CanonicalQEModel.tcvfAxioms_of_satisfiesTCVF`. The
+  statements assume an order on the field of exponents `E` (in the paper, `ℰ ⊆ ℝ`). `TCVF^♭`
+  itself is still axiomatized directly (Definition 2.2).
 
 ## Definition 2.1 · the language `L_TΓ^♭`
 
@@ -661,9 +663,10 @@ Motivation only, with no formal content. No target.
 | van den Dries 1998, Chs. 3–4 (cell decomposition) | Proposition 2.9, `lemmaV` | `CellCover` (stated) |
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
-| Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms). The bridge to generalized Euler's formalized Lemma 3.28, `definable_almost_contraction`, is **open**: that theorem takes its Corollaries 3.16–3.17 and its boundary theorem as inputs, for its sorted `(VF, RV)` structures, so the bridge needs that framework instantiated for a model of `TKVF`. For the author to decide (recorded on 30 November 2026) |
+| Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms). **Kept as a cited hypothesis by the author's decision of 30 November 2026**: Lemma 3.28 is formalized in generalized Euler (`definable_almost_contraction`), and no bridge to that formalization is built |
 | Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
 | van den Dries 1998, Ch. 3, (1.2) (monotonicity theorem) | Lemma 2.20, proof of (\*): the discs | `TermContinuity` (stated, through its consequence: a term function is continuous on a subinterval of every interval) |
+| Yin I, Remark 2.3 (continuous presentation); van den Dries–Lewenberg 1995, Thm. 2.12, Rem. 2.16 (residue model); van den Dries 1998 (continuity and monotonicity of the power functions) | the setting paragraph: the `L_TΓ`-theory and its unique expansion to `TCVF` | `TCVFExpansionInputs` (stated; approved by the author, 30 November 2026) |
 | Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) in the paper | not used: the discs are chosen by saturation instead (`exists_next`) |
 
 These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,

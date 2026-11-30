@@ -60,6 +60,7 @@ public import PseudoExpSection2.PrimeModel
 public import PseudoExpSection2.DimensionK
 public import PseudoExpSection2.RVBridge
 public import PseudoExpSection2.LemmaPUnique
+public import PseudoExpSection2.TCVFGamma
 
 /-!
 # Section 2: Quantifier elimination
