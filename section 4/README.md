@@ -203,10 +203,10 @@ derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
      standard contractions are represented by their classes, with a wider class of steps (see
      below), and no lift is built;
   2. the observation after Lemma 4.17 (a bijection that is piecewise a composition of
-     relatively unary bijections is such a composition): it is not used (see the note on
-     Lemma 4.17), and in the representation used here, with the ambient arity kept and no
-     extension `A ⊆ A'`, the pieces cannot be moved apart, so the identity extensions of
-     the paper's argument are not available.
+     relatively unary bijections is such a composition): it is not stated separately. Each
+     piece carries an identity tag, so the steps on different pieces do not interfere; this
+     is how the pieces are used in `contrVal_eq_of_pieces` (a tag in `K`, and the additivity
+     of `TagAdd`), see the note on Lemma 4.17.
 - **Lemma 4.17** is proved as stated (`Hyp4X.lemma417Input_of_yin`), following the paper: a
   `K`-partition of the graph; Yin I, Lemma 5.24 in each fiber, over the value `d` of the partition;
   compactness. For compactness, the pieces and chains in a fiber are recorded as definable families
