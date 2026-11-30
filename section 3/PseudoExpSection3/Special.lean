@@ -22,6 +22,10 @@ written and in `KΔ` afterwards, so they are frozen in every polydisc and are ne
   a union of polydiscs of `RVH(A)` in which the targeted coordinate is not frozen. The focus
   depends only on the other coordinates and on `lg` of the targeted one, and lies in the same
   `rv`-fiber.
+* Definition 3.2 quantifies over the `RV`-polydiscs `𝔭 ⊆ RVH(A)`. This is read as: over the
+  polydiscs *of* `RVH(A)`, its traces on the `rv`-fibers (`hullPolydisc A z`, `z ∈ RVH(A)`). Over every `RV`-polydisc
+  contained in `RVH(A)`, a point of `A` whose targeted coordinate lies in `KΔ` would sit in one in
+  which that coordinate is frozen, and no component could act on its trace; see the README.
 * `IsComp S A c`: in addition, the locus and the focus are definable over `S`, and on each polydisc
   `𝔭` of the locus the component agrees on `𝔭 ∩ A` with a centripetal transformation on all of `𝔭`
   whose focus is `L_TRV`-definable over `S ∪ KΔ(𝔭)`.

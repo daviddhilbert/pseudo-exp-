@@ -12,7 +12,7 @@ path. Import `PseudoExpSection3` for the public declarations.
 
 [TARGETS.md](TARGETS.md) lists every item of the section with its intended statement and
 prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions S1–S6 that the author
-approved.
+approved on 28 November 2026.
 
 ## Status
 
@@ -30,7 +30,8 @@ proved in this sense, under the cited hypotheses listed further down.
 | Remark 3.3 (2), corrected: the extensions `R_i` (on each polydisc with the `lg`-data of a locus polydisc `𝔮` of `T_i`, a focus on `𝔮` after resetting the coordinates frozen in `𝔮`; the identity elsewhere) restrict to the `T_i` and compose to a special bijection on `RVH(A)`, valid over `S`, agreeing with `T` on `A`, with `R(RVH(A)) ⊇ RVH(A♯)` | `remark_3_3_two`, `remark_3_3_two_appendForm`, `HullExt`, `CompAgree` | `Remark33Hull` |
 | Remark 3.3 (2), as revised (extension by the identity outside `RVH(dom T_i)`): **fails**, counterexample | `remark_3_3_two_counterexample` | `Remark33Hull` |
 | Remark 3.3 (3): `KΔ(𝔮) ⊆ KΔ(𝔭)` along a special bijection | `KΔof_mono_chainFun` | `Remark33` |
-| Remark 3.3 (4), for `A` an `RV`-pullback: the graph of `R` between a polydisc of `A` and the polydisc `𝔭` of its image is `L_TRV`-definable over `S ∪ KΔ(𝔭)`; `R⁻¹(B)` lies in one polydisc; `R⁻¹(B)` is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph`, `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage` | `Remark33`, `Remark33Inv` |
+| Remark 3.3 (4), for `A` an `RV`-pullback (`R = T`): the graph of `R` between a polydisc of `A` and the polydisc `𝔭` of its image is `L_TRV`-definable over `S ∪ KΔ(𝔭)`; `R⁻¹(B)` lies in one polydisc; `R⁻¹(B)` is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph`, `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage` | `Remark33`, `Remark33Inv` |
+| Remark 3.3 (4), first two claims, for any definable `A`, with `R` the special bijection on `RVH(A)` of the corrected item (2): for every polydisc `𝔭` of `RVH(A♯)` and every `B ⊆ 𝔭` that is `L_TRV`-definable over `S ∪ KΔ(𝔭)`, `R⁻¹(B)` lies in one polydisc of `RVH(A)` and is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `remark_3_3_four` | `Remark33Hull` |
 | Notation 2.16 (a), relative to the base `S` | `relNotation_2_16_a` | `RelNotation` |
 | Notation 2.16 (a) with the definable closure (via Corollary 2.15) | `mem_KΔof_of_tkDef` | `Dcl` |
 | Lemma 3.4 | `lemma_3_4`, `lemma_3_4_polydisc` | `Lemma34` |
@@ -40,6 +41,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | The same paragraph: a nonempty `A` is definably bijective to a set in `K`, or equivalently in `KΔ`, if and only if `dim(A) = 0` (Remark 2.21 (c) of Section 2) | `dimDef_eq_zero_iff_K`, `dimDef_eq_zero_iff_KΔ` | `Cor35DimIff` |
 | Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
 | The paragraph after Lemma 3.6: for `C ⊆ B` with finite traces on the `rv`-fibers, `B ∖ C` is an `RV`-pullback iff every point of `C` is by itself the trace of `B` on its fiber; then `C` is an `RV`-pullback and a set in `KΔ`; being a set in `KΔ` is not enough | `isRVPullback_diff_of_singleton`, `isRVPullback_of_lgFiber_singleton`, `isRVPullback_diff_iff`, `not_isRVPullback_diff_point` | `Lemma36Remark` |
+| The same paragraph, last sentence (different `RV`-polydiscs are disjoint), read as in the notes: `RV`-polydiscs with the same frozen coordinates, and the polydiscs of one set, are equal or disjoint | `rvPolydisc_eq_or_disjoint`, `hullPolydisc_eq_or_disjoint` | `Lemma36Remark` |
 | Lemma 3.7 | `lemma_3_7` | `Lemma37` |
 | Theorem 3.8 | `theorem_3_8`, `Hyp38.theorem_3_8` | `Thm38Hyp`, `Thm38Glue`, `Thm38Fiber`, `Thm38Fam`, `Thm38Param`, `Thm38Sch`, `Thm38Comp`, `Thm38Blocks`, `Thm38Data`, `Thm38T1`, `Thm38GlueV`, `Thm38Lift`, `Thm38Split`, `Thm38GlueC`, `Thm38` |
 | Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base`, `Hyp34.base_list` | `Thm38Slice`, `Thm38One`, `Thm38Base`, `Thm38Data` |
@@ -52,8 +54,9 @@ Not formalized, with the reason in the notes below:
   proofs of Lemma 3.4 and Corollary 3.5 induct on terms instead (`zetas`, `ltPart` in the proof of
   Theorem 3.8 play the role of the `ζ`-terms of a term).
 - The last claim of Remark 3.3 (4), that `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special
-  bijection: a claim about special bijections in the sense of [Yin I, Definition 5.2], which no
-  proof of Sections 3 or 4 uses (see the notes).
+  bijection. The author decided on 30 November 2026 that the claim means an `L_TRV`-definable
+  special bijection, that is, one in the sense of [Yin I, Definition 5.2], and that it stays
+  unformalized because no proof of Sections 3 or 4 uses it (see the notes).
 
 ## Representation
 
@@ -72,19 +75,34 @@ Not formalized, with the reason in the notes below:
 - A component never moves a coordinate that is frozen in the polydisc it acts on
   (`GeoComp.not_frozen`). The source is the revised Definition 3.2, which counts the coordinates of
   a polydisc that are frozen at a point `sn(t_i)` among its `KΔ`-coordinates, with the author's
-  clarification that a component never targets them. The counterexample to Remark 3.3 (2), the fact
-  about Remark 3.3 (4) recorded below, and the repair of the proof of Corollary 3.5 all depend on
-  this reading.
+  clarification that a component never targets them. The fact about Remark 3.3 (4) recorded below
+  and the repair of the proof of Corollary 3.5 depend on this reading. The counterexample to
+  Remark 3.3 (2) does not: of the conditions on a component it uses only `locus_sat`, `focus_dep`,
+  `focus_mem`, `slot_zero` and `slot_ne` (it uses frozen coordinates only through the `RV`-hull).
+- Definition 3.2 imposes its conditions for each `RV`-polydisc `𝔭 ⊆ RVH(A)`. They are imposed on
+  the polydiscs *of* `RVH(A)`, that is, on its traces on the `rv`-fibers (`hullPolydisc A z` for
+  `z ∈ RVH(A)`, in `GeoComp` and `IsComp`), not on every `RV`-polydisc contained in `RVH(A)`. Read
+  literally, with frozen coordinates, the definition would leave almost no components. Let `x ∈ A`
+  have its targeted coordinate `x_i` in `KΔ`, and let `F` be the frozen coordinates of the trace of
+  `RVH(A)` through `x`. Then `x` lies in the polydisc `rvPolydisc (lgv x) (F ∪ {i}) ⊆ RVH(A)`, in
+  which the coordinate `i` is frozen, so `T` would have to keep `x_i`; but a centripetal
+  transformation on the trace through `x` moves the coordinate `i` of every point. So no component
+  could act on a trace of `RVH(A)` that contains such a point. Every nonzero `rv`-fiber contains a
+  point of `KΔ`, so no special bijection on `VF^n` would move any coordinate, and the proof of
+  Corollary 3.5, which builds a special bijection on `VF^n`, would break down. Corollary 3.5 itself
+  would fail, for instance for `A = rv⁻¹(1) ∖ {1 + d}` with `d ∈ KΔ` definable and
+  `0 < |vv d| < 1`: `A` contains the point `1` of `KΔ`, so no component could move it, and `A` is
+  not an `RV`-pullback.
 
 ## Cited hypotheses
 
 | Hypothesis | Source | Used in |
 | --- | --- | --- |
 | `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7, Theorem 3.8, Lemma 3.9 (through `Hyp34`, for Lemma 3.4) |
-| `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 (van den Dries–Lewenberg; van den Dries) | quantifier elimination (Corollary 3.5), Corollary 2.15 and Notation 2.16 (a) (Lemmas 3.4, 3.7) |
+| `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13: van den Dries–Lewenberg 1995, Theorem 3.10 (quantifier elimination for `T_convex`), and the one-generator extensions of its proof (§3, with van den Dries 1997, §5); see the table "Cited hypotheses" of Section 2's README | quantifier elimination, Corollary 2.15 and Notation 2.16 (a), in Lemma 3.4, Corollary 3.5, Lemma 3.7, Theorem 3.8 and Lemma 3.9 (through `Hyp34`), and in the paragraph after Corollary 3.5 (`cor_3_5_dim_zero`; through `DimHyp` for its second clause) |
 | `YinLemma324` | Yin, *T-convex valued fields* I, Lemma 3.24 (disc-to-disc property on the pieces of a finite partition, Definition 3.23), for a bijection between subsets of `VF`, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` | Lemma 3.9 |
-| `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`) | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`; the inductive step uses the base case); the paragraph after Corollary 3.5 |
-| `VFDimRankBound` | Section 2: the rank characterization of `dim_VF` (cited hypothesis of Remark 2.21 (a); Macpherson–Marker–Steinhorn, van den Dries–Lewenberg) | the paragraph after Corollary 3.5 |
+| `TermContinuity` | Section 2: the monotonicity theorem (van den Dries 1998, *Tame topology and o-minimal structures*, Chapter 3, (1.2)), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`); see Section 2's table | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`; the inductive step uses the base case); the paragraph after Corollary 3.5 (both clauses; through `DimHyp` for the second) |
+| `VFDimRankBound` | Section 2: the rank characterization of `dim_VF` (Yin I, discussion after Definition 2.25; Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14), a cited hypothesis of Lemma 2.20 and Remark 2.21; see Section 2's table | the paragraph after Corollary 3.5 (both clauses; through `DimHyp` for the second) |
 
 Standing hypotheses of Lemmas 3.4, 3.7, 3.9, Corollary 3.5 and Theorem 3.8, stated in each theorem:
 the base `S` is closed under `L_TK` and `Γ(S)` is nontrivial (some `s ∈ S` with `|vv s| ≠ 1`), and
@@ -134,13 +152,21 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   special bijection is. The term `τ` takes its parameters from `S`.
 - **Remark 3.3, last sentence and item (2).** The proofs of Section 3 use neither the last claim
   of the remark nor item (2) (a component is a map on all of `VF^N`, and the conditions of
-  Definition 3.2 are read on the `RV`-hull of its domain).
-  - *`R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.* By the paper's convention just
-    before Definition 3.2, this is a special bijection in the sense of [Yin I, Definition 5.2]. The
-    claim is not formalized, and no proof of Sections 3 or 4 uses it. What Lemma 3.4 and Theorem
-    3.8 use is that `R⁻¹(B)` lies in one polydisc and is `KΔ(𝔭)`-`L_TRV`-definable, and that the
-    graph of `R` on that polydisc is too (`GeoValid.preimage_subset_hullPolydisc`,
-    `Valid.cDefOn_preimage`, `Valid.cDefOn_stepGraph`). For special bijections in the sense of
+  Definition 3.2 are read on the polydiscs of the `RV`-hull of its domain; see Representation).
+  - *Item (4), first two claims.* The proofs use them for `A` an `RV`-pullback, where `RVH(A) = A`
+    and `R = T` (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`). For a general
+    definable `A` they are `remark_3_3_four`: `R` is the special bijection on `RVH(A)` given by the
+    corrected item (2) (below), `RVH(A)` is an `RV`-pullback, a polydisc `𝔭` of `RVH(A♯)` lies in a
+    polydisc of `R(RVH(A)) ⊇ RVH(A♯)`, and the case of an `RV`-pullback applies to `R`. The
+    statement carries the hypotheses of `remark_3_3_two`.
+  - *`R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.* The author decided on
+    30 November 2026 that this means an `L_TRV`-definable special bijection, which by the paper's
+    convention just before Definition 3.2 is a special bijection in the sense of [Yin I, Definition
+    5.2], and that the claim stays unformalized, because nothing downstream uses it (no proof of
+    Sections 3 or 4). What Lemma 3.4 and Theorem 3.8 use is that `R⁻¹(B)` lies in one
+    polydisc and is `KΔ(𝔭)`-`L_TRV`-definable, and that the graph of `R` on that polydisc is too
+    (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`,
+    `Valid.cDefOn_stepGraph`). For special bijections in the sense of
     Definition 3.2 as formalized, the restriction can fail to be one, because frozen coordinates are
     never moved: `exists_restriction_to_point_not_geoValid` (in `VF²`, `A = {(a, 0) : lg a = 1}`,
     `T` moves the first coordinate by the focus `1`; the polydisc `{(0, 1)}` of `T(A)` has preimage
@@ -199,7 +225,13 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   `rv`-fibers, which is what its argument uses. The direction used in the proofs needs no such
   hypothesis (`isRVPullback_diff_of_singleton`). That `T(A_i)` is then an `RV`-pullback and a set in
   `KΔ` is `isRVPullback_of_lgFiber_singleton`; the paper infers `KΔ` from `dim T(A_i) = 0`, the
-  formal proof from the fact that a point which is a polydisc by itself lies in `KΔ`.
+  formal proof from the fact that a point which is a polydisc by itself lies in `KΔ`. The last
+  sentence of the paragraph contrasts this with Yin I's two-sorted setting, where an `RV`-polydisc
+  is `rv⁻¹(t) × {s}` and different ones are disjoint. Here a polydisc with more frozen coordinates
+  can lie inside another (`rvPolydisc_ne_of_mem_diff`), which is why a set in `KΔ` can be a proper
+  subset of an `RV`-pullback; the disjointness holds for polydiscs with the same frozen coordinates
+  (`rvPolydisc_eq_or_disjoint`) and for the polydiscs of one set (`hullPolydisc_eq_or_disjoint`),
+  since two such polydiscs that meet have the same `lg`-data.
 - **The paragraph after Corollary 3.5** is stated for any special bijection `T` on `A` with `T(A)`
   an `RV`-pullback (in particular the one of Corollary 3.5), with `dim` Section 2's `dimDef`
   (Remark 2.21 (a)), under the cited hypotheses of Remark 2.21 (a) (decision S5). The proof uses
@@ -219,12 +251,19 @@ the representation of this project: a model of `TKVF`, its `T_convex`-reduct `(V
 parameters `P` (`CDefOn P`), `Γ(P)` nontrivial, and special bijections as chains (`YinValid`,
 `AppendForm`) or the disc-to-disc property `Dtdp`. Yin I proves them in a sufficiently saturated
 model of `TCVF` over a small base with nontrivial `Γ` [Yin I, Hypothesis 4.1]. The transfer is argued,
-not formalized: `(VF, 𝒪)` is a model of `TCVF` (`T` is polynomially bounded, hence power-bounded);
-`lg` is not in the reduct, but the statements use it only through `rv` (`rv x = rv y ↔ lg x = lg y`,
-with the `lg`-data among the parameters and `lg`-values in the slots read as `RV`-values), and so
-read they are first-order in the reduct over the parameters and pass from Yin I's monster model to
-`(VF, 𝒪)` by elementarity; and `YinValid` matches [Yin I, Definition 5.2] once `RV`-sorted
-coordinates are read through `sn`, which is why `KΔ`-coordinates appear as frozen coordinates.
+not formalized. `(VF, 𝒪)` is a model of `TCVF` (`T` is polynomially bounded, hence power-bounded).
+The statements as written are not formulas of the reduct: `lg` is not in it, and `frozen`,
+`GeoComp.not_frozen` and `hullPolydisc` compare coordinates with points of `KΔ`, which the reduct
+cannot express. They are used only on a full polydisc with data among the parameters and on its
+images under a chain, and there the only frozen coordinates are the slots, the coordinates in `F`
+and the coordinates equal to `0` (`Cited`), frozen at `0` or at `lg`-data among the parameters.
+Otherwise `lg` enters only through `rv` (`rv x = rv y ↔ lg x = lg y`, with `lg`-values in the slots
+read as `RV`-values). So read, the statements are first-order in the reduct over the parameters. A
+statement then passes to `(VF, 𝒪)` through an elementary extension of `𝕌` as an `L_TK`-structure
+that is saturated enough: its reduct is a model of `TCVF` and an elementary extension of
+`(VF, 𝒪)`, Yin I applies there over the parameters, and the conclusion comes down by elementarity.
+`YinValid` matches [Yin I, Definition 5.2] once `RV`-sorted coordinates are read through `sn`, which
+is why `KΔ`-coordinates appear as frozen coordinates.
 
 generalized Euler v1.0.2 formalizes both results in its own sorted `(VF, RV)` setting:
 - Lemma 3.24: `GeneralizedEuler.Section3.definable_mixed_discToDisc_partition` and

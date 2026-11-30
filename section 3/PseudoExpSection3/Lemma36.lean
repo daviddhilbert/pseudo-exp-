@@ -12,7 +12,9 @@ the graph of `λ_i` under `R̂_{i-1}⁻¹`. If `T(𝔭) ∖ T(A_i)` is an `RV`-p
 
 The statement is purely geometric: only the conditions `GeoValid` of Definition 3.2 are used.
 
-* The disc is `disc w = {a | lg a = w}` with `w ∈ KΔ`, `w ≠ 0`. A special bijection on it works in
+* The disc is `disc w = {a | lg a = w}` with `w ∈ KΔ`. The paper's `RV`-disc is the case `w ≠ 0`;
+  `lemma_3_6` does not assume it (for `w = 0` the disc is the point `0`, and the statement holds
+  trivially). A special bijection on it works in
   the ambient arity `N + 1`, on `padSet k w = {(a, k) | a ∈ disc w}`: coordinate `0` is the
   `VF`-coordinate, the others are constant `KΔ`-coordinates `k` (slots, `k = 0`, in the paper's
   statement; further constant `KΔ`-coordinates are allowed, as the proof of Theorem 3.8 uses).

@@ -27,6 +27,13 @@ For an `RV`-pullback `B` and `C ⊆ B`:
 * `not_isRVPullback_diff_point`: the example of the last point. For `lg`-data `w` in `KΔ` with a
   nonzero coordinate, the point `C = {w}` is a set in `KΔ` and an `RV`-pullback, contained in the
   `RV`-pullback `B = rv⁻¹(w)`, and `B ∖ C` is not an `RV`-pullback.
+
+The last sentence of the paragraph contrasts this with the two-sorted setting of Yin I, where an
+`RV`-polydisc is `rv⁻¹(t) × {s}` and different `RV`-polydiscs are disjoint. Here an `RV`-polydisc
+with more frozen coordinates can lie inside another (`rvPolydisc_ne_of_mem_diff`); disjointness
+holds for polydiscs with the same frozen coordinates (`rvPolydisc_eq_or_disjoint`) and for the
+polydiscs of one set (`hullPolydisc_eq_or_disjoint`), since two such polydiscs that meet have the
+same `lg`-data.
 -/
 public section
 
@@ -264,6 +271,24 @@ theorem not_isRVPullback_diff_point {w : Fin n → M} (hw : ∀ j, w j ∈ D.KΔ
     · have hwP : w ∈ D.rvPolydisc w F := ⟨hlw, fun _ _ => rfl⟩
       rw [← hF] at hwP
       exact hwP.1.2 rfl
+
+/-- **The paragraph after Lemma 3.6, last sentence.** Two `RV`-polydiscs with the same frozen
+coordinates are equal or disjoint: two that meet have the same `lg`-data. -/
+theorem rvPolydisc_eq_or_disjoint (w w' : Fin n → M) (F : Set (Fin n)) :
+    D.rvPolydisc w F = D.rvPolydisc w' F ∨ Disjoint (D.rvPolydisc w F) (D.rvPolydisc w' F) := by
+  by_cases h : w = w'
+  · subst h
+    exact Or.inl rfl
+  · exact Or.inr (Set.disjoint_left.mpr fun x hx hx' => h (hx.1.symm.trans hx'.1))
+
+/-- **The paragraph after Lemma 3.6, last sentence.** Two polydiscs of the `RV`-hull of a set are
+equal or disjoint. -/
+theorem hullPolydisc_eq_or_disjoint (A : Set (Fin n → M)) (x y : Fin n → M) :
+    D.hullPolydisc A x = D.hullPolydisc A y ∨
+      Disjoint (D.hullPolydisc A x) (D.hullPolydisc A y) := by
+  by_cases h : D.lgv x = D.lgv y
+  · exact Or.inl (by simp only [hullPolydisc, h])
+  · exact Or.inr (Set.disjoint_left.mpr fun z hz hz' => h (hz.1.symm.trans hz'.1))
 
 end SignedValuedData
 

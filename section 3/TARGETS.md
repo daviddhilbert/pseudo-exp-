@@ -21,6 +21,10 @@ statements).
 | **plan** | To be proved here, following the paper's proof. **plan (hand)** means the argument was added during the revision and has been checked by hand only. It is treated as a proof plan, and if it fails in Lean, that is reported to the author. |
 | **infra** | General infrastructure that the paper uses tacitly ("by compactness", "glued in the obvious way"). To be proved here. |
 
+The marks record how each prerequisite was classified when the targets were set. Every
+prerequisite marked **bridge**, **plan** or **infra** has since been proved here; the cited inputs
+are the named hypotheses listed at the end.
+
 ## Standing setting
 
 - Everything happens in a model `𝕌` of `TKVF`, presented as in Section 2: `D : TKVFModel hT hexp M`,
@@ -109,6 +113,14 @@ statements).
   - A special bijection of length `ℓ` on `A ⊆ VF^n` is a chain on `padTo ℓ A` in append form
     (`AppendForm`). Basic facts: `GeoValid.injOn`, `GeoValid.lgv_eq_of_lgv_eq`,
     `GeoValid.isRVPullback_image`. Proved.
+  - *Reading of "each `RV`-polydisc `𝔭 ⊆ RVH(A)`".* The conditions are imposed on the
+    polydiscs *of* `RVH(A)`, its traces on the `rv`-fibers (`hullPolydisc A z`, `z ∈ RVH(A)`), not
+    on every `RV`-polydisc contained in `RVH(A)`. Read literally, with frozen coordinates, a point
+    `x ∈ A` whose targeted coordinate lies in `KΔ` is in a polydisc inside `RVH(A)` in which that
+    coordinate is frozen, so no component could act on the trace through `x`. Every nonzero
+    `rv`-fiber contains a point of `KΔ`, so the proof of Corollary 3.5 (on `VF^n`) would break
+    down, and Corollary 3.5 would fail, for instance for `A = rv⁻¹(1) ∖ {1 + d}` with `d ∈ KΔ`
+    definable and `0 < |vv d| < 1`. Recorded in the README (Representation).
 - **Prerequisites:** `KΔrel`, `dclK` (Section 2, **import**).
 - Saturation: not used.
 
@@ -129,14 +141,17 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
      `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.
 - **Lean** (`Special`, `Remark33`, `Remark33Inv`, `Remark33Hull`). (1) `GeoValid.isRVPullback_image`.
   (2), corrected (each `R_i` extended to whole polydiscs by resetting the frozen coordinates; each
-  `T_i` is the restriction of `R_i`, `CompAgree`): `remark_3_3_two`, `remark_3_3_two_appendForm`. (3) `KΔof_mono_chainFun`. (4), for `A` an
-  `RV`-pullback: `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, and the graph
-  form `Valid.cDefOn_stepGraph`. Proved.
+  `T_i` is the restriction of `R_i`, `CompAgree`): `remark_3_3_two`, `remark_3_3_two_appendForm`.
+  (3) `KΔof_mono_chainFun`. (4), first two claims, for `A` an `RV`-pullback (`R = T`):
+  `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, and the graph form
+  `Valid.cDefOn_stepGraph`; for a general definable `A`, with `R` the special bijection on `RVH(A)`
+  of the corrected (2): `remark_3_3_four`. Proved.
 - **Fails as stated:** (2) with the identity extension (`remark_3_3_two_counterexample`). Not used
   by the proofs; reported to the author, who asked for the corrected (2) to be formalized.
 - **Not formalized:** the last claim of (4), that `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable
-  special bijection. It is a claim about special bijections in the sense of [Yin I, Definition 5.2]
-  (the unnumbered sentence above), and no proof of Sections 3 or 4 uses it. For special bijections
+  special bijection. The author decided on 30 November 2026 that it means an `L_TRV`-definable
+  special bijection, one in the sense of [Yin I, Definition 5.2] (the unnumbered sentence above),
+  and that it stays unformalized, because no proof of Sections 3 or 4 uses it. For special bijections
   in the sense of Definition 3.2 as formalized, the restriction can fail to be one, because frozen
   coordinates are never moved (`exists_restriction_to_point_not_geoValid`, `GeoValid.chainFun_point`;
   over the base `VF`). This is a fact about Definition 3.2, not a counterexample to the claim: in
@@ -174,9 +189,11 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
      `N` rounds through the coordinates, a polydisc using the identity whenever its next step
      targets another coordinate.
 - **Prerequisites:**
-  - [Yin I, Corollary 5.6] relative to parameters (**cited**, a new named hypothesis
-    `YinCor56`, or **import** through a bridge to generalized Euler; see REUSE.md, decision S1);
-  - Remark 3.3 (**plan**); Remark 2.17, top terms (Section 2, **import**);
+  - [Yin I, Corollary 5.6] relative to parameters (**cited**: the named hypothesis `YinCor56`,
+    decision S1; see REUSE.md);
+  - Remark 3.3, the image of an `RV`-pullback and the first two claims of (4) (proved here:
+    `GeoValid.isRVPullback_image`, `Valid.cDefOn_preimage`, `Valid.cDefOn_stepGraph`); Remark 2.17,
+    top terms (Section 2, **import**);
   - the gluing lemma (**infra**, below);
   - `vv`, `ac` constant on `rv`-fibers, and `π`, `exp`, `log` vanishing off `K` (Section 2,
     **import**: `zeta_eq_of_lg_eq` and the axioms).
@@ -230,6 +247,11 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   `isRVPullback_of_lgFiber_singleton` (then `T(A_i)` is an `RV`-pullback and a set in `KΔ`, without
   dimension theory: a point that is a polydisc by itself lies in `KΔ`), `isRVPullback_diff_iff` (for
   `C` with finite traces on the `rv`-fibers), and the example `not_isRVPullback_diff_point`. Proved.
+- **Last sentence** (in the `TCVF`-model, different `RV`-polydiscs are disjoint). Read as a contrast with Yin I's two-sorted setting, where an `RV`-polydisc is
+  `rv⁻¹(t) × {s}`. Here a polydisc with more frozen coordinates can lie inside another
+  (`rvPolydisc_ne_of_mem_diff`); polydiscs with the same frozen coordinates, and the polydiscs of
+  one set, are equal or disjoint (`rvPolydisc_eq_or_disjoint`, `hullPolydisc_eq_or_disjoint`).
+  Proved.
 
 ## Lemma 3.7 · special bijections for a definable function
 
@@ -238,8 +260,9 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 - **Proof plan (the paper's).** Corollary 2.15 (Section 2, **import**:
   `terms_cover_params_TKVF`) gives a partition `B_i` of `𝔭` with `τ = τ_i` on `B_i`; Remark 3.3 and
   Corollary 3.5 make each `(T ∘ R)(B_i)` an `RV`-pullback; Lemma 3.4 for the `τ_i`.
-- Note: `terms_cover_params_TKVF` gives the terms; the pieces `B_i` are then defined by
-  `τ = τ_i` (first index that works), definable over `S`. **plan**.
+- Note: `terms_cover_params_TKVF` gives a term at each point; compactness gives finitely many
+  (`Hyp34.terms_cover`), and Corollary 3.5 in ambient form makes each piece a union of polydiscs of
+  the image (`Hyp34.sepFin`). Proved (`Lemma37`).
 - Saturation: used (through Lemma 3.4 and Corollary 3.5).
 
 ## Theorem 3.8 · special bijections uniform in `KΔ`-parameters
@@ -295,12 +318,13 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
      property; Lemma 3.7 again gives `T_B` with `(T_B ∘ f)⁻¹` `rv`-contractible.
   4. Follow the construction of `T_A` in the proof of [Yin I, Lemma 5.10], one component at a time:
      the focus on the `A`-side is `f_k⁻¹(λ(t), t)`, `L_T`-definable over `𝕊` and `KΔ` of its
-     polydisc by Notation 2.16 (a), as Definition 3.2 requires (**plan (hand)**).
+     polydisc by Notation 2.16 (a), as Definition 3.2 requires (proved: `mirror`,
+     `cFun1_const_of_mem_tkClosure`).
 - **Prerequisites:**
-  - [Yin I, Definition 3.23, Lemma 3.24], relative to parameters (**cited**, `YinLemma324`, or
-    **import** through a bridge; see REUSE.md, decision S1);
-  - the argument of [Yin I, Lemma 5.10] (**plan**: it is reproduced here, since its definability
-    clause is new);
+  - [Yin I, Definition 3.23, Lemma 3.24], relative to parameters (**cited**: the named hypothesis
+    `YinLemma324`, decision S1; see REUSE.md);
+  - the argument of [Yin I, Lemma 5.10] (reproduced and proved here, `Mirror`, since its
+    definability clause is new);
   - Notation 2.16 (a) (`relNotation_2_16_a`, `mem_KΔof_of_tkDef`).
   - The formal proof does not use a `K`-partition: after Lemma 3.4, `f` is locally
     `L_TRV`-definable, the cited lemma is applied on each polydisc, and the partitions are made

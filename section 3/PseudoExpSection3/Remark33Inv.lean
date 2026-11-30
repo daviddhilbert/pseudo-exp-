@@ -13,8 +13,9 @@ The last sentence of Remark 3.3: for any `RV`-polydisc `𝔭 ⊆ RVH(A♯)` and 
 3. `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.
 
 Here `A` is an `RV`-pullback, so `RVH(A) = A` and `R = T`, and definability is over `S ∪ KΔ(𝔭)`.
-This is the case the proofs of Section 3 use. (`Remark33Hull` builds the extension `R` of item (2)
-for a general `A`; (1)–(3) are not stated for it.)
+This is the case the proofs of Section 3 use. For a general definable `A`, (1) and (2) for the
+special bijection `R` on `RVH(A)` of the corrected item (2) are `remark_3_3_four` (`Remark33Hull`):
+they follow from the case here applied to `R`.
 
 * (1): `GeoValid.preimage_subset_hullPolydisc`.
 * (2): `Valid.cDefOn_preimage`, from the definability of the graph of `T` between the polydisc of
@@ -22,7 +23,9 @@ for a general `A`; (1)–(3) are not stated for it.)
 * (3) is **not formalized**, and no proof of Sections 3 or 4 uses it; the proofs use only (1), (2)
   and the definability of the graph of `T` on the polydisc. A `KΔ(𝔭)`-`L_TRV`-definable special
   bijection is, by the paper's convention just before Definition 3.2, a special bijection in the
-  sense of [Yin I, Definition 5.2], and (3) is a claim about that notion. It is not the notion of
+  sense of [Yin I, Definition 5.2], and (3) is a claim about that notion. The author decided on
+  30 November 2026 that (3) is read this way and stays unformalized, since nothing downstream uses
+  it. It is not the notion of
   Definition 3.2 formalized here (`GeoValid`, `Valid`): `Cited` translates Yin I's notion by
   `GeoValid` only on images of full polydiscs.
 

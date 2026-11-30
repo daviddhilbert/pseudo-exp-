@@ -25,8 +25,13 @@ restriction of a special bijection `R_i` on `RVH(dom T_i)`, extended by the iden
   by recipes in the `lg`-data (`FocOpt`, as in the proof of Lemma 3.4), so that the foci of `R_i`
   are definable over `S` and, on each polydisc `𝔭`, `L_TRV`-definable over `S ∪ KΔ(𝔭)`. Each `T_i`
   is the restriction of `R_i` (`CompAgree`), the composite is a special bijection on `RVH(A)` valid
-  over `S`, it agrees with `T` on `A`, and its image contains `RVH(A♯)`. The slots are assumed pairwise distinct and `0` on `A`, as for a special
-  bijection in append form (`remark_3_3_two_appendForm`).
+  over `S`, it agrees with `T` on `A`, and its image contains `RVH(A♯)`. The slots are assumed
+  pairwise distinct and `0` on `A`, as for a special bijection in append form
+  (`remark_3_3_two_appendForm`).
+* `remark_3_3_four`: the first two claims of Remark 3.3 (4) for a general `A`, with `R` the special
+  bijection on `RVH(A)` of the corrected (2). `RVH(A)` is an `RV`-pullback, and a polydisc of
+  `RVH(A♯)` lies in a polydisc of `R(RVH(A)) ⊇ RVH(A♯)`, so the case of an `RV`-pullback
+  (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`) applies to `R`.
 -/
 
 public section
@@ -899,6 +904,40 @@ theorem remark_3_3_two_appendForm (hS : TKClosed D S) {κ : Cardinal.{u}}
   refine ⟨cs', ⟨hext.length_eq.trans hAF.1, fun k hk => ?_⟩, hext, hagr, hval, heq, himg⟩
   rw [hext.slot_eq k (by rw [← hext.length_eq]; exact hk) hk]
   exact hAF.2 k _
+
+/-- **Remark 3.3 (4), first two claims, for a general `A`.** Let `cs` be a special bijection
+valid over `S` on an `S`-definable set `A`, with pairwise distinct slots that are `0` on `A`, and let
+`R = cs'` be the special bijection on `RVH(A)` of the corrected Remark 3.3 (2) (the first five
+conjuncts are those of `remark_3_3_two`). For every point `y` of `RVH(A♯)` and every set `B` inside
+the polydisc `𝔭` of `RVH(A♯)` through `y` that is `L_TRV`-definable over `S ∪ KΔ(𝔭)`, the set
+`R⁻¹(B) ∩ RVH(A)` lies in one polydisc of `RVH(A)` and is `L_TRV`-definable over `S ∪ KΔ(𝔭)`.
+Assumes the base `S` closed under `L_TK` and `κ`-saturation with `#S < κ`. -/
+theorem remark_3_3_four (hS : TKClosed D S) {κ : Cardinal.{u}}
+    (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M κ)
+    (hSκ : Cardinal.mk S < κ) {A : Set (Fin N → M)} (hA : D.TKDef S A) {cs : List (SComp M N)}
+    (hcs : D.Valid S A cs) (hslot : cs.Pairwise fun c c' => c.slot ≠ c'.slot)
+    (h0 : ∀ c ∈ cs, ∀ x ∈ A, x c.slot = 0) :
+    ∃ cs', D.HullExt A cs cs' ∧ D.CompAgree A cs cs' ∧ D.Valid S (D.rvHull A) cs' ∧
+      (∀ x ∈ A, D.chainFun cs' x = D.chainFun cs x) ∧
+      D.rvHull (D.chainFun cs '' A) ⊆ D.chainFun cs' '' D.rvHull A ∧
+      ∀ y ∈ D.rvHull (D.chainFun cs '' A), ∀ B ⊆ D.hullPolydisc (D.chainFun cs '' A) y,
+        D.CDefOn (S ∪ D.KΔof S (D.lgv y)) B →
+        (∃ x₀ ∈ D.rvHull A,
+          {x ∈ D.rvHull A | D.chainFun cs' x ∈ B} ⊆ D.hullPolydisc (D.rvHull A) x₀) ∧
+        D.CDefOn (S ∪ D.KΔof S (D.lgv y)) {x ∈ D.rvHull A | D.chainFun cs' x ∈ B} := by
+  obtain ⟨cs', hext, hagr, hval, heq, himg⟩ := remark_3_3_two hS hsat hSκ hA hcs hslot h0
+  refine ⟨cs', hext, hagr, hval, heq, himg, fun y hy B hB hBdef => ?_⟩
+  have hX : D.IsRVPullback (D.rvHull A) := isRVPullback_rvHull A
+  have hsub : D.chainFun cs '' A ⊆ D.chainFun cs' '' D.rvHull A :=
+    (D.subset_rvHull _).trans himg
+  obtain ⟨x₀, hx₀, rfl⟩ := himg hy
+  -- the polydisc of `RVH(A♯)` through `y` lies in the polydisc of `R(RVH(A))` through `y`
+  have hB' : B ⊆ D.hullPolydisc (D.chainFun cs' '' D.rvHull A) (D.chainFun cs' x₀) := by
+    intro z hz
+    obtain ⟨hzl, hzF⟩ := hB hz
+    exact ⟨hzl, fun i hi => hzF i fun y' hy' hl => hi y' (hsub hy') hl⟩
+  refine ⟨⟨x₀, hx₀, fun x hx => ?_⟩, hval.cDefOn_preimage hX hx₀ hB' hBdef⟩
+  exact hval.geoValid.preimage_subset_hullPolydisc hX hx₀ ⟨hx.1, hB' hx.2⟩
 
 /-! ### The revised statement fails -/
 
