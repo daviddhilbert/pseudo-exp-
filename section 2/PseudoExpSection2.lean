@@ -55,6 +55,9 @@ public import PseudoExpSection2.DimensionRank
 public import PseudoExpSection2.DimensionTheory
 public import PseudoExpSection2.DimensionUpper
 public import PseudoExpSection2.DimensionExamples
+public import PseudoExpSection2.Notation216
+public import PseudoExpSection2.PrimeModel
+public import PseudoExpSection2.DimensionK
 
 /-!
 # Section 2: Quantifier elimination
