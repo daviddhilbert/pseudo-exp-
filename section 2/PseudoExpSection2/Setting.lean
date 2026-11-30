@@ -28,7 +28,14 @@ lemma that the full definition implies this one. So every theorem stated for `Hy
 for a hypogenous theory in the sense of the paper.
 
 The interface reuses generalized Euler's `OrderedFieldTerms`, `EliminatesQuantifiers`,
-`IsOMinimalFieldTheory` and `NamedFieldPowers`.
+`IsOMinimal` and `NamedFieldPowers`.
+
+O-minimality and polynomial boundedness are asked of the models of `T` whose field and order are
+the ones that the terms of `L_T` define (`InterpretsOrderedFieldTerms`), as in the other
+quantifications over models below. Generalized Euler's `IsOMinimalFieldTheory` puts any field and
+order on the carrier of a model, unrelated to `L`, and it fails for every theory with a model that
+is an ordered field through terms of `L`: move the `L`-structure along a permutation of the carrier
+that is not monotone, and keep the field and the order.
 -/
 
 public section
@@ -41,12 +48,18 @@ universe u v w
 
 variable {L : Language.{u, v}}
 
-/-- Polynomial boundedness: every definable unary function of a model is eventually bounded by
-a power `x ^ n` with `n ∈ ℕ`. -/
-@[expose] def IsPolynomiallyBoundedTheory (T : L.Theory) : Prop :=
+/-- Polynomial boundedness: every definable unary function of a model, with the ordered field
+given by the terms `F`, is eventually bounded by a power `x ^ n` with `n ∈ ℕ`. -/
+@[expose] def IsPolynomiallyBoundedTheory (T : L.Theory) (F : OrderedFieldTerms L) : Prop :=
   ∀ (M : Type w) [Field M] [LinearOrder M] [IsStrictOrderedRing M] [L.Structure M] [M ⊨ T],
+    InterpretsOrderedFieldTerms (A := M) F →
     ∀ f : M → M, (Set.univ : Set M).Definable₂ L (fieldGraph Set.univ f) →
       ∃ n : ℕ, ∃ b : M, ∀ x : M, b < x → |f x| ≤ x ^ n
+
+/-- O-minimality of the models of `T`, each with the ordered field given by the terms `F`. -/
+@[expose] def IsOMinimalOrderedFieldTheory (T : L.Theory) (F : OrderedFieldTerms L) : Prop :=
+  ∀ (A : Type w) [Field A] [LinearOrder A] [IsStrictOrderedRing A] [L.Structure A] [A ⊨ T],
+    InterpretsOrderedFieldTerms (A := A) F → IsOMinimal (K := A) L
 
 /-- The ordered field structure that the terms of `F` induce on a model. This is part of
 the data of a model of an ordered-field theory. -/
@@ -69,8 +82,10 @@ structure Hypogenous (T : L.Theory) (E : Type w) [Field E] where
   complete : T.IsComplete
   universal : T.IsUniversal
   qe : EliminatesQuantifiers T
-  ominimal : IsOMinimalFieldTheory.{u, v, w} T
-  polynomiallyBounded : IsPolynomiallyBoundedTheory.{u, v, w} T
+  /-- Every model of `T` is o-minimal, with the ordered field given by `terms`. -/
+  ominimal : IsOMinimalOrderedFieldTheory.{u, v, w} T terms
+  /-- Every model of `T` is polynomially bounded, with the ordered field given by `terms`. -/
+  polynomiallyBounded : IsPolynomiallyBoundedTheory.{u, v, w} T terms
   /-- The parameter-free formulas of the power functions. -/
   graph : E → L.Formula (Fin 2)
   /-- In every model of `T` the formulas `graph e` define power functions with the scalar
@@ -117,8 +132,11 @@ structure Epigenous (T : L.Theory) (Texp : (Lexp L).Theory) (F : OrderedFieldTer
   complete : Texp.IsComplete
   universal : Texp.IsUniversal
   qe : EliminatesQuantifiers Texp
+  /-- Every model of `Texp` is o-minimal, with the ordered field given by `F`. -/
   ominimal : ∀ (A : Type w) [Field A] [LinearOrder A] [IsStrictOrderedRing A]
-    [(Lexp L).Structure A] [A ⊨ Texp], IsOMinimal (K := A) (Lexp L)
+    [(Lexp L).Structure A] [A ⊨ Texp],
+    (letI : L.Structure A := (LHom.sumInl : L →ᴸ Lexp L).reduct A
+     InterpretsOrderedFieldTerms (A := A) F) → IsOMinimal (K := A) (Lexp L)
   laws : ∀ (M : Type w) [Field M] [LinearOrder M] [IsStrictOrderedRing M]
     [(Lexp L).Structure M] [M ⊨ Texp],
     (letI : L.Structure M := (LHom.sumInl : L →ᴸ Lexp L).reduct M

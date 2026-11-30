@@ -43,8 +43,19 @@ closedness.
 
 | Manuscript | Lean (`PseudoExp.Section2`) | Module |
 | --- | --- | --- |
-| Section 2, setting (D1): hypogenous `T`, field of exponents `E` | `Hypogenous`, `IsPolynomiallyBoundedTheory` | `Setting` |
+| Section 2, setting (D1): hypogenous `T`, field of exponents `E` | `Hypogenous`, `IsOMinimalOrderedFieldTheory`, `IsPolynomiallyBoundedTheory` | `Setting` |
 | Section 2, setting (D2): epigenous `T_exp`, `L_exp` | `Epigenous`, `Lexp`, `ExpLogLaws` | `Setting` |
+
+O-minimality and polynomial boundedness of `T`, and o-minimality of `T_exp`, are asked of the
+models whose field and order are the ones that the terms of `L_T` define
+(`InterpretsOrderedFieldTerms`), as in every other quantification over models in this package.
+Until 29 November 2026 `Hypogenous.ominimal` was generalized Euler's `IsOMinimalFieldTheory T`,
+which allows any field and order on the carrier of a model, unrelated to `L`. That predicate fails
+for every theory with a model that is an ordered field through terms of `L` (move the
+`L`-structure along a permutation of the carrier that is not monotone, and keep the field and the
+order). So no `TKVFModel` existed, and the theorems that assume one held vacuously. The two uses
+of the field (`isOMinimal_K`, `pw_strictMonoOn_or_strictAntiOn`) have the interpretation of the
+terms at hand, and nothing else changed.
 | Definition 2.10: the language `L_TK` | `LTK`, `tkExtra`, `expToTK` | `LanguageTK` |
 | Definition 2.11: the theory `TKVF`, as first-order sentences | `TKVF` (with `closedAx`, `singleAx`, `relTexpAx`, `tconvexAx`, `powerAx`) | `TKVFTheory` |
 | Definition 2.11, semantic form: a model of `TKVF` given by its data | `TKVFModel` (extends `SignedValuedData`) | `TKVFModel` |

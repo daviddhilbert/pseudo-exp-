@@ -91,7 +91,7 @@ theorem models_T_K : D.kSubstructure ⊨ T := by
 /-- `K` is o-minimal, as a model of the o-minimal theory `T`. -/
 theorem isOMinimal_K : IsOMinimal (K := D.kSubstructure) L := by
   have : D.kSubstructure ⊨ T := D.models_T_K
-  exact hT.ominimal D.kSubstructure
+  exact hT.ominimal D.kSubstructure D.interprets_terms_K
 
 end TKVFModel
 

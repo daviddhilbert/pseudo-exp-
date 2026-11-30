@@ -297,7 +297,7 @@ theorem pw_strictMonoOn_or_strictAntiOn (hT : Hypogenous T E) [L.Structure M] [M
     (hF : InterpretsOrderedFieldTerms (A := M) hT.terms) (g : NamedFieldPowers M hT.graph)
     {e : E} (he : e ≠ 0) :
     StrictMonoOn (pw g e) (Set.Ioi 0) ∨ StrictAntiOn (pw g e) (Set.Ioi 0) := by
-  have hom : IsOMinimal (K := M) L := hT.ominimal M
+  have hom : IsOMinimal (K := M) L := hT.ominimal M hF
   have hSpd := definable₁_pw_preimage hT hF g e (definable₁_Ioi_of_interprets hF 1)
   have hSnd := definable₁_pw_preimage hT hF g e (definable₁_Iio_of_interprets hF 1)
   have hgood : ∀ S : Set M, (Set.univ : Set M).Definable₁ L S → LowerGood (Set.Ioi 1 \ S) :=

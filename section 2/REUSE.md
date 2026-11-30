@@ -18,7 +18,7 @@ hypothesis listed in their READMEs.
 
 | Need here | Declarations |
 | --- | --- |
-| Hypotheses on `T` | `EliminatesQuantifiers`, Mathlib `Theory.IsUniversal`, `IsOMinimalFieldTheory`, `IsPowerBoundedTheory`, `OrderedFieldTerms` / `InterpretsOrderedFieldTerms` (field operations as `L`-terms, with order as the one relation) |
+| Hypotheses on `T` | `EliminatesQuantifiers`, Mathlib `Theory.IsUniversal`, `IsOMinimalFieldTheory` (not used: it does not tie the order to `L`; see the README), `IsPowerBoundedTheory`, `OrderedFieldTerms` / `InterpretsOrderedFieldTerms` (field operations as `L`-terms, with order as the one relation) |
 | Field of exponents | `NamedFieldPowers` (powers given by `graph : E → L.Formula (Fin 2)`), `AgreesWithFieldPower`, `existsUnique_leadingTermPowerFamily`, `RVVectorSpace.unsignedValueModule` |
 | T-convexity, RV, residue field | `convexLanguage` (= `L.sum ringPredicateLanguage`), `IsTConvex`, `RV0`, `Residue`, `canonicalStructure`, `SignedValue` |
 | Consequences of QE | `elementaryEmbeddingOfQE`, `partialElementaryOfQE` |
