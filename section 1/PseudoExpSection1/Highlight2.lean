@@ -16,7 +16,7 @@ import all PseudoExpSection2.TKVFModels
 * **P17** (`highlight_2`): with `κ = (#𝕄 + #L_TK)⁺` and the base `S = 𝕄 ⊆ 𝕌`, the hypotheses
   `Hyp4X` of Section 4 hold, given Section 4's cited inputs for `T_an^D`. So Theorem 4.26 gives
   the diagram of Section 1:
-  - `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` (the top arrow);
+  - `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` (the top arrow), with `∫ 1 = 1`;
   - `ggk VF_* ≃+ ℤ` (the bottom arrow);
   - the square commutes: on `of x` the bottom arrow is the Euler characteristic of `∫ x`.
 
@@ -132,7 +132,7 @@ theorem hahn_preservesZeroOne {U : Type} [LanD.Structure U] [Field U] [LinearOrd
 /-- **P17. The second highlighted result** (Theorem 4.26 for `ℝ((t^ℝ))`). There is a saturated
 elementary extension `𝕌` of the Hahn model with base `S = 𝕄` satisfying Section 4's `Hyp4X`, and
 for it:
-- `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`;
+- `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`, with `∫ 1 = 1` (Section 4's `Hyp4X.integral_one_yin`);
 - `ggk VF_* ≃+ ℤ`;
 - the bottom arrow on `of x` is the Euler characteristic of `∫ x`.
 
@@ -174,9 +174,10 @@ theorem highlight_2
       (H : DU.Hyp4X (Set.range j)) (hFam : VdDFamily H.vdd) (hY6' : YinLemma526 DU H.vdd),
       Nonempty (GVF H.closed ≃+* DimEuler2) ∧
       Nonempty (Algebra.GrothendieckAddGroup (GVF H.closed) ≃+ ℤ) ∧
-      ∀ x : GVF H.closed,
+      (∀ x : GVF H.closed,
         H.groupEquivYin hFam (hY4 DU) hY6' (Algebra.GrothendieckAddGroup.of x) =
-          DimEuler2.euler (H.integralRingYin hFam (hY4 DU) hY6' x) := by
+          DimEuler2.euler (H.integralRingYin hFam (hY4 DU) hY6' x)) ∧
+      H.integralRingYin hFam (hY4 DU) hY6' 1 = 1 := by
   obtain ⟨U, _, _, _, _, _, _, DU, j, hsat⟩ :=
     exists_saturated_hahn h e he hF hull kappaHahn isRegular_kappaHahn
   have hFU : InterpretsOrderedFieldTerms (A := U) termsD := interprets_termsD_of DU
@@ -267,13 +268,14 @@ theorem highlight_2
       cardL := hcardL }
   refine ⟨U, _, _, _, _, _, _, DU, j, H, hfam DU, hY6 DU,
     ⟨H.integralRingYin (hfam DU) (hY4 DU) (hY6 DU)⟩,
-    ⟨H.groupEquivYin (hfam DU) (hY4 DU) (hY6 DU)⟩, fun x => ?_⟩
-  exact H.groupEquiv_of _ x
+    ⟨H.groupEquivYin (hfam DU) (hY4 DU) (hY6 DU)⟩, fun x => H.groupEquiv_of _ x,
+    H.integral_one_yin _ _ _⟩
 
 /-- **P17 for the paper's `VF_*` of `ℝ((t^ℝ))`** (decision S5). `VF_*` here is the category of
 the `L_TK`-definable sets of `𝕄 = ℝ((t^ℝ))` and its definable bijections: Section 4's `VFObj` of
 the Hahn model over the base `S = 𝕄`. Under the hypotheses of `highlight_2`:
-- top arrow `φ = ∫ : gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, an isomorphism for disjoint union and product;
+- top arrow `φ = ∫ : gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, an isomorphism for disjoint union and product,
+  with `∫ 1 = 1`;
 - bottom arrow `ψ : ggk VF_*(𝕄) ≃+ ℤ`, the groupification of `φ` followed by Section 4's
   identification `DimEuler2.groupEquiv` of the groupification of `𝒪 ⌞ 𝒪` with `ℤ`;
 - the square commutes: the vertical arrows are the groupifications `of`, and on `of x` the
@@ -313,11 +315,11 @@ theorem highlight_2_hahn
       (D : TKVFModel (hypogenous_TanD h) (epigenous_TexpD h) N), YinLemma526 D (hvdd D)) :
     ∃ (φ : GVF (tkClosed_univ (hahnD h e he hF hull)) ≃+* DimEuler2)
       (ψ : Algebra.GrothendieckAddGroup (GVF (tkClosed_univ (hahnD h e he hF hull))) ≃+ ℤ),
-      ψ = (grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv ∧
+      φ 1 = 1 ∧ ψ = (grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv ∧
       (∀ x, ψ (Algebra.GrothendieckAddGroup.of x) =
         DimEuler2.groupEquiv (Algebra.GrothendieckAddGroup.of (φ x))) ∧
       ∀ x, ψ (Algebra.GrothendieckAddGroup.of x) = DimEuler2.euler (φ x) := by
-  obtain ⟨U, _, _, _, _, _, _, DU, j, H, hFam, hY6', -, -, -⟩ :=
+  obtain ⟨U, _, _, _, _, _, _, DU, j, H, hFam, hY6', -, -, -, hone⟩ :=
     highlight_2 h e he hF hull hTc hres hval hms hthmA hp58 hl328 hcell hcont hvdd hyin hy324
       hfam hY4 hY6
   have hj := hahn_preservesZeroOne h e he hF hull DU j
@@ -327,7 +329,14 @@ theorem highlight_2_hahn
         DimEuler2.groupEquiv (Algebra.GrothendieckAddGroup.of (φ x)) := fun x => by
     rw [AddEquiv.trans_apply, grothendieckCongr_of]
     rfl
-  refine ⟨φ, (grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv, rfl, hsq,
+  have hφ1 : φ 1 = 1 := by
+    have h1 : (gvfRingEquiv H.closed hj).symm 1 = 1 := by
+      rw [RingEquiv.symm_apply_eq]
+      exact (gvfEquiv_one H.closed).symm
+    show H.integralRingYin hFam (hY4 DU) hY6' ((gvfRingEquiv H.closed hj).symm 1) = 1
+    rw [h1]
+    exact hone
+  refine ⟨φ, (grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv, hφ1, rfl, hsq,
     fun x => ?_⟩
   rw [hsq, DimEuler2.groupEquiv_of]
 

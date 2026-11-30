@@ -48,7 +48,7 @@ lake build
 ### The model of the setting (M1–M5): proved
 
 Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`; a check of all 869 declarations of the library finds no other
+`Classical.choice` and `Quot.sound`; a check of all 879 declarations of the library finds no other
 axiom. The main statement is:
 
 ```lean
@@ -125,9 +125,9 @@ Other parts of Section 1 proved along the way:
 `highlight_2` and `highlight_2_hahn` assume the cited inputs of M1–M3 and Section 4's cited
 hypotheses for `T_an^D` (table below). `𝕌` is produced by the proof, so the hypotheses that
 Section 4 states for one model of `TKVF` (`VdDEuler`, `YinCor56`, `YinLemma324`, `VdDFamily`,
-`YinLemma524`, `YinLemma526`) are asked of every model of `TKVF` for `T_an^D`. `∫ 1 = 1` is not
-part of the statement: Section 4 does not record it for `Hyp4X.integralRingYin`. In
-`highlight_2_hahn` the top arrow is Section 4's `∫` in the saturated extension `𝕌`, transported
+`YinLemma524`, `YinLemma526`) are asked of every model of `TKVF` for `T_an^D`. Both results state
+`∫ 1 = 1`, from Section 4's `Hyp4X.integral_one_yin` (and `gvfEquiv_one` for the transport to
+`𝕄`). In `highlight_2_hahn` the top arrow is Section 4's `∫` in the saturated extension `𝕌`, transported
 along `gvfRingEquiv`; that it does not depend on the choice of `𝕌` (the paper's "canonical") is not
 formalized.
 
@@ -178,18 +178,18 @@ The paper's own citations for these facts were corrected to match, with the auth
 | `DMM94QETan` | `Th(ℝ_an^D)` eliminates quantifiers | DMM94, §2, the paragraph after Thm. 2.14 (QE in `L_an((-)^{-1})`, from Denef–van den Dries 1988, §4) | M1: `qe` |
 | `OMinimalTan` | every model of `Th(ℝ_an^D)` is o-minimal | van den Dries–Lewenberg 1995, Introduction, Example 2 (`T_an` is a complete o-minimal theory); Knight–Pillay–Steinhorn 1986 (all models) | M1: `ominimal` |
 | `PolyBoundedTan` | every model of `Th(ℝ_an^D)` is polynomially bounded | van den Dries–Lewenberg 1995, Remark 4.3(2) (`T_an` is polynomially bounded), with Prop. 4.2 (then every model is) | M1: `polynomiallyBounded` |
-| `RationalExponentsRan` | a multiplicative map `ℝ⁺ → ℝ⁺` definable without parameters in `ℝ_an^D` is a rational power | Miller 1994, *Expansions of the real field with power functions* (the field of exponents of `ℝ_an` is `ℚ`); theorem number to be confirmed (the paper is not in the references folder) | M1: `exponents_full` |
+| `RationalExponentsRan` | a multiplicative map `ℝ⁺ → ℝ⁺` definable without parameters in `ℝ_an^D` is a rational power | Miller 1994, *Expansions of the real field with power functions* (the field of exponents of `ℝ_an` is `ℚ`); theorem number not yet checked against the paper | M1: `exponents_full` |
 | `DMM94UniversalTexp` | the universal part of `Th(ℝ_an^D, exp, log)` entails every sentence true there | DMM94, Cor. 4.6 (`T_an(exp)` is complete and universally axiomatized in `L_an(exp, log)`) | M2: `complete`; through it `qe`, `ominimal` |
 | `DMM94QETexp` | `Th(ℝ_an^D, exp, log)` eliminates quantifiers | DMM94, Cor. 4.5 (QE in `L_an(exp, log)`) | M2: `qe` |
 | `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94, Cor. 5.13 (`(ℝ_an, exp)` is o-minimal); Knight–Pillay–Steinhorn 1986 (all models) | M2: `ominimal` |
 | `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (`ℝ_an ≼ K` for real closed `K`, in particular `ℝ_an ≼ ℝ((t^Γ))_an` for divisible `Γ`) | M3–M5 (as the proposition `HahnExpansion`); its data, the structure, `e`, `he`, `hF`, are explicit arguments in P2.4–P2.5, P5, P6, P8, P11–P14, P16, M6 and P17 |
-| `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
+| `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex`; as an explicit argument of `hahnTKVFModel` and `hahnD`, also M4–M6, P5, P6 (`hahnKEquiv`, `exists_hahn_residue_LEquiv`), P16 and P17 |
 | `ConvexHenselian` | a convex valuation ring of a real closed ordered field is henselian | Engler–Prestel, *Valued Fields*, Thm. 4.3.7 | P2.5: `henselian_hahnRing` only (decision S6) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
 | `TConvexQE`, `TCVFExpansionInputs` | Section 2's cited inputs of the expansion to `TCVF` | see Section 2's README | P5: `hahn_TCVF` |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep`, `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover`, `TermContinuity` | Section 4's theory-level cited hypotheses of `Hyp4X` (Theorems 2.13 and 4.2, Remark 2.14, Section 3) | see Sections 2–4's READMEs | P17: `highlight_2`, `highlight_2_hahn` |
 | `VdDEuler`, `YinCor56`, `YinLemma324`, `VdDFamily`, `YinLemma524`, `YinLemma526` | Section 4's model-level cited inputs (van den Dries's Euler characteristic and Yin I), asked of every model of `TKVF` for `T_an^D` | see Section 4's README | P17: `highlight_2`, `highlight_2_hahn` |
-| `TConvexResidueModel` | the `L_T`-structure of the residue field of a `T`-convex valuation ring, with `L_T`-sections of `res` (generalized Euler; van den Dries–Lewenberg 1995, (2.12), (2.16)) | see Section 2's README (`exists_resK_equiv`) | P2.4, P6: `exists_hahn_residue_LEquiv` |
+| `TConvexResidueModel` | the `L_T`-structure of the residue field of a `T`-convex valuation ring, with `L_T`-sections of `res` (generalized Euler; van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16) | see Section 2's README (`exists_resK_equiv`) | P2.4, P6: `exists_hahn_residue_LEquiv` |
 
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
@@ -225,19 +225,21 @@ on 30 November 2026:
   bijections over `𝕄` (both directions, and for Section 4's `VF_*`), and the second highlighted
   result for the `VF_*` of `ℝ((t^ℝ))`. Then P1 (`T_an^D ⊨ T_an`), P2.3–P2.5 (maximal ideal,
   residue field, real closedness; henselianity from Engler–Prestel), P4.3 (`res ∘ ac`) and P9
-  (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous"). After the author's audit:
+  (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous"). After a review of the
+  formalization on 30 November 2026:
   `highlight_1` and `hahn_TCVF` are stated for the Hahn model's own structures (`hahnD`; the
   field, order and `L_an^D`-structure of the expansion); `RV` is isomorphic to the group of leading
   terms; `ℝ_an^D ≅ K ≅ 𝕜` as `T`-models; and `highlight_2_hahn` identifies the bottom arrow as the
-  groupification of the top one followed by Section 4's `DimEuler2.groupEquiv`.
+  groupification of the top one followed by Section 4's `DimEuler2.groupEquiv`; both P17 results
+  state `∫ 1 = 1`.
 - **Status:** every target is proved except what the author left out: the natural
   interpretation of restricted analytic functions (P2.6, decision S2), the non-extendability of
   `exp` to all of `ℝ((t^ℝ))` (P8.1, decision S6), the "ample supply" of epigenous theories (P7, S6),
   P15 (no claim), the closing Remark (S6), and the expansion for a field of exponents larger than
   `ℚ` (S3). Two are proved in a weaker form than the text, and their Status lines say so: P16, where
   the universal axiomatization is formalized as closure of the models of `TKVF` under substructures
-  (Łoś–Tarski is not formalized); and P17, where `∫ 1 = 1` is not stated and the independence of `∫`
-  from the choice of the saturated extension ("canonical") is not formalized.
+  (Łoś–Tarski is not formalized); and P17, where the independence of `∫` from the choice of the
+  saturated extension ("canonical") is not formalized.
 - **Local setup:**
   - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.
   - `lake-manifest.json` was written from Section 4's.

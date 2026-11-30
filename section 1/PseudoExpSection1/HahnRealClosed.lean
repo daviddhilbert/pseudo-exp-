@@ -141,7 +141,7 @@ def hahnKEquiv : ℝ ≃[LanD] (hahnD h e he hF hull).kSubstructure where
 theorem hahnKEquiv_apply (r : ℝ) : (hahnKEquiv h e he hF hull r : RealHahn) = hC r := rfl
 
 /-- **P2.4 and P6, as `T`-models.** With the residue structure of a `T`-convex residue model
-(cited in Section 2, van den Dries–Lewenberg 1995, (2.12), (2.16)), `r ↦ res(r t^0)` is an
+(cited in Section 2, van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16), `r ↦ res(r t^0)` is an
 isomorphism of `L_an^D`-structures `ℝ_an^D ≅ 𝕜`. It is `hahnKEquiv : ℝ ≅ K` followed by Section 2's
 `exists_resK_equiv : K ≅ 𝕜`. In the `TKVF` form `Γ₀` is read in `K`, so this is the isomorphism of
 `T`-models `Γ₀ ≅ K ≅ 𝕜`. -/

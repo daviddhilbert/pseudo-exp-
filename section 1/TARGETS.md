@@ -8,8 +8,8 @@ of restricted analytic functions (P2.6, decision S2), the non-extendability of `
 the closing Remark (S6), and the expansion for a field of exponents larger than `ℚ` (S3). Two are
 proved in a weaker form than the text, and their Status lines say so: P16, where the universal
 axiomatization is formalized as closure of the models of `TKVF` under substructures (Łoś–Tarski is
-not formalized); and P17, where `∫ 1 = 1` is not stated and the independence of `∫` from the choice
-of the saturated extension ("canonical") is not formalized.
+not formalized); and P17, where the independence of `∫` from the choice of the saturated extension
+("canonical") is not formalized.
 
 For each item the **Status** line names the Lean declarations as they are. The **Lean** bullets
 above it are the plan written before the work, with the marks of the table below; where a name
@@ -134,9 +134,10 @@ remove this caveat for the intended theories: `TKVF` is satisfiable (`isSatisfia
 ### M3. A model of `TKVF` on the Hahn field
 
 - **Lean.**
-  `hahnTKVFModel (hT : Hypogenous T ℚ) (hexp : Epigenous T Texp hT.terms) (R : RealData hT hexp)
-  (X : HahnExpansion hT.terms) (hull : …) : TKVFModel hT hexp 𝕄`. Here `RealData` holds the
-  `L`-structure on `ℝ`, with `ℝ ⊨ T` interpreting the terms and `(ℝ, exp, log) ⊨ T_exp`. Its fields:
+  `hahnTKVFModel hT hexp e he hF hTR hTexpR hull : TKVFModel hT hexp 𝕄`, for `hT : Hypogenous T ℚ`
+  and `hexp : Epigenous T Texp hT.terms`, given the `L`-structures on `ℝ` and `𝕄`, the elementary
+  embedding `e : ℝ ↪ₑ[L] 𝕄` equal to `hC` (`he`), the terms interpreted in `𝕄` (`hF`),
+  `ℝ ⊨ T` and `(ℝ, exp, log) ⊨ T_exp`, and `VdDL27`. Its fields:
   - `K = C(ℝ)`;
   - `vv x = C(sgn(a_q) e^{-q})`, with `a_q t^q` the leading term of `x`, and `vv 0 = 0`;
   - `ac x = C(a_q)`;
@@ -168,7 +169,7 @@ remove this caveat for the intended theories: `TKVF` is satisfiable (`isSatisfia
 
 ### M5. `TCVF^♭` is satisfiable
 
-- **Lean.** `isSatisfiable_TCVFflat_an`, from Section 2's `TKVFModel.flat_modelsTheory`. In the
+- **Lean.** `exists_model_TCVFflat_an`, from Section 2's `TKVFModel.flat_modelsTheory`. In the
   model `M^♭`, `Γ = K` and `acπ = id`, which is the paper's identification of `Γ_0` with `ℝ`.
 - **Status.** **Proved**: `exists_model_TCVFflat_an` (module `HahnModel`).
 
@@ -249,7 +250,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
     embedding `ℝ ↪ₑ[L] 𝕄` equal to `C`, and the terms interpreted as the Hahn operations and
     order. For `T_an^D` it is the `L_an^D`-reduct of the expansion in vdD–S. The field of
     exponents is `ℚ`, and `ℝ` is an ordered `ℚ`-vector space.
-  - `hahnRing_tConvex`: from vdD–L (2.7) (**cited**; S4).
+  - the field `tconvex` of `hahnTKVFModel`: from vdD–L (2.7) (**cited**, `VdDL27`; S4).
 - **Status.** `HahnExpansion` and `T`-convexity (through `VdDL27`, in `hahnTKVFModel`) are in place (module `HahnModel`). `HypogenousPaper` (S7), **proved**: `HypogenousPaper` with `incl : L_an^D →ᴸ L_T` (the paper's `T_an` is read in `L_an^D`), `HypogenousPaper.orderedField`, `HypogenousPaper.toHypogenous` (given the functional language and the field of exponents with `graph`, `powers`, `exponents_full`), and `hypogenousPaper_TanD` (module `HypogenousPaper`). The paper's definition now says that `L_T` contains `L_an((-)^{-1}, (ⁿ√-)_n)`, which is how `HypogenousPaper` reads it (corrected with the author's approval, 30 November 2026).
 
 ### P4. `RV`, `rv`, leading terms, `ac`, and the order on `RV`
@@ -269,12 +270,12 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      - for `a, b < 0`, `(q, a) < (r, b)` iff `q < r`, or `q = r` and `a < b`;
      - this is not the lexicographic order.
 - **Lean:**
-  1. `hahn_rv_eq_iff_leading` (**bridge**, from generalized Euler's `hahn_rv_eq_iff_leading_pair`,
+  1. `rv_eq_rv_iff_leading` (**bridge**, from generalized Euler's `hahn_rv_eq_iff_leading_pair`,
      with `ℝ` in place of `ℚ`).
   2. `hahnRVEquiv : RV 𝒪 ≃* Multiplicative ℝ × ℝˣ` and `RV0 𝒪 ≃* WithZero (…)` (**bridge**).
-  3. `hahnAc` and `res_hahnAc` (**plan**).
-  4. `hahn_rv_lt_iff` (**bridge**, from generalized Euler's `hahn_rv_single_lt_iff`, with
-     generalized Euler's `rvLinearOrder` on `RV0 𝒪`). Also `not_lex`: `rv(t) < rv(1)` while
+  3. `hahnResAc` and `hahnResAc_of_isUnit` (**plan**).
+  4. `rv_lt_rv_iff_pairLt` (**bridge**, from generalized Euler's `hahn_rv_single_lt_iff`, with
+     generalized Euler's `rvLinearOrder` on `RV0 𝒪`). Also `rv_t_lt_rv_one`: `rv(t) < rv(1)` while
      `(1, 1) > (0, 1)` lexicographically (**plan**).
 - **Status.** **Proved**: `rv_eq_rv_iff_leading`, `hahnRVEquiv`, `rv_lt_rv_iff_pairLt`, `rv_t_lt_rv_one` (module `HahnRV`). 2, with the group of leading terms itself: `leadingTerms`, `rvLeadingTermsEquiv`, `rvLeadingTermsEquiv_rvUnit` (`rv(x) ↦` the leading term of `x`). 3: `ac` is M3's `hac`; `res ∘ ac` is a reduced angular component map, **proved**: `hahnResAc`, `hahnResAc_mul`, `hahnResAc_of_isUnit` (module `HahnRealClosed`).
 
@@ -288,10 +289,10 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   4. `vv(x) = sgn(a_q) e^{-q}` makes `ℝ((t^ℝ))` an `L_TRV`-structure, and by Yin I, Example 2.10,
      a `TCVF`-model.
 - **Lean:**
-  1. `convex_posResidue` (**plan**).
+  1. `posResidues` and `mem_posResidues_of_le_le` (**plan**).
   2. `hahnGammaEquiv`, an isomorphism of ordered groups from generalized Euler's
      `SignedValueGroup 𝒪` (through `signedValueQuotientEquiv`) onto `ℝˣ`, together with
-     `hahnGammaEquiv_rv` (**plan**).
+     `hC_gamma_rv` (**plan**).
   3. These are the conventions of `RV0 𝒪` and `WithZero` (**remark**).
   4. The `TKVF`-form `vv` is M3's. The `TCVF`-model is `hahn_TCVF`: Section 2's
      `exists_canonical_TCVF` applied to `TCVFΓModel hT 𝕄 𝒪`, which M3 provides. It assumes
@@ -309,7 +310,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   P2.4's residue map, as `T`-models.
 - **Status.** **Proved**: `hahnKEquiv : ℝ_an^D ≃[L_an^D] K`, and `exists_hahn_residue_LEquiv`:
   with the residue structure of a `T`-convex residue model (cited in Section 2, van den
-  Dries–Lewenberg 1995, (2.12), (2.16)), `r ↦ res(r t^0)` is an `L_an^D`-isomorphism
+  Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16), `r ↦ res(r t^0)` is an `L_an^D`-isomorphism
   `ℝ_an^D ≅ 𝕜`, through Section 2's `exists_resK_equiv : K ≅ 𝕜` (module `HahnRealClosed`).
 
 ### P7. `T_exp` and epigenous theories
@@ -336,15 +337,15 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   1. **Not formalized** (decision S6). It is unused, and the result is Kuhlmann–Kuhlmann–Shelah
      1997, not a van den Dries result.
   2. `expO : 𝕄 → 𝕄`, from the function symbol of `exp ↾ [-1, 1]` (an `L_an`-symbol, mapped into
-     `L_T`), and `expO_of_unit`, `expO_of_maxIdeal` (**plan**).
-  3. `expO_eq_restricted` (**plan**): the identity `E(x + y) = E(x)E(y)` on `[-1, 1]` holds in `ℝ`,
+     `L_T`), and `expO`, `expO_of_isInf` (**plan**).
+  3. `expO_eq_hE` (**plan**): the identity `E(x + y) = E(x)E(y)` on `[-1, 1]` holds in `ℝ`,
      so it transfers by elementarity.
   4. `expO_add`, `expO_bijOn : Set.BijOn expO 𝒪 U⁺`, packaged as an isomorphism
      `Multiplicative 𝒪 ≃* U⁺` (**plan**). Real identities transfer; `ac` handles the standard
      part.
   5. `logU`, uses the restricted analytic function `x ↦ log(1 + x/2)` on `[-1, 1]`, with
-     `logU_expO`, `expO_logU`, `logU_C` (**plan**).
-  6. `powU a b := expO (a * logU b)`, with the laws `powU_mul`, `powU_add` and `powU_powU`
+     `logU_expO`, `expO_logU`, `logU_hC` (**plan**).
+  6. `powU a b := expO (a * logU b)`, with the laws `powU_mul_right`, `powU_add_left` and `powU_powU`
      (**plan**).
 - **Status.** **Proved** (2–6): `expRA`, `hE` and its transferred properties (module `RestrictedExp`); `expO`, `expO_add`, `bijOn_expO`, `expO_of_isInf`, `expO_eq_hE`, `expO_hC`, `logU`, `logU_hC`, `powU` and its laws (module `ExpO`). `log` is the inverse of `exp` (`Function.invFunOn`), so no restricted logarithm is needed. 1: not formalized (S6).
 
@@ -364,7 +365,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
 
 - **Statement.** A cross-section `csn` induces a reduced angular component with `rac(csn(Γ)) = 1`,
   so `acπ` must be given separately.
-- **Lean.** `rac_π`: the angular component induced by `π`, `x ↦ ac(x)/vv(x)` in the `TKVF` form,
+- **Lean.** `div_π_vv_π`: the angular component induced by `π`, `x ↦ ac(x)/vv(x)` in the `TKVF` form,
   is `1` on `Δ`, while `ac(π(γ)) = γ` (**plan**, small; uses Section 2's `range_ac_div_vv`).
 - **Status.** **Proved**: `SignedValuedData.div_π_vv_π` with `ac_π` (module `Remarks`).
 
@@ -379,7 +380,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
 - **Lean:**
   1. `varpi γ a`, for `γ ∈ K`. The power `vv(a)^γ` is taken in the `T_exp`-model `K`, as
      `exp(γ log vv(a))`; the second power is P8.6 (**plan**).
-  2. `vv_varpi`, `ac_varpi_π`, `varpi_mul`, `varpi_varpi` (**plan**). The paper calls them
+  2. `vv_varpi`, `hac_varpi_hπ`, `varpi_mul`, `varpi_varpi` (**plan**). The paper calls them
      straightforward. They use the laws of P8.6 and of the real powers on `K`.
   3. `hasOrderDerivativeAt_varpi : HasOrderDerivativeAt (varpi γ) a (γ * varpi (γ - 1) a)` for
      `a > 0`, with generalized Euler's `HasOrderDerivativeAt` (ε–δ in the order topology). The
@@ -407,9 +408,9 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   3. If `a ∈ K⁺`, then `Δ_a = K⁺` (corrected statement).
   4. The "limit cases" as `vv(a)` tends to `1` are a heuristic (**remark**).
 - **Lean:**
-  1. `rho a : Multiplicative K →* VF⁺` (on `K = Γ_0`) and `rho_injective` (**plan**).
-  2. `vv_bijOn_rho : Set.BijOn vv (Δ a) (K⁺)`, multiplicative (**plan**).
-  3. `Δ_eq_of_mem_K : a ∈ K → 0 < a → a ≠ 1 → Δ a = K⁺` (**plan**).
+  1. `rho`, a homomorphism `(K, +) → (VF⁺, ·)`, with `rho_add`, `rho_zero` and `rho_injective` (**plan**).
+  2. `bijOn_hvv_rho`: `vv` maps `Δ_a` bijectively onto `K⁺` (**plan**).
+  3. `range_rho_of_mem`: if `a ∈ K⁺`, `a ≠ 1`, then `Δ_a = K⁺` (**plan**).
 - **Status.** **Proved**: `rho`, `rho_add`, `rho_zero`, `rho_injective`, `bijOn_hvv_rho`, `range_rho_of_mem` (module `Tempered`).
 
 ### P14. The tempered exponential function
@@ -480,9 +481,9 @@ No claim (**remark**).
   vertical arrows are the groupifications `of`, and the square commutes, with `ψ (of x)` the Euler
   characteristic of `φ x`. `φ` is Section 4's `∫` in `𝕌`, transported along `gvfRingEquiv`.
 - **Status.** **Proved**, from the cited hypotheses above: `highlight_2`, `highlight_2_hahn`
-  (module `Highlight2`), `Definable`, `HahnVF`. `∫ 1 = 1` is not stated, since Section 4 does not
-  record it for `Hyp4X.integralRingYin`. That `φ` does not depend on the choice of `𝕌` (the
-  paper's "canonical") is not formalized.
+  (module `Highlight2`), `Definable`, `HahnVF`. Both state `∫ 1 = 1`, from Section 4's
+  `Hyp4X.integral_one_yin` (with `gvfEquiv_one` for the transport to `𝕄`). That `φ` does not
+  depend on the choice of `𝕌` (the paper's "canonical") is not formalized.
 
 ## Order of work (followed)
 
