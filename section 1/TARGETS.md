@@ -49,10 +49,11 @@ paragraphs of the text.
   It is then instantiated at `T_an^D`. A field of exponents larger than `ℚ` is held by the author
   (decision S3) and not started.
 - **Saturation.** Where a result of Sections 2–4 assumes saturation, it is applied to a
-  `κ`-saturated elementary extension `𝕌 ≽ 𝕄`, with `κ = (2^ℵ₀)⁺`. Such an extension exists by
-  generalized Euler's `SaturatedExtension.exists_extension`. The base is `S = 𝕄` inside `𝕌`.
-  `𝕄`-definable sets and bijections of `𝕌` correspond to definable sets and bijections of `𝕄`;
-  this correspondence is a target (decision S5, as amended by the author).
+  `κ`-saturated elementary extension `𝕌 ≽ 𝕄`, with `κ = (#𝕄 + #L_TK)⁺` (in Lean `kappaHahn`; both
+  cardinals are `2^ℵ₀`, which is not used). Such an extension exists by generalized Euler's
+  `SaturatedExtension.exists_extension`. The base is `S = 𝕄` inside `𝕌`. `𝕄`-definable sets and
+  bijections of `𝕌` correspond to definable sets and bijections of `𝕄` (decision S5, as amended by
+  the author); proved in `Definable` and `HahnVF`.
 - Lean names below are in the namespace `PseudoExp.Section1`; Section 2 names are relative to
   `PseudoExp.Section2`.
 
@@ -152,13 +153,12 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
 
 ### M6. Saturated models
 
-- **Lean.** `exists_saturated_TKVFModel_an`: a `κ`-saturated `𝕌 ≽ 𝕄` in `L_TK`, for any regular
-  `κ`, carries a `TKVFModel`. The proof uses generalized Euler's `exists_extension`, Section 2's
-  `models_TKVF_iff` and `hasOrderedFieldStructure_of_models_TKVF` (**bridge**).
-- **Use.** This gives an `ω`-saturated model for Section 2's `DimHyp` results, and `κ = (2^ℵ₀)⁺`
-  for Section 4's `Hyp4`. The successor cardinal is regular (`Cardinal.isRegular_succ`), and
-  `#(L_TK symbols) = 2^ℵ₀ < κ`.
-- **Status.** Not started.
+- **Lean.** `exists_saturated_hahn`: for any regular `κ`, a `κ`-saturated `𝕌 ≽ 𝕄` in `L_TK`
+  carrying a `TKVFModel` whose `L_TK`-structure is that of `𝕌`. The proof uses generalized Euler's
+  `SaturatedExtension.exists_extension` and Section 2's `exists_tkvfModel`.
+- **Use.** For Section 4's `Hyp4X`, `κ = (#𝕄 + #L_TK)⁺` (`kappaHahn`), regular as a successor
+  (`isRegular_kappaHahn`), with `#S ≤ #𝕄 < κ` and `#L_TK < κ`.
+- **Status.** **Proved**: `exists_saturated_hahn`, `isRegular_kappaHahn` (module `Highlight2`).
 
 ### M7. The intended model as recorded in the README
 
@@ -426,17 +426,31 @@ No claim (**remark**).
   - bottom: `∫ : ggk VF_* → ℤ`, a canonical isomorphism;
   - vertical: the two groupifications;
   - it commutes.
-- **Lean.** `highlight_2`: Section 4's `Hyp4X.integralRingYin`, `Hyp4X.groupEquivYin` and
-  `Hyp4X.ggkRingEquivYin`, for the `TKVFModel` on `𝕌` (M6) with base `S = 𝕄`. `Hyp4X` is built from
-  `κ = (2^ℵ₀)⁺`, `#S = 2^ℵ₀ < κ`, `Γ(S) ≠ 1`, `S` closed under `L_TK`, and Section 4's cited
-  hypotheses for `T_an^D`: those of Theorems 2.13 and 4.2, Remark 2.14, `YinCor56`,
-  `YinLemma324`, `TermContinuity`, `VdDFamily`, `YinLemma524` and `YinLemma526` (**import** and
-  **bridge**).
-- **Target** (decision S5, as amended by the author): `𝕄`-definable sets and `𝕄`-definable
-  bijections of `𝕌` correspond to definable sets and definable bijections of `𝕄`, by
-  elementarity (**plan**). P17 then states the diagram for the paper's `VF_*`, the category of
-  definable sets in `ℝ((t^ℝ))`.
-- **Status.** Not started. It needs Section 4 to be built (see REUSE, §5).
+- **Lean.** `highlight_2`: Section 4's `Hyp4X.integralRingYin` and `Hyp4X.groupEquivYin`, with
+  `Hyp4X.groupEquiv_of` for the square, for the `TKVFModel` on `𝕌` (M6) with base `S = j(𝕄)`.
+  `Hyp4X` is built from `κ = kappaHahn`, `#S < κ`, `#L_TK < κ`, `S` closed under `L_TK` (the image
+  of an elementary embedding), a point of `S` with `|vv| ≠ 1` (the image of `t`, with
+  `vv(t) = e^{-1}`), and Section 4's cited hypotheses for `T_an^D`: those of Theorems 2.13 and 4.2,
+  Remark 2.14, `YinCor56`, `YinLemma324`, `TermContinuity`, `VdDEuler`, `VdDFamily`, `YinLemma524`
+  and `YinLemma526`. The model-level ones are asked of every model of `TKVF`, since `𝕌` is produced
+  by the proof.
+- **S5** (decision S5, as amended by the author). `Definable`: for an elementary `j : M ↪ₑ N`,
+  `A ↦ j⁻¹(A)` is a bijection from the sets definable over `j(M)` onto the definable sets of `M`
+  (`definableEquiv`); a function with graph definable over `j(M)` restricts to a definable function
+  of `M` (`exists_restrict_of_graph`) and every definable function of `M` extends
+  (`exists_extend_of_graph`); bijections between definable sets correspond
+  (`bijOn_iff_restrict`, `exists_bijOn_extend`). `HahnVF`: Section 4's `VF_*` over `j(M)` and the
+  `VF_*` of `M` over the base `M` have corresponding objects and isomorphisms (`vfPre_iso_iff`,
+  `vfPre_surjective`); their classes are isomorphic for disjoint union and product, and the unit
+  corresponds (`gvfRingEquiv`, `gvfEquiv_one`).
+- **Lean, for the paper's `VF_*`.** `highlight_2_hahn`: with `VF_*` the definable sets and
+  definable bijections of `ℝ((t^ℝ))` (Section 4's `VFObj` of the Hahn model over `S = 𝕄`),
+  `gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, `ggk VF_*(𝕄) ≃+ ℤ`, and on `of x` the bottom arrow is the Euler
+  characteristic of `∫ x`. Transported from `highlight_2` along `gvfRingEquiv` and
+  `grothendieckCongr`.
+- **Status.** **Proved**, from the cited hypotheses above: `highlight_2`, `highlight_2_hahn`
+  (module `Highlight2`), `Definable`, `HahnVF`. `∫ 1 = 1` is not stated, since Section 4 does not
+  record it for `Hyp4X.integralRingYin`.
 
 ## Order of work (proposed)
 

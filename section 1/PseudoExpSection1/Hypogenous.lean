@@ -10,7 +10,8 @@ import all PseudoExpSection2.TCVFGamma
 
 * `hypogenous_TanD : Hypogenous TanD ℚ` (Section 2's `Hypogenous`, field of exponents `ℚ`), and
   `powersMatchOrder_TanD`: the order of `ℚ` agrees with the powers.
-* `epigenous_TexpD : Epigenous TanD TexpD termsD`.
+* `epigenous_TexpD : Epigenous TanD TexpD termsD` (stated with `(hypogenous_TanD h).terms`,
+  which is `termsD`).
 
 The fields `universal`, `orderedField`, `powers` (of `Hypogenous`) and `extends_T`, `universal`,
 `laws` (of `Epigenous`) are proved without citation. `complete`, `qe`, `ominimal`,
@@ -360,7 +361,8 @@ theorem powersMatchOrder_TanD (h : DMMFacts) : PowersMatchOrder (hypogenous_TanD
 
 /-- **M2. The intended `T_exp` is epigenous** in the sense of Section 2, from the cited
 `DMMFacts`. -/
-theorem epigenous_TexpD (h : DMMFacts) : Epigenous.{0, 0, 0} TanD TexpD termsD where
+theorem epigenous_TexpD (h : DMMFacts) :
+    Epigenous.{0, 0, 0} TanD TexpD (hypogenous_TanD h).terms where
   extends_T := onTheory_TanD_subset
   complete := isComplete_of_entails h.universal_Texp
   universal := inferInstance

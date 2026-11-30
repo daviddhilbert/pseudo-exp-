@@ -30,7 +30,8 @@ settled by the author on 30 November 2026 except S3 (a field of exponents larger
 held.
 
 Run the following from this directory. The package requires Section 4 by path, and through it
-Sections 3 and 2. The modules so far import Section 2 only.
+Sections 3 and 2. M6, S5 and P17 (`Definable`, `HahnVF`, `Highlight2`) import Section 4; the
+other modules import Section 2 only.
 
 ```sh
 lake build
@@ -39,7 +40,7 @@ lake build
 ### The model of the setting (M1–M5): proved
 
 Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`; a check of all 712 declarations of the library finds no other
+`Classical.choice` and `Quot.sound`; a check of all 793 declarations of the library finds no other
 axiom. The main statement is:
 
 ```lean
@@ -92,6 +93,24 @@ Other parts of Section 1 proved along the way:
 | P14: the tempered exponential `exp̄_a(x) = a^{vv(x)}` | `tempExp`, `tempExp_pos` | `Tempered` |
 | P16, the first highlighted result: `ℝ((t^ℝ)) ⊨ TKVF`, `TKVF` is universal, eliminates quantifiers and axiomatizes the complete theory of `ℝ((t^ℝ))`; assumes Section 2's cited hypotheses of Theorem 2.13 | `highlight_1` | `Highlights` |
 
+### The saturated extension and the second highlighted result (M6, S5, P17): proved
+
+| Target | Lean (`PseudoExp.Section1`) | Module |
+| --- | --- | --- |
+| M6: for every regular `κ`, the Hahn model has a `κ`-saturated elementary extension `𝕌` in `L_TK` carrying a model of `TKVF` | `exists_saturated_hahn` | `Highlight2` |
+| M6: `κ = (#𝕄 + #L_TK)⁺` is regular and exceeds the base and the language | `kappaHahn`, `isRegular_kappaHahn` | `Highlight2` |
+| S5, sets: for an elementary `j : M ↪ₑ N`, `A ↦ j⁻¹(A)` is a bijection from the sets definable over `j(M)` to the definable sets of `M` | `definable_preimage`, `exists_definable_preimage_eq`, `eq_of_preimage_eq`, `definableEquiv` | `Definable` |
+| S5, bijections: a function with graph definable over `j(M)` restricts to a definable function of `M`, and is a bijection between `j(M)`-definable sets exactly when the restriction is one between their preimages; conversely every definable bijection of `M` extends | `exists_restrict_of_graph`, `bijOn_iff_restrict`, `exists_extend_of_graph`, `exists_bijOn_extend` | `Definable` |
+| S5 for `VF_*`: Section 4's `VF_*` over `j(M)` in `N` and `VF_*` of `M` (base `M`) have the same objects and isomorphisms up to `j⁻¹`; their classes are isomorphic for disjoint union and product (given `j 0 = 0`, `j 1 = 1`) | `vfPre`, `vfPre_iso_iff`, `vfPre_surjective`, `gvfEquiv`, `gvfRingEquiv`, `gvfEquiv_one` | `HahnVF` |
+| P17, the second highlighted result, in `𝕌` over the base `S = 𝕄`: Section 4's `Hyp4X` holds, so `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`, `ggk VF_* ≃+ ℤ`, and the square commutes | `highlight_2` | `Highlight2` |
+| P17 for the paper's `VF_*` of `ℝ((t^ℝ))`, its definable sets and definable bijections: `gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, `ggk VF_*(𝕄) ≃+ ℤ`, and the square commutes | `highlight_2_hahn` | `Highlight2` |
+
+`highlight_2` and `highlight_2_hahn` assume the cited inputs of M1–M3 and Section 4's cited
+hypotheses for `T_an^D` (table below). `𝕌` is produced by the proof, so the hypotheses that
+Section 4 states for one model of `TKVF` (`VdDEuler`, `YinCor56`, `YinLemma324`, `VdDFamily`,
+`YinLemma524`, `YinLemma526`) are asked of every model of `TKVF` for `T_an^D`. `∫ 1 = 1` is not
+part of the statement: Section 4 does not record it for `Hyp4X.integralRingYin`.
+
 **Construction.** `T` is the set of universal sentences of `L_an^D` true in `ℝ_an^D` (`TanD`).
 `T_exp` is the same for `(ℝ_an^D, exp, log)` (`TexpD`).
 - *Uncited facts.* The universal axioms of ordered fields, of the root symbols and of `exp`, `log`
@@ -134,6 +153,8 @@ checked against the paper yet.
 | `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
 | `TConvexQE`, `TCVFExpansionInputs` | Section 2's cited inputs of the expansion to `TCVF` | see Section 2's README | P5: `hahn_TCVF` |
+| `TConvexQE`, `ResidualStep`, `ValuationalStep`, `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover`, `TermContinuity` | Section 4's theory-level cited hypotheses of `Hyp4X` (Theorems 2.13 and 4.2, Remark 2.14, Section 3) | see Sections 2–4's READMEs | P17: `highlight_2`, `highlight_2_hahn` |
+| `VdDEuler`, `YinCor56`, `YinLemma324`, `VdDFamily`, `YinLemma524`, `YinLemma526` | Section 4's model-level cited inputs (van den Dries's Euler characteristic and Yin I), asked of every model of `TKVF` for `T_an^D` | see Section 4's README | P17: `highlight_2`, `highlight_2_hahn` |
 
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
@@ -145,11 +166,11 @@ approved them on 30 November 2026 where the bibliography does not cover the need
 
 - **Done (30 November 2026):** M1–M5. The setting of Sections 2–4 has a model for the intended
   theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above. Also P4, P5, P8 and
-  P10–P16.
+  P10–P16. Then M6, S5 and P17: the saturated extension, the correspondence of definable sets and
+  bijections over `𝕄` (both directions, and for Section 4's `VF_*`), and the second highlighted
+  result for the `VF_*` of `ℝ((t^ℝ))`.
 - **Next:**
   - P2: the residue section, real closedness from the expansion, and henselianity.
-  - M6 and P17: the saturated extension, the correspondence of `𝕄`-definable sets of `𝕌` with
-    definable sets of `𝕄`, and the second highlighted result. P17 imports Section 4.
   - S7: the paper's definition of "hypogenous".
 - **Held:** a field of exponents larger than `ℚ` (S3).
 - **Local setup:**
@@ -157,3 +178,5 @@ approved them on 30 November 2026 where the bibliography does not cover the need
   - `lake-manifest.json` was written from Section 4's.
   - generalized Euler's `Section2.HahnCanonicalExample` was compiled in the clone; it was not built
     before.
+  - Section 4 was compiled in place (`section 4/.lake/build`) by the first build of P17, as
+    approved.

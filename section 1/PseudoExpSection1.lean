@@ -17,3 +17,6 @@ public import PseudoExpSection1.HahnRV
 public import PseudoExpSection1.RestrictedExp
 public import PseudoExpSection1.ExpO
 public import PseudoExpSection1.Tempered
+public import PseudoExpSection1.Definable
+public import PseudoExpSection1.HahnVF
+public import PseudoExpSection1.Highlight2
