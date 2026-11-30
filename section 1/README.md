@@ -39,7 +39,7 @@ lake build
 ### The model of the setting (M1–M5): proved
 
 Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`; a check of all 471 declarations of the library finds no other
+`Classical.choice` and `Quot.sound`; a check of all 522 declarations of the library finds no other
 axiom. The main statement is:
 
 ```lean
@@ -75,6 +75,14 @@ Other parts of Section 1 proved along the way:
 | P2: the Hahn field with its order; `a ↦ a t^0` preserves and reflects the order | `RealHahn`, `hC`, `hC_le_hC` | `HahnField` |
 | P2, P3: the leading exponent decreases along positive elements; the valuation ring `{min supp ≥ 0}` is the convex hull of `ℝ` | `ord_le_ord_of_le`, `exists_hC_le_le_iff`, `hahn_valuationSubring_iff` | `HahnField`, `HahnModel` |
 | P9, in the `TKVF` form: `π` is a homomorphism and a cross-section, and `acπ = id` | `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`) | `HahnModel` |
+| P4: two series have the same `rv` exactly when they have the same leading term | `rv_eq_rv_iff_leading` (with `hahnRing`) | `HahnRV` |
+| P4: `RV ≅ ℝ ⊕ ℝ^×` through `rv(a_q t^q) ↦ (q, a_q)` | `hahnRVEquiv`, `hahnRVEquiv_rvUnit` | `HahnRV` |
+| P4: the order induced on `RV` is the corrected order (negative branch below positive; exponents reversed on the positive branch, direct on the negative); it is not lexicographic | `rv_lt_rv_iff_pairLt` (with `PairLt`), `rv_t_lt_rv_one` | `HahnRV` |
+| P5: `ℝ⁺` (the positive constants) is a convex subgroup of `RV`; `Γ = RV / ℝ⁺ ≅ ℝ^×` through `(q, a) ↦ sgn(a) e^{-q}`, order preserving, and composed with `rv` it is `vv` | `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv` | `HahnRV` |
+| P5: the Hahn field is a `TCVF`-model (Yin I, Example 2.10), through Section 2's `exists_canonical_TCVF`; assumes Section 2's cited `TConvexQE`, `TCVFExpansionInputs` | `hahn_TCVF` | `HahnRV` |
+| P10: the reduced angular component induced by `π` is `1` on `π(Γ)`, while `ac(π(γ)) = γ` (every model of `TKVF`) | `SignedValuedData.div_π_vv_π`, `SignedValuedData.ac_π` | `Remarks` |
+| P12: if `vv(b) = vv(b')` then `vv(b + b') = vv(b)` (every model of `TKVF`) | `SignedValuedData.vv_add_of_vv_eq` | `Remarks` |
+| P16, the first highlighted result: `ℝ((t^ℝ)) ⊨ TKVF`, `TKVF` is universal, eliminates quantifiers and axiomatizes the complete theory of `ℝ((t^ℝ))`; assumes Section 2's cited hypotheses of Theorem 2.13 | `highlight_1` | `Highlights` |
 
 **Construction.** `T` is the set of universal sentences of `L_an^D` true in `ℝ_an^D` (`TanD`).
 `T_exp` is the same for `(ℝ_an^D, exp, log)` (`TexpD`).
@@ -116,7 +124,8 @@ checked against the paper yet.
 | `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94; Knight–Pillay–Steinhorn 1986 | M2: `ominimal` |
 | `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (number unchecked) | M3–M5 |
 | `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
-| `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an` |
+| `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
+| `TConvexQE`, `TCVFExpansionInputs` | Section 2's cited inputs of the expansion to `TCVF` | see Section 2's README | P5: `hahn_TCVF` |
 
 `DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
 Knight–Pillay–Steinhorn 1986, Miller 1996 and, for a later target, Engler–Prestel. The author
@@ -125,14 +134,13 @@ approved them on 30 November 2026 where the bibliography does not cover the need
 ## Hand-over
 
 - **Done (30 November 2026):** M1–M5. The setting of Sections 2–4 has a model for the intended
-  theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above.
+  theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above. Also P4, P5, P10,
+  P12 and P16.
 - **Next:**
   - P2: the residue section, real closedness from the expansion, and henselianity.
-  - P4, P5: `RV ≅ ℝ ⊕ ℝ^×`, the order on `RV`, `Γ ≅ ℝ^×`, and the `TCVF`-model via Section 2's
-    `exists_canonical_TCVF`.
-  - P8, P10–P14: `exp` on `𝒪`, tempered powers and their derivative, idempotence, `ϱ_a`, `exp̄_a`.
-  - M6 and P16, P17: the saturated extension, the correspondence of `𝕄`-definable sets of `𝕌`
-    with definable sets of `𝕄`, and the two highlighted results. P17 imports Section 4.
+  - P8, P11, P13, P14: `exp` on `𝒪`, tempered powers and their derivative, `ϱ_a`, `exp̄_a`.
+  - M6 and P17: the saturated extension, the correspondence of `𝕄`-definable sets of `𝕌` with
+    definable sets of `𝕄`, and the second highlighted result. P17 imports Section 4.
   - S7: the paper's definition of "hypogenous".
 - **Held:** a field of exponents larger than `ℚ` (S3).
 - **Local setup:**

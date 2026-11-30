@@ -255,7 +255,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   4. `hahn_rv_lt_iff` (**bridge**, from generalized Euler's `hahn_rv_single_lt_iff`, with
      generalized Euler's `rvLinearOrder` on `RV0 𝒪`). Also `not_lex`: `rv(t) < rv(1)` while
      `(1, 1) > (0, 1)` lexicographically (**plan**).
-- **Status.** Not started.
+- **Status.** **Proved**: `rv_eq_rv_iff_leading`, `hahnRVEquiv`, `rv_lt_rv_iff_pairLt`, `rv_t_lt_rv_one` (module `HahnRV`). 3: `ac` is M3's `hac`; `res ∘ ac` as a separate statement is not stated (the angular-component axioms of `SignedValuedData` hold).
 
 ### P5. `Γ ≅ ℝ^×`, the signed valuation, and the `TCVF`-model
 
@@ -277,7 +277,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      Section 2's cited `TConvexQE`, `TCVFExpansionInputs` and `PowersMatchOrder`; the last is proved
      in M1 (**import** and **bridge**). This replaces a port of generalized Euler's
      `ℚ`-specific `restrictedAnalyticHahn_canonicalModel` (see REUSE).
-- **Status.** Not started.
+- **Status.** **Proved**: `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv`, and the `TCVF`-model `hahn_TCVF` (module `HahnRV`).
 
 ### P6. `Γ_0` as a `T`-model isomorphic to `𝕜` and `K`; a single target `K`
 
@@ -341,7 +341,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   so `acπ` must be given separately.
 - **Lean.** `rac_π`: the angular component induced by `π`, `x ↦ ac(x)/vv(x)` in the `TKVF` form,
   is `1` on `Δ`, while `ac(π(γ)) = γ` (**plan**, small; uses Section 2's `range_ac_div_vv`).
-- **Status.** Not started.
+- **Status.** **Proved**: `SignedValuedData.div_π_vv_π` with `ac_π` (module `Remarks`).
 
 ### P11. The tempered power function `ϖ_γ` (1.3)
 
@@ -371,7 +371,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
 - **Lean.** `SignedValuedData.vv_add_of_vv_eq`, which holds in every model of `TKVF`
   (**plan**): `b'/b` is a positive unit, and so is `1 + b'/b`. Then `varpi_vv_add` for the Hahn
   model.
-- **Status.** Not started.
+- **Status.** **Proved**: `SignedValuedData.vv_add_of_vv_eq` (module `Remarks`); the statement for `ϖ` waits for P11.
 
 ### P13. Warped cross-sections `ϱ_a`
 
@@ -416,7 +416,7 @@ No claim (**remark**).
 
   Hence, for every `L_TK`-sentence `φ`, `𝕄 ⊨ φ ↔ TKVF ⊨ᵇ φ`. Assumes Section 2's cited
   `TConvexQE`, `ResidualStep` and `ValuationalStep` for `T_an^D` (**import** and **bridge**).
-- **Status.** Not started.
+- **Status.** **Proved**: `highlight_1` (module `Highlights`).
 
 ### P17. Second highlighted result: the diagram (Theorem 4.26)
 

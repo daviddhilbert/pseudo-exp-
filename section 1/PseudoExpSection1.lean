@@ -11,3 +11,6 @@ public import PseudoExpSection1.Cited
 public import PseudoExpSection1.Hypogenous
 public import PseudoExpSection1.HahnField
 public import PseudoExpSection1.HahnModel
+public import PseudoExpSection1.Remarks
+public import PseudoExpSection1.Highlights
+public import PseudoExpSection1.HahnRV
