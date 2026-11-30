@@ -41,12 +41,20 @@ only for `CanonicalQEModel`, from generalized Euler's own cited inputs (`T_conve
 inequality, Tyne, residue sections, and others). Theorem 5.5 is formalized as a preparation of
 `RV`-valued tests on all of `VF^n × RV^I`, not in the form "given `R : u^♯ → A`".
 
-**Revision.** Everything named above exists at the revision `b2682573` of the survey and at the
+**Revision.** Everything named above exists at the revision `b2682573` of the survey, at the
 release v1.0.2 (`1a631ea`) to which Section 2 moved the pin on 30 November 2026 (on the author's
-instruction; the earlier revision's `IsOMinimalFieldTheory` could not be satisfied). Between the two
-revisions generalized Euler's sections 2 and 3 changed only by additions, edits inside proofs, and
-the corrected `IsOMinimalFieldTheory`, which Section 3 does not use. The blueprint of v1.0.2 lists
-the counterparts of Yin I, Lemma 3.24 and Corollary 5.6 given in section 1 above.
+instruction; the earlier revision's `IsOMinimalFieldTheory` could not be satisfied), and at the
+release v1.0.4 (`fc88d5f`), the current pin, to which all four sections moved later on 30 November
+2026, again on the author's instruction. Between `b2682573` and v1.0.2 generalized Euler's sections 2
+and 3 changed only by additions, edits inside proofs, and the corrected `IsOMinimalFieldTheory`,
+which Section 3 does not use. v1.0.4 leaves generalized Euler's section 3 unchanged. It repairs
+two literature inputs that had no instances up to v1.0.3: `MMSBijectionDimension` and its siblings
+`MMSFiniteUnionDimension` and `MMSRankDimension` (the Macpherson–Marker–Steinhorn dimension
+statements, which now assume a dense order without endpoints), and
+`RestrictedAnalyticHahnFacts.universal`; it also removes the unused
+`exists_qf_equivalent_of_canonical_representative_step`. None of these is reached from Sections
+1–4. The blueprint of v1.0.2 lists the counterparts of Yin I, Lemma 3.24 and Corollary 5.6 given in
+section 1 above; v1.0.4 changes it only in its links.
 
 ## 3. Options for the results of Yin I
 

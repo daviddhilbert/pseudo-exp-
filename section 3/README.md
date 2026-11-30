@@ -265,7 +265,9 @@ that is saturated enough: its reduct is a model of `TCVF` and an elementary exte
 `YinValid` matches [Yin I, Definition 5.2] once `RV`-sorted coordinates are read through `sn`, which
 is why `KΔ`-coordinates appear as frozen coordinates.
 
-generalized Euler v1.0.2 formalizes both results in its own sorted `(VF, RV)` setting:
+generalized Euler formalizes both results in its own sorted `(VF, RV)` setting. The names below
+are those of release v1.0.4, the current pin (since 30 November 2026; before that v1.0.2, whose
+sections 3 and 5 have the same names; see `REUSE.md`, "Revision"):
 - Lemma 3.24: `GeneralizedEuler.Section3.definable_mixed_discToDisc_partition` and
   `mixed_discToDisc_partition` (in the package already required); they assemble the partition from
   index functions whose pieces send open discs to points or open discs, which its section 5
