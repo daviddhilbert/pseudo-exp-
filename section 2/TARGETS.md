@@ -26,7 +26,10 @@ The statements follow the corrected manuscript that the author approved. Notatio
   formalized.
 - `ℰ` is the field of exponents of `T`. It is given as a field `E` together with `L_T`-formulas
   `graph r` that define the power functions `x ↦ x^r` on positive elements in every model of `T`.
-  This follows generalized Euler's `NamedFieldPowers`.
+  This follows generalized Euler's `NamedFieldPowers`. In the paper `ℰ` is an ordered subfield of
+  `ℝ`, since `ℝ` is a `T`-model (said explicitly since 30 November 2026, with the author's
+  approval); where the order of `E` is used, the Lean asks that it agree with the powers
+  (`PowersMatchOrder`, see the setting paragraph).
 - "Definable" means definable with parameters in a stated set `A`. The base `A` stays visible in
   every statement.
 - From Corollary 2.6 on, the paper works in a sufficiently saturated model `𝕌`. The Lean
@@ -50,9 +53,12 @@ The statements follow the corrected manuscript that the author approved. Notatio
 
 - **Statement.** `L_TΓ` is two-sorted: `VF` with `L_T`, and `Γ` with the multiplicative
   ordered-group language and `0`. The function symbol `vv : VF → Γ₀` is the signed valuation. The
-  `L_TΓ`-theory `TCVF` is given by first-order axioms, and every model of it expands uniquely (up
-  to isomorphism) to a model of `TCVF` in `L_{T RV}`. As formalized, the statement is read
-  semantically (see below): the first-order axioms in `L_TΓ` are not written down.
+  `L_TΓ`-theory `TCVF` is `T_convex` read in `L_TΓ`: `VF` is a model of `T`, and `vv` is a signed
+  valuation onto `Γ₀` whose valuation ring `O` is proper and `T`-convex. Every model of it expands
+  uniquely (up to isomorphism) to a model of `TCVF` in `L_{T RV}`. (The paper names the theory so
+  since 30 November 2026, with the author's approval; before, it only asserted that such a theory
+  exists.) As formalized, the statement is read semantically (see below): the first-order axioms
+  in `L_TΓ` are not written down.
 - **Lean.** `structure TCVFΓModel`, a semantic class: the proper `T`-convex pairs `(K, O)`. The
   first plan also had a two-sorted `TCVFΓ : SortedTheory LTΓ` with `models_TCVFΓ_iff`; it was not
   built (see the status). The expansion goes to generalized Euler's canonical structure on
@@ -75,12 +81,15 @@ The statements follow the corrected manuscript that the author approved. Notatio
   are (`tcvf_expansions_iso`); a canonical model satisfying `TCVF` is determined by its field,
   order, `L_T`-structure and ring (`canonicalQEModel_eq`). The proofs apply
   `TCVFAxioms.exists_canonicalQEModel` and `CanonicalQEModel.tcvfAxioms_of_satisfiesTCVF`. The
-  statements assume an order on the field of exponents `E` (in the paper, `ℰ ⊆ ℝ`). `TCVF^♭`
+  statements assume an order on the field of exponents `E` (in the paper, `ℰ` is an ordered
+  subfield of `ℝ`). `TCVF^♭`
   itself is still axiomatized directly (Definition 2.2).
 - **The setting paragraph is read semantically** (**recorded** on 30 November 2026).
-  `TCVFΓModel` has no sort `Γ` and is not given by sentences of a two-sorted `L_TΓ`; its models are
-  those of `T_convex` in the language of `O`, which is first-order (`TConvexQE`). The link with the
-  `L_TΓ`-part of `TCVFflat` is not formalized.
+  `TCVFΓModel` is the class of models of the theory that the paper names, `T_convex` read in
+  `L_TΓ`, given as the proper `T`-convex pairs; it has no sort `Γ`, and the sentences in `L_TΓ` are
+  not written down. Its models are those of `T_convex` in the language of `O`, which is
+  first-order (`TConvexQE`). The `L_TΓ`-part of `TCVFflat` is axiomatized directly
+  (Definition 2.2).
 - **The order on `E` agrees with the powers** (the author's decision of 30 November 2026). The
   axioms of `TCVF` use the order of `E` only through `0 < e` (`P_e` preserves strict order for
   `e > 0`). `PowersMatchOrder`: in every model of `T`, `e > 0` exactly when `x^e > 1` for all
@@ -89,7 +98,10 @@ The statements follow the corrected manuscript that the author approved. Notatio
   field `mono` of the cited `TCVFExpansionInputs` and is now proved. `exists_canonical_TCVF`
   assumes `PowersMatchOrder`. Uniqueness holds for any order on `E`; `tcvf_expansions_iso`
   compares both expansions with the canonical model built from the first, and no longer assumes
-  `TCVFΓModel`.
+  `TCVFΓModel`. In the paper `ℰ` is an ordered subfield of `ℝ` (corrected with the author's
+  approval of 30 November 2026); with the order of `ℝ`, `PowersMatchOrder` holds in the `T`-model
+  `ℝ` and so in every model, as `T` is complete (proved for `ℰ = ℚ` in Section 1,
+  `powersMatchOrder_TanD`).
 
 ## Definition 2.1 · the language `L_TΓ^♭`
 
@@ -142,7 +154,10 @@ The statements follow the corrected manuscript that the author approved. Notatio
   `TCVF^♭` are those of `TKVF`** (`FlatModels`): `M^♭` is a model for every model `M` of `TKVF`
   (`TKVFModel.flat_modelsTheory`), and every model is isomorphic to some `M^♭`, by the identity on
   `VF` and `acπ` on `Γ` (`exists_flatIso_of_models`). The `L_TΓ`-axioms of `TCVF` are read as in
-  Definition 2.11 (Ax. 2): signed valuation onto `Γ`, with a T-convex valuation ring.
+  Definition 2.11 (Ax. 2): signed valuation onto `Γ`, with a T-convex valuation ring. This is the
+  theory `T_convex` read in `L_TΓ` that the paper names in the setting paragraph and to which
+  Definition 2.2 refers (since 30 November 2026, with the author's approval); the valuation is
+  nontrivial by (Ax♭ 6).
 
 ### Unnumbered paragraph after Definition 2.2
 
@@ -217,8 +232,8 @@ The statements follow the corrected manuscript that the author approved. Notatio
 
 ## Remark 2.4
 
-Motivation only, with no formal content. No target. This is the formalization's decision; it is
-put to the author (**recorded** on 30 November 2026).
+Motivation only, with no formal content. No target: the author's decision of 30 November 2026,
+confirming the formalization's reading. The paper is unchanged.
 
 ## Theorem 2.5 · `TCVF^♭` admits quantifier elimination
 
@@ -460,10 +475,13 @@ put to the author (**recorded** on 30 November 2026).
   `L_exp(K)`-definable in `K`. The translation `toFlat` sends an `L_TK`-formula to an
   equivalent `L_TΓ^♭`-formula (`toFlat_spec`); `z = π(y)` becomes
   `(K(y) ∧ ∃γ (ac(π γ) = y ∧ z = π γ)) ∨ (¬K(y) ∧ z = 0)`. Saturation is not needed.
-- **The last sentence**, that Corollary 2.15 is not available for `TCVF^♭`: **not formalized**
-  (**recorded** on 30 November 2026). The proof of Corollary 2.15 needs a universal
-  axiomatization, which `TCVF^♭` has only with (Ax♭ 6) weakened (Remark 2.3 (e)). A definable
-  function of `TCVF^♭` that is not given piecewise by terms would need a model.
+- **The last sentence**, that Corollary 2.15 is not available for `TCVF^♭`: **not formalized**,
+  by the author's decision of 30 November 2026 (confirming the formalization's choice); the paper
+  is unchanged. The sentence is correct: in a model whose `K` is larger than the prime model of
+  `T_exp`, the definable function `acπ⁻¹ : K → Γ₀` takes, at a point `c` outside the prime model,
+  a value outside the substructure generated by `c` (whose `Γ`-part is the prime model of
+  `T_exp`). The proof of Corollary 2.15 needs a universal axiomatization, which `TCVF^♭` has only
+  with (Ax♭ 6) weakened (Remark 2.3 (e)).
 
 ## Corollary 2.15 · definable functions are piecewise terms
 
@@ -586,14 +604,15 @@ put to the author (**recorded** on 30 November 2026).
     - nested open discs, and a point in a `T_convex`-elementary extension (**done**, in
       `hasNewPointExtension`; the common point is taken in a saturated `TKVF`-elementary
       extension);
-    - [Yin I, Cor. 3.16] (**import**, generalized Euler section 3,
-      `DiscPartitionFormula.partition_polydisc_images`, then **bridge**);
+    - [Yin I, Cor. 3.16] (planned as an **import** of generalized Euler section 3,
+      `DiscPartitionFormula.partition_polydisc_images`; not used, see below);
     - expanding an immediate extension to a `TKVF`-model with the same `K` and `π` (**done**: the
       substructure it generates in the saturated model);
     - Theorem 2.13.
 
-    As formalized, Cor. 3.16 is not used (the discs are chosen by saturation) and the other steps
-    are done; see the status.
+    As formalized, Cor. 3.16 is not used (the discs are chosen by saturation, with the
+    monotonicity theorem) and the other steps are done; see the status. The paper now argues the
+    same way (corrected with the author's approval of 30 November 2026).
   - `dim_VF` equals the maximal `T`-rank of points over the parameters (the discussion after
     [Yin I, Def. 2.25]): **cited**, as `VFDimRankBound` (the first plan was to import generalized
     Euler's `vfDimension_eq_max_fiber_rank`, with its cited hypothesis
@@ -624,7 +643,8 @@ put to the author (**recorded** on 30 November 2026).
     extensions and its union (generalized Euler's direct limit), the nested discs, the common
     point `x` in a saturated elementary extension, the `L_T`-closure of `𝕄_ω ∪ {x}` as an
     immediate extension, closed under the symbols of `L_TK`, and Theorem 2.13 for elementarity.
-    **Different from the paper:** immediacy is not taken from [Yin I, Cor. 3.16]. Each disc
+    **As in the corrected paper** (the author's approval of 30 November 2026; before, the paper
+    took immediacy from [Yin I, Cor. 3.16]): immediacy is not taken from Cor. 3.16. Each disc
     `𝔟ₙ₊₁` is chosen by saturation so that `rv ∘ t` is constant on it for every `L_T`-term `t`
     with parameters in `𝕄ₙ` (`exists_next`). This needs only that a term function is continuous
     on a subinterval of each interval (the monotonicity theorem [van den Dries 1998, Ch. 3, (1.2)],
@@ -643,7 +663,8 @@ put to the author (**recorded** on 30 November 2026).
 - **(c)** `A` is definably bijective to a set in `K` if and only if `dim A = 0`.
 - For `A = ∅`, `dim(∅) = ⊥` (the paper's `-∞`), while the least `k` in (b) is `0` and `∅` injects
   into `K^0`. So (b) and (c) hold for nonempty `A`, and are stated so (`remark_2_21_b`,
-  `remark_2_21_c`) (**recorded** on 30 November 2026).
+  `remark_2_21_c`) (**recorded** on 30 November 2026). The paper now says "nonempty" in both
+  (corrected with the author's approval of 30 November 2026).
 - **Proof plan for (b), (c) and the behaviour of `dim`** (ours; the paper gives no proof). It
   follows the rank route of generalized Euler's `isLeast_definableMixedEmbeddingArities` (rank
   bounds the arity from below, charts from above), adapted to the `K` sort. It uses no new cited
@@ -745,7 +766,7 @@ put to the author (**recorded** on 30 November 2026).
 | Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
 | van den Dries 1998, Ch. 3, (1.2) (monotonicity theorem) | Lemma 2.20, proof of (\*): the discs | `TermContinuity` (stated, through its consequence: a term function is continuous on a subinterval of every interval) |
 | Yin I, Remark 2.3 (continuous presentation); van den Dries–Lewenberg 1995, Thm. 2.12, Rem. 2.16 (residue model); van den Dries 1998 (continuity of the power functions) | the setting paragraph: the `L_TΓ`-theory and its unique expansion to `TCVF` | `TCVFExpansionInputs` (stated; approved by the author, 30 November 2026). The monotonicity of the powers is no longer cited: it follows from `PowersMatchOrder` |
-| Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) in the paper | not used: the discs are chosen by saturation instead (`exists_next`) |
+| Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*), in the paper before its correction of 30 November 2026 | not used, in Lean or in the corrected paper: the discs are chosen by saturation instead (`exists_next`) |
 
 These are not cited: DMM 1994, Cor. 2.15, whose argument is proved generically here, and Yin,
 *Integration in ACVF with sections*, Def. 2.16 and Lemmas 4.4–4.5, which serve only as proof

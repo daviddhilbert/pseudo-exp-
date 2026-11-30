@@ -83,7 +83,8 @@ the ACVF projects.** In more detail:
    and Lemma 2.20 (Cor. 3.16). As built, Section 2 imports only modules of generalized Euler's
    section 2 (`Section2.*`): Lemma 3.28 enters as the cited `Lemma328` (the author's decision of
    30 November 2026), and Cor. 3.16 is not used, since the discs in the proof of (\*) are chosen
-   by saturation (see the README). The requirement on the section 3 package is kept; it changes
+   by saturation (see the README; the paper was corrected to argue the same way, with the author's
+   approval of 30 November 2026). The requirement on the section 3 package is kept; it changes
    nothing that Section 2 imports.
 2. **Interface for `T`.** generalized Euler's interface is adopted directly:
    `EliminatesQuantifiers`, `OrderedFieldTerms`, `NamedFieldPowers`, and the others.

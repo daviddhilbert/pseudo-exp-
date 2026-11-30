@@ -307,11 +307,13 @@ with its `L_T`-structure, and the other symbols). The axioms are:
   with the power scheme; `Γ ⊨ T_exp`; `exp`, `log` vanishing off `K` with `K ⊨ T_exp`; and
   `acπ = ac ∘ π` an `L_exp`-isomorphism `Γ → K`.
 
-The `L_TΓ`-reduct of Yin I's `TCVF` is not spelled out in the paper. The reading above is that of
-Definition 2.11 (Ax. 2): the valuation is surjective by (Ax♭ 3). `modelsTheory_TCVFflat_iff`
-translates the sentences into these properties. When `ℰ = ℚ` the paper notes that the power
-scheme follows from the other axioms. It is kept as an axiom here; the derivation is proved in its
-`TKVF` form (`power_scheme_of_rat`).
+The paper names the `L_TΓ`-theory in the setting paragraph as `T_convex` read in `L_TΓ`: `VF` is a
+model of `T` and `vv` a signed valuation onto `Γ₀` whose valuation ring is proper and `T`-convex;
+Definition 2.2 refers to it (both corrected with the author's approval of 30 November 2026). The
+axioms above state it as in Definition 2.11 (Ax. 2). The valuation is surjective by (Ax♭ 3), and
+nontrivial by (Ax♭ 6) (Remark 2.3). `modelsTheory_TCVFflat_iff` translates the sentences into these
+properties. When `ℰ = ℚ` the paper notes that the power scheme follows from the other axioms. It is
+kept as an axiom here; the derivation is proved in its `TKVF` form (`power_scheme_of_rat`).
 
 **Its models are those of `TKVF`.** A model `M` of `TKVF` gives the model `M^♭` of `TCVF^♭`, with
 `Γ = K` and `acπ = id` (`flat_modelsTheory`). Conversely, a model `S` of `TCVF^♭` gives the model of
@@ -428,18 +430,19 @@ end of the proof of Lemma 2.20, in a saturated model, in steps that are now all 
    So `N` is an `L_TK`-substructure of `𝕍`, a model of `TKVF` with `K(N) = K(𝕄_ω)` and the same
    `π`, and `𝕄_ω ≼ N` by Theorem 2.13. Then `dcl_T(K(N) ∪ Δ(N) ∪ M) ⊆ 𝕄_ω ∌ x`.
 
-   **The proof differs from the paper's in one step.** The paper gets the immediacy of
-   `VF(𝕄_ω)⟨x⟩` from Yin I, Corollary 3.16 (`rv` of an `𝕄_ω`-definable function is eventually
-   constant on the discs). Here each disc `𝔟ₙ₊₁` is chosen by the saturation of `𝕄ₙ₊₁`
-   (`exists_next`), so that `rv ∘ t` is constant on `𝔟ₙ₊₁` for every `L_T`-term `t` with
-   parameters in `𝕄ₙ`. The type of such a disc over `𝕄ₙ` is finitely satisfiable: every open
-   disc contains a smaller one on which `rv ∘ t` is constant (`exists_subDisc_rv`), because `t`
+   **The discs, as in the corrected paper.** The paper first took the immediacy of `VF(𝕄_ω)⟨x⟩` from
+   Yin I, Corollary 3.16 (`rv` of an `𝕄_ω`-definable function is eventually constant on the discs).
+   It now chooses the discs by saturation, with the monotonicity theorem, as the Lean proof does
+   (corrected with the author's approval of 30 November 2026). Each disc `𝔟ₙ₊₁` is chosen by the
+   saturation of `𝕄ₙ₊₁` (`exists_next`), so that `rv ∘ t` is constant on `𝔟ₙ₊₁` for every `L_T`-term
+   `t` with parameters in `𝕄ₙ`. The type of such a disc over `𝕄ₙ` is finitely satisfiable: every
+   open disc contains a smaller one on which `rv ∘ t` is constant (`exists_subDisc_rv`), because `t`
    is continuous on some subinterval (the monotonicity theorem, the cited hypothesis
    `TermContinuity`) and `rv` is locally constant away from `0`. Then `rv(t(x, m)) = rv(t(dₙ₊₁, m))`
    for parameters `m` in `𝕄ₙ`, where `dₙ₊₁ ∈ 𝕄_ω` is the center of `𝔟ₙ₊₁`. Corollary 3.16, and the
    valuation and residue properties, are not needed. The expansion of the immediate extension to a
-   model of `TKVF` is not built by hand: it is the substructure generated in `𝕍`. The statement
-   is unchanged.
+   model of `TKVF` is not built by hand: it is the substructure generated in `𝕍`. The statement is
+   unchanged.
 
 `VFDimRankBound` is the half of the rank characterization of `dim_VF` that holds in every model:
 if `B ⊆ VF^n` is defined by an `L_TΓ`-formula with parameters `c`, and `a ∈ B` has `d`
@@ -516,35 +519,44 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
   their sentences are universal closures of quantifier-free formulas (`flatClosedAx` and the cases
   `vvK`, `acZero`, …, `acCongr` of `flatSingleAx` in `TCVFflat`; `closedAx` and `singleAx` in
   `TKVF`). No separate statement is proved.
-* **Remark 2.4** is read as motivation only, with no target. This was the formalization's
-  decision; it is put to the author.
+* **Remark 2.4** is motivation only, with no target: the author's decision of 30 November 2026,
+  confirming the formalization's reading; the paper is unchanged.
 * **Notation 2.16, `dcl_K(∅)`.** `mem_dclK_iff_definable` holds for every `A`, the empty set
   included. Until 30 November 2026 it assumed `A` nonempty, following generalized Euler's
   `mem_termClosure_iff_definable_singleton`; a closed term of `L_exp` now makes the generated
   substructure nonempty instead (`mem_closure_iff_definable_of_term`). So `dcl_K(∅)`, the prime
   model of `T_exp` read inside `K` in Corollary 2.6, is the set of elements of `K` definable
   without parameters.
-* **Remark 2.14, last sentence**, that Corollary 2.15 is not available for `TCVF^♭`, is not
-  formalized. It refers to the proof of Corollary 2.15, which needs a universal axiomatization,
-  and `TCVF^♭` is universal only with (Ax♭ 6) weakened (Remark 2.3 (e)). Showing that some
-  definable function of `TCVF^♭` is not given piecewise by terms would need a model.
-* **The setting paragraph is read semantically.** `TCVFΓModel` is a class of structures, the
-  proper `T`-convex pairs `(K, O)`: it has no sort `Γ` and is not given by sentences of a
-  two-sorted `L_TΓ`. Its models are those of `T_convex` in the language of `O`, which is
-  first-order (`TConvexQE`). The link with the `L_TΓ`-part of `TCVF^♭` (Definition 2.2) is not
-  formalized; that part is axiomatized directly in `TCVFflat`.
+* **Remark 2.14, last sentence**, that Corollary 2.15 is not available for `TCVF^♭`, stays not
+  formalized: the author's decision of 30 November 2026, confirming the formalization's choice;
+  the paper is unchanged. The sentence is correct. In a model whose `K` is larger than the prime
+  model of `T_exp` (a saturated model, or the `M^♭` of Section 1's Hahn model), `acπ⁻¹ : K → Γ₀`
+  is definable, but for `c ∈ K` outside the prime model `acπ⁻¹(c)` is not in the substructure
+  generated by `c`, whose `Γ`-part is the prime model of `T_exp`. So `acπ⁻¹` is not given
+  piecewise by terms.
+* **The setting paragraph is read semantically.** The paper now names the `L_TΓ`-theory: it is
+  `T_convex` read in `L_TΓ` (`VF` a model of `T`, `vv` a signed valuation onto `Γ₀` whose valuation
+  ring is proper and `T`-convex), and Definition 2.2 refers to it (corrected with the author's
+  approval of 30 November 2026). `TCVFΓModel` is the class of its models, given as the proper
+  `T`-convex pairs `(K, O)`: it has no sort `Γ`, and the sentences in `L_TΓ` are not written down.
+  These are the models of `T_convex` in the language of `O`, which is first-order (`TConvexQE`). The
+  `L_TΓ`-part of `TCVF^♭` is axiomatized directly in `TCVFflat`.
 * **The order on `E`** must agree with the powers (the author's decision of 30 November 2026). The
   axioms of `TCVF` use the order of `E` only through `0 < e`, in the clause that `P_e` preserves
   strict order for `e > 0`. `PowersMatchOrder` asks that `e > 0` hold exactly when `x^e > 1` for
   `x > 1`, in every model of `T`. Under it the powers with positive exponent are strictly
   increasing (`strictMono_pow_of_powersMatchOrder`), so this is no longer a cited input, and
-  `exists_canonical_TCVF` assumes it. Uniqueness (`tcvf_expansion_unique`,
-  `tcvf_expansions_iso`) holds for any order on `E`.
+  `exists_canonical_TCVF` assumes it. Uniqueness (`tcvf_expansion_unique`, `tcvf_expansions_iso`)
+  holds for any order on `E`. The paper now says that `ℰ` is an ordered subfield of `ℝ`, since `ℝ`
+  is a `T`-model (corrected with the author's approval of 30 November 2026). With the order of `ℝ`
+  the condition holds in the `T`-model `ℝ`, and so in every model, as `T` is complete; for `ℰ = ℚ`
+  Section 1 proves it (`powersMatchOrder_TanD`).
 * **Corollary 2.15.** The functions are total and single-valued, `f : VF^n → VF`; partial
   functions are made total (`totalize`), and maps into `VF^m` are treated coordinate by
   coordinate.
-* **Remark 2.21 (b), (c)** are stated for nonempty `A`: `dim(∅) = ⊥`, while `∅` injects into
-  `K^0`.
+* **Remark 2.21 (b), (c)** are stated for nonempty `A`: `dim(∅) = ⊥`, while `∅` injects into `K^0`.
+  The paper now restricts both to nonempty `A` (corrected with the author's approval of 30 November
+  2026).
 * **`Lemma328` stays cited** (the author's decision, 30 November 2026): Lemma 3.28 of Yin I is
   formalized in generalized Euler (`definable_almost_contraction`), and no bridge to that
   formalization is built.
@@ -654,8 +666,9 @@ only).
 Yin I, Lemma 3.28, is formalized in generalized Euler in its sorted `(VF, RV)` setting
 (`DefinableContraction.definable_almost_contraction`), with hypotheses of its own. A bridge from a
 model of `TKVF` to that setting is not built, so the lemma enters here as the named hypothesis
-`Lemma328`, restricted to what the proof uses. Corollary 3.16 of Yin I is not used: in the proof
-of (\*) the discs are chosen so that `rv` of the relevant terms is constant on them (see above).
+`Lemma328`, restricted to what the proof uses. Corollary 3.16 of Yin I is not used, in Lean or in
+the corrected paper: in the proof of (\*) the discs are chosen so that `rv` of the relevant terms is
+constant on them (see above).
 
 ## Hand-over
 
@@ -713,11 +726,19 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
   recorded; `mem_dclK_iff_definable` holds for `A = ∅` as well; the example after
   Definition 2.2, the first clause of Remark 2.3 and Remark 2.4 are recorded; stale lines in
   TARGETS and REUSE are corrected.
+- **Done at the end of 30 November 2026** (the author approved corrections to the paper that
+  follow the formalization): the setting paragraph names the `L_TΓ`-theory as `T_convex` read in
+  `L_TΓ`, and Definition 2.2 refers to it; `ℰ` is an ordered subfield of `ℝ`; the proof of (\*)
+  in Lemma 2.20 chooses the discs by saturation with the monotonicity theorem; Remark 2.21 (b),
+  (c) are restricted to nonempty sets. The author decided that the last sentence of Remark 2.14
+  stays not formalized and that Remark 2.4 is motivation only; the paper is unchanged there. The
+  records say so.
 - **Next steps:** none open among the items of 30 November 2026. `Lemma328` stays cited by the
   author's decision. Lemma 2.20 and Remark 2.21 rest on cited hypotheses only.
-- **Reported to the author:** the proof of (\*) chooses the discs by saturation instead of using
-  Yin I, Corollary 3.16 (see "The extension" above). The cited monotonicity theorem
-  `TermContinuity` (van den Dries 1998) is new; it falls under decision D8.
+- **Corrected in the paper with the author's approval of 30 November 2026:** the proof of (\*)
+  chooses the discs by saturation, with the monotonicity theorem, instead of using Yin I, Corollary
+  3.16, as the Lean proof does (see "The extension" above). The cited monotonicity theorem
+  `TermContinuity` (van den Dries 1998) falls under decision D8.
 - **Local setup:**
   - `.lake/packages` was filled from builds already made at the same revisions. Only one module
     of generalized Euler had to be rebuilt.
