@@ -578,7 +578,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 
 The Shoenfield test is stated for `L : Language.{u, u}` and models in `Type u`, the setting of
 generalized Euler's saturated extensions. The saturation needed there is
-`SaturatedExtension.IsSat V (max ℵ₀ |N|)⁺`. Theorems 2.5 and 2.13 will therefore be stated for a
+`SaturatedExtension.IsSat V (max ℵ₀ |N|)⁺`. Theorems 2.5 and 2.13 are therefore stated for a
 language `L_T` whose symbols and formulas live in the same universe.
 
 The proof of Lemma 2.8 differs from the paper's. The paper inducts on the nesting depth of
@@ -624,9 +624,9 @@ van den Dries (including joint work) may be taken as given.
 | van den Dries 1998, Chapters 3–4 (cell decomposition: a definable set with empty interior is covered by finitely many graphs) | Proposition 2.9, `lemmaV`, and through Proposition 2.9 Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `CellCover` (`Prop29Cited`) | stated, used |
 | Yin I, Lemma 3.28 (`rv`-contractibility away from a set of lower dimension), for `L_T`-terms on polydiscs over nonzero residues | Proposition 2.9, `lemmaV`, and through Proposition 2.9 Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `Lemma328` (`Prop29Cited`) | stated, used |
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension under definable bijections; o-minimal dimension is the projection dimension) | Remark 2.21 (d) | `OminimalDimInvariant` (`Remark221`) | stated, used |
-| Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` (through exchange for `cl_S` and the rank bound) | `VFDimRankBound` (`GenericPoint`) | stated, used; approved by the author (28 November 2026) |
+| Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c), (d) for `dim(A) = 0` (`remark_2_21_d_dim`) and the behaviour of `dim` (through exchange for `cl_S` and the rank bound, in `DimHyp`) | `VFDimRankBound` (`GenericPoint`) | stated, used; approved by the author (28 November 2026) |
 | Yin I, Remark 2.3 (the function symbols of `L_T` have uniform definitions from function symbols continuous in every model); van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (the residue field of a proper `T`-convex pair is a model of `T`, with matching continuous functions and residue sections); van den Dries 1998 (the named power functions are continuous) | Setting paragraph: the `L_TΓ`-theory and its unique expansion to `TCVF` | `TCVFExpansionInputs` (`TCVFGamma`) | stated, used; approved by the author (30 November 2026) |
-| van den Dries 1998, Chapter 3, (1.2) (the monotonicity theorem), through its consequence: a function given by an `L_T`-term in one variable, with parameters, is continuous on some open subinterval of every nonempty open interval | Lemma 2.20, proof of (\*): the discs; through (\*), Remark 2.21 (a), (b), (c) and the behaviour of `dim` (in `DimHyp`) | `TermContinuity` (`NewPointExtension`) | stated, used |
+| van den Dries 1998, Chapter 3, (1.2) (the monotonicity theorem), through its consequence: a function given by an `L_T`-term in one variable, with parameters, is continuous on some open subinterval of every nonempty open interval | Lemma 2.20, proof of (\*): the discs; through (\*), Remark 2.21 (a), (b), (c), (d) for `dim(A) = 0` (`remark_2_21_d_dim`) and the behaviour of `dim` (in `DimHyp`) | `TermContinuity` (`NewPointExtension`) | stated, used |
 
 The formulations of `ResidualStep` and `ValuationalStep` are ours. On the author's instruction
 (28 November 2026) they were reviewed against the sources in the formalization and kept. Both are
