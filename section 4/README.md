@@ -1,7 +1,7 @@
 # Section 4 · Universal additive invariant
 
-Lean 4 formalization of Section 4 of the paper, in progress. Run the following from this
-directory.
+Lean 4 formalization of Section 4 of the paper. All items are proved, under the cited hypotheses
+below, except the index of Lemma 4.21 (see Open). Run the following from this directory.
 
 ```sh
 lake build
@@ -54,6 +54,21 @@ proved in this sense, under the cited hypotheses listed further down.
 | Example 4.16, **for `RV`-pullbacks** (a change from the paper; see the notes): a special bijection of length `1` on an `S`-definable `RV`-pullback `A ⊆ VF^(k+1) × KΔ^(N − k − 1)` that targets the `VF`-coordinate `i` is relatively special in the `(i, i)`-coordinate. On the way: a component on an `RV`-pullback restricts to a component on each slice (other coordinates fixed), over any base containing the constants of the slice | `example_4_16`, `IsComp.slice` (with `sliceEmb`, `frozen_slice_iff`, `hullPolydisc_slice`, `compFun_slice`) | `Example416` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
+| Base change to `𝕊⟨a⟩` for finitely many points `a` (the hypotheses are kept, with the same `VdDEuler`); fiberwise data glued by compactness into finitely many definable pieces | `Hyp4X`, `Hyp4X.change`, `exists_family`, `Hyp4X.exists_finite_cover`, `firstPiece` | `Uniform` |
+| The paragraph before Definition 4.18 and Definition 4.18: one contraction step on the last `VF`-coordinate (`IsStep`), the `lg`-contracted set with the flag of the contracted coordinate (`contr`), sets with graded `KΔ`-coordinates (`KTail`, flags, `deg`, `gpart`) and their class `τG` in `𝒪 ⌞ 𝒪`; `ContrVal S Vd n m Fl A c`: some standard contraction of `A` has the class `c` (see the notes) | `IsStep`, `contr`, `τG`, `ContrVal`; other orders: `permV` | `Contraction`, `OrderIndep` |
+| Lemma 4.19 for sets with graded `KΔ`-coordinates | `Hyp4X.τG_eq_of_bijOn` | `ContrClass` |
+| Standard contractions exist (Corollary 3.5 in the fibers over `𝕊⟨a⟩`, glued by compactness) | `Hyp4X.exists_fc`, `Hyp4X.exists_step`, `Hyp4X.exists_contrVal` | `FCPoint`, `FCGlue`, `ContrExist` |
+| The standard contraction of an `RV`-pullback has the class of the set; that of `𝕃U` (padded) has the class of `U` | `Hyp4X.contrVal_of_isRVPullback`, `Hyp4X.contrVal_padN_liftG` | `ContrPullback`, `Prop425` |
+| Lemma 4.21 without the index `k + l` (see Open): fiberwise equal classes give equal classes of the standard contractions, in any common order | `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` | `Lemma421Base`, `Lemma421`, `OrderIndep` |
+| Corollary 4.22 | `Hyp4X.cor_4_22` | `Cor422` |
+| Lemma 4.24 (from Lemma 4.23, a cited input) | `Hyp4X.lemma_4_24`, `Hyp4X.swap_two` | `Lemma424` |
+| The paragraph before Proposition 4.25, first part: the class of a standard contraction does not depend on the order of the coordinates; for a fixed order it is unique | `Hyp4X.ordInv`, `Hyp4X.contrVal_perm`, `Hyp4X.contrVal_unique` | `OrderIndep` |
+| The paragraph before Proposition 4.25, second part: relatively unary bijections, and compositions of them, do not change the class of a standard contraction | `RelUnaryV`, `RUChainV`, `Hyp4X.contrVal_eq_of_relUnary`, `Hyp4X.contrVal_eq_of_chain` | `Prop425` |
+| The class of a standard contraction is additive along a `KΔ`-coordinate and over definable finite partitions | `Hyp4X.contrVal_tsl`, `Hyp4X.contrVal_union`, `Hyp4X.contrVal_iUnion` | `TagAdd`, `Prop425` |
+| Standard contractions of definably bijective sets have the same class | `Hyp4X.contrVal_eq_of_bij` | `Prop425` |
+| **Proposition 4.25** | `Hyp4X.prop_4_25` | `Prop425` |
+| **Theorem 4.26**: `∫ : gsk VF_* ≃+ 𝒪 ⌞ 𝒪`, with `∫ [A] = [U] / isp` iff `[A] = [𝕃U]`; for each `n`, `∫` maps the classes of `VF_n` bijectively onto those of `Λ[≤ n]` modulo `isp`; upon groupification `ggk VF_* ≃+ ℤ` | `Hyp4X.integral`, `Hyp4X.integral_mk_eq_iff`, `Hyp4X.integral_inDim`, `Hyp4X.groupEquiv` | `Theorem426` |
+| **Theorem 4.26**, semirings: the product of `VF_*` on classes, `𝕃` multiplicative, `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` and `≃+* gsk Λ[*] / isp`; `gsk VF_*` is a commutative semiring | `VFObj.prod_congr`, `VFObj.sigma_prod`, `liftOne_prod`, `Hyp4K.mk_liftG_mul`, `Hyp4X.integralRing`, `Hyp4X.integralRingIsp`, `Hyp4X.gvfCommSemiring` | `Theorem426Ring` |
 
 Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 
@@ -67,10 +82,20 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` | Section 2: the cited hypotheses of Remark 2.14 | `edef_toK` (Theorem 4.2) |
 | `YinCor56` | Section 3: Yin I, Corollary 5.6 | Proposition 4.6 (through Corollary 3.5) |
 | `YinLemma324` | Section 3: Yin I, Lemma 3.24 | Lemma 4.19 (through Lemma 3.9); an explicit argument of `Hyp4.lemma_4_19` |
+| `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), as in Section 3 | `Hyp4X` (Theorem 3.8 in the fibers, for the existence of standard contractions) |
+| `Lemma423Input` | Lemma 4.23 of the paper, for sets with graded `KΔ`-coordinates, over the bases `𝕊⟨F⟩` with `F` finite. The paper derives it from Yin I, Lemma 5.26, by a `K`-partition and compactness; that derivation is not formalized | Lemma 4.24, the independence of the order, Proposition 4.25, Theorem 4.26 |
+| `Lemma417Input` | Lemma 4.17 of the paper (`k ≥ 1`), in the representation of the standard contractions. The paper derives it from Yin I, Lemma 5.24, by a `K`-partition and compactness; that derivation is not formalized | Proposition 4.25, Theorem 4.26 |
 
 They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`; `Hyp4` adds those of
-Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). `YinLemma324` and
-`VdDFamily` are separate arguments of the results that use them.
+Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`); `Hyp4X` adds
+`YinLemma324`, `TermContinuity` and `#(function symbols of L_TK) < κ`, for the changes of base.
+`VdDFamily`, `Lemma423Input` and `Lemma417Input` are separate arguments of the results that use
+them.
+
+Decision U5 planned Yin I, Lemmas 5.24 and 5.26 as the cited inputs. The derivations of Lemmas 4.17
+and 4.23 from them (a `K`-partition, the cited lemma in each fiber, compactness) are not formalized,
+so Lemmas 4.17 and 4.23 themselves are the inputs. This is a change from the plan, for the author to
+confirm.
 
 ## Notes on the statements
 
@@ -130,14 +155,40 @@ Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`). 
   the component to the slice is then a component over `S⟨a⟩` (`IsComp.slice`).
 - **Remark 4.12** is proved as: `(U, V) ∈ isp` iff `U`, `V` have the same image in `𝒪 ⌞ 𝒪`
   (`isp_iff`). Lemma 4.10 gives the converse direction in positive top degree.
+- **Standard contractions** (Definition 4.18) are represented by their classes.
+  `ContrVal S Vd n m Fl A c` says that `A ⊆ VF^n × KΔ^m` (the `KΔ`-coordinates graded by the flags `Fl`) has a standard
+  contraction, contracting the `VF`-coordinates from the last to the first with steps definable
+  over `S`, whose object has the class `c` in `𝒪 ⌞ 𝒪` (equality there is `isp`, Remark 4.12). A
+  step acts on the fibers over the other `VF`-coordinates: an injection
+  `y ↦ (g(y), y_1, …, y_m, h(y))` with `h(y)` in `KΔ` and image an `RV`-pullback, followed by `lg`
+  and the flag of the contracted coordinate (`1` where it is not frozen). This class of steps is
+  wider than the paper's relatively special bijections; every standard contraction of the paper is
+  one, and all results hold for the wider class. A contraction in another order `σ` is a
+  contraction of `permV σ A`, the set with its `VF`-coordinates permuted.
+- **Relatively unary bijections** are used in the form of Definition 4.15 with `A' = A` and
+  `i = j` (the simplification the paper allows), for sets in `VF^n × KΔ^m` (`RelUnaryV`). Its
+  relation to `RelUnary` is a relabelling of the arity.
+- **Lemma 4.23** enters with a definable injection that keeps both `VF`-coordinates and the degree
+  (relatively unary in both coordinates), in the form for sets with graded `KΔ`-coordinates that the
+  proof of Lemma 4.24 uses in the fibers.
+- **Lemma 4.17** enters in its stated form: a definable finite partition with a composition of
+  relatively unary bijections on each piece. The remark after it (a bijection that is piecewise
+  such a composition is such a composition) is not used: the pieces are separated by a tag in `K`,
+  and the class of a standard contraction is additive along a `KΔ`-coordinate (`TagAdd`), because a
+  slice along a `KΔ`-coordinate is saturated for the `lg`-data.
+- **Proposition 4.25** is proved through the stronger statement `Hyp4X.contrVal_eq_of_bij`, applied
+  to `𝕃U` and `𝕃V` padded with zeros to a common arity, all coordinates read as `VF`-coordinates.
+- **Theorem 4.26** is stated with `gsk Λ[*] / isp` identified with `𝒪 ⌞ 𝒪` (Remark 4.12,
+  `ispQuotEquiv`). For `VF_n` it uses Proposition 4.6 for `VF_n` (`Hyp4.prop_4_6_graded`, with
+  Section 2's dimension theory under `DimHyp`), and not the index of Lemma 4.21.
 
 ## Open
 
-- Lemma 4.17; the standard contractions (Definition 4.18); Lemmas 4.21–4.24;
-  Proposition 4.25 ("only if"); Theorem 4.26.
-- **Dimension of `VF`-sets.** Section 2's dimension theory (Remark 2.21, under its bundle
-  `DimHyp`: `ω`-saturation and the cited hypotheses of Remark 2.21 (a); no new cited hypothesis) is
-  used for Proposition 4.6 for `VF_n`. Lemma 4.21's index `k + l` and Theorem 4.26 for `VF_n` will
-  use it too.
+- **The index `k + l` of Lemma 4.21.** Lemma 4.21 is proved for the classes in `𝒪 ⌞ 𝒪`. The
+  statement that the standard contractions are objects of `Λ[≤ k + l]`, with `l` the dimension of
+  the base, is not formalized. It needs a lower bound for the dimension of a set in terms of its
+  fibers (a fiber with a polydisc open in the contracted coordinate raises the dimension by one),
+  which Section 2's dimension theory does not provide. Theorem 4.26 for `VF_n` does not use it
+  (see the notes).
 - **Fubini over definable families in `K`** is proved (`KFubini`) from the cited `VdDFamily` and
   `VdDEuler.fiber`; it is the assembly step of Lemma 4.21.
