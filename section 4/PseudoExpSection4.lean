@@ -46,6 +46,7 @@ public import PseudoExpSection4.OrderIndep
 public import PseudoExpSection4.TagAdd
 public import PseudoExpSection4.Prop425
 public import PseudoExpSection4.Theorem426
+public import PseudoExpSection4.Theorem426Ring
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 
