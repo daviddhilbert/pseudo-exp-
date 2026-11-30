@@ -62,7 +62,8 @@ The statements follow the corrected manuscript that the author approved. Notatio
   - the identification of `Γ` with signed values, `RV/K⁺`, via `SignedValue` (**import**, then **bridge**);
   - first-order axioms for the reduct (**bridge**).
 - **Status: proved in the semantic reading** (30 November 2026): the class of models, not the
-  first-order axioms of the statement. From generalized Euler's release v1.0.2, assuming
+  first-order axioms of the statement. From generalized Euler (release v1.0.2 when it was proved;
+  the pinned release is now v1.0.4), assuming
   `TConvexQE` and the cited `TCVFExpansionInputs` (approved by the author on 30 November 2026)
   (`TCVFGamma`). The models of the `L_TΓ`-theory are the proper `T`-convex pairs `(K, O)`
   (`TCVFΓModel`): a model of `T` with a `T`-convex, nontrivially valued valuation ring `O`, which

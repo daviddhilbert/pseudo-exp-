@@ -18,7 +18,7 @@ hypothesis listed in their READMEs.
 
 | Need here | Declarations |
 | --- | --- |
-| Hypotheses on `T` | `EliminatesQuantifiers`, Mathlib `Theory.IsUniversal`, `IsOMinimalFieldTheory` (not used; corrected at v1.0.2 to tie the order to `L`, and then it implies the predicate used here, `isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory`; see the README), `IsPowerBoundedTheory`, `OrderedFieldTerms` / `InterpretsOrderedFieldTerms` (field operations as `L`-terms, with order as the one relation) |
+| Hypotheses on `T` | `EliminatesQuantifiers`, Mathlib `Theory.IsUniversal`, `IsOMinimalFieldTheory` (not used; corrected at v1.0.2 to tie the order to `L`, and then it implies the predicate used here, `isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory`; see the README), `IsPowerBoundedTheory` (not used; tied to the order named by `L` at v1.0.3), `OrderedFieldTerms` / `InterpretsOrderedFieldTerms` (field operations as `L`-terms, with order as the one relation) |
 | Field of exponents | `NamedFieldPowers` (powers given by `graph : E → L.Formula (Fin 2)`), `AgreesWithFieldPower`, `existsUnique_leadingTermPowerFamily`, `RVVectorSpace.unsignedValueModule` |
 | T-convexity, RV, residue field | `convexLanguage` (= `L.sum ringPredicateLanguage`), `IsTConvex`, `RV0`, `Residue`, `canonicalStructure`, `SignedValue` |
 | Consequences of QE | `elementaryEmbeddingOfQE`, `partialElementaryOfQE` |
@@ -46,7 +46,8 @@ ingredients, not its theorem, which is also what the paper does.
 `SaturatedElementaryExtension` (all of it), `TConvexResidueModel`, `OneGeneratorWilkieBounds`,
 `ResidueSectionsOnElementaryPullbacks` and `mem_termClosure_iff_definable_singleton`. They are all
 present at revision `b2682573` (28 Nov 2026), the pinned revision until 30 November 2026, and at
-release v1.0.2 (commit `1a631ea`), the pinned revision since then (see D3).
+releases v1.0.2 (commit `1a631ea`) and v1.0.4 (commit `fc88d5f`), pinned in turn on 30 November
+2026; v1.0.4 is the pinned revision now (see D3).
 
 ### hilbert-mathlib and the ACVF projects
 
@@ -73,8 +74,9 @@ release v1.0.2 (commit `1a631ea`), the pinned revision since then (see D3).
 **Reuse generalized Euler and build the new language here. Do not depend on hilbert-mathlib or on
 the ACVF projects.** In more detail:
 
-1. **Dependency** (approved, D3). generalized Euler is required by `git` at release v1.0.2, commit
-   `1a631ea` (at revision `b2682573` until 30 November 2026),
+1. **Dependency** (approved, D3). generalized Euler is required by `git` at release v1.0.4, commit
+   `fc88d5f` (at revision `b2682573` until 30 November 2026, then briefly at release v1.0.2,
+   commit `1a631ea`),
    with `subDir = "section 3"`. This brings in its section 2 through the path requirement inside
    the same clone, so there is only one copy of `generalized_euler_section2`. The plan was to use
    generalized Euler's section 2 throughout, and its section 3 for Proposition 2.9 (Lemma 3.28)
@@ -108,7 +110,7 @@ other decisions to the formalization's judgement. They are settled as follows.
 | --- | --- | --- |
 | **D1** | How to formalize "hypogenous" | A structure holding exactly the properties Section 2 uses: complete, universal, QE, o-minimal, polynomially bounded, functional language, and the field of exponents with its power formulas. Every Section 2 theorem is stated for it. The full definition, with `T_an` and the `T`-model `ℝ`, is added with Section 1 together with the lemma "full ⇒ used". The theorems carry fewer hypotheses than the paper's, never more. |
 | **D2** | How to formalize `T_exp` | An `L_exp`-theory extending `T`, epigenous (complete, universal, QE, o-minimal), whose models satisfy: `exp` is an ordered-group isomorphism `(K, +) → (K⁺, ·)`, `log` is its inverse on `K⁺`, and `log x = 0` for `x ≤ 0`. The paper leaves `log` on `x ≤ 0` open; the choice affects no result. |
-| **D3** | Dependency | Approved by the author. generalized Euler at revision `b2682573`, required with `subDir = "section 3"`; its section 2 comes through the path requirement inside the same clone. No hilbert-mathlib. **Pin moved on 30 November 2026** (author's instruction) to release v1.0.2, commit `1a631ea`: it corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`, which at `b2682573` quantify over field orders not tied to the language, so that no theory satisfies them. Same Mathlib revision and toolchain; no Section 2 statement changed. |
+| **D3** | Dependency | Approved by the author. generalized Euler at revision `b2682573`, required with `subDir = "section 3"`; its section 2 comes through the path requirement inside the same clone. No hilbert-mathlib. **Pin moved on 30 November 2026** (author's instruction) to release v1.0.2, commit `1a631ea`: it corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`, which at `b2682573` quantify over field orders not tied to the language, so that no theory satisfies them. Same Mathlib revision and toolchain; no Section 2 statement changed. **Moved again on 30 November 2026** (author's instruction) to release v1.0.4, commit `fc88d5f`: it repairs `MMSBijectionDimension`, `MMSFiniteUnionDimension` and `MMSRankDimension`, which lacked a density premise, and `RestrictedAnalyticHahnFacts.universal`, which had no instances up to v1.0.3, and it removes the unused `exists_qf_equivalent_of_canonical_representative_step`. No declaration of Sections 1–4 reaches any of these (checked over statements, definition bodies and constructors). Same Mathlib revision and toolchain; no Section 2 statement changed. |
 | **D4** | Build | generalized Euler and Mathlib are set up from copies of builds already made at the same revisions, so nothing is rebuilt that is already built. |
 | **D5** | The expansion of `ℝ((t^ℝ))` satisfying the power scheme (paragraph after Definition 2.2) | Formalized with Section 1 and the Hahn field. **Superseded on 30 November 2026** by Section 1's decision S3 (the author's): the field of exponents is `ℚ`, so the power scheme follows from the other axioms (`power_scheme_of_rat`), and the expansion for a field of exponents larger than `ℚ` is not formalized. |
 | **D6** | Universality (Remark 2.3, last sentence; the claim after Definition 2.11) | Formalized as "every substructure of a model is a model", which is what the proofs use. |

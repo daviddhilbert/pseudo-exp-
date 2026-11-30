@@ -42,8 +42,8 @@ The interface reuses generalized Euler's `OrderedFieldTerms`, `EliminatesQuantif
 O-minimality and polynomial boundedness are asked of the models of `T` whose field and order are
 the ones that the terms of `L_T` define (`InterpretsOrderedFieldTerms`), as in the other
 quantifications over models below. Generalized Euler's `IsOMinimalFieldTheory`, as corrected in its
-release v1.0.2 (the pinned revision), also ties the order to the language, but it asks for
-o-minimality under every family of ordered-field terms of `L`. It implies
+release v1.0.2 (and so in v1.0.4, the pinned revision), also ties the order to the language, but
+it asks for o-minimality under every family of ordered-field terms of `L`. It implies
 `IsOMinimalOrderedFieldTheory T F` for each `F`
 (`isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory`, in `KModel`). Before that release it put
 any field and order on the carrier of a model, unrelated to `L`, and no theory with a model that is

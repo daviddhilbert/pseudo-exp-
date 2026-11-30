@@ -95,9 +95,10 @@ theorem isOMinimal_K : IsOMinimal (K := D.kSubstructure) L := by
 
 end TKVFModel
 
-/-- Generalized Euler's `IsOMinimalFieldTheory` (corrected in its release v1.0.2) asks for
-o-minimality of the models of `T` under every family of ordered-field terms of `L`; so it gives
-the o-minimality that `Hypogenous` asks for, under the terms `F`. -/
+/-- Generalized Euler's `IsOMinimalFieldTheory` (corrected in its release v1.0.2, and so in the
+pinned release v1.0.4) asks for o-minimality of the models of `T` under every family of
+ordered-field terms of `L`; so it gives the o-minimality that `Hypogenous` asks for, under the
+terms `F`. -/
 theorem isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory {T : L.Theory}
     (h : IsOMinimalFieldTheory.{u, v, w} T) (F : OrderedFieldTerms L) :
     IsOMinimalOrderedFieldTheory.{u, v, w} T F :=

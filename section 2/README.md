@@ -17,12 +17,20 @@ The package uses the Lean and Mathlib revisions of the sibling projects. Import
 prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions D1–D8, settled on
 28 November 2026; the author reversed D7 on 29 November 2026.
 
-The package requires generalized Euler (sections 2 and 3) at its release v1.0.2 (commit
-`1a631ea`). The pin was moved there from revision `b2682573` on 30 November 2026, on the author's
-instruction: v1.0.2 corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`,
+The package requires generalized Euler (sections 2 and 3) at its release v1.0.4 (commit
+`fc88d5f`), pinned on 30 November 2026 on the author's instruction. Earlier that day the pin had
+been moved, also on the author's instruction, from revision `b2682573` to release v1.0.2 (commit
+`1a631ea`): v1.0.2 corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`,
 which at `b2682573` quantify over field orders not tied to the language, so that no theory
 satisfies them. Section 2 states none of its results with either predicate (see "Definitions in
-place"); its statements are unchanged.
+place"); its statements are unchanged. v1.0.3 ties `IsPowerBoundedTheory` to the order named by the
+language; Section 2 does not use it. v1.0.4 repairs literature inputs that had no instances up to
+v1.0.3: `MMSBijectionDimension`, `MMSFiniteUnionDimension` and `MMSRankDimension`, which lacked a
+density premise (they now assume a dense order without endpoints), and
+`RestrictedAnalyticHahnFacts.universal`. It also removes the unused
+`exists_qf_equivalent_of_canonical_representative_step`. A reachability check over statements,
+definition bodies and constructors shows that no declaration of Sections 1–4 reaches any of these,
+so again no statement of Section 2 changes. Mathlib and the toolchain are the same.
 
 Lean names in the tables below are relative to the namespace in the table's header. A name with
 an explicit prefix (`SignedValuedData.`, `TKVFModel.`) is relative to `PseudoExp.Section2`.
@@ -89,9 +97,10 @@ for every theory with a model that is an ordered field through terms of `L` (mov
 `L`-structure along a permutation of the carrier that is not monotone, and keep the field and the
 order). So no `TKVFModel` existed, and the theorems that assume one held vacuously. The two uses
 of the field (`isOMinimal_K`, `pw_strictMonoOn_or_strictAntiOn`) have the interpretation of the
-terms at hand, and nothing else changed. Generalized Euler's release v1.0.2, pinned since
-30 November 2026, corrects `IsOMinimalFieldTheory` in the same way, but asks for o-minimality under
-every family of ordered-field terms of `L`; it implies `IsOMinimalOrderedFieldTheory T F`
+terms at hand, and nothing else changed. Generalized Euler's release v1.0.2 corrects
+`IsOMinimalFieldTheory` in the same way (the pinned release v1.0.4 keeps that form), but asks for
+o-minimality under every family of ordered-field terms of `L`; it implies
+`IsOMinimalOrderedFieldTheory T F`
 (`isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory`, module `KModel`). `Hypogenous` keeps its
 own predicate, for the terms of `L_T` only, so its statement is that of 29 November 2026.
 
@@ -674,6 +683,12 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
   with no change to its statements, and the axioms of its main results are unchanged;
   `isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory` relates the corrected predicate to
   `Hypogenous.ominimal`.
+- **Done later on 30 November 2026** (author's instruction): generalized Euler pinned at release
+  v1.0.4, commit `fc88d5f`, for its repairs of the Macpherson–Marker–Steinhorn dimension inputs
+  and of `RestrictedAnalyticHahnFacts.universal`, none of which Sections 1–4 reach. The move was
+  made in the manifests of all four sections at once. Same Mathlib revision and toolchain;
+  Section 2 builds with no change to its statements, and every declaration uses only `propext`,
+  `Classical.choice` and `Quot.sound`.
 - **Done on 30 November 2026** (author's instruction to repair the open items of Section 2):
   `lg(A) ⊆ KΔ(A)`; `tkClosure` and `dclK` as the definable closures (Corollary 2.15,
   second sentence; Notation 2.16); the description and uniqueness of the prime model
