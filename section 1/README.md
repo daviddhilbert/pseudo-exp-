@@ -40,7 +40,7 @@ lake build
 ### The model of the setting (M1–M5): proved
 
 Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`; a check of all 841 declarations of the library finds no other
+`Classical.choice` and `Quot.sound`; a check of all 869 declarations of the library finds no other
 axiom. The main statement is:
 
 ```lean
@@ -75,6 +75,7 @@ Other parts of Section 1 proved along the way:
 | P1: restricted analytic functions; `L_an`, `L_an^D`, `ℝ_an^D`, `T_an` | `RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`, `TexpD` | `RestrictedAnalytic`, `LanguageAn` |
 | P2: the Hahn field with its order; `a ↦ a t^0` preserves and reflects the order | `RealHahn`, `hC`, `hC_le_hC` | `HahnField` |
 | P2, P3: the leading exponent decreases along positive elements; the valuation ring `{min supp ≥ 0}` is the convex hull of `ℝ` | `ord_le_ord_of_le`, `exists_hC_le_le_iff`, `hahn_valuationSubring_iff` | `HahnField`, `HahnModel` |
+| S7 (P3): the paper's definition of a hypogenous theory, with the order and field operations of `L_an^D` through a language map; every model is an ordered field through them; with Section 2's added data (functional language, field of exponents) it gives Section 2's `Hypogenous`; the intended `T` satisfies it | `HypogenousPaper`, `inclTerms`, `HypogenousPaper.orderedField`, `HypogenousPaper.toHypogenous`, `hypogenousPaper_TanD` | `HypogenousPaper` |
 | P1: every model of `T_an^D` reducts along `L_an →ᴸ L_an^D` to a model of `T_an = Th(ℝ_an)` (from DMM94's universal axiomatization) | `models_Tan_of_TanD` | `Reduct` |
 | P2.3: the maximal ideal is `{min supp > 0}` (with `0`) | `mem_hahnMaxIdeal_iff`, `mem_hahnRing_iff` | `HahnRealClosed` |
 | P2.4: the residue map on `K` is an isomorphism onto the residue field (its inverse is the section onto `K`), so the residue field is `≅ ℝ`; the residue of `x ∈ 𝒪` is its constant coefficient | `SignedValuedData.resK` (Section 2), `hahnResidueEquiv`, `hahnResidueEquiv_residue` | `HahnRealClosed` |
@@ -178,9 +179,9 @@ approved them on 30 November 2026 where the bibliography does not cover the need
   bijections over `𝕄` (both directions, and for Section 4's `VF_*`), and the second highlighted
   result for the `VF_*` of `ℝ((t^ℝ))`. Then P1 (`T_an^D ⊨ T_an`), P2.3–P2.5 (maximal ideal,
   residue field, real closedness; henselianity from Engler–Prestel), P4.3 (`res ∘ ac`) and P9
-  (`Δ`, two-sorted `π`).
-- **Next:**
-  - S7: the paper's definition of "hypogenous" (low priority).
+  (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous").
+- **Open:** nothing among M1–M7, P1–P14, P16, P17 and S7. On the author's request only: the
+  natural interpretation of restricted analytic functions (P2.6), P15 and the closing Remark.
 - **Held:** a field of exponents larger than `ℚ` (S3).
 - **Local setup:**
   - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.

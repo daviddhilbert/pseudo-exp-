@@ -10,6 +10,7 @@ public import PseudoExpSection1.ExpLaws
 public import PseudoExpSection1.Cited
 public import PseudoExpSection1.Reduct
 public import PseudoExpSection1.Hypogenous
+public import PseudoExpSection1.HypogenousPaper
 public import PseudoExpSection1.HahnField
 public import PseudoExpSection1.HahnModel
 public import PseudoExpSection1.Remarks
