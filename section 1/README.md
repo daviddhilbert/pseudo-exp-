@@ -40,7 +40,7 @@ lake build
 ### The model of the setting (M1–M5): proved
 
 Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`; a check of all 793 declarations of the library finds no other
+`Classical.choice` and `Quot.sound`; a check of all 841 declarations of the library finds no other
 axiom. The main statement is:
 
 ```lean
@@ -75,6 +75,13 @@ Other parts of Section 1 proved along the way:
 | P1: restricted analytic functions; `L_an`, `L_an^D`, `ℝ_an^D`, `T_an` | `RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`, `TexpD` | `RestrictedAnalytic`, `LanguageAn` |
 | P2: the Hahn field with its order; `a ↦ a t^0` preserves and reflects the order | `RealHahn`, `hC`, `hC_le_hC` | `HahnField` |
 | P2, P3: the leading exponent decreases along positive elements; the valuation ring `{min supp ≥ 0}` is the convex hull of `ℝ` | `ord_le_ord_of_le`, `exists_hC_le_le_iff`, `hahn_valuationSubring_iff` | `HahnField`, `HahnModel` |
+| P1: every model of `T_an^D` reducts along `L_an →ᴸ L_an^D` to a model of `T_an = Th(ℝ_an)` (from DMM94's universal axiomatization) | `models_Tan_of_TanD` | `Reduct` |
+| P2.3: the maximal ideal is `{min supp > 0}` (with `0`) | `mem_hahnMaxIdeal_iff`, `mem_hahnRing_iff` | `HahnRealClosed` |
+| P2.4: the residue map on `K` is an isomorphism onto the residue field (its inverse is the section onto `K`), so the residue field is `≅ ℝ`; the residue of `x ∈ 𝒪` is its constant coefficient | `SignedValuedData.resK` (Section 2), `hahnResidueEquiv`, `hahnResidueEquiv_residue` | `HahnRealClosed` |
+| P2.5: `ℝ((t^ℝ))` is real closed, from the cited expansion only: nonnegative elements are squares (root symbol), odd-degree polynomials have roots (one sentence per degree, true in `ℝ` by the intermediate value theorem, moved along the elementary embedding) | `isRealClosed_hahn`, `rootSentence`, `real_exists_isRoot_of_odd` | `HahnRealClosed` |
+| P2.5: `(ℝ((t^ℝ)), 𝒪)` is henselian; assumes the cited `ConvexHenselian` | `henselian_hahnRing` | `HahnRealClosed` |
+| P4.3: `res ∘ ac` is a reduced angular component map: multiplicative, and equal to `res` on the units of `𝒪`; through `𝒪/𝔪 ≅ ℝ` it is the leading coefficient | `hahnResAc`, `hahnResAc_mul`, `hahnResAc_ne_zero`, `hahnResAc_of_isUnit`, `hahnResidueEquiv_resAc` | `HahnRealClosed` |
+| P9: `Δ = {a t^{-log|a|}}` is `π(K^×)`; in the two-sorted form `π : ℝ^× → 𝕄^×` is a homomorphism onto `Δ`, a cross-section of `𝕄^× → RV → Γ ≅ ℝ^×`, and `ac ∘ π = (a ↦ a t^0)` | `hahnΔ`, `image_hπ_eq`, `deltaHom`, `range_deltaHom`, `gammaHom_rvUnit_deltaHom`, `hac_deltaHom` | `HahnDelta` |
 | P9, in the `TKVF` form: `π` is a homomorphism and a cross-section, and `acπ = id` | `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`) | `HahnModel` |
 | P4: two series have the same `rv` exactly when they have the same leading term | `rv_eq_rv_iff_leading` (with `hahnRing`) | `HahnRV` |
 | P4: `RV ≅ ℝ ⊕ ℝ^×` through `rv(a_q t^q) ↦ (q, a_q)` | `hahnRVEquiv`, `hahnRVEquiv_rvUnit` | `HahnRV` |
@@ -151,6 +158,7 @@ checked against the paper yet.
 | `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94; Knight–Pillay–Steinhorn 1986 | M2: `ominimal` |
 | `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (number unchecked) | M3–M5 |
 | `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
+| `ConvexHenselian` | a convex valuation ring of a real closed ordered field is henselian | Engler–Prestel, *Valued Fields*, Thm. 4.3.7 | P2.5: `henselian_hahnRing` only (decision S6) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
 | `TConvexQE`, `TCVFExpansionInputs` | Section 2's cited inputs of the expansion to `TCVF` | see Section 2's README | P5: `hahn_TCVF` |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep`, `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover`, `TermContinuity` | Section 4's theory-level cited hypotheses of `Hyp4X` (Theorems 2.13 and 4.2, Remark 2.14, Section 3) | see Sections 2–4's READMEs | P17: `highlight_2`, `highlight_2_hahn` |
@@ -159,7 +167,7 @@ checked against the paper yet.
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
 further citation. `DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
-Knight–Pillay–Steinhorn 1986, Miller 1996 and, for a later target, Engler–Prestel. The author
+Knight–Pillay–Steinhorn 1986, Miller 1996 and Engler–Prestel. The author
 approved them on 30 November 2026 where the bibliography does not cover the need.
 
 ## Hand-over
@@ -168,10 +176,11 @@ approved them on 30 November 2026 where the bibliography does not cover the need
   theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above. Also P4, P5, P8 and
   P10–P16. Then M6, S5 and P17: the saturated extension, the correspondence of definable sets and
   bijections over `𝕄` (both directions, and for Section 4's `VF_*`), and the second highlighted
-  result for the `VF_*` of `ℝ((t^ℝ))`.
+  result for the `VF_*` of `ℝ((t^ℝ))`. Then P1 (`T_an^D ⊨ T_an`), P2.3–P2.5 (maximal ideal,
+  residue field, real closedness; henselianity from Engler–Prestel), P4.3 (`res ∘ ac`) and P9
+  (`Δ`, two-sorted `π`).
 - **Next:**
-  - P2: the residue section, real closedness from the expansion, and henselianity.
-  - S7: the paper's definition of "hypogenous".
+  - S7: the paper's definition of "hypogenous" (low priority).
 - **Held:** a field of exponents larger than `ℚ` (S3).
 - **Local setup:**
   - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.

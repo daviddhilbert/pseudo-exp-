@@ -8,6 +8,7 @@ public import PseudoExpSection1.RatPow
 public import PseudoExpSection1.ModelPowers
 public import PseudoExpSection1.ExpLaws
 public import PseudoExpSection1.Cited
+public import PseudoExpSection1.Reduct
 public import PseudoExpSection1.Hypogenous
 public import PseudoExpSection1.HahnField
 public import PseudoExpSection1.HahnModel
@@ -17,6 +18,8 @@ public import PseudoExpSection1.HahnRV
 public import PseudoExpSection1.RestrictedExp
 public import PseudoExpSection1.ExpO
 public import PseudoExpSection1.Tempered
+public import PseudoExpSection1.HahnRealClosed
+public import PseudoExpSection1.HahnDelta
 public import PseudoExpSection1.Definable
 public import PseudoExpSection1.HahnVF
 public import PseudoExpSection1.Highlight2

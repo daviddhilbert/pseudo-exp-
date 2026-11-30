@@ -181,7 +181,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
     `Lan →ᴸ LanD`.
   - `TanD ⊨ Tan` along the inclusion (**plan**, from `complete`).
 - **Prerequisites.** The facts are **cited** as in M1.
-- **Status.** **Definitions in place** (`RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`); the facts on `T_an` are cited (`DMMFacts`). `TanD ⊨ Tan` along `lanToLanD` is not stated yet.
+- **Status.** **Definitions in place** (`RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`); the facts on `T_an` are cited (`DMMFacts`). **Proved**: `models_Tan_of_TanD` (module `Reduct`): every model of `TanD`, with the `L_an`-structure along `lanToLanD`, is a model of `Tan`, from `DMM94UniversalTan`.
 
 ### P2. The Hahn field `ℝ((t^ℝ))`
 
@@ -211,7 +211,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      interpretation is **not formalized** for now (decision S2): Taylor expansions at standard
      parts, multivariate summable families of Hahn series. If wanted, vdD–S, Prop. 10.4 (`G`
      archimedean) shows that the cited expansion is the natural one.
-- **Status.** 1, 2 and the order: in place (`RealHahn`, `hC`, `hC_le_hC`, `ord_le_ord_of_le`); 3: the valuation ring as `{ord ≥ 0}` is `hahn_valuationSubring_iff` (module `HahnModel`), as the convex hull of `ℝ` (`exists_hC_le_le_iff`). 4, 5: not started. 6: cited (`HahnExpansion`).
+- **Status.** 1, 2 and the order: in place (`RealHahn`, `hC`, `hC_le_hC`, `ord_le_ord_of_le`). 3: the valuation ring as `{ord ≥ 0}` is `hahn_valuationSubring_iff` (module `HahnModel`), as the convex hull of `ℝ` (`exists_hC_le_le_iff`); the maximal ideal is `mem_hahnMaxIdeal_iff`. 4: **proved**, `hahnResidueEquiv` (Section 2's `resK` followed by `K ≅ ℝ`) and `hahnResidueEquiv_residue` (the residue is the constant coefficient). 5: **proved**, `isRealClosed_hahn` from the expansion with no further citation (squares through the root symbol; odd-degree roots through `rootSentence`, true in `ℝ` by the intermediate value theorem), and `henselian_hahnRing` from the cited `ConvexHenselian` (Engler–Prestel, Thm. 4.3.7) (module `HahnRealClosed`). 6: cited (`HahnExpansion`).
 
 ### P3. A hypogenous `T`; the expansion of `ℝ((t^ℝ))`; `T`-convexity of `𝒪`
 
@@ -255,7 +255,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   4. `hahn_rv_lt_iff` (**bridge**, from generalized Euler's `hahn_rv_single_lt_iff`, with
      generalized Euler's `rvLinearOrder` on `RV0 𝒪`). Also `not_lex`: `rv(t) < rv(1)` while
      `(1, 1) > (0, 1)` lexicographically (**plan**).
-- **Status.** **Proved**: `rv_eq_rv_iff_leading`, `hahnRVEquiv`, `rv_lt_rv_iff_pairLt`, `rv_t_lt_rv_one` (module `HahnRV`). 3: `ac` is M3's `hac`; `res ∘ ac` as a separate statement is not stated (the angular-component axioms of `SignedValuedData` hold).
+- **Status.** **Proved**: `rv_eq_rv_iff_leading`, `hahnRVEquiv`, `rv_lt_rv_iff_pairLt`, `rv_t_lt_rv_one` (module `HahnRV`). 3: `ac` is M3's `hac`; `res ∘ ac` is a reduced angular component map, **proved**: `hahnResAc`, `hahnResAc_mul`, `hahnResAc_of_isUnit` (module `HahnRealClosed`).
 
 ### P5. `Γ ≅ ℝ^×`, the signed valuation, and the `TCVF`-model
 
@@ -333,7 +333,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
 - **Lean.** `hahnΔ`, with `π_mul`, `vv_π`, `ac_π` from M3. `acπ = id` on `K` is the `TKVF` form
   of (Ax♭ 6), and the `T_exp`-isomorphism is M5's `M^♭`, with `Γ = K`. A two-sorted version with
   `Γ = ℝˣ ∪ {0}` itself is the composite with P5.2 (**plan**).
-- **Status.** In the `TKVF` form, **proved** as fields of `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`). `hahnΔ` and the two-sorted version: not started.
+- **Status.** In the `TKVF` form, **proved** as fields of `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`). `hahnΔ` and the two-sorted version, **proved**: `image_hπ_eq`, `deltaHom`, `range_deltaHom`, `gammaHom_rvUnit_deltaHom`, `hac_deltaHom` (module `HahnDelta`). The `T_exp`-isomorphism `Γ_0 ≅ K` is M5's `M^♭`.
 
 ### P10. Remark on cross-sections and `acπ`
 
