@@ -40,6 +40,7 @@ public import PseudoExpSection4.Lemma421Base
 public import PseudoExpSection4.Lemma421
 public import PseudoExpSection4.Cor422
 public import PseudoExpSection4.ContrExist
+public import PseudoExpSection4.ContrPullback
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 
