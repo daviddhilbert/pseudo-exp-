@@ -29,8 +29,10 @@ bridged, cited or proved here.
 
 Section 5 of generalized Euler formalizes Yin I, Section 5, including Lemma 5.38 and Proposition
 5.39, without `sorry`. It is not a dependency of this project; Section 2 requires generalized Euler's
-section 3 only (revision `b2682573` at the time of this survey; release v1.0.2, `1a631ea`, since
-30 November 2026).
+section 3 only (revision `b2682573` at the time of this survey; then release v1.0.2, `1a631ea`, and
+since 30 November 2026 release v1.0.4, `fc88d5f`). v1.0.4 repairs `MMSBijectionDimension`, its
+siblings and `RestrictedAnalyticHahnFacts.universal`, which Sections 1–4 do not reach; in section 5
+it changes only `CanonicalRVProjectionLaws.lean`.
 
 **The generic core** uses nothing but Mathlib:
 
@@ -97,8 +99,8 @@ Note of 30 November 2026 on U4 (option (a) was taken). Only `BlowupSteps`, `blow
 `blowup_exact_grid` are used (Lemma 4.13). The copies of `contraction_order_of_adjacent_exchange`
 and `contraction_class_along_unary_chain` were removed: the independence of the order of
 contraction (`OrderIndep`) and the chain step (`Hyp4X.contrVal_eq_of_chain`) are proved directly,
-without them. The source file, `BlowupIteration.lean`, is
-the same at revision `b2682573` and at release v1.0.2 (`1a631ea`).
+without them. The source file, `BlowupIteration.lean`, is the same at revision `b2682573` and at
+releases v1.0.2 (`1a631ea`) and v1.0.4 (`fc88d5f`).
 
 Note of 30 November 2026 on U1. The agreement of `Def^C_K` with the `K(𝕊)`-definable sets of the
 field `K` is proved in both directions, for objects and for isomorphisms: `Hyp4K.edef_over` and its

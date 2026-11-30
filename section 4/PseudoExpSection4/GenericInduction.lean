@@ -7,7 +7,7 @@ public import Mathlib.Logic.Relation
 
 Decision U4: these lemmas are copied, with their proofs, from generalized Euler
 (`daviddhilbert/generalized-Euler`, revision `b2682573`, Apache License 2.0; the file is unchanged
-at release v1.0.2, `1a631ea`), section 5, `Section5/BlowupIteration.lean`:
+at releases v1.0.2, `1a631ea`, and v1.0.4, `fc88d5f`), section 5, `Section5/BlowupIteration.lean`:
 
 * `BlowupSteps`, `blowupSteps_trans` and `blowup_exact_grid`: exact complementary lengths from a
   one-step diamond, the formal content of [Yin I, Lemma 5.29] (Lemma 4.13).

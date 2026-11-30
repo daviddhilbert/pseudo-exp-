@@ -18,8 +18,11 @@ lake build
 ```
 
 The package uses the Lean and Mathlib revisions of the sibling projects and requires Section 3 by
-path. Generalized Euler is pinned, through Section 2, at release v1.0.2 (`1a631ea`) since
-30 November 2026; Section 4 builds against it with the axioms of its main results unchanged.
+path. Generalized Euler is pinned, through Section 2, at release v1.0.4 (`fc88d5f`), since
+30 November 2026 (before that at v1.0.2, `1a631ea`, and at `b2682573`). v1.0.4 repairs
+`MMSBijectionDimension`, its siblings and `RestrictedAnalyticHahnFacts.universal`, which Section 4
+does not reach; Section 4 builds against it, and all its declarations use only `propext`,
+`Classical.choice` and `Quot.sound`.
 Import `PseudoExpSection4` for the public declarations.
 
 [TARGETS.md](TARGETS.md) lists every item of the section with its intended statement and
@@ -121,8 +124,8 @@ All results:
 | **Theorem 4.26**, groupification as rings: `ggk VF_* ≃+* ℤ`, `of` multiplicative | `Hyp4X.ggkRingEquiv`, `Hyp4X.ggk_of_mul`, `Hyp4X.ggk_of_one`; from Yin I: `Hyp4X.ggkRingEquivYin`, `Hyp4X.ggk_of_mul_yin`, `Hyp4X.ggk_of_one_yin` | `Prop46Ring`, `MainYinRing` |
 
 Generic lemmas copied from generalized Euler (decision U4), revision `b2682573`, section 5,
-`Section5/BlowupIteration.lean` (unchanged at release v1.0.2): `BlowupSteps`, `blowupSteps_trans`,
-`blowup_exact_grid`, in `GenericInduction`. The two lemmas of
+`Section5/BlowupIteration.lean` (unchanged at releases v1.0.2 and v1.0.4): `BlowupSteps`,
+`blowupSteps_trans`, `blowup_exact_grid`, in `GenericInduction`. The two lemmas of
 `Section5/ContractionOrderInduction.lean` also copied under U4 were removed on 30 November 2026,
 unused: the independence of the order and the chain step are proved directly (`OrderIndep`,
 `Hyp4X.contrVal_eq_of_chain`).
@@ -256,14 +259,14 @@ derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
   semiring isomorphism for the geometric operations.
 - **Standard contractions** (Definition 4.18) are represented by their classes.
   `ContrVal S Vd n m Fl A c` says that `A ⊆ VF^n × KΔ^m` (the `KΔ`-coordinates graded by the flags
-  `Fl`) has a standard contraction, contracting the `VF`-coordinates from the last to the first with steps definable over
-  `S`, whose object has the class `c` in `𝒪 ⌞ 𝒪` (equality there is `isp`, Remark 4.12). A step acts
-  on the fibers over the other `VF`-coordinates: an injection `y ↦ (g(y), y_1, …, y_m, h(y))` with
-  `h(y)` in `KΔ` and image an `RV`-pullback, followed by `lg` and the flag of the contracted
-  coordinate (`1` where it is not frozen). This class of steps is wider than the paper's relatively
-  special bijections; every standard contraction of the paper is one, and all results hold for the
-  wider class. A contraction in another order `σ` is a contraction of `permV σ A`, the set with its
-  `VF`-coordinates permuted.
+  `Fl`) has a standard contraction, contracting the `VF`-coordinates from the last to the first with
+  steps definable over `S`, whose object has the class `c` in `𝒪 ⌞ 𝒪` (equality there is `isp`,
+  Remark 4.12). A step acts on the fibers over the other `VF`-coordinates: an injection
+  `y ↦ (g(y), y_1, …, y_m, h(y))` with `h(y)` in `KΔ` and image an `RV`-pullback, followed by `lg`
+  and the flag of the contracted coordinate (`1` where it is not frozen). This class of steps is
+  wider than the paper's relatively special bijections; every standard contraction of the paper is
+  one, and all results hold for the wider class. A contraction in another order `σ` is a
+  contraction of `permV σ A`, the set with its `VF`-coordinates permuted.
 - **Relatively unary bijections** are used in the form of Definition 4.15 with `A' = A` and
   `i = j` (the simplification the paper allows), for sets in `VF^n × KΔ^m` (`RelUnaryV`). It is
   `RelUnary` with `A' = A`, `B' = B` and `j = i`, read in `M^(k+1+m)`, together with the
