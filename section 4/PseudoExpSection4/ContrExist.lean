@@ -5,7 +5,8 @@ public import PseudoExpSection4.Cor422
 /-!
 # Existence of standard contractions
 
-"By Corollary 3.5 there are abundant standard contractions in stock for any definable set."
+By Corollary 3.5, every definable set has standard contractions (the remark after
+Definition 4.18).
 
 * `Hyp4X.step_fiber`: for `Y ⊆ VF × KΔ^m` definable over a base `S'` (applied to the fiber of
   `A ⊆ VF^{n₀+1} × KΔ^m` over `a ∈ VF^{n₀}`, with `S' = 𝕊⟨a⟩`), Corollary 3.5 gives a special

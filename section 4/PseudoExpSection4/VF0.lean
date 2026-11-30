@@ -172,7 +172,7 @@ theorem tkDef_ofK_kS {m : ℕ} {B : Set (Fin m → D.kSubstructure)}
   let _ := D.toLTKStructure
   exact (tkDef_ofK_over hB).mono val_image_kS_subset
 
-/-- **`Def^C_K` is the core of the category of `K(S)`-definable sets of the field `K`: objects**
+/-- **`Def^C_K` and the `K(S)`-definable sets of the field `K` have the same objects**
 (paragraph after Definition 4.1). A subset of `K^m` is `S`-definable in `𝕌` if and only if it is
 definable in the `T_exp`-model `K` over `K(S)`. -/
 theorem Hyp4K.tkDef_iff_edef_over (H : D.Hyp4K S) {m : ℕ} {U : Set (Fin m → M)}
@@ -184,8 +184,8 @@ theorem Hyp4K.tkDef_iff_edef_over (H : D.Hyp4K S) {m : ℕ} {U : Set (Fin m → 
   rw [← ofK_toK hU]
   exact tkDef_ofK_kS h
 
-/-- **`Def^C_K` is the core of the category of `K(S)`-definable sets of the field `K`:
-morphisms** (paragraph after Definition 4.1). Objects `U`, `V` of `Def^C_K` are isomorphic (there
+/-- **`Def^C_K` and the `K(S)`-definable sets of the field `K` have the same isomorphism
+relation** (paragraph after Definition 4.1). Objects `U`, `V` of `Def^C_K` are isomorphic (there
 is an `S`-definable bijection in `𝕌`) if and only if there is a bijection between their traces on
 `K` whose graph is definable in `K` over `K(S)`. -/
 theorem Hyp4K.iso_iff_edef_over (H : D.Hyp4K S) (U V : D.KObj S) :

@@ -84,10 +84,12 @@ Motivation. No target.
     `S`-definable and nonempty, hence has a point in `S`.
   - The converse: `tkDef_ofK_kS` (a subset of `K^m` definable in `K` over `K(𝕊)` is
     `S`-definable in `𝕌`, by relativizing its formula to `K`: `tkDef_ofK_over`). Together:
-    `Hyp4K.tkDef_iff_edef_over` (objects) and `Hyp4K.iso_iff_edef_over` (isomorphisms: an
-    `S`-definable bijection is read in `K` as a bijection with `K(𝕊)`-definable graph, and such a
-    bijection, extended by `0` off `K`, is `S`-definable). So `Def^C_K` read inside `𝕌` is the core
-    of the category of `K(𝕊)`-definable sets of `K`.
+    `Hyp4K.tkDef_iff_edef_over` (for `U ⊆ K^m`, the same objects) and `Hyp4K.iso_iff_edef_over`
+    (the same isomorphism relation: two objects are `S`-definably bijective if and only if their
+    traces on `K` are bijective by a bijection with `K(𝕊)`-definable graph; an `S`-definable
+    bijection is read in `K`, and such a bijection, extended by `0` off `K`, is `S`-definable).
+    A one-to-one correspondence of the bijections themselves is not stated; the Grothendieck
+    semirings need only the isomorphism relation.
   - Not formalized: that the Grothendieck semiring is also that of the definable sets in any other
     o-minimal field. It is Theorem 4.2 for an arbitrary o-minimal field (van den Dries, Chapter 8,
     (2.11)) together with the computation of the semiring, and the cited `VdDEuler` is stated for
@@ -391,9 +393,9 @@ Motivation. No target.
 - **Statement** (with graded `KΔ`-coordinates, as approved). Let `A', A'' ⊆ VF^n × KΔ^m` be
   definable with graded `KΔ`-coordinates, `pr_{≤ n}(A') = pr_{≤ n}(A'') = A`, `dim(A) = l`. If for
   some `k` and every `a ∈ A`, `(A'_a, A''_a) ∈ isp[k]`, then for standard contractions `T̂_σ`, `R̂_σ`
-  of `A'`, `A''`, `(T̂_σ(A'), R̂_σ(A'')) ∈ isp[k + l]`. The fiber condition is a condition on the
-  two sets alone (Lemma 4.10, Theorem 4.2), so it holds over any base over which they are
-  definable. For `dim(A) = 0` the conclusion is in `isp[k]`.
+  of `A'`, `A''`, `(T̂_σ(A'), R̂_σ(A'')) ∈ isp[k + l]`. Whether `(A'_a, A''_a) ∈ isp[k]` depends
+  only on the classes of the two fibers (Lemma 4.10, Theorem 4.2), not on the base used to read
+  it. For `dim(A) = 0` the conclusion is in `isp[k]`.
 - **Lean.** `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` (the classes);
   `Hyp4X.lemma_4_21_index`, `Hyp4X.lemma_4_21_index'` (the index `k + l`).
 - **Proof plan** (**plan (hand)** for the parts added in the revision): reduction to `n = 1`;
@@ -453,8 +455,8 @@ Motivation. No target.
 - **Statement.** The proof of the proposition first shows that the class modulo `isp` of a
   standard contraction does not depend on the order: a common order by Corollary 4.22 with the
   identity map; an exchange of adjacent coordinates by Lemma 4.24 in the fibers over the
-  `KΔ`-coordinates, assembled as in Lemma 4.21; adjacent exchanges generate all permutations. Then a
-  chain of relatively unary bijections of any length is treated one map at a time.
+  `KΔ`-coordinates, assembled as in Lemma 4.21; adjacent exchanges generate all permutations. Then
+  the chains of relatively unary bijections, of every length, are handled map by map.
 - **Lean.** `Hyp4X.ordInv`, `Hyp4X.contrVal_perm`, `Hyp4X.contrVal_perm_yin` (order
   independence); `Hyp4X.contrVal_eq_of_relUnary`, `Hyp4X.contrVal_eq_of_chain` (chains). Both are
   proved directly; the generic lemmas of generalized Euler planned here (U4) were not needed and
@@ -484,9 +486,13 @@ Motivation. No target.
   `Hyp4X.integral_inDim` (for each `n`, a bijection from the classes of `VF_n` onto those of
   `Λ[≤ n]` modulo `isp`); `Hyp4X.integralRing : GVF ≃+* DimEuler2`,
   `Hyp4X.integralRingIsp : GVF ≃+* H.ispLam.Quotient`, `Hyp4X.integralRingIsp_mk_eq_iff`;
-  `Hyp4X.groupEquiv`, `Hyp4X.ggkRingEquiv` (U3). Each from `Hyp4X.BijInv`, and from Yin I:
-  `Hyp4X.integralRingYin`, `Hyp4X.integralRingIspYin`, `Hyp4X.integral_inDim_yin`,
-  `Hyp4X.groupEquivYin`, `Hyp4X.ggkRingEquivYin`.
+  `Hyp4X.integral_one`; `Hyp4X.gvfCommSemiring`; `Hyp4X.groupEquiv` with the commuting square
+  `Hyp4X.groupEquiv_of` (the groupification sends `x` to `χ(∫ x)`), `Hyp4X.ggkRingEquiv`,
+  `Hyp4X.ggk_of_mul`, `Hyp4X.ggk_of_one` (U3). Each from `Hyp4X.BijInv`, and from Yin I:
+  `Hyp4X.integralRingYin`, `Hyp4X.integralRingYin_mk_eq_iff`, `Hyp4X.integralRingIspYin`,
+  `Hyp4X.integralRingIspYin_mk_eq_iff`, `Hyp4X.integral_inDim_yin`, `Hyp4X.integral_one_yin`,
+  `Hyp4X.gvfCommSemiringYin`, `Hyp4X.groupEquivYin`, `Hyp4X.groupEquivYin_of`,
+  `Hyp4X.ggkRingEquivYin`, `Hyp4X.ggk_of_mul_yin`, `Hyp4X.ggk_of_one_yin`.
 - **Prerequisites:** Propositions 4.6, 4.25, Remark 4.12.
 
 ## Not targets

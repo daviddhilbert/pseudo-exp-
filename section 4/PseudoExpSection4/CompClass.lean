@@ -10,10 +10,10 @@ Let `X` be an `S`-definable `RV`-pullback and `c` a component valid on `X` (coor
 of the points of `L` (degree `k ≥ 1`, since `i` is not frozen on `L`), the codes of `c(X)` in
 degree `k` are, up to `S`-definable bijections,
 
-* the codes of the points of `X ∖ L` of degree `k` (`σNL`: the slot receives the entries of `i`),
-* `C_k × Q` (`σQ`: the points with `x_i − λ(x) ≠ 0`; the entries of `i` are multiplied by
+* the codes of the points of `X ∖ L` of degree `k` (`sigNL`: the slot receives the entries of `i`),
+* `C_k × Q` (`sigQ`: the points with `x_i − λ(x) ≠ 0`; the entries of `i` are multiplied by
   `q ∈ Q`, which is `(ac, vv)` of `(x_i − λ(x)) / x_i`),
-* `C_{k+1}` (`σ0`: the points with `x_i = λ(x)`, where `i` becomes frozen).
+* `C_{k+1}` (`sig0`: the points with `x_i = λ(x)`, where `i` becomes frozen).
 
 So the class of `c(X)` is obtained from that of `X` by blowups at the loci `C_1, …, C_N`
 (`cbstar_of_coeffs`, `Hyp4K.cbstar_comp`). This is the content of Lemma 4.14 for one component;
