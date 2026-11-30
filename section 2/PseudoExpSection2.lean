@@ -59,6 +59,7 @@ public import PseudoExpSection2.Notation216
 public import PseudoExpSection2.PrimeModel
 public import PseudoExpSection2.DimensionK
 public import PseudoExpSection2.RVBridge
+public import PseudoExpSection2.LemmaPUnique
 
 /-!
 # Section 2: Quantifier elimination
