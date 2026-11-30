@@ -43,6 +43,8 @@ public import PseudoExpSection4.ContrExist
 public import PseudoExpSection4.ContrPullback
 public import PseudoExpSection4.Lemma424
 public import PseudoExpSection4.OrderIndep
+public import PseudoExpSection4.TagAdd
+public import PseudoExpSection4.Prop425
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 
