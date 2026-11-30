@@ -7,19 +7,21 @@ valued fields* ([arXiv:1509.07695](https://arxiv.org/abs/1509.07695)), formalize
 
 ## Status
 
-Sections 2, 3 and 4 are in progress; each section's README lists what is proved and the cited
-results it assumes. Section 1 is formalized last.
+Sections 2, 3 and 4 are in progress, and Section 1, formalized after them, has started; each
+section's README lists what is proved and the cited results it assumes. Section 1 builds the
+paper's example, the Hahn field `ℝ((t^ℝ))`, as a model of the setting of Sections 2–4.
 
 ## Layout
 
 | Folder | Lake package | Section of the paper |
 | --- | --- | --- |
-| `section 1` | — | Introduction by way of an example (formalized last) |
+| `section 1` | `pseudo_exp_section1` | Introduction by way of an example (formalized last) |
 | `section 2` | `pseudo_exp_section2` | Quantifier elimination |
 | `section 3` | `pseudo_exp_section3` | Special bijections |
 | `section 4` | `pseudo_exp_section4` | Universal additive invariant |
 
-Each section is a Lake package of its own and requires the previous one by path.
+Each section is a Lake package of its own. Sections 3 and 4 require the previous section by path,
+and Section 1, which comes last, requires Section 4.
 [AGENTS.md](AGENTS.md) is the working agreement.
 
 ## Building
