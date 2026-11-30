@@ -20,8 +20,9 @@ Theorem 2.13, where `Γ` is `K` through `acπ`. In that form:
   paper's `K(P) = R_K`, `Γ(P) = R_Γ`.
 * `P` does not depend on `M`: the prime model of one model of `TKVF` embeds into any other model
   with image exactly its `P` (`corollary_2_6_unique`).
-* `TKVF` has a prime model once it has a model (`exists_prime_model_TKVF`); that it has a model is
-  the consistency of `TKVF`, which needs a model and is left to Section 1.
+* `TKVF` has a prime model once it has a model (`exists_prime_model_TKVF`). Section 1 builds a
+  model for the paper's example, on the Hahn field `ℝ((t^ℝ))` (`isSatisfiable_TKVF_an`), through
+  `TKVFModel.isSatisfiable`.
 -/
 
 public section
@@ -98,7 +99,8 @@ theorem corollary_2_6_unique (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.t
   rw [Hom.range_eq_map, htop, Substructure.map_bot]
 
 /-- A `TKVFModel` is a model of the sentences `TKVF`, so `TKVF` is satisfiable once a `TKVFModel`
-exists. That one exists is not shown in Section 2; Section 1 is to build it on the Hahn field. -/
+exists. Section 2 builds none; Section 1 builds one on the Hahn field `ℝ((t^ℝ))` for the paper's
+example (`isSatisfiable_TKVF_an`, with `exists_model_TCVFflat_an` and `isComplete_TKVF_an`). -/
 theorem TKVFModel.isSatisfiable {M : Type u} [Field M] [LinearOrder M] [IsStrictOrderedRing M]
     [TopologicalSpace M] [OrderTopology M] [L.Structure M] (D : TKVFModel hT hexp M) :
     (TKVF hT Texp).IsSatisfiable := by
@@ -108,8 +110,8 @@ theorem TKVFModel.isSatisfiable {M : Type u} [Field M] [LinearOrder M] [IsStrict
   exact Theory.Model.isSatisfiable M
 
 /-- **Theorem 2.13, prime model**: once `TKVF` has a model, it has a prime model, one that embeds
-elementarily into every model. Assumes the cited hypotheses of `eliminatesQuantifiers_TKVF`. That
-`TKVF` has a model needs a model, and is left to Section 1. -/
+elementarily into every model. Assumes the cited hypotheses of `eliminatesQuantifiers_TKVF`.
+Section 1 supplies the model for the paper's example (`exists_prime_model_TKVF_an`). -/
 theorem exists_prime_model_TKVF (hT : Hypogenous T E) (hexp : Epigenous T Texp hT.terms)
     {Tconvex : (convexLanguage L).Theory} (hTc : TConvexQE hT Tconvex)
     (hres : ResidualStep hT hexp) (hval : ValuationalStep hT hexp)

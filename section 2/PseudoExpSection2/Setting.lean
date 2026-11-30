@@ -22,10 +22,19 @@ and `T_exp` that Section 2 uses:
   ordered-group isomorphism `(M, +) → (M⁺, ·)` with inverse `log` on `M⁺` and `log x = 0` for
   `x ≤ 0`. The paper leaves the value of `log` off `M⁺` open; the choice affects no result.
 
+Universality is Mathlib's `Theory.IsUniversal`, which is syntactic: every sentence of `T`, and of
+`T_exp`, is universal. So `T` and `T_exp` are read as universal axiomatizations that decide every
+sentence, not as the sets of all sentences true in a model, which contain `∃ x, x = x`. In the
+paper's example they are the universal parts of `Th(ℝ_an^D)` and `Th(ℝ_an^D, exp, log)` (the
+author's approval of 30 November 2026, Section 1's decision S1).
+
 The clauses of the definition of a hypogenous theory that Section 2 never uses are that `T`
-extends `T_an` and that `ℝ` is a model of `T`. They are added with Section 1, together with the
-lemma that the full definition implies this one. So every theorem stated for `Hypogenous` holds
-for a hypogenous theory in the sense of the paper.
+extends `T_an` and that `ℝ` is a model of `T`. Section 1 states the paper's definition
+(`HypogenousPaper`) and shows that, with the data Section 2 adds (the language is functional, and
+the field of exponents `ℚ` with its power formulas), it gives `Hypogenous T ℚ`
+(`HypogenousPaper.toHypogenous`). So every theorem stated for `Hypogenous` holds for a hypogenous
+theory in the sense of the paper, read as a universal axiomatization, with field of exponents
+`ℚ`.
 
 The interface reuses generalized Euler's `OrderedFieldTerms`, `EliminatesQuantifiers`,
 `IsOMinimal` and `NamedFieldPowers`.

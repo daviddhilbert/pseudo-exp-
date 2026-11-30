@@ -2,9 +2,10 @@
 
 This file lists every numbered item of Section 2 of the paper. For each one it gives the intended
 Lean statement and the prerequisites, and it says where each prerequisite comes from. What is already proved is listed
-in the README, and those items are marked **proved** below. The other Lean statements are
-sketches. They will be fixed once the language
-layer exists, and they will not be weakened without the author's approval.
+in the README, and those items are marked **proved** below. Every item now has a Lean statement,
+or is recorded as not formalized. Some entries keep the first plan, marked "first sketch" or "first
+plan"; their status gives the names in the code. No statement is weakened without the author's
+approval.
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 
@@ -33,6 +34,14 @@ The statements follow the corrected manuscript that the author approved. Notatio
   `SaturatedExtension.IsSat`: `ω`-saturation (`IsSat M ℵ₀`) for Lemma 2.20 and Remark 2.21 (in
   `DimHyp`). The proofs of Theorems 2.5 and 2.13 build saturated elementary extensions themselves,
   so those statements hold in every model. Each item records whether saturation is used.
+- **`T` and `T_exp` are read as universal axiomatizations** (**recorded** on 30 November 2026).
+  `Hypogenous.universal` and `Epigenous.universal` are Mathlib's syntactic `Theory.IsUniversal`:
+  every sentence is universal. So `T` and `T_exp` are sets of universal sentences that decide every
+  sentence, not the sets of all sentences true in a model, which contain `∃ x, x = x`. In the
+  paper's example they are the universal parts of `Th(ℝ_an^D)` and `Th(ℝ_an^D, exp, log)`, which
+  axiomatize the complete theories by van den Dries–Macintyre–Marker 1994. The author approved
+  this reading on 30 November 2026 (Section 1, decision S1). See the README, together with D1
+  and D2.
 - Three fields of `Hypogenous` are used by no result of Section 2: `complete`,
   `polynomiallyBounded` and `exponents_full` (**recorded** on 30 November 2026). They are
   kept because the paper's notion of a hypogenous theory includes them.
@@ -42,7 +51,8 @@ The statements follow the corrected manuscript that the author approved. Notatio
 - **Statement.** `L_TΓ` is two-sorted: `VF` with `L_T`, and `Γ` with the multiplicative
   ordered-group language and `0`. The function symbol `vv : VF → Γ₀` is the signed valuation. The
   `L_TΓ`-theory `TCVF` is given by first-order axioms, and every model of it expands uniquely (up
-  to isomorphism) to a model of `TCVF` in `L_{T RV}`.
+  to isomorphism) to a model of `TCVF` in `L_{T RV}`. As formalized, the statement is read
+  semantically (see below): the first-order axioms in `L_TΓ` are not written down.
 - **Lean.** `structure TCVFΓModel`, a semantic class: the proper `T`-convex pairs `(K, O)`. The
   first plan also had a two-sorted `TCVFΓ : SortedTheory LTΓ` with `models_TCVFΓ_iff`; it was not
   built (see the status). The expansion goes to generalized Euler's canonical structure on
@@ -51,7 +61,8 @@ The statements follow the corrected manuscript that the author approved. Notatio
   - the T-convex structure `IsTConvex`, `convexLanguage`, `canonicalStructure` (**import**);
   - the identification of `Γ` with signed values, `RV/K⁺`, via `SignedValue` (**import**, then **bridge**);
   - first-order axioms for the reduct (**bridge**).
-- **Status: proved** (30 November 2026), from generalized Euler's release v1.0.2, assuming
+- **Status: proved in the semantic reading** (30 November 2026): the class of models, not the
+  first-order axioms of the statement. From generalized Euler's release v1.0.2, assuming
   `TConvexQE` and the cited `TCVFExpansionInputs` (approved by the author on 30 November 2026)
   (`TCVFGamma`). The models of the `L_TΓ`-theory are the proper `T`-convex pairs `(K, O)`
   (`TCVFΓModel`): a model of `T` with a `T`-convex, nontrivially valued valuation ring `O`, which
@@ -145,12 +156,23 @@ The statements follow the corrected manuscript that the author approved. Notatio
     o-minimality (`pw_strictMonoOn_or_strictAntiOn`). No cited input is used.
 - **(c)** The Hahn field `ℝ((t^ℝ))` has an expansion to a model of `T` that satisfies the power
   scheme.
-  - **plan (hand)**. Cited inputs: Kaplansky, the Wilkie inequality [vdD 1997, §5], and
-    [van den Dries–Speissegger 2000, Lemma 10.2].
-  - **Proposed: deferred to the Section 1 formalization, together with the Hahn field** (decision D5).
+  - The argument was checked by hand only. Its cited inputs are Kaplansky, the Wilkie inequality
+    [vdD 1997, §5], and [van den Dries–Speissegger 2000, Lemma 10.2].
+  - **Not formalized** (**recorded** on 30 November 2026). Decision D5 deferred it to Section 1,
+    and Section 1 decided (S3, the author's decision of 30 November 2026) that the field of
+    exponents is `ℚ`. For `E = ℚ` the power scheme follows from the other axioms by (a), and
+    Section 1 builds the Hahn model with `power_scheme_of_rat`. The expansion for a field of
+    exponents larger than `ℚ` is not formalized.
+- **The example in the same paragraph**, that `ℰ` can be larger than `ℚ` (`ℰ = ℝ` for `ℝ_an`
+  expanded by all real power functions, after Miller): illustrative and used by no result; not
+  formalized (**recorded** on 30 November 2026).
 
 ## Remark 2.3
 
+- **First clause:** (Ax♭ 1) and (Ax♭ 2) can be read as universal sentences. This holds by construction
+  (**recorded** on 30 November 2026): their sentences in `TCVFflat` are universal closures of
+  quantifier-free formulas (`flatClosedAx`, and the cases `vvK`, `acZero`, …, `acCongr` of
+  `flatSingleAx`), as are `closedAx` and `singleAx` in `TKVF`. No separate statement is proved.
 - **(a)** `res : K → 𝕜` is an `L_T`-isomorphism.
   - **proved** as a ring isomorphism `K ≃+* 𝒪/𝔪`: `bijective_residue_K`, `resK`; and as an
     `L_T`-isomorphism for the residue structure of a T-convex residue model (cited, generalized
@@ -166,7 +188,8 @@ The statements follow the corrected manuscript that the author approved. Notatio
 - **(d)** `VF` is nontrivially valued, and `vv` is surjective. **proved**: `vv_surjOn`,
   `exists_abs_vv_ne_one`.
 - **(e)** If (Ax♭ 6) is weakened to "monomorphism", the theory is universal.
-  - Lean: `isUniversal_TCVFflat_mono`, stated as "every substructure of a model is a model".
+  - Lean: none for `TCVF^♭` (the first plan named `isUniversal_TCVFflat_mono`, stated as "every
+    substructure of a model is a model"; it was not built).
   - **Decided** (D6): formalized only in its `TKVF` form, `TKVF.substructure_models` (every
     substructure of a model of `TKVF` is a model). The `TCVF^♭` form, with `acπ` only a
     monomorphism, is not formalized; no result uses it.
@@ -193,7 +216,8 @@ The statements follow the corrected manuscript that the author approved. Notatio
 
 ## Remark 2.4
 
-Motivation only, with no formal content. No target.
+Motivation only, with no formal content. No target. This is the formalization's decision; it is
+put to the author (**recorded** on 30 November 2026).
 
 ## Theorem 2.5 · `TCVF^♭` admits quantifier elimination
 
@@ -201,7 +225,9 @@ Motivation only, with no formal content. No target.
   model (`theorem_2_5`, `theorem_2_5_flat`; see the status). The first sketch used a sorted syntax
   over `Sort2` (`SortedFormula (LTΓflat L) α`); it was replaced by `FlatSyntax`.
 - **Proof structure** (the paper's; the plan as first written, kept for reference; the Lean proof
-  is described in the status). The semantic core `extend_embedding_TCVFflat` comes first. Let `𝕊 ⊆ 𝕄`
+  is described in the status). The semantic core comes first (planned as
+`extend_embedding_TCVFflat`, not built under that name; the Lean core is
+`exists_embedding_of_sameFQF`, through `hasExtensionProperty_TKVF`). Let `𝕊 ⊆ 𝕄`
   be a substructure, `σ : 𝕊 ↪ 𝕌` an embedding, and `𝕌` saturated. Then `σ` extends to `𝕄 ↪ 𝕌`.
   The core has three stages, following the paper:
   1. close `K(𝕊)` under `acπ`, through one-generator `T_exp`-steps on `Γ`;
@@ -279,10 +305,11 @@ Motivation only, with no formal content. No target.
   image its `P`, so it is independent of the model up to isomorphism (`corollary_2_6_unique`).
   `R` is the prime model of `T_exp` read inside `K` (the substructure generated by `∅`, for a
   universal theory with QE); an abstract prime model of `T_exp` is not introduced.
-- **No model yet** (**recorded** on 30 November 2026). The statements assume models of `TCVF^♭` or
-  of `TKVF`, and the consistency of `TCVF^♭` is not proved, so they would hold vacuously if there
-  were none. Section 1 builds the model on the Hahn field `ℝ((t^ℝ))` (the author's decision of
-  30 November 2026); see Theorem 2.13.
+- **A model** (**recorded** on 30 November 2026). The statements assume models of `TCVF^♭` or of
+  `TKVF`, and would hold vacuously if there were none. Section 1 builds one for the paper's
+  example, on the Hahn field `ℝ((t^ℝ))`: `TCVF^♭` has a model (`exists_model_TCVFflat_an`), and
+  `TKVF` is satisfiable (`isSatisfiable_TKVF_an`) and complete (`isComplete_TKVF_an`). See
+  Theorem 2.13 and the README.
 
 ## Lemma 2.7 · `K`-traces of formulas without `vv, ac, π, exp, log`
 
@@ -414,13 +441,13 @@ Motivation only, with no formal content. No target.
 - **Status: proved**, assuming the cited `TConvexQE`, `ResidualStep`, `ValuationalStep`.
   Completeness assumes that `TKVF` has a model (`isComplete_TKVF`), and so does the existence of a
   prime model (`exists_prime_model_TKVF`, `PrimeModel`); `prime_TKVF` is stated for a given model.
-  That `TKVF` has a model is its consistency, which needs a model and is left to Section 1, with
-  the Hahn field `ℝ((t^ℝ))` (D5; the author's decision of 30 November 2026). Nothing in Lean yet
-  shows that `TKVF` has a model, and `eliminatesQuantifiers_TKVF` is generalized Euler's
-  `EliminatesQuantifiers`, an equivalence in all models (`⊨ᵇ`), so it would be empty if there
-  were none (**recorded** on 30 November 2026). `TKVFModel.isSatisfiable` reduces the consistency
-  to a single `TKVFModel` (`PrimeModel`). The description of the prime model is
-  `corollary_2_6_description`.
+  `eliminatesQuantifiers_TKVF` is generalized Euler's `EliminatesQuantifiers`, an equivalence in
+  all models (`⊨ᵇ`), so it would be empty if `TKVF` had no model. `TKVFModel.isSatisfiable`
+  (`PrimeModel`) reduces the consistency to a single `TKVFModel`, and Section 1 supplies one for
+  the paper's example: `isSatisfiable_TKVF_an` (the universal part of `Th(ℝ_an^D)`, `E = ℚ`, the
+  Hahn field `ℝ((t^ℝ))`), with `isComplete_TKVF_an` and `exists_prime_model_TKVF_an`, which also
+  assume the cited hypotheses above (**recorded** on 30 November 2026). The description of the
+  prime model is `corollary_2_6_description`.
 
 ## Remark 2.14
 
@@ -474,8 +501,11 @@ Motivation only, with no formal content. No target.
   - `Λ = (K⁺ × K⁺) ∪ (K⁻ × K⁻)` and `Λ₀ = Λ ∪ {0}`;
   - `lg a = π(ä)·ȧ/ä`, with `lg 0 = 0`.
   - `dcl(A)` and `dcl_K(A)` are formalized as closures under the function symbols, `tkClosure` and
-    `dclK`. They are the definable closures: `mem_tkClosure_iff_definable` and
-    `mem_dclK_iff_definable` (`Notation216`).
+    `dclK`. They are the definable closures, for every `A`, the empty set included:
+    `mem_tkClosure_iff_definable` and `mem_dclK_iff_definable` (`Notation216`). Until 30 November
+    2026 `mem_dclK_iff_definable` assumed `A` nonempty; the case `A = ∅` now uses a closed term
+    of `L_exp` (`mem_closure_iff_definable_of_term`). So `dcl_K(∅)` is the set of elements of `K`
+    definable without parameters.
 - **Claims:**
   - **(a)** For `A ⊆ KΔ`: `K(dcl A) = dcl_K A` and `KΔ(dcl A) = KΔ(A)`. **proved**, as
     `notation_2_16_a`, from Lemma P (`lemma_P`), assuming the cited `ValuationalStep`; the paper
@@ -552,10 +582,13 @@ Motivation only, with no formal content. No target.
     - compactness and saturation, needing `κ > |L_T|` (**bridge**);
     - an `ω`-chain of saturated elementary extensions (**import**, `SaturatedExtension.chain`,
       then **bridge**);
-    - nested open discs, and a point in a `T_convex`-elementary extension (**plan**);
+    - nested open discs, and a point in a `T_convex`-elementary extension (**done**, in
+      `hasNewPointExtension`; the common point is taken in a saturated `TKVF`-elementary
+      extension);
     - [Yin I, Cor. 3.16] (**import**, generalized Euler section 3,
       `DiscPartitionFormula.partition_polydisc_images`, then **bridge**);
-    - expanding an immediate extension to a `TKVF`-model with the same `K` and `π` (**plan**);
+    - expanding an immediate extension to a `TKVF`-model with the same `K` and `π` (**done**: the
+      substructure it generates in the saturated model);
     - Theorem 2.13.
 
     As formalized, Cor. 3.16 is not used (the discs are chosen by saturation) and the other steps
@@ -564,7 +597,8 @@ Motivation only, with no formal content. No target.
     [Yin I, Def. 2.25]): **cited**, as `VFDimRankBound` (the first plan was to import generalized
     Euler's `vfDimension_eq_max_fiber_rank`, with its cited hypothesis
     [Macpherson–Marker–Steinhorn 2000, Thm. 4.12]);
-  - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**plan (hand)**).
+  - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**done**: `exists_generic_in_box`, in
+    `genericPointKΔ_of_maxIdealNotInDcl`).
 - Saturation: used in (\*), as `ω`-saturation (`SaturatedExtension.IsSat M ℵ₀`): the type used is
   over a finite set.
 - **Status: proved in `ω`-saturated models from cited hypotheses only** (`GenericPoint`,

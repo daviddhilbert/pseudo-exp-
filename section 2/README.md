@@ -1,7 +1,8 @@
 # Section 2 · Quantifier elimination
 
-Lean 4 formalization of Section 2 of the paper, in progress. Run the following from this
-directory.
+Lean 4 formalization of Section 2 of the paper. Every item is formalized, on the cited hypotheses
+listed below, except the parts recorded as not formalized or as motivation only (see "Recorded on
+30 November 2026" and [TARGETS.md](TARGETS.md)). Run the following from this directory.
 
 ```sh
 lake build
@@ -31,9 +32,11 @@ Declarations about a `SignedValuedData` or a `TKVFModel` `D` are used with dot n
 ### Proved
 
 Each result below compiles without `sorry`, and `#print axioms` shows only `propext`,
-`Classical.choice` and `Quot.sound`. They are stated for `SignedValuedData M`, which consists of
-the axioms (Ax. 2)–(Ax. 4) of Definition 2.11, without the power scheme, on an ordered field `M`.
-They use no other axiom.
+`Classical.choice` and `Quot.sound`. They are stated for `SignedValuedData M`, on an ordered field
+`M`. It consists of the algebraic part of the axioms (Ax. 2)–(Ax. 4) of Definition 2.11: `vv` a
+signed valuation with values in a subfield `K ⊆ 𝒪`, `ac` an angular component map, and `π` a
+cross-section on `K`. It omits the `T`-convexity of `𝒪`, the power scheme, and the `L_T`- and
+`T_exp`-structures. The results below use nothing else.
 
 | Manuscript | Lean (`PseudoExp.Section2.SignedValuedData`) | Module |
 | --- | --- | --- |
@@ -59,6 +62,24 @@ closedness.
 | Definition 2.11: the theory `TKVF`, as first-order sentences | `TKVF` (with `closedAx`, `singleAx`, `relTexpAx`, `tconvexAx`, `powerAx`) | `TKVFTheory` |
 | Definition 2.11, semantic form: a model of `TKVF` given by its data | `TKVFModel` (extends `SignedValuedData`) | `TKVFModel` |
 
+**`T` and `T_exp` (decisions D1, D2, and the universal reading).** `Hypogenous T E` (D1) holds
+exactly the properties of a hypogenous theory that Section 2 uses: `T` is complete, universal, has
+quantifier elimination, is o-minimal and polynomially bounded, its language is functional with the
+order as its one relation, every model is an ordered field through terms of `L_T`, and the field of
+exponents `E` comes with the formulas `graph e` of the power functions. `Epigenous T Texp` (D2)
+asks that `T_exp` extend `T` and be complete, universal, with quantifier elimination and o-minimal,
+and that in every model `M` the function `exp` be an isomorphism of ordered groups
+`(M, +) → (M⁺, ·)` with inverse `log` on `M⁺`, and `log x = 0` for `x ≤ 0` (the paper leaves `log`
+there open; the choice affects no result). `Hypogenous.universal` and `Epigenous.universal` are
+Mathlib's `Theory.IsUniversal`, which is syntactic: every sentence of the theory is universal. So
+`T` and `T_exp` are read as universal axiomatizations, sets of universal sentences that decide
+every sentence, and not as complete theories in the sense of the set of all sentences true in a
+model: such a set contains
+`∃ x, x = x`, which is not universal (Section 1, `not_isUniversal_completeTheory`). In the paper's
+example `T` is the set of universal sentences true in `ℝ_an^D`, and `T_exp` that of
+`(ℝ_an^D, exp, log)`; by van den Dries–Macintyre–Marker 1994 they axiomatize the complete
+theories. The author approved this reading on 30 November 2026 (Section 1, decision S1).
+
 O-minimality and polynomial boundedness of `T`, and o-minimality of `T_exp`, are asked of the
 models whose field and order are the ones that the terms of `L_T` define
 (`InterpretsOrderedFieldTerms`), as in every other quantification over models in this package.
@@ -76,22 +97,32 @@ own predicate, for the terms of `L_T` only, so its statement is that of 29 Novem
 
 ### A model of the setting
 
-Nothing in Lean yet shows that `TKVF` has a model, that is, that a `TKVFModel` exists. Every result
-below about a model of `TKVF` or of `TCVF^♭` would hold vacuously if there were none (recorded on
-30 November 2026):
+Section 1 shows that the setting has a model, for the theories of the paper's example: `T` the
+universal part of `Th(ℝ_an^D)`, with `E = ℚ`, `T_exp` the universal part of
+`Th(ℝ_an^D, exp, log)`, and the model on the Hahn field `ℝ((t^ℝ))` (Section 1's README).
 
-* Theorem 2.13, quantifier elimination (`eliminatesQuantifiers_TKVF`), is generalized Euler's
-  `EliminatesQuantifiers`, an equivalence in all models (`⊨ᵇ`); it would be empty.
-* Theorem 2.5 and Corollary 2.6 are stated in the models of `TCVF^♭` (or the `M^♭`), and the
-  consistency of `TCVF^♭` is not proved either. The same holds for the description and the
-  uniqueness of the prime model (`corollary_2_6_description`, `corollary_2_6_unique`).
-* Completeness and the prime model of Theorem 2.13 assume a model explicitly (`isComplete_TKVF`,
-  `exists_prime_model_TKVF`).
+* `isSatisfiable_TKVF_an`: `TKVF` is satisfiable for these theories. It assumes only Section 1's
+  own cited facts about `ℝ_an` and `ℝ((t^ℝ))`, and goes through `TKVFModel.isSatisfiable` (module
+  `PrimeModel`).
+* `exists_model_TCVFflat_an`: `TCVF^♭` has a model, the `M^♭` of the Hahn model.
+* `isComplete_TKVF_an` (and `exists_prime_model_TKVF_an`): `TKVF` is complete and has a prime
+  model. These also assume Section 2's cited `TConvexQE`, `ResidualStep` and `ValuationalStep`, as
+  `isComplete_TKVF` and `exists_prime_model_TKVF` do.
 
-The author decided on 30 November 2026 that Section 1 builds the model, on the Hahn field
-`ℝ((t^ℝ))` (see `section 1/README.md`). `TKVFModel.isSatisfiable` (module `PrimeModel`) reduces
-that to a single term of `TKVFModel hT hexp M`: it gives `(TKVF hT Texp).IsSatisfiable`, the
-hypothesis of `isComplete_TKVF` and `exists_prime_model_TKVF`.
+So the results below about models of `TKVF` or `TCVF^♭` are not vacuous, at least for these
+theories. Theorem 2.13, quantifier elimination (`eliminatesQuantifiers_TKVF`), is generalized
+Euler's `EliminatesQuantifiers`, an equivalence in all models (`⊨ᵇ`), and would be empty without a
+model; so would Theorem 2.5, Corollary 2.6 and the description and uniqueness of the prime model
+(`corollary_2_6_description`, `corollary_2_6_unique`). Completeness and the prime model of
+Theorem 2.13 assume a model explicitly (`isComplete_TKVF`, `exists_prime_model_TKVF`), and Section 1
+supplies it. More generally, Section 1's `hahnTKVFModel` gives a model of `TKVF` on `ℝ((t^ℝ))` for
+every `T` with `Hypogenous T ℚ`, from an `L_T`-structure on `ℝ((t^ℝ))` that is an elementary
+extension of the `T`-model `ℝ` and the other inputs listed in Section 1's README. For a field of
+exponents larger than `ℚ` no model is built (Section 1, decision S3; see D5). Section 2 itself
+builds no model.
+
+Earlier on 30 November 2026 this subsection recorded that no model was built. The author then
+decided that Section 1 builds it, and Section 1 has done so.
 
 ### Proved about `TKVF`
 
@@ -130,7 +161,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 
 | Manuscript | Lean (`PseudoExp.Section2`) | Module |
 | --- | --- | --- |
-| Theorem 2.13, quantifier elimination: `TKVF` eliminates quantifiers; assumes the cited `TConvexQE`, `ResidualStep` and `ValuationalStep` (no model is built yet; see "A model of the setting") | `eliminatesQuantifiers_TKVF` | `QECore` |
+| Theorem 2.13, quantifier elimination: `TKVF` eliminates quantifiers; assumes the cited `TConvexQE`, `ResidualStep` and `ValuationalStep` (Section 1 builds a model; see "A model of the setting") | `eliminatesQuantifiers_TKVF` | `QECore` |
 | Theorem 2.13, completeness: any two models are elementarily equivalent; `TKVF` is complete once it has a model; same cited hypotheses | `elementarilyEquivalent_TKVF`, `isComplete_TKVF` | `Completeness` |
 | Theorem 2.13, prime model: the substructure generated by `∅` is a model that embeds elementarily into every model; same cited hypotheses | `prime_TKVF` | `Completeness` |
 | Every model embeds into every `(max ℵ₀ \|M\|)⁺`-saturated model | `exists_embedding_TKVF` | `Completeness` |
@@ -248,7 +279,7 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | Compactness for a class of formulas closed under the Boolean operations, on guarded tuples | `exists_equiv_of_determinedQ` | `FlatCompactness` |
 | Theorem 2.5: `TCVF^♭` eliminates quantifiers; assumes `TConvexQE`, `ResidualStep`, `ValuationalStep` | `theorem_2_5` | `FlatQE` |
 | Proof of Theorem 2.5: tuples with the same quantifier-free `L_TΓ^♭`-type are matched by an embedding into a saturated model | `exists_embedding_of_sameFQF`, `realize_iff_of_sameFQF`, `exists_rho_of_set` | `FlatQE` |
-| Corollary 2.6: any two models satisfy the same sentences; the prime model; same cited hypotheses (no model is built yet; see "A model of the setting") | `corollary_2_6_complete`, `corollary_2_6_prime` | `FlatQE` |
+| Corollary 2.6: any two models satisfy the same sentences; the prime model; same cited hypotheses (Section 1 builds a model; see "A model of the setting") | `corollary_2_6_complete`, `corollary_2_6_prime` | `FlatQE` |
 | Proposition 2.9: a subset of `K^m` definable in `M^♭` with parameters is `L_exp(K)`-definable in `K`; assumes the cited inputs of the core and of Theorem 2.5 | `TKVFModel.prop_2_9` | `Prop29Flat` |
 | Remark 2.14: the same for subsets of `K^m` definable by `L_TK`-formulas in a model of `TKVF`; same cited inputs | `TKVFModel.remark_2_14` | `FlatInterpret` |
 | Proof of Theorem 2.13 and Remark 2.14: every `L_TK`-formula is equivalent in `M^♭` to an `L_TΓ^♭`-formula; `π` of `L_TK` is unnested through `∃γ` | `toFlat`, `TKVFModel.toFlat_spec`, `thetaT`, `TKVFModel.thetaT_spec` | `FlatInterpret` |
@@ -447,13 +478,14 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
 | --- | --- | --- |
 | Notation 2.16: `lg(A) ⊆ KΔ(A)` for every `A` | `lg_image_subset_KΔrel` | `Notation216` |
 | Corollary 2.15, second sentence: the substructure generated by `A` is `dcl(A)`; assumes the cited hypotheses of Theorem 2.13 | `tkClosure_eq_closure`, `mem_tkClosure_iff_definable`, `exists_term_of_uniquely_definable_TKVF` | `Notation216` |
-| Notation 2.16: `dcl_K(A)` is the definable closure of `Ȧ ∪ Ä` in the `T_exp`-model `K` | `dclK_eq_image_closure`, `mem_dclK_iff_definable` (with `dclKGen`) | `Notation216` |
+| Notation 2.16: `dcl_K(A)` is the definable closure of `Ȧ ∪ Ä` in the `T_exp`-model `K`, for every `A`, `∅` included | `dclK_eq_image_closure`, `mem_dclK_iff_definable` (with `dclKGen`) | `Notation216` |
+| In a universal theory with quantifier elimination whose language has a closed term, the substructure generated by any set, possibly empty, is its definable closure (generalized Euler's form assumes the set nonempty) | `mem_closure_iff_definable_of_term`, `exists_term_of_uniquely_definable_of_term` | `Notation216` |
 | Corollary 2.6, the prime model described, in `TKVF`: `P` is generated by `R ∪ π(R)` with `R = dcl_K(∅)`, `K(P) = R`, `vv(P) = R`; assumes `ValuationalStep` | `corollary_2_6_description` | `PrimeModel` |
 | Corollary 2.6: `P` is independent of the model (it embeds into every model onto its `P`); the uniqueness in Lemma P for this `R`; assumes the cited hypotheses of Theorem 2.13 | `corollary_2_6_unique` | `PrimeModel` |
 | Theorem 2.13: a prime model exists once `TKVF` has a model | `exists_prime_model_TKVF` | `PrimeModel` |
 | Setting paragraph, read semantically (see below): the models of the `L_TΓ`-theory, the proper `T`-convex pairs, expand uniquely, up to isomorphism over `VF`, to models of `TCVF` (generalized Euler's `TCVFAxioms`); assumes `TConvexQE` and the cited `TCVFExpansionInputs`, and, for existence, that the order on `E` agrees with the powers | `TCVFΓModel`, `exists_canonical_TCVF`, `tcvf_expansion_unique`, `tcvf_expansions_iso`, `canonicalQEModel_eq` | `TCVFGamma` |
 | The order on `E` agrees with the powers (`e > 0` exactly when `x^e > 1` for `x > 1`); then the powers with positive exponent are strictly increasing, by o-minimality | `PowersMatchOrder`, `strictMono_pow_of_powersMatchOrder` | `TCVFGamma` |
-| Theorem 2.13: a `TKVFModel` makes `TKVF` satisfiable (the single goal for Section 1) | `TKVFModel.isSatisfiable` | `PrimeModel` |
+| Theorem 2.13: a `TKVFModel` makes `TKVF` satisfiable (Section 1 supplies one: `isSatisfiable_TKVF_an`) | `TKVFModel.isSatisfiable` | `PrimeModel` |
 | Lemma P, uniqueness: for models `N`, `V` of `TKVF` and an `L_exp`-embedding `σ₀` of a `T_exp`-submodel `R` of `K(N)` into `K(V)`, the substructures generated by `R` and `σ₀(R)` are isomorphic over `σ₀`; assumes the cited hypotheses of Theorem 2.13 | `lemma_P_unique` (with `exists_equiv_of_map_eq`, `tkFun_elementary`) | `LemmaPUnique` |
 | Remark 2.21 (d) for `dim(A) = 0`: the function `dim_K`; `A` injects into a power of `K` and `dim_K(A)` is the dimension of the image under every such injection; in the setting `DimHyp`, with the cited inputs of Remark 2.14 and `OminimalDimInvariant` | `TKVFModel.dimK`, `TKVFModel.remark_2_21_d_dim`, `TKVFModel.remark_2_21_d_isDefInj` (with `kImage`, `edef_of_definable`) | `DimensionK` |
 | Before Remark 2.4 and Notation 2.16: `RV` is generalized Euler's `RV 𝒪`; `rv(lg a) = rv a` in `RV₀ 𝒪`; `sn` on `RV 𝒪`, a section of `rv` | `SignedValuedData.oneAddMaximal_eq_principalUnitGroup`, `rvEquiv`, `rv_eq_rvEquiv`, `rv_lg`, `existsUnique_sn_RV` | `RVBridge` |
@@ -464,11 +496,25 @@ Each result below compiles without `sorry`, and `#print axioms` shows only `prop
   cited through generalized Euler's `TConvexResidueModel`; without it the claim would be about the
   structure transported from `K` and trivial. **(e)**: only the `TKVF` form is formalized
   (`TKVF.substructure_models`, decision D6).
-* **Theorem 2.13 and Corollary 2.6.** No model of `TKVF` or of `TCVF^♭` is built yet, so their
-  statements, and every result about such a model, would hold vacuously if there were none.
-  Completeness and the existence of a prime model assume a model explicitly. Section 1 builds
-  the model on the Hahn field `ℝ((t^ℝ))` (D5; the author's decision of 30 November 2026). See
-  "A model of the setting".
+* **Theorem 2.13 and Corollary 2.6.** Their statements, and every result about a model of `TKVF`
+  or `TCVF^♭`, would hold vacuously if there were no model. Section 1 builds one for the paper's
+  example (`isSatisfiable_TKVF_an`, `exists_model_TCVFflat_an`), so they do not. Completeness and
+  the existence of a prime model assume a model explicitly. See "A model of the setting".
+* **The example after Definition 2.2**, that the field of exponents can be larger than `ℚ` (`ℝ`
+  for `ℝ_an` expanded by all real power functions, after Miller), is illustrative and used by no
+  result; it is not formalized.
+* **Remark 2.3, first clause**: (Ax♭ 1) and (Ax♭ 2) are universal. This holds by construction:
+  their sentences are universal closures of quantifier-free formulas (`flatClosedAx` and the cases
+  `vvK`, `acZero`, …, `acCongr` of `flatSingleAx` in `TCVFflat`; `closedAx` and `singleAx` in
+  `TKVF`). No separate statement is proved.
+* **Remark 2.4** is read as motivation only, with no target. This was the formalization's
+  decision; it is put to the author.
+* **Notation 2.16, `dcl_K(∅)`.** `mem_dclK_iff_definable` holds for every `A`, the empty set
+  included. Until 30 November 2026 it assumed `A` nonempty, following generalized Euler's
+  `mem_termClosure_iff_definable_singleton`; a closed term of `L_exp` now makes the generated
+  substructure nonempty instead (`mem_closure_iff_definable_of_term`). So `dcl_K(∅)`, the prime
+  model of `T_exp` read inside `K` in Corollary 2.6, is the set of elements of `K` definable
+  without parameters.
 * **Remark 2.14, last sentence**, that Corollary 2.15 is not available for `TCVF^♭`, is not
   formalized. It refers to the proof of Corollary 2.15, which needs a universal axiomatization,
   and `TCVF^♭` is universal only with (Ax♭ 6) weakened (Remark 2.3 (e)). Showing that some
@@ -552,10 +598,10 @@ van den Dries (including joint work) may be taken as given.
 | Same sources: the valuational one-generator extension | Theorem 2.13, construction (★), and through it the results listed for `TConvexQE` except the setting paragraph; alone, Lemma P, Notation 2.16 (a) and the description of the prime model in Corollary 2.6 | `ValuationalStep` (`StarPrelim`) | stated, used |
 | Marker–Steinhorn 1994 (definable types over a tame elementary submodel) | Lemmas 2.7, 2.8, and through them Proposition 2.9, Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `MarkerSteinhornTame` (`KTraces`) | stated, used |
 | van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (residue field and sections) | Remark 2.3 | `TConvexResidueModel` (generalized Euler) | stated there, used |
-| van den Dries 1997, Theorem A (induced structure on the residue field), read through `res : K ≅ 𝕜` | Proposition 2.9 | `TheoremA` (`Prop29Cited`) | stated, used |
-| van den Dries 1997, Proposition 5.8, second half (definable maps from the value group to the residue field have finite image) | Proposition 2.9, finiteness claim | `Prop58b` (`Prop29Cited`) | stated, used |
-| van den Dries 1998, Chapters 3–4 (cell decomposition: a definable set with empty interior is covered by finitely many graphs) | Proposition 2.9, `lemmaV` | `CellCover` (`Prop29Cited`) | stated, used |
-| Yin I, Lemma 3.28 (`rv`-contractibility away from a set of lower dimension), for `L_T`-terms on polydiscs over nonzero residues | Proposition 2.9, `lemmaV` | `Lemma328` (`Prop29Cited`) | stated, used |
+| van den Dries 1997, Theorem A (induced structure on the residue field), read through `res : K ≅ 𝕜` | Proposition 2.9, and through it Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `TheoremA` (`Prop29Cited`) | stated, used |
+| van den Dries 1997, Proposition 5.8, second half (definable maps from the value group to the residue field have finite image) | Proposition 2.9, finiteness claim, and through Proposition 2.9 Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `Prop58b` (`Prop29Cited`) | stated, used |
+| van den Dries 1998, Chapters 3–4 (cell decomposition: a definable set with empty interior is covered by finitely many graphs) | Proposition 2.9, `lemmaV`, and through Proposition 2.9 Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `CellCover` (`Prop29Cited`) | stated, used |
+| Yin I, Lemma 3.28 (`rv`-contractibility away from a set of lower dimension), for `L_T`-terms on polydiscs over nonzero residues | Proposition 2.9, `lemmaV`, and through Proposition 2.9 Remark 2.14, Definition 2.19 (the claim) and Remark 2.21 (d) | `Lemma328` (`Prop29Cited`) | stated, used |
 | van den Dries 1998, Chapter 4 (invariance of o-minimal dimension under definable bijections; o-minimal dimension is the projection dimension) | Remark 2.21 (d) | `OminimalDimInvariant` (`Remark221`) | stated, used |
 | Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20 (Macpherson–Marker–Steinhorn 2000, Theorem 4.12, with van den Dries–Lewenberg 1995, Corollary 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` (through exchange for `cl_S` and the rank bound) | `VFDimRankBound` (`GenericPoint`) | stated, used; approved by the author (28 November 2026) |
 | Yin I, Remark 2.3 (the function symbols of `L_T` have uniform definitions from function symbols continuous in every model); van den Dries–Lewenberg 1995, Theorem 2.12 and Remark 2.16 (the residue field of a proper `T`-convex pair is a model of `T`, with matching continuous functions and residue sections); van den Dries 1998 (the named power functions are continuous) | Setting paragraph: the `L_TΓ`-theory and its unique expansion to `TCVF` | `TCVFExpansionInputs` (`TCVFGamma`) | stated, used; approved by the author (30 November 2026) |
@@ -640,11 +686,18 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
   2–4 against the manuscript): the order on `E` must agree with the powers (`PowersMatchOrder`),
   and the strict monotonicity of the powers is proved from it instead of being cited; Lemma 2.18,
   its observation and `KPartition` give the definability of `p` over the parameters `c`;
-  `TKVFModel.isSatisfiable`, and the record that no model is built yet (Section 1 is to build it);
+  `TKVFModel.isSatisfiable`, through which Section 1 has since built the model
+  (`isSatisfiable_TKVF_an`);
   the semantic reading of the setting paragraph, the last sentence of Remark 2.14, and the
   closeness of `remark_2_21_d` to `OminimalDimInvariant` are recorded. `tcvf_expansions_iso` no
   longer assumes `TCVFΓModel`: it compares both expansions with the canonical model built from the
   first.
+- **Done at the end of 30 November 2026** (after a further reading of the formalization): the
+  records now point to Section 1's model (`isSatisfiable_TKVF_an`, `exists_model_TCVFflat_an`,
+  `isComplete_TKVF_an`); the universal reading of `T` and `T_exp` and decisions D1, D2 are
+  recorded; `mem_dclK_iff_definable` holds for `A = ∅` as well; the example after
+  Definition 2.2, the first clause of Remark 2.3 and Remark 2.4 are recorded; stale lines in
+  TARGETS and REUSE are corrected.
 - **Next steps:** none open among the items of 30 November 2026. `Lemma328` stays cited by the
   author's decision. Lemma 2.20 and Remark 2.21 rest on cited hypotheses only.
 - **Reported to the author:** the proof of (\*) chooses the discs by saturation instead of using
@@ -662,6 +715,7 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
     `TheoremA` and `Prop58b`; see above);
   - statement (\*) in the proof of Lemma 2.20, with its use there and in Remark 2.21 (now
     formalized; the immediacy step is proved by choosing the discs by saturation, see above);
-  - the expansion of the Hahn field after Definition 2.2.
+  - the expansion of the Hahn field after Definition 2.2 (not formalized: Section 1 takes the
+    field of exponents `ℚ`, its decision S3; see D5).
 
   A failure of any of these in Lean is reported to the author. The target is not changed.

@@ -76,9 +76,13 @@ the ACVF projects.** In more detail:
 1. **Dependency** (approved, D3). generalized Euler is required by `git` at release v1.0.2, commit
    `1a631ea` (at revision `b2682573` until 30 November 2026),
    with `subDir = "section 3"`. This brings in its section 2 through the path requirement inside
-   the same clone, so there is only one copy of `generalized_euler_section2`. Section 2 of the
-   paper uses generalized Euler's section 2 throughout, and its section 3 for Proposition 2.9
-   (Lemma 3.28) and Lemma 2.20 (Cor. 3.16).
+   the same clone, so there is only one copy of `generalized_euler_section2`. The plan was to use
+   generalized Euler's section 2 throughout, and its section 3 for Proposition 2.9 (Lemma 3.28)
+   and Lemma 2.20 (Cor. 3.16). As built, Section 2 imports only modules of generalized Euler's
+   section 2 (`Section2.*`): Lemma 3.28 enters as the cited `Lemma328` (the author's decision of
+   30 November 2026), and Cor. 3.16 is not used, since the discs in the proof of (\*) are chosen
+   by saturation (see the README). The requirement on the section 3 package is kept; it changes
+   nothing that Section 2 imports.
 2. **Interface for `T`.** generalized Euler's interface is adopted directly:
    `EliminatesQuantifiers`, `OrderedFieldTerms`, `NamedFieldPowers`, and the others.
 3. **Language architecture.** Use the same semantic core for both theorems.
@@ -106,7 +110,7 @@ other decisions to the formalization's judgement. They are settled as follows.
 | **D2** | How to formalize `T_exp` | An `L_exp`-theory extending `T`, epigenous (complete, universal, QE, o-minimal), whose models satisfy: `exp` is an ordered-group isomorphism `(K, +) → (K⁺, ·)`, `log` is its inverse on `K⁺`, and `log x = 0` for `x ≤ 0`. The paper leaves `log` on `x ≤ 0` open; the choice affects no result. |
 | **D3** | Dependency | Approved by the author. generalized Euler at revision `b2682573`, required with `subDir = "section 3"`; its section 2 comes through the path requirement inside the same clone. No hilbert-mathlib. **Pin moved on 30 November 2026** (author's instruction) to release v1.0.2, commit `1a631ea`: it corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`, which at `b2682573` quantify over field orders not tied to the language, so that no theory satisfies them. Same Mathlib revision and toolchain; no Section 2 statement changed. |
 | **D4** | Build | generalized Euler and Mathlib are set up from copies of builds already made at the same revisions, so nothing is rebuilt that is already built. |
-| **D5** | The expansion of `ℝ((t^ℝ))` satisfying the power scheme (paragraph after Definition 2.2) | Formalized with Section 1 and the Hahn field. |
+| **D5** | The expansion of `ℝ((t^ℝ))` satisfying the power scheme (paragraph after Definition 2.2) | Formalized with Section 1 and the Hahn field. **Superseded on 30 November 2026** by Section 1's decision S3 (the author's): the field of exponents is `ℚ`, so the power scheme follows from the other axioms (`power_scheme_of_rat`), and the expansion for a field of exponents larger than `ℚ` is not formalized. |
 | **D6** | Universality (Remark 2.3, last sentence; the claim after Definition 2.11) | Formalized as "every substructure of a model is a model", which is what the proofs use. |
 | **D7** | Remark 2.21 (b) and the direction "`dim = 0` ⇒ definably bijective to a set in `K`" in (c), which the paper does not prove | Recorded as open and not scheduled. Remark 2.21 (a) and (d) are targets. They are revisited if a later section needs (b) or (c). **Reversed by the author on 29 November 2026**, since Section 4 needs them: (b), (c) and the behaviour of `dim` are proved (README, modules `DimensionRank`, `DimensionTheory`, `DimensionUpper`). |
 | **D8** | Results of van den Dries | Decided by the author on 28 November 2026: any work by van den Dries, including joint work (van den Dries–Lewenberg, van den Dries–Macintyre–Marker, van den Dries–Speissegger), may be taken as given. Such results enter as named cited hypotheses. |
