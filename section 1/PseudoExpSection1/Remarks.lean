@@ -8,7 +8,7 @@ public import PseudoExpSection2.TKVFModel
 
 * **P12, "idempotence".** If `vv(b) = vv(b')` then `vv(b + b') = vv(b)`: the valuation is signed,
   so the leading terms of `b` and `b'` cannot cancel (`vv_add_of_vv_eq`). Hence the tempered power
-  functions `ϖ_{vv(b + b')}` and `ϖ_{vv(b)}` agree (`Tempered.varpi_vv_add`).
+  functions `ϖ_{vv(b + b')}` and `ϖ_{vv(b)}` agree (`varpi_vv_add`, in `Tempered`).
 * **P10.** A cross-section `π` induces a reduced angular component, the residue of `x / π(vv x)`,
   which is `1` on `π(Γ)`; `acπ` is not of this kind, since `ac(π(γ)) = γ` (`div_π_vv_π`,
   `SignedValuedData.ac_π`).

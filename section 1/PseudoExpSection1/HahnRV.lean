@@ -12,7 +12,7 @@ Section 1 of the paper, on `𝕄 = ℝ((t^ℝ))` with the valuation ring `𝒪 =
 
 * **P4.** `RV = 𝕄^× / (1 + 𝔪)`: two series have the same `rv` exactly when they have the same
   leading term (`rv_eq_rv_iff_leading`). `RV ≅ ℝ ⊕ ℝ^×` through `a_q t^q ↦ (q, a_q)`
-  (`hahnRVEquiv`). The order of `𝕄` induces the corrected order on `RV` (`rv_lt_rv_iff_pairLt`):
+  (`hahnRVEquiv`), and to the subgroup of leading terms of `𝕄^×` (`rvLeadingTermsEquiv`). The order of `𝕄` induces the corrected order on `RV` (`rv_lt_rv_iff_pairLt`):
   - every element with negative second coordinate is below every element with positive second
     coordinate;
   - on the positive branch the exponents are compared in reverse;
@@ -23,6 +23,11 @@ Section 1 of the paper, on `𝕄 = ℝ((t^ℝ))` with the valuation ring `𝒪 =
   The map is order preserving (`gamma_le_of_le`), and composed with `rv` it is the signed valuation
   `vv` (`hC_gamma_rv`). With Section 2's `exists_canonical_TCVF` the Hahn field is a `TCVF`-model
   (`hahn_TCVF`).
+
+Written for `HahnSeries ℝ ℝ`; it corresponds to generalized Euler's `ℚ`-version in section 2,
+`HahnExample.lean`: `rv_eq_rv_iff_leading` to `hahn_rv_eq_iff_leading_pair`, `leadingHom` and
+`hahnRVEquiv` to `hahnLeadingCoordinates` and its `hahnRVEquiv`, `rv_lt_rv_iff_pairLt` to
+`hahn_rv_single_lt_iff`, `gammaHom` to `hahnSignedValue`.
 -/
 
 @[expose] public section
@@ -152,6 +157,40 @@ def hahnRVEquiv : RV hahnRing ≃* Multiplicative ℝ × ℝˣ :=
     (QuotientGroup.quotientKerEquivOfSurjective leadingHom leadingHom_surjective)
 
 theorem hahnRVEquiv_rvUnit (u : RealHahnˣ) : hahnRVEquiv (rvUnit hahnRing u) = leadingHom u := rfl
+
+/-- The monomial `a t^q` of `(q, a)`, as a unit of `ℝ((t^ℝ))`. -/
+def monoHom : Multiplicative ℝ × ℝˣ →* RealHahnˣ where
+  toFun p := Units.mk0 (toLex (single (Multiplicative.toAdd p.1) (p.2 : ℝ))) (by simp)
+  map_one' := by
+    ext
+    simp
+  map_mul' p p' := by
+    ext
+    simp only [Prod.fst_mul, Prod.snd_mul, toAdd_mul, Units.val_mul, Units.val_mk0]
+    change _ = toLex (single (Multiplicative.toAdd p.1) (p.2 : ℝ) *
+      single (Multiplicative.toAdd p'.1) (p'.2 : ℝ))
+    rw [single_mul_single]
+
+theorem leadingHom_monoHom (p : Multiplicative ℝ × ℝˣ) : leadingHom (monoHom p) = p := by
+  rw [leadingHom_apply]
+  ext
+  · simp [monoHom, ord_single _ p.2.ne_zero]
+  · simp [monoHom, lc_single]
+
+theorem monoHom_injective : Function.Injective monoHom :=
+  Function.LeftInverse.injective leadingHom_monoHom
+
+/-- The subgroup of leading terms `a t^q` (`a ≠ 0`) of `ℝ((t^ℝ))^×`. -/
+def leadingTerms : Subgroup RealHahnˣ := monoHom.range
+
+/-- **P4. `RV` is isomorphic to the group of leading terms**: `rv(x) ↦ a_q t^q`. -/
+noncomputable def rvLeadingTermsEquiv : RV hahnRing ≃* leadingTerms :=
+  hahnRVEquiv.trans (MonoidHom.ofInjective monoHom_injective)
+
+theorem rvLeadingTermsEquiv_rvUnit (u : RealHahnˣ) :
+    ((rvLeadingTermsEquiv (rvUnit hahnRing u) : RealHahnˣ) : RealHahn) =
+      toLex (single (ord (u : RealHahn)) (lc u)) :=
+  rfl
 
 /-! ### The order on `RV` -/
 
@@ -384,23 +423,28 @@ theorem hahnRing_isNontrivial : hahnRing.valuation.IsNontrivial := by
 
 /-- **P5. The Hahn field is a `TCVF`-model** (Yin I, Example 2.10): the canonical expansion of the
 proper `T`-convex pair `(ℝ((t^ℝ)), 𝒪)` to `(VF, RV₀ 𝒪)` satisfies `TCVF`, through Section 2's
-`exists_canonical_TCVF`. Assumes the inputs of M3, and Section 2's cited `TConvexQE` and
-`TCVFExpansionInputs` for `T_an^D`; `PowersMatchOrder` is proved (`powersMatchOrder_TanD`). -/
-theorem hahn_TCVF (h : DMMFacts) (X : HahnExpansion) (hull : VdDL27)
+`exists_canonical_TCVF`. The canonical model has the field, the order and the `L_an^D`-structure of
+the Hahn field with the expansion `e`, and its valuation ring is `𝒪 = hahnRing`. Assumes the
+inputs of M3, and Section 2's cited `TConvexQE` and `TCVFExpansionInputs` for `T_an^D`;
+`PowersMatchOrder` is proved (`powersMatchOrder_TanD`). -/
+theorem hahn_TCVF (h : DMMFacts) [LanD.Structure RealHahn] (e : ℝ ↪ₑ[LanD] RealHahn)
+    (he : ∀ r, e r = hC r) (hF : InterpretsOrderedFieldTerms (A := RealHahn) termsD)
+    (hull : VdDL27)
     {Tconvex : (convexLanguage LanD).Theory} (hTc : TConvexQE (hypogenous_TanD h) Tconvex)
     {G : ℕ → Type} (hin : TCVFExpansionInputs (hypogenous_TanD h) G) :
-    ∃ (_ : LanD.Structure RealHahn) (d : CanonicalQEModel TanD Tconvex termsD graphQ RealHahn),
+    ∃ d : CanonicalQEModel TanD Tconvex termsD graphQ RealHahn,
+      d.field = (inferInstance : Field RealHahn) ∧
+      d.order = (inferInstance : LinearOrder RealHahn) ∧
+      d.languageStructure = ‹LanD.Structure RealHahn› ∧
       (∀ x : RealHahn, (letI := d.field; x ∈ d.ring) ↔ x ∈ hahnRing) ∧ d.satisfiesTCVF := by
-  obtain ⟨S, e, he, hF⟩ := X
-  let D := hahnTKVFModel (hypogenous_TanD h) (epigenous_TexpD h) e he hF model_TanD_real
-    model_TexpD_real hull
+  let D := hahnD h e he hF hull
   have hK : TCVFΓModel (hypogenous_TanD h) RealHahn hahnRing :=
     { models := D.models_T
       orderedTerms := D.interprets_terms
       tConvex := D.tconvex
       proper := hahnRing_isNontrivial }
-  obtain ⟨d, -, -, -, hring, hsat, -⟩ :=
+  obtain ⟨d, hf, ho, hl, hring, hsat, -⟩ :=
     exists_canonical_TCVF (hypogenous_TanD h) hTc hin (powersMatchOrder_TanD h) hK
-  exact ⟨S, d, hring, hsat⟩
+  exact ⟨d, hf, ho, hl, hring, hsat⟩
 
 end PseudoExp.Section1

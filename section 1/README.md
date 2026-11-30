@@ -4,10 +4,11 @@ The introduction is formalized last, after Sections 2–4.
 
 ## A model of the setting
 
-Nothing in Lean shows yet that the setting of Sections 2–4 has a model. For example,
-`eliminatesQuantifiers_TKVF` (Theorem 2.13) would hold trivially if `TKVF` had none. Section 1
-builds the example of the paper, the Hahn field `ℝ((t^ℝ))`, and is to supply this model (decided by
-the author on 30 November 2026). The intended model:
+Without a model, the results of Sections 2–4 about models of `TKVF` would hold vacuously; for
+example `eliminatesQuantifiers_TKVF` (Theorem 2.13) would hold trivially if `TKVF` had none.
+Section 1 builds the example of the paper, the Hahn field `ℝ((t^ℝ))`, and supplies this model (as
+the author decided on 30 November 2026): `TKVF` is satisfiable for the intended theories
+(`isSatisfiable_TKVF_an`, below). The model:
 
 - `T` the universal part of `Th(ℝ_an)`, the set of universal sentences true in `ℝ_an`, in the
   language `L_an((-)^{-1}, (ⁿ√-)_n)`; by DMM94 it axiomatizes `Th(ℝ_an)`. Exponent field
@@ -18,9 +19,9 @@ the author on 30 November 2026). The intended model:
   `π(c) = c·t^{−log|c|}`, and `𝒪` the convex hull of `ℝ`;
 - for the results that assume saturation, a `κ`-saturated elementary extension of it.
 
-The goal is a term of `TKVFModel hT hexp M`, and with it `(TKVF hT Texp).IsSatisfiable`. Results
-about `ℝ_an` and `ℝ_an,exp`, such as quantifier elimination and universal axiomatization, enter as
-cited hypotheses.
+Lean has a term of `TKVFModel hT hexp M` (`hahnTKVFModel`, and `hahnD` for the intended theories),
+and with it `(TKVF hT Texp).IsSatisfiable`. Results about `ℝ_an` and `ℝ_an,exp`, such as quantifier
+elimination and universal axiomatization, enter as cited hypotheses.
 
 ## Status
 
@@ -36,8 +37,9 @@ paragraph after Definition 2.2 (Kaplansky, the Wilkie inequality, vdD–S Lemma 
 formalized.
 
 Run the following from this directory. The package requires Section 4 by path, and through it
-Sections 3 and 2. M6, S5 and P17 (`Definable`, `HahnVF`, `Highlight2`) import Section 4; the
-other modules import Section 2 only.
+Sections 3 and 2. `HahnVF` and `Highlight2` (S5 for `VF_*`, M6, P17) import Section 4;
+`Definable` (S5 for sets and bijections) imports Mathlib only; the other modules import Section 2
+and generalized Euler.
 
 ```sh
 lake build
@@ -85,16 +87,17 @@ Other parts of Section 1 proved along the way:
 | P1: every model of `T_an^D` reducts along `L_an →ᴸ L_an^D` to a model of `T_an = Th(ℝ_an)` (from DMM94's universal axiomatization) | `models_Tan_of_TanD` | `Reduct` |
 | P2.3: the maximal ideal is `{min supp > 0}` (with `0`) | `mem_hahnMaxIdeal_iff`, `mem_hahnRing_iff` | `HahnRealClosed` |
 | P2.4: the residue map on `K` is an isomorphism onto the residue field (its inverse is the section onto `K`), so the residue field is `≅ ℝ`; the residue of `x ∈ 𝒪` is its constant coefficient | `SignedValuedData.resK` (Section 2), `hahnResidueEquiv`, `hahnResidueEquiv_residue` | `HahnRealClosed` |
+| P2.4 and P6, as `T`-models: `a ↦ a t^0` is an `L_an^D`-isomorphism `ℝ_an^D ≅ K`; with the residue structure of a `T`-convex residue model (cited in Section 2), `r ↦ res(r t^0)` is an `L_an^D`-isomorphism `ℝ_an^D ≅ 𝕜`. In the `TKVF` form `Γ₀` is read in `K`, so this is `Γ₀ ≅ K ≅ 𝕜` as `T`-models | `hahnKEquiv`, `exists_hahn_residue_LEquiv` | `HahnRealClosed` |
 | P2.5: `ℝ((t^ℝ))` is real closed, from the cited expansion only: nonnegative elements are squares (root symbol), odd-degree polynomials have roots (one sentence per degree, true in `ℝ` by the intermediate value theorem, moved along the elementary embedding) | `isRealClosed_hahn`, `rootSentence`, `real_exists_isRoot_of_odd` | `HahnRealClosed` |
 | P2.5: `(ℝ((t^ℝ)), 𝒪)` is henselian; assumes the cited `ConvexHenselian` | `henselian_hahnRing` | `HahnRealClosed` |
 | P4.3: `res ∘ ac` is a reduced angular component map: multiplicative, and equal to `res` on the units of `𝒪`; through `𝒪/𝔪 ≅ ℝ` it is the leading coefficient | `hahnResAc`, `hahnResAc_mul`, `hahnResAc_ne_zero`, `hahnResAc_of_isUnit`, `hahnResidueEquiv_resAc` | `HahnRealClosed` |
 | P9: `Δ = {a t^{-log|a|}}` is `π(K^×)`; in the two-sorted form `π : ℝ^× → 𝕄^×` is a homomorphism onto `Δ`, a cross-section of `𝕄^× → RV → Γ ≅ ℝ^×`, and `ac ∘ π = (a ↦ a t^0)` | `hahnΔ`, `image_hπ_eq`, `deltaHom`, `range_deltaHom`, `gammaHom_rvUnit_deltaHom`, `hac_deltaHom` | `HahnDelta` |
 | P9, in the `TKVF` form: `π` is a homomorphism and a cross-section, and `acπ = id` | `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`) | `HahnModel` |
 | P4: two series have the same `rv` exactly when they have the same leading term | `rv_eq_rv_iff_leading` (with `hahnRing`) | `HahnRV` |
-| P4: `RV ≅ ℝ ⊕ ℝ^×` through `rv(a_q t^q) ↦ (q, a_q)` | `hahnRVEquiv`, `hahnRVEquiv_rvUnit` | `HahnRV` |
+| P4: `RV ≅ ℝ ⊕ ℝ^×` through `rv(a_q t^q) ↦ (q, a_q)`; `RV` is isomorphic to the subgroup of leading terms `a t^q` of `𝕄^×`, with `rv(x) ↦` the leading term of `x` | `hahnRVEquiv`, `hahnRVEquiv_rvUnit`, `leadingTerms`, `rvLeadingTermsEquiv`, `rvLeadingTermsEquiv_rvUnit` | `HahnRV` |
 | P4: the order induced on `RV` is the corrected order (negative branch below positive; exponents reversed on the positive branch, direct on the negative); it is not lexicographic | `rv_lt_rv_iff_pairLt` (with `PairLt`), `rv_t_lt_rv_one` | `HahnRV` |
 | P5: `ℝ⁺` (the positive constants) is a convex subgroup of `RV`; `Γ = RV / ℝ⁺ ≅ ℝ^×` through `(q, a) ↦ sgn(a) e^{-q}`, order preserving, and composed with `rv` it is `vv` | `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv` | `HahnRV` |
-| P5: the Hahn field is a `TCVF`-model (Yin I, Example 2.10), through Section 2's `exists_canonical_TCVF`; assumes Section 2's cited `TConvexQE`, `TCVFExpansionInputs` | `hahn_TCVF` | `HahnRV` |
+| P5: the Hahn field is a `TCVF`-model (Yin I, Example 2.10), through Section 2's `exists_canonical_TCVF`: the canonical model has the field, the order and the `L_an^D`-structure of the Hahn field with the expansion `e`, and its valuation ring is `𝒪`; assumes Section 2's cited `TConvexQE`, `TCVFExpansionInputs` | `hahn_TCVF` | `HahnRV` |
 | P10: the reduced angular component induced by `π` is `1` on `π(Γ)`, while `ac(π(γ)) = γ` (every model of `TKVF`) | `SignedValuedData.div_π_vv_π`, `SignedValuedData.ac_π` | `Remarks` |
 | P12: if `vv(b) = vv(b')` then `vv(b + b') = vv(b)` (every model of `TKVF`) | `SignedValuedData.vv_add_of_vv_eq` | `Remarks` |
 | P8: the restricted exponential `E = exp ↾ [-1, 1]` is a restricted analytic function; on `ℝ((t^ℝ))` it satisfies `E(x + y) = E(x) E(y)`, `|E(x) - 1 - x| ≤ x²`, `E > 0` on `[-1, 1]`, and `E([-1, 1]) ⊇ [1/2, 2]` (by elementarity) | `expRA`, `hE`, `hE_add`, `abs_hE_sub_one_sub_le`, `hE_pos`, `exists_hE_eq`, `hE_hC` | `RestrictedExp` |
@@ -105,7 +108,7 @@ Other parts of Section 1 proved along the way:
 | P12 for `ϖ`: `ϖ_{vv(b+b')} = ϖ_{vv(b)}` when `vv(b) = vv(b')` | `varpi_vv_add` | `Tempered` |
 | P13: `ϱ_a : γ ↦ a^γ` is a monomorphism `(K, +) → (VF⁺, ·)` for `a ≠ 1`; if `vv(a) ≠ 1`, `vv` maps `Δ_a` bijectively onto `K⁺`; if `a ∈ K⁺`, `Δ_a = K⁺` (corrected statement) | `rho`, `rho_add`, `rho_zero`, `rho_injective`, `bijOn_hvv_rho`, `range_rho_of_mem` | `Tempered` |
 | P14: the tempered exponential `exp̄_a(x) = a^{vv(x)}` | `tempExp`, `tempExp_pos` | `Tempered` |
-| P16, the first highlighted result: `ℝ((t^ℝ)) ⊨ TKVF`, `TKVF` is universal, eliminates quantifiers and axiomatizes the complete theory of `ℝ((t^ℝ))`; assumes Section 2's cited hypotheses of Theorem 2.13 | `highlight_1` | `Highlights` |
+| P16, the first highlighted result, for the `L_TK`-structure of the Hahn model `hahnD` (M3 on the expansion `e`): `ℝ((t^ℝ)) ⊨ TKVF`; models of `TKVF` are closed under substructures; `TKVF` eliminates quantifiers and axiomatizes the complete theory of this structure; assumes Section 2's cited hypotheses of Theorem 2.13. Universal axiomatization is formalized as closure under substructures only: Łoś–Tarski is not formalized, and `TKVF` as written is not a set of universal sentences (its `T`-convexity scheme has the totality and continuity of a definable function as premises) | `highlight_1` | `Highlights` |
 
 ### The saturated extension and the second highlighted result (M6, S5, P17): proved
 
@@ -117,13 +120,16 @@ Other parts of Section 1 proved along the way:
 | S5, bijections: a function with graph definable over `j(M)` restricts to a definable function of `M`, and is a bijection between `j(M)`-definable sets exactly when the restriction is one between their preimages; conversely every definable bijection of `M` extends | `exists_restrict_of_graph`, `bijOn_iff_restrict`, `exists_extend_of_graph`, `exists_bijOn_extend` | `Definable` |
 | S5 for `VF_*`: Section 4's `VF_*` over `j(M)` in `N` and `VF_*` of `M` (base `M`) have the same objects and isomorphisms up to `j⁻¹`; their classes are isomorphic for disjoint union and product (given `j 0 = 0`, `j 1 = 1`) | `vfPre`, `vfPre_iso_iff`, `vfPre_surjective`, `gvfEquiv`, `gvfRingEquiv`, `gvfEquiv_one` | `HahnVF` |
 | P17, the second highlighted result, in `𝕌` over the base `S = 𝕄`: Section 4's `Hyp4X` holds, so `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`, `ggk VF_* ≃+ ℤ`, and the square commutes | `highlight_2` | `Highlight2` |
-| P17 for the paper's `VF_*` of `ℝ((t^ℝ))`, its definable sets and definable bijections: `gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, `ggk VF_*(𝕄) ≃+ ℤ`, and the square commutes | `highlight_2_hahn` | `Highlight2` |
+| P17 for the paper's `VF_*` of `ℝ((t^ℝ))`, its definable sets and definable bijections: top arrow `φ : gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`; bottom arrow `ψ : ggk VF_*(𝕄) ≃+ ℤ`, the groupification of `φ` followed by Section 4's `DimEuler2.groupEquiv`; vertical arrows the groupifications; the square commutes, and on `of x` it gives the Euler characteristic of `φ x` | `highlight_2_hahn` | `Highlight2` |
 
 `highlight_2` and `highlight_2_hahn` assume the cited inputs of M1–M3 and Section 4's cited
 hypotheses for `T_an^D` (table below). `𝕌` is produced by the proof, so the hypotheses that
 Section 4 states for one model of `TKVF` (`VdDEuler`, `YinCor56`, `YinLemma324`, `VdDFamily`,
 `YinLemma524`, `YinLemma526`) are asked of every model of `TKVF` for `T_an^D`. `∫ 1 = 1` is not
-part of the statement: Section 4 does not record it for `Hyp4X.integralRingYin`.
+part of the statement: Section 4 does not record it for `Hyp4X.integralRingYin`. In
+`highlight_2_hahn` the top arrow is Section 4's `∫` in the saturated extension `𝕌`, transported
+along `gvfRingEquiv`; that it does not depend on the choice of `𝕌` (the paper's "canonical") is not
+formalized.
 
 **Construction.** `T` is the set of universal sentences of `L_an^D` true in `ℝ_an^D` (`TanD`).
 `T_exp` is the same for `(ℝ_an^D, exp, log)` (`TexpD`).
@@ -165,21 +171,22 @@ Dries 1986) or polynomially bounded, and it is not cited for either:
 
 | Lean hypothesis | Statement | Source | Used in |
 | --- | --- | --- | --- |
-| `DMM94UniversalTan` | the universal part of `Th(ℝ_an^D)` entails every sentence true in `ℝ_an^D` (`T_an` is universally axiomatizable in `L_an^D`) | van den Dries–Macintyre–Marker 1994, Thm. 2.14 (an axiomatization of `T_an` by universal axioms and the `n`-th root axioms) and the paragraph after it (the extension by definitions with `⁻¹`, `ⁿ√` is universally axiomatized) | M1: `complete`; through it `qe`, `ominimal`, `polynomiallyBounded`, `exponents_full` |
+| `DMM94UniversalTan` | the universal part of `Th(ℝ_an^D)` entails every sentence true in `ℝ_an^D` (`T_an` is universally axiomatizable in `L_an^D`) | van den Dries–Macintyre–Marker 1994, Thm. 2.14 (an axiomatization of `T_an` by universal axioms and the `n`-th root axioms) and the paragraph after it (the extension by definitions with `⁻¹`, `ⁿ√` is universally axiomatized) | M1: `complete`; through it `qe`, `ominimal`, `polynomiallyBounded`, `exponents_full`; P1: `models_Tan_of_TanD`; S7: `hypogenousPaper_TanD` |
 | `DMM94QETan` | `Th(ℝ_an^D)` eliminates quantifiers | DMM94, §2, the paragraph after Thm. 2.14 (QE in `L_an((-)^{-1})`, from Denef–van den Dries 1988, §4) | M1: `qe` |
 | `OMinimalTan` | every model of `Th(ℝ_an^D)` is o-minimal | van den Dries–Lewenberg 1995, Introduction, Example 2 (`T_an` is a complete o-minimal theory); Knight–Pillay–Steinhorn 1986 (all models) | M1: `ominimal` |
 | `PolyBoundedTan` | every model of `Th(ℝ_an^D)` is polynomially bounded | van den Dries–Lewenberg 1995, Remark 4.3(2) (`T_an` is polynomially bounded), with Prop. 4.2 (then every model is) | M1: `polynomiallyBounded` |
-| `RationalExponentsRan` | a multiplicative map `ℝ⁺ → ℝ⁺` definable without parameters in `ℝ_an^D` is a rational power | Miller 1994, *Expansions of the real field with power functions* (the field of exponents of `ℝ_an` is `ℚ`) | M1: `exponents_full` |
+| `RationalExponentsRan` | a multiplicative map `ℝ⁺ → ℝ⁺` definable without parameters in `ℝ_an^D` is a rational power | Miller 1994, *Expansions of the real field with power functions* (the field of exponents of `ℝ_an` is `ℚ`); theorem number to be confirmed (the paper is not in the references folder) | M1: `exponents_full` |
 | `DMM94UniversalTexp` | the universal part of `Th(ℝ_an^D, exp, log)` entails every sentence true there | DMM94, Cor. 4.6 (`T_an(exp)` is complete and universally axiomatized in `L_an(exp, log)`) | M2: `complete`; through it `qe`, `ominimal` |
 | `DMM94QETexp` | `Th(ℝ_an^D, exp, log)` eliminates quantifiers | DMM94, Cor. 4.5 (QE in `L_an(exp, log)`) | M2: `qe` |
 | `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94, Cor. 5.13 (`(ℝ_an, exp)` is o-minimal); Knight–Pillay–Steinhorn 1986 (all models) | M2: `ominimal` |
-| `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (`ℝ_an ≼ K` for real closed `K`, in particular `ℝ_an ≼ ℝ((t^Γ))_an` for divisible `Γ`) | M3–M5 |
+| `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (`ℝ_an ≼ K` for real closed `K`, in particular `ℝ_an ≼ ℝ((t^Γ))_an` for divisible `Γ`) | M3–M5 (as the proposition `HahnExpansion`); its data, the structure, `e`, `he`, `hF`, are explicit arguments in P2.4–P2.5, P5, P6, P8, P11–P14, P16, M6 and P17 |
 | `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
 | `ConvexHenselian` | a convex valuation ring of a real closed ordered field is henselian | Engler–Prestel, *Valued Fields*, Thm. 4.3.7 | P2.5: `henselian_hahnRing` only (decision S6) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
 | `TConvexQE`, `TCVFExpansionInputs` | Section 2's cited inputs of the expansion to `TCVF` | see Section 2's README | P5: `hahn_TCVF` |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep`, `MarkerSteinhornTame`, `TheoremA`, `Prop58b`, `Lemma328`, `CellCover`, `TermContinuity` | Section 4's theory-level cited hypotheses of `Hyp4X` (Theorems 2.13 and 4.2, Remark 2.14, Section 3) | see Sections 2–4's READMEs | P17: `highlight_2`, `highlight_2_hahn` |
 | `VdDEuler`, `YinCor56`, `YinLemma324`, `VdDFamily`, `YinLemma524`, `YinLemma526` | Section 4's model-level cited inputs (van den Dries's Euler characteristic and Yin I), asked of every model of `TKVF` for `T_an^D` | see Section 4's README | P17: `highlight_2`, `highlight_2_hahn` |
+| `TConvexResidueModel` | the `L_T`-structure of the residue field of a `T`-convex valuation ring, with `L_T`-sections of `res` (generalized Euler; van den Dries–Lewenberg 1995, (2.12), (2.16)) | see Section 2's README (`exists_resK_equiv`) | P2.4, P6: `exists_hahn_residue_LEquiv` |
 
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
@@ -195,12 +202,19 @@ the bibliography does not cover the need.
   bijections over `𝕄` (both directions, and for Section 4's `VF_*`), and the second highlighted
   result for the `VF_*` of `ℝ((t^ℝ))`. Then P1 (`T_an^D ⊨ T_an`), P2.3–P2.5 (maximal ideal,
   residue field, real closedness; henselianity from Engler–Prestel), P4.3 (`res ∘ ac`) and P9
-  (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous").
-- **Open:** nothing. Every target is proved except what the author left out: the natural
+  (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous"). After the author's audit:
+  `highlight_1` and `hahn_TCVF` are stated for the Hahn model's own structures (`hahnD`; the
+  field, order and `L_an^D`-structure of the expansion); `RV` is isomorphic to the group of leading
+  terms; `ℝ_an^D ≅ K ≅ 𝕜` as `T`-models; and `highlight_2_hahn` identifies the bottom arrow as the
+  groupification of the top one followed by Section 4's `DimEuler2.groupEquiv`.
+- **Status:** every target is proved except what the author left out: the natural
   interpretation of restricted analytic functions (P2.6, decision S2), the non-extendability of
   `exp` to all of `ℝ((t^ℝ))` (P8.1, decision S6), the "ample supply" of epigenous theories (P7, S6),
   P15 (no claim), the closing Remark (S6), and the expansion for a field of exponents larger than
-  `ℚ` (S3).
+  `ℚ` (S3). Two are proved in a weaker form than the text, and their Status lines say so: P16, where
+  the universal axiomatization is formalized as closure of the models of `TKVF` under substructures
+  (Łoś–Tarski is not formalized); and P17, where `∫ 1 = 1` is not stated and the independence of `∫`
+  from the choice of the saturated extension ("canonical") is not formalized.
 - **Local setup:**
   - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.
   - `lake-manifest.json` was written from Section 4's.

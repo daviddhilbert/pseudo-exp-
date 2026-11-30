@@ -387,6 +387,13 @@ theorem exists_hahnTKVFModel_an (h : DMMFacts) (X : HahnExpansion) (hull : VdDL2
   exact ⟨_, ⟨hahnTKVFModel (hypogenous_TanD h) (epigenous_TexpD h) e he hF model_TanD_real
     model_TexpD_real hull⟩⟩
 
+/-- **The Hahn model of `TKVF`** for the intended theories, given the expansion `e` of `ℝ((t^ℝ))`
+(the data of `HahnExpansion`): `vv`, `ac`, `π`, `K`, `exp`, `log` as in M3. -/
+abbrev hahnD (h : DMMFacts) [LanD.Structure RealHahn] (e : ℝ ↪ₑ[LanD] RealHahn)
+    (he : ∀ r, e r = hC r) (hF : InterpretsOrderedFieldTerms (A := RealHahn) termsD)
+    (hull : VdDL27) : TKVFModel (hypogenous_TanD h) (epigenous_TexpD h) RealHahn :=
+  hahnTKVFModel (hypogenous_TanD h) (epigenous_TexpD h) e he hF model_TanD_real model_TexpD_real hull
+
 /-- **M4. `TKVF` is satisfiable** for the intended theories `T = T_an^D`, `T_exp = T_an,exp`, from
 the cited `DMMFacts`, `HahnExpansion` and `VdDL27`. -/
 theorem isSatisfiable_TKVF_an (h : DMMFacts) (X : HahnExpansion) (hull : VdDL27) :

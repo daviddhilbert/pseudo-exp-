@@ -50,7 +50,11 @@ path inside the same clone). Section 2 already imports `Section2.*` modules this
   - the elementary-extension packaging (`HahnAnalyticInterpretation`, `.models`, `.real_le`,
     `.constant_maximal`, `.tConvex`).
 
-  They are copied and adapted (same author, Apache 2.0), with the source recorded in each module.
+  In the event they were written afresh for `HahnSeries ℝ ℝ`, along the same lines: leading
+  coordinates and the kernel of the leading-term map for `RV`, the constant coefficient for the
+  residue field (here through Section 2's `resK`), the convex hull of `ℝ` for the valuation ring.
+  The module docstrings of `HahnField`, `HahnRV` and `HahnRealClosed` name the generalized Euler
+  result each part corresponds to.
 - **Not reused: `RestrictedAnalyticHahnFacts`.** Its field
   `universal : (L.completeTheory ℝ).IsUniversal` cannot hold. Mathlib's `Theory.IsUniversal` asks
   every sentence of the theory to be universal, and a complete theory contains `∃x, x = x`. This

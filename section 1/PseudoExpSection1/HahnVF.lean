@@ -16,7 +16,7 @@ over `j(M)` and as isomorphisms the bijections with graph definable over `j(M)`.
 * `vfPre_iso_iff`: `A ≅ B` exactly when `j⁻¹(A) ≅ j⁻¹(B)` (`Definable.lean`, both directions);
 * `vfPre_surjective`: every object of `VF_*` of `M` is some `j⁻¹(A)`, up to equality;
 * `gvfAddEquiv`: so `gsk VF_*` over `j(M)` and `gsk VF_*` of `M` are isomorphic additive monoids, and
-  the isomorphism preserves the product and the unit (`gvfAddEquiv_mul`, `gvfAddEquiv_one`).
+  the isomorphism preserves the product and the unit (`gvfEquiv_mul`, `gvfEquiv_one`).
 * `gvfRingEquiv`: the same isomorphism, as one for disjoint union and product;
 * `grothendieckCongr`: an isomorphism of additive monoids induces one of Grothendieck groups.
 -/

@@ -236,11 +236,11 @@ instance realExpLog : (Lexp LanD).Structure ℝ := Language.sumStructure _ _ ℝ
 /-! ### The intended theories -/
 
 /-- `T`: the universal sentences of `L_an^D` true in `ℝ_an^D`. By DMM94 it axiomatizes
-`Th(ℝ_an^D)` (cited, `DMMFacts.complete_TanD`). -/
+`Th(ℝ_an^D)` (cited, `DMMFacts.universal_Tan`). -/
 def TanD : LanD.Theory := univTheory LanD ℝ
 
 /-- `T_exp`: the universal sentences of `L_an^D ∪ {exp, log}` true in `(ℝ_an^D, exp, log)`. By
-DMM94 it axiomatizes `Th(ℝ_an^D, exp, log)` (cited, `DMMFacts.complete_TexpD`). -/
+DMM94 it axiomatizes `Th(ℝ_an^D, exp, log)` (cited, `DMMFacts.universal_Texp`). -/
 def TexpD : (Lexp LanD).Theory := univTheory (Lexp LanD) ℝ
 
 /-- `T_an`: the complete theory of `ℝ_an`. -/

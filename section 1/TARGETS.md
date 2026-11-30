@@ -5,7 +5,11 @@ statement, its prerequisites and its status. Every target is proved (30 November
 cited hypotheses listed in the README, except what the author left out: the natural interpretation
 of restricted analytic functions (P2.6, decision S2), the non-extendability of `exp` to all of
 `ℝ((t^ℝ))` (P8.1, decision S6), the "ample supply" of epigenous theories (P7, S6), P15 (no claim),
-the closing Remark (S6), and the expansion for a field of exponents larger than `ℚ` (S3).
+the closing Remark (S6), and the expansion for a field of exponents larger than `ℚ` (S3). Two are
+proved in a weaker form than the text, and their Status lines say so: P16, where the universal
+axiomatization is formalized as closure of the models of `TKVF` under substructures (Łoś–Tarski is
+not formalized); and P17, where `∫ 1 = 1` is not stated and the independence of `∫` from the choice
+of the saturated extension ("canonical") is not formalized.
 
 For each item the **Status** line names the Lean declarations as they are. The **Lean** bullets
 above it are the plan written before the work, with the marks of the table below; where a name
@@ -75,8 +79,8 @@ its Status line.
 
 ## M · The model of the setting (main goal)
 
-Right now Theorem 2.13 and every result about a model of `TKVF` would hold vacuously if `TKVF` had no
-model in `Type u`. M1–M4 remove this caveat for the intended theories.
+Without a model, Theorem 2.13 and every result about a model of `TKVF` would hold vacuously. M1–M4
+remove this caveat for the intended theories: `TKVF` is satisfiable (`isSatisfiable_TKVF_an`).
 
 ### M1. The intended `T` is hypogenous in Section 2's sense
 
@@ -272,7 +276,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
   4. `hahn_rv_lt_iff` (**bridge**, from generalized Euler's `hahn_rv_single_lt_iff`, with
      generalized Euler's `rvLinearOrder` on `RV0 𝒪`). Also `not_lex`: `rv(t) < rv(1)` while
      `(1, 1) > (0, 1)` lexicographically (**plan**).
-- **Status.** **Proved**: `rv_eq_rv_iff_leading`, `hahnRVEquiv`, `rv_lt_rv_iff_pairLt`, `rv_t_lt_rv_one` (module `HahnRV`). 3: `ac` is M3's `hac`; `res ∘ ac` is a reduced angular component map, **proved**: `hahnResAc`, `hahnResAc_mul`, `hahnResAc_of_isUnit` (module `HahnRealClosed`).
+- **Status.** **Proved**: `rv_eq_rv_iff_leading`, `hahnRVEquiv`, `rv_lt_rv_iff_pairLt`, `rv_t_lt_rv_one` (module `HahnRV`). 2, with the group of leading terms itself: `leadingTerms`, `rvLeadingTermsEquiv`, `rvLeadingTermsEquiv_rvUnit` (`rv(x) ↦` the leading term of `x`). 3: `ac` is M3's `hac`; `res ∘ ac` is a reduced angular component map, **proved**: `hahnResAc`, `hahnResAc_mul`, `hahnResAc_of_isUnit` (module `HahnRealClosed`).
 
 ### P5. `Γ ≅ ℝ^×`, the signed valuation, and the `TCVF`-model
 
@@ -294,15 +298,19 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      Section 2's cited `TConvexQE`, `TCVFExpansionInputs` and `PowersMatchOrder`; the last is proved
      in M1 (**import** and **bridge**). This replaces a port of generalized Euler's
      `ℚ`-specific `restrictedAnalyticHahn_canonicalModel` (see REUSE).
-- **Status.** **Proved**: `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv`, and the `TCVF`-model `hahn_TCVF` (module `HahnRV`).
+- **Status.** **Proved**: `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv`, and the `TCVF`-model `hahn_TCVF` (module `HahnRV`). `hahn_TCVF` states that the canonical model has the field, the order and the `L_an^D`-structure of the Hahn field with the expansion `e` (Section 2's equalities `d.field`, `d.order`, `d.languageStructure`), and the valuation ring `𝒪`.
 
 ### P6. `Γ_0` as a `T`-model isomorphic to `𝕜` and `K`; a single target `K`
 
 - **Statement.** In `ℝ((t^ℝ))`, unlike in `ℝ((t^ℚ))`, `Γ_0 ≅ ℝ` expands to a `T`-model, with `0` as
   zero, isomorphic to `𝕜` and to `K`. The structure can be expressed through maps into `K`.
 - **Lean.** This is realized by the `TKVF` formulation, where `vv`, `ac` and `π` take values in or
-  start from `K` (**remark**). The isomorphisms are M5's `acπ = id` and P2.4's residue map.
-- **Status.** Nothing separate to prove.
+  start from `K` (**remark**), so `Γ_0` is read in `K`. The isomorphisms are M5's `acπ = id` and
+  P2.4's residue map, as `T`-models.
+- **Status.** **Proved**: `hahnKEquiv : ℝ_an^D ≃[L_an^D] K`, and `exists_hahn_residue_LEquiv`:
+  with the residue structure of a `T`-convex residue model (cited in Section 2, van den
+  Dries–Lewenberg 1995, (2.12), (2.16)), `r ↦ res(r t^0)` is an `L_an^D`-isomorphism
+  `ℝ_an^D ≅ 𝕜`, through Section 2's `exists_resK_equiv : K ≅ 𝕜` (module `HahnRealClosed`).
 
 ### P7. `T_exp` and epigenous theories
 
@@ -425,7 +433,8 @@ No claim (**remark**).
 
 - **Statement.** The first-order structure on `ℝ((t^ℝ))` described above has a universal
   axiomatization and admits quantifier elimination.
-- **Lean.** `highlight_1`: with `𝕄` as an `L_TK`-structure (from M3):
+- **Lean.** `highlight_1`: with `𝕄` carrying the `L_TK`-structure of the Hahn model `hahnD` (M3 on
+  the expansion `e`):
   - `𝕄 ⊨ TKVF`;
   - every substructure of a model of `TKVF` is a model (`TKVF.substructure_models`);
   - `TKVF` eliminates quantifiers (`eliminatesQuantifiers_TKVF`);
@@ -433,7 +442,11 @@ No claim (**remark**).
 
   Hence, for every `L_TK`-sentence `φ`, `𝕄 ⊨ φ ↔ TKVF ⊨ᵇ φ`. Assumes Section 2's cited
   `TConvexQE`, `ResidualStep` and `ValuationalStep` for `T_an^D` (**import** and **bridge**).
-- **Status.** **Proved**: `highlight_1` (module `Highlights`).
+- **Status.** **Proved**: `highlight_1` (module `Highlights`), for the structure of `hahnD`. The
+  universal axiomatization is formalized as closure of the models under substructures. The
+  passage to a set of universal axioms (Łoś–Tarski) is not formalized, and `TKVF` as written is
+  not a set of universal sentences: its `T`-convexity scheme has the totality and continuity of a
+  definable function as premises.
 
 ### P17. Second highlighted result: the diagram (Theorem 4.26)
 
@@ -462,12 +475,14 @@ No claim (**remark**).
   corresponds (`gvfRingEquiv`, `gvfEquiv_one`).
 - **Lean, for the paper's `VF_*`.** `highlight_2_hahn`: with `VF_*` the definable sets and
   definable bijections of `ℝ((t^ℝ))` (Section 4's `VFObj` of the Hahn model over `S = 𝕄`),
-  `gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, `ggk VF_*(𝕄) ≃+ ℤ`, and on `of x` the bottom arrow is the Euler
-  characteristic of `∫ x`. Transported from `highlight_2` along `gvfRingEquiv` and
-  `grothendieckCongr`.
+  the top arrow `φ : gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`; the bottom arrow `ψ : ggk VF_*(𝕄) ≃+ ℤ`, the
+  groupification of `φ` (`grothendieckCongr`) followed by Section 4's `DimEuler2.groupEquiv`; the
+  vertical arrows are the groupifications `of`, and the square commutes, with `ψ (of x)` the Euler
+  characteristic of `φ x`. `φ` is Section 4's `∫` in `𝕌`, transported along `gvfRingEquiv`.
 - **Status.** **Proved**, from the cited hypotheses above: `highlight_2`, `highlight_2_hahn`
   (module `Highlight2`), `Definable`, `HahnVF`. `∫ 1 = 1` is not stated, since Section 4 does not
-  record it for `Hyp4X.integralRingYin`.
+  record it for `Hyp4X.integralRingYin`. That `φ` does not depend on the choice of `𝕌` (the
+  paper's "canonical") is not formalized.
 
 ## Order of work (followed)
 

@@ -14,7 +14,7 @@ public import PseudoExpSection2.TCVFGamma
   (`funMap_add_eq`, …);
 * the root symbols give positive roots of positive elements (`exists_pos_root`);
 * the rational powers form `NamedFieldPowers` for `graphQ` (`namedFieldPowers_TanD`);
-* the order of `ℚ` agrees with the powers (`powersMatch_TanD`).
+* the order of `ℚ` agrees with the powers (`powersMatchOrder_TanD`, in `Hypogenous`).
 
 No cited result is used.
 -/

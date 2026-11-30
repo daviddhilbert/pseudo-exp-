@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Polynomial.Basic
 public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.RingTheory.Henselian
+public import PseudoExpSection2.ResidueBridge
 import all PseudoExpSection2.KResidue
 
 /-!
@@ -16,6 +17,8 @@ import all PseudoExpSection2.KResidue
   `SignedValuedData.resK`); its inverse is the section of the residue field onto `K`. With
   `ℝ ≅ K`, the residue field is isomorphic to `ℝ` (`hahnResidueEquiv`); the residue of `x ∈ 𝒪` is
   its constant coefficient (`hahnResidueEquiv_residue`).
+* **P2.4 and P6, as `T`-models.** `ℝ_an^D ≅ K` (`hahnKEquiv`) and, with the cited residue
+  structure, `ℝ_an^D ≅ 𝕜` through `res` (`exists_hahn_residue_LEquiv`).
 * **P4.3.** `res ∘ ac` is a reduced angular component map: multiplicative, nonzero on `𝕄^×`, and
   equal to `res` on the units of `𝒪` (`hahnResAc_mul`, `hahnResAc_of_isUnit`).
 * **P2.5.** `ℝ((t^ℝ))` is real closed (`isRealClosed_hahn`), from the cited expansion
@@ -23,6 +26,9 @@ import all PseudoExpSection2.KResidue
   symbol, and every odd-degree polynomial has a root, a first-order sentence for each degree true
   in `ℝ` by the intermediate value theorem (`rootSentence`). `𝒪` is henselian
   (`henselian_hahnRing`), from the cited `ConvexHenselian` (Engler–Prestel, Thm. 4.3.7).
+
+The residue field corresponds to generalized Euler's `ℚ`-version in section 2, `HahnExample.lean`
+(`hahnConstantCoefficient`, `hahnResidueEquiv`); here it goes through Section 2's `resK`.
 -/
 
 @[expose] public section
@@ -102,6 +108,56 @@ theorem hahnResidueEquiv_residue (x : hahnRing) :
     congrArg hC.rangeRestrictFieldEquiv.symm (hahnSignedValuedData.resK.symm_apply_apply _)
   rw [h1]
   exact hC.rangeRestrictFieldEquiv.symm_apply_eq.mpr (Subtype.ext rfl)
+
+/-! ### P2.4 and P6: `ℝ_an^D ≅ K ≅ 𝕜` as `T`-models -/
+
+section TModels
+
+variable (h : DMMFacts) [LanD.Structure RealHahn] (e : ℝ ↪ₑ[LanD] RealHahn) (he : ∀ r, e r = hC r)
+  (hF : InterpretsOrderedFieldTerms (A := RealHahn) termsD) (hull : VdDL27)
+
+/-- **P6.** `a ↦ a t^0` is an isomorphism of `L_an^D`-structures from `ℝ_an^D` onto `K`, with the
+structure induced from the expansion `e`. -/
+def hahnKEquiv : ℝ ≃[LanD] (hahnD h e he hF hull).kSubstructure where
+  toFun r := ⟨hC r, hC_mem_hK r⟩
+  invFun k := cst k.1
+  left_inv r := cst_hC r
+  right_inv k := by
+    obtain ⟨r, hr⟩ := mem_hK.mp k.2
+    apply Subtype.ext
+    change hC (cst k.1) = k.1
+    rw [← hr, cst_hC]
+  map_fun' := fun {n} f x => Subtype.ext (by
+    have hex : (e ∘ x) = fun i => hC (x i) := funext fun i => he (x i)
+    have := e.map_fun f x
+    rw [he, hex] at this
+    exact this)
+  map_rel' := fun {n} r x => by
+    have hex : (e ∘ x) = fun i => hC (x i) := funext fun i => he (x i)
+    have := e.map_rel r x
+    rw [hex] at this
+    exact this
+
+theorem hahnKEquiv_apply (r : ℝ) : (hahnKEquiv h e he hF hull r : RealHahn) = hC r := rfl
+
+/-- **P2.4 and P6, as `T`-models.** With the residue structure of a `T`-convex residue model
+(cited in Section 2, van den Dries–Lewenberg 1995, (2.12), (2.16)), `r ↦ res(r t^0)` is an
+isomorphism of `L_an^D`-structures `ℝ_an^D ≅ 𝕜`. It is `hahnKEquiv : ℝ ≅ K` followed by Section 2's
+`exists_resK_equiv : K ≅ 𝕜`. In the `TKVF` form `Γ₀` is read in `K`, so this is the isomorphism of
+`T`-models `Γ₀ ≅ K ≅ 𝕜`. -/
+theorem exists_hahn_residue_LEquiv
+    (R : TConvexResidueModel TanD (hypogenous_TanD h).terms
+      (hahnD h e he hF hull).valuationSubring
+      (hahnD h e he hF hull).toSignedValuedData.ordConnected_valuationSubring) :
+    letI := R.structureOn
+    ∃ φ : ℝ ≃[LanD] Residue (hahnD h e he hF hull).valuationSubring,
+      ∀ r : ℝ, φ r = IsLocalRing.residue _ ⟨hC r, hC_mem_hahnRing r⟩ := by
+  let _ := R.structureOn
+  obtain ⟨ψ, hψ⟩ := TKVFModel.exists_resK_equiv (hahnD h e he hF hull) R
+  refine ⟨ψ.comp (hahnKEquiv h e he hF hull), fun r => ?_⟩
+  exact hψ (hahnKEquiv h e he hF hull r)
+
+end TModels
 
 /-! ### P4.3: `res ∘ ac` is a reduced angular component map -/
 

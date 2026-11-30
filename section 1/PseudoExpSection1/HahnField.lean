@@ -20,6 +20,10 @@ lexicographic order (positive when the leading coefficient is) it is an ordered 
   constant coefficient.
 * The leading exponent decreases along the positive elements (`ord_le_ord_of_le`), and the valuation
   ring `{ord ≥ 0}` is the convex hull of the constants (`exists_hC_le_le_iff`).
+
+Written for `HahnSeries ℝ ℝ`; it corresponds to generalized Euler's `ℚ`-version in section 2,
+`HahnExample.lean` (`hahnLinearOrder`, `hahnIsStrictOrderedRing`,
+`hahnRing_iff_between_real_constants`).
 -/
 
 @[expose] public section

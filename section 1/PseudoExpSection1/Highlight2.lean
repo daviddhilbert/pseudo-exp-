@@ -41,10 +41,6 @@ section Saturated
 variable (h : DMMFacts) [LanD.Structure RealHahn] (e : ℝ ↪ₑ[LanD] RealHahn) (he : ∀ r, e r = hC r)
   (hF : InterpretsOrderedFieldTerms (A := RealHahn) termsD) (hull : VdDL27)
 
-/-- The Hahn model of `TKVF` for the intended theories. -/
-abbrev hahnD : TKVFModel (hypogenous_TanD h) (epigenous_TexpD h) RealHahn :=
-  hahnTKVFModel (hypogenous_TanD h) (epigenous_TexpD h) e he hF model_TanD_real model_TexpD_real hull
-
 /-- **M6.** For every regular `κ`, the Hahn model has a `κ`-saturated elementary extension in
 `L_TK` carrying a model of `TKVF` with the extension's structure. -/
 theorem exists_saturated_hahn (κ : Cardinal.{0}) (hκ : κ.IsRegular) :
@@ -277,13 +273,16 @@ theorem highlight_2
 /-- **P17 for the paper's `VF_*` of `ℝ((t^ℝ))`** (decision S5). `VF_*` here is the category of
 the `L_TK`-definable sets of `𝕄 = ℝ((t^ℝ))` and its definable bijections: Section 4's `VFObj` of
 the Hahn model over the base `S = 𝕄`. Under the hypotheses of `highlight_2`:
-- `∫ : gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, an isomorphism for disjoint union and product;
-- `ggk VF_*(𝕄) ≃+ ℤ`;
-- on `of x` the bottom arrow is the Euler characteristic of `∫ x`.
+- top arrow `φ = ∫ : gsk VF_*(𝕄) ≃+* 𝒪 ⌞ 𝒪`, an isomorphism for disjoint union and product;
+- bottom arrow `ψ : ggk VF_*(𝕄) ≃+ ℤ`, the groupification of `φ` followed by Section 4's
+  identification `DimEuler2.groupEquiv` of the groupification of `𝒪 ⌞ 𝒪` with `ℤ`;
+- the square commutes: the vertical arrows are the groupifications `of`, and on `of x` the
+  bottom arrow is `DimEuler2.groupEquiv (of (∫ x))`, the Euler characteristic of `∫ x`.
 
-It is transported from `highlight_2` along `gvfRingEquiv`: the classes of `VF_*` over `𝕄` in the
-saturated extension `𝕌` and the classes of `VF_*` of `𝕄` correspond through `A ↦ A ∩ 𝕄ⁿ`
-(`Definable.lean`, `HahnVF.lean`). -/
+`φ` is Section 4's `∫` in the saturated extension `𝕌` (`Hyp4X.integralRingYin`), transported along
+`gvfRingEquiv`: the classes of `VF_*` over `𝕄` in `𝕌` and the classes of `VF_*` of `𝕄` correspond
+through `A ↦ A ∩ 𝕄ⁿ` (`Definable.lean`, `HahnVF.lean`). The statement does not show that `φ` is
+independent of the choice of `𝕌`. -/
 theorem highlight_2_hahn
     {Tconvex : (convexLanguage LanD).Theory} (hTc : TConvexQE (hypogenous_TanD h) Tconvex)
     (hres : ResidualStep (hypogenous_TanD h) (epigenous_TexpD h))
@@ -314,16 +313,23 @@ theorem highlight_2_hahn
       (D : TKVFModel (hypogenous_TanD h) (epigenous_TexpD h) N), YinLemma526 D (hvdd D)) :
     ∃ (φ : GVF (tkClosed_univ (hahnD h e he hF hull)) ≃+* DimEuler2)
       (ψ : Algebra.GrothendieckAddGroup (GVF (tkClosed_univ (hahnD h e he hF hull))) ≃+ ℤ),
+      ψ = (grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv ∧
+      (∀ x, ψ (Algebra.GrothendieckAddGroup.of x) =
+        DimEuler2.groupEquiv (Algebra.GrothendieckAddGroup.of (φ x))) ∧
       ∀ x, ψ (Algebra.GrothendieckAddGroup.of x) = DimEuler2.euler (φ x) := by
-  obtain ⟨U, _, _, _, _, _, _, DU, j, H, hFam, hY6', -, -, hsq⟩ :=
+  obtain ⟨U, _, _, _, _, _, _, DU, j, H, hFam, hY6', -, -, -⟩ :=
     highlight_2 h e he hF hull hTc hres hval hms hthmA hp58 hl328 hcell hcont hvdd hyin hy324
       hfam hY4 hY6
   have hj := hahn_preservesZeroOne h e he hF hull DU j
-  refine ⟨(gvfRingEquiv H.closed hj).symm.trans (H.integralRingYin hFam (hY4 DU) hY6'),
-    (grothendieckCongr (gvfAddEquiv H.closed hj).symm).trans
-      (H.groupEquivYin hFam (hY4 DU) hY6'), fun x => ?_⟩
-  rw [AddEquiv.trans_apply, grothendieckCongr_of, hsq]
-  rfl
+  set φ := (gvfRingEquiv H.closed hj).symm.trans (H.integralRingYin hFam (hY4 DU) hY6')
+  have hsq : ∀ x, ((grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv)
+      (Algebra.GrothendieckAddGroup.of x) =
+        DimEuler2.groupEquiv (Algebra.GrothendieckAddGroup.of (φ x)) := fun x => by
+    rw [AddEquiv.trans_apply, grothendieckCongr_of]
+    rfl
+  refine ⟨φ, (grothendieckCongr φ.toAddEquiv).trans DimEuler2.groupEquiv, rfl, hsq,
+    fun x => ?_⟩
+  rw [hsq, DimEuler2.groupEquiv_of]
 
 end Highlight
 

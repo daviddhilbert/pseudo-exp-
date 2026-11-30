@@ -13,7 +13,7 @@ terms `termsD` (`hasOrderedFieldStructure_TanD`): the ordered-field axioms are u
 In a model with a given ordered field structure interpreting `termsD`, the symbols `+` and `-` of
 `L_an^D` are the field operations (`funMap_add_eq`, `funMap_neg_eq`); the terms `termsD` name
 `x - y`, not `x + y`, so this needs two axioms of `T`. The roots `ⁿ√` are positive roots of
-positive elements (`funMap_root_pos`, `funMap_root_pow`).
+positive elements (`root_spec`, `exists_pos_root`, in `ModelPowers`).
 -/
 
 @[expose] public section
