@@ -29,7 +29,9 @@ proved in this sense, under the cited hypotheses listed further down.
 | Theorem 4.2 | `theorem_4_2` | `Theorem42` |
 | Paragraph after Theorem 4.2: `gsk Def^C_K ≅ 𝒪`, with `+` the disjoint union and `·` the product; `(0, 0)` absorbing; `ℕ ⊆ 𝒪` | `GK.equiv`, `GK.mk_add`, `GK.mk_mul`, `DimEuler`, `DimEuler.ofNatHom` | `KGroth`, `DimEuler` |
 | Paragraph after Theorem 4.2: `ggk Def^C_K ≅ ℤ` | `DimEuler.groupEquiv` | `Groupification` |
+| Paragraph after Theorem 4.2: `ggk Def^C_K ≅ ℤ` as rings, with the multiplication for which `of` is multiplicative (the groupifications below are made rings in the same way: `commRingOfAddEquiv`) | `DimEuler.ringEquiv`, `DimEuler.of_mul`, `DimEuler.of_one`, `commRingOfAddEquiv`, `ringEquivOfAddEquiv` | `GroupRing` |
 | Definition 4.3 and the paragraph after Remark 4.4: `Λ[≤ n]`, and `gsk Λ[*] = 𝒪[X]` (an object is determined up to isomorphism by its class) | `GObj`, `Hyp4K.gcls`, `Hyp4K.giso_iff` | `Blowups` |
+| Paragraph after Remark 4.4: `ggk Λ[*] ≅ ℤ[X]` (Euler characteristic on the coefficients), additively and as rings | `polyGroupEquiv`, `polyRingEquiv`, `poly_of_mul` | `GroupRing` |
 | Notation before Definition 4.7: `Q`, of class `(2, 2)` | `Hyp4K.Q`, `Hyp4K.kcls_Q` | `Blowups` |
 | Definition 4.7: blowups | `Hyp4K.IsBlowup`, `Hyp4K.BlowupStar` | `Blowups` |
 | Definition 4.8: the Euler characteristic `χ([U])`; blowups do not change it | `gEuler`, `Hyp4K.gchi`, `toDE2_CBStar` | `GradedAlg`, `BlowupAlg` |
@@ -38,9 +40,12 @@ proved in this sense, under the cited hypotheses listed further down.
 | Definition 4.11: `isp` | `Hyp4K.Isp` | `Blowups` |
 | Lemma 4.13 (blowups of exact length `m`: `BlowupN`) | `Hyp4K.lemma_4_13` (on classes: `cstepLe_diamond`, `diamond_same`, with `Generic.blowup_exact_grid`) | `Lemma413` |
 | Remark 4.12: `isp` is the kernel of the semiring map `gsk Λ[*] → 𝒪 ⌞ 𝒪`, which is onto; hence `gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪` and `ggk Λ[*] / isp ≅ ℤ` | `Hyp4K.isp_iff`, `toDE2`, `ispCon`, `ispQuotEquiv`, `DimEuler2.groupEquiv` | `Blowups`, `GradedAlg`, `Groupification` |
+| Remark 4.12: `gsk Λ[0] / isp = gsk Λ[0] ≅ 𝒪 ≅ gsk Λ'[*] / isp` (`Λ'[*]`: finite objects in degree `0`; its classes are `finPart`); `ggk Λ[*] / isp ≅ ℤ` as rings | `Hyp4K.isp_zero_iff`, `Hyp4K.gobj_zero_iso_iff`, `finPart`, `Hyp4K.gcls_mem_finPart`, `Hyp4K.exists_gobj_finite`, `primeHom`, `primeHom_eq_iff`, `primeHom_surjective`, `DimEuler2.ringEquiv` | `LambdaPrime`, `GroupRing` |
 | Definition 4.1: `VF_*` (objects, definable bijections), `VF_n` (`InDim`); the iso classes form an additive monoid under disjoint union | `VFObj`, `VFObj.Iso`, `VFObj.InDim`, `GVF` | `VFCat`, `Lift` |
+| Paragraph after Definition 4.1: an `S`-definable subset of a power of `K` is definable in the `T_exp`-model `K` over `K(S)` (the parameters of Remark 2.14 moved into `S` by elementarity); `𝕃_0` is an equivalence of `Def^C_K` with `VF_0` (it lands in `VF_0`, is fully faithful and essentially surjective onto `VF_0`); on classes, `gsk Def^C_K ≅` the classes of `VF_0` | `Hyp4K.edef_over`, `Hyp4.vf0_equiv_kObj`, `liftOne_zero_iso_iff`, `Hyp4.vf0Equiv`, `Hyp4.mem_vf0Hom_mrange` | `VF0` |
 | Definition 4.5: `𝕃_i(X) = (1 + 𝔪)^i × X`, `𝕃U = ∐ 𝕃_i(U_i)`; on classes `𝒪[X] → gsk VF_*`, additive | `liftOne`, `liftG`, `Hyp4K.lbar`, `Hyp4K.lift_class` | `Lift2`, `Lemma420` |
 | Proposition 4.6: every object of `VF_*` is isomorphic to `𝕃U`; `𝕃` is onto on classes | `Hyp4.exists_lift`, `Hyp4.prop_4_6` | `Prop46` |
+| Proposition 4.6: `𝕃 : gsk Λ[*] → gsk VF_*` is a surjective semiring homomorphism; `gsk VF_*` is a commutative semiring (transported along `𝕃`, without Lemma 4.17) | `Hyp4K.lbar_mul`, `Hyp4K.lbar_one`, `Hyp4.gvfSemiring`, `Hyp4.lbarRingHom`, `Hyp4.lbarRingHom_surjective` | `Prop46Ring` |
 | An `RV`-pullback is isomorphic to `𝕃` of its graded `lg`-data (the reading of an `RV`-pullback as an object of `Λ[≤ n]`) | `pullback_iso`, `pullbackG` | `Pullback`, `PullbackIso` |
 | Lemma 4.20 | `Hyp4K.lemma_4_20` (via `Hyp4K.liftOne_blowup`: `𝕃_{j+1}(C) ≅ 𝕃_{j+1}(C × Q) ⊔ 𝕃_j(C)`) | `Lift3`, `Lemma420` |
 | Proposition 4.25, "if" | `Hyp4K.lift_iso_of_isp` | `Lemma420` |
@@ -54,6 +59,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | Example 4.16, **for `RV`-pullbacks** (a change from the paper; see the notes): a special bijection of length `1` on an `S`-definable `RV`-pullback `A ⊆ VF^(k+1) × KΔ^(N − k − 1)` that targets the `VF`-coordinate `i` is relatively special in the `(i, i)`-coordinate. On the way: a component on an `RV`-pullback restricts to a component on each slice (other coordinates fixed), over any base containing the constants of the slice | `example_4_16`, `IsComp.slice` (with `sliceEmb`, `frozen_slice_iff`, `hullPolydisc_slice`, `compFun_slice`) | `Example416` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
+| Lemma 4.19 for all of `VF_1` (sets of dimension at most `1` in `VF^n`): the final objects of standard contractions of definably bijective sets are in `Λ[≤ 1]` with the same class; from `BijInv` (Lemma 4.17) and the index bound, not from Lemma 3.9 | `Hyp4X.lemma_4_19_vf1` | `Lemma419Gen` |
 | Base change to `𝕊⟨a⟩` for finitely many points `a` (the hypotheses are kept, with the same `VdDEuler`); fiberwise data glued by compactness into finitely many definable pieces | `Hyp4X`, `Hyp4X.change`, `exists_family`, `Hyp4X.exists_finite_cover`, `firstPiece` | `Uniform` |
 | The paragraph before Definition 4.18 and Definition 4.18: one contraction step on the last `VF`-coordinate (`IsStep`), the `lg`-contracted set with the flag of the contracted coordinate (`contr`), sets with graded `KΔ`-coordinates (`KTail`, flags, `deg`, `gpart`) and their class `τG` in `𝒪 ⌞ 𝒪`; `ContrVal S Vd n m Fl A c`: some standard contraction of `A` has the class `c` (see the notes) | `IsStep`, `contr`, `τG`, `ContrVal`; other orders: `permV` | `Contraction`, `OrderIndep` |
 | Lemma 4.19 for sets with graded `KΔ`-coordinates | `Hyp4X.τG_eq_of_bijOn` | `ContrClass` |
@@ -77,6 +83,7 @@ proved in this sense, under the cited hypotheses listed further down.
 | **Proposition 4.25** | `Hyp4X.prop_4_25`; from Yin I: `Hyp4X.prop_4_25_yin` | `Prop425`, `MainYin` |
 | **Theorem 4.26**: `∫ : gsk VF_* ≃+ 𝒪 ⌞ 𝒪`, with `∫ [A] = [U] / isp` iff `[A] = [𝕃U]`; for each `n`, `∫` maps the classes of `VF_n` bijectively onto those of `Λ[≤ n]` modulo `isp`; upon groupification `ggk VF_* ≃+ ℤ` | `Hyp4X.integral`, `Hyp4X.integral_mk_eq_iff`, `Hyp4X.integral_inDim`, `Hyp4X.groupEquiv`; from Yin I: `Hyp4X.integralRingYin_mk_eq_iff`, `Hyp4X.integral_inDim_yin`, `Hyp4X.groupEquivYin` | `Theorem426`, `MainYin` |
 | **Theorem 4.26**, semirings: the product of `VF_*` on classes, `𝕃` multiplicative, `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` and `≃+* gsk Λ[*] / isp`; `gsk VF_*` is a commutative semiring | `VFObj.prod_congr`, `VFObj.sigma_prod`, `liftOne_prod`, `Hyp4K.mk_liftG_mul`, `Hyp4X.integralRing`, `Hyp4X.integralRingIsp`, `Hyp4X.gvfCommSemiring`; from Yin I: `Hyp4X.integralRingYin` | `Theorem426Ring`, `MainYin` |
+| **Theorem 4.26**, groupification as rings: `ggk VF_* ≃+* ℤ`, `of` multiplicative | `Hyp4X.ggkRingEquiv`, `Hyp4X.ggk_of_mul`, `Hyp4X.ggk_of_one` | `Prop46Ring` |
 
 Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 
@@ -188,6 +195,16 @@ derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
   Lemma 5.26 applies in each fiber; and the classes are glued over the values of `p`
   (`glue_slices`: the values are copied in front as `VF`-coordinates and Lemma 4.21 compares the
   fibers). The paper glues the data of Yin I by compactness instead; gluing the classes avoids it.
+- **Not formalized** (both are documented deviations, not used by any result):
+  1. the paragraph before Definition 4.18, on the lift `T_σ` itself ("`T_σ⁻¹` is
+     `rv`-contractible", "`T_σ(A)` is an `RV`-pullback", "`A♯` is recovered from `A_{-i}`"):
+     standard contractions are represented by their classes, with a wider class of steps (see
+     below), and no lift is built;
+  2. the observation after Lemma 4.17 (a bijection that is piecewise a composition of
+     relatively unary bijections is such a composition): it is not used (see the note on
+     Lemma 4.17), and in the representation used here, with the ambient arity kept and no
+     extension `A ⊆ A'`, the pieces cannot be moved apart, so the identity extensions of
+     the paper's argument are not available.
 - **Lemma 4.17** is proved as stated (`Hyp4X.lemma417Input_of_yin`), following the paper: a
   `K`-partition of the graph; Yin I, Lemma 5.24 in each fiber, over the value `d` of the partition;
   compactness. For compactness, the pieces and chains in a fiber are recorded as definable families

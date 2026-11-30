@@ -61,6 +61,11 @@ public import PseudoExpSection4.Lemma417Glue
 public import PseudoExpSection4.Lemma417Full
 public import PseudoExpSection4.DimFlag
 public import PseudoExpSection4.ContrIndex
+public import PseudoExpSection4.GroupRing
+public import PseudoExpSection4.Prop46Ring
+public import PseudoExpSection4.VF0
+public import PseudoExpSection4.LambdaPrime
+public import PseudoExpSection4.Lemma419Gen
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 
