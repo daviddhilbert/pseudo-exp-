@@ -4,7 +4,8 @@ This file lists every claim of Section 1 of the paper, in the order of the text.
 gives the intended Lean statement, its prerequisites and its status. M1–M5 are proved (30 November 2026; see the README); the other
 Lean names are sketches and will be fixed when the modules exist. They
 will not be weakened without the author's approval. [REUSE.md](REUSE.md) holds the reuse survey
-and the decisions S1–S8; the author settled S1, S2 and S4–S8 on 30 November 2026, and S3 is held.
+and the decisions S1–S8, all settled by the author on 30 November 2026. By S3 the field of
+exponents is `ℚ`.
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 Section 1 has no numbered results apart from the equations (1.1)–(1.3) and the closing Remark, so
@@ -46,8 +47,13 @@ paragraphs of the text.
   `T_an`, DMM94, Cor. 2.11); decision S2.
 - **Generality.** The construction of the model (M3) is stated for every `T` with
   `Hypogenous T ℚ` and `Epigenous T T_exp`, given an `ℝ`-model and an expansion of `𝕄` as above.
-  It is then instantiated at `T_an^D`. A field of exponents larger than `ℚ` is held by the author
-  (decision S3) and not started.
+  It is then instantiated at `T_an^D`. By the author's decision S3 (30 November 2026),
+  the field of exponents is `ℚ`. Section 1 formalizes the example for hypogenous `T` with field of
+  exponents `ℚ`, and in particular for `T_an^D`. Statements about a general hypogenous `T` are stated
+  with `Hypogenous T ℚ`: M3's `hahnTKVFModel`, S7's `HypogenousPaper.toHypogenous` and the generic
+  part of `HahnVF`. The special expansion for a field of exponents larger than `ℚ`, from the
+  paragraph after Definition 2.2 (Kaplansky, the Wilkie inequality, vdD–S Lemma 10.2), is not
+  formalized.
 - **Saturation.** Where a result of Sections 2–4 assumes saturation, it is applied to a
   `κ`-saturated elementary extension `𝕌 ≽ 𝕄`, with `κ = (#𝕄 + #L_TK)⁺` (in Lean `kappaHahn`; both
   cardinals are `2^ℵ₀`, which is not used). Such an extension exists by generalized Euler's
@@ -73,15 +79,14 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
   - `orderedField`, that every model is an ordered field through `terms`: the ordered-field axioms
     are universal sentences true in `ℝ`, so they lie in `TanD`; the `Field` and `LinearOrder`
     instances are built from the terms (**plan**, no citation).
-  - `complete`: `TanD` axiomatizes `Th(ℝ_an^D)` (**cited**, DMM94: `T_an` is universally
-    axiomatizable in `L_an^D`).
-  - `qe`: quantifier elimination for `Th(ℝ_an^D)` (**cited**, DMM94),
-    moved to `TanD` by `complete` (**plan**).
-  - `ominimal`: every model is o-minimal (**cited**: DMM94 for `ℝ_an`, with
-    Knight–Pillay–Steinhorn 1986 for all models).
-  - `polynomiallyBounded`: every model is polynomially bounded (**cited**: DMM94 for
-    `ℝ_an`; Miller 1996, the growth dichotomy, for all models, since a model that defines an
-    exponential would make `ℝ_an` define one).
+  - `complete`: `TanD` axiomatizes `Th(ℝ_an^D)` (**cited**, DMM94, Thm. 2.14 and the paragraph
+    after it: `T_an` is universally axiomatizable in `L_an^D`).
+  - `qe`: quantifier elimination for `Th(ℝ_an^D)` (**cited**, DMM94, §2, the paragraph after
+    Thm. 2.14, from Denef–van den Dries 1988, §4), moved to `TanD` by `complete`.
+  - `ominimal`: every model is o-minimal (**cited**: van den Dries–Lewenberg 1995, Introduction,
+    Example 2, with Knight–Pillay–Steinhorn 1986 for all models; DMM94 does not prove it).
+  - `polynomiallyBounded`: every model is polynomially bounded (**cited**: van den
+    Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2; DMM94 does not state it).
   - `powers`: in every model, `graph q` defines the rational powers with the scalar laws. The
     roots come from `ⁿ√` by the universal sentence `x > 0 → (ⁿ√x > 0 ∧ (ⁿ√x)^n = x)`; uniqueness
     of positive roots holds in any ordered field (**plan**, no citation).
@@ -104,10 +109,11 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
   - `laws`: `ExpLogLaws` in every model. The six laws are universal sentences true in `ℝ`, apart
     from surjectivity of `exp`. Surjectivity follows from `log`: `x > 0 → exp(log x) = x` is
     universal (**plan**, no citation).
-  - `complete`, `qe`: DMM94, the universal axiomatization of `T_an(exp, log)` and its quantifier
-    elimination, read in `L_an^D(exp, log)` (**cited**). `⁻¹` and `ⁿ√` have quantifier-free
-    definitions, so adding them preserves both properties.
-  - `ominimal`: every model is o-minimal (**cited**: DMM94, with Knight–Pillay–Steinhorn 1986).
+  - `complete`, `qe`: DMM94, Cor. 4.6 (complete, universally axiomatized in `L_an(exp, log)`) and
+    Cor. 4.5 (QE in `L_an(exp, log)`), read in `L_an^D(exp, log)` (**cited**). `⁻¹` and `ⁿ√` have
+    quantifier-free definitions, so adding them preserves both properties.
+  - `ominimal`: every model is o-minimal (**cited**: DMM94, Cor. 5.13, with Knight–Pillay–Steinhorn
+    1986).
 - **Status.** **Proved**: `epigenous_TexpD` (module `Hypogenous`), with `onTheory_TanD_subset`, `expLogLaws_TexpD` (module `ExpLaws`).
 
 ### M3. A model of `TKVF` on the Hahn field
@@ -461,5 +467,5 @@ No claim (**remark**).
 4. P8, P11, P13, P14: `exp` on `𝒪`, tempered powers, the derivative, `ϱ_a`.
 5. M6, P16, P17: saturated models and the two highlighted results (P17 imports Section 4).
 6. On the author's request only: the natural interpretation (P2.6) and the closing Remark.
-   The paper's definition of hypogenous (P3, S7) comes after the main goal. A field of exponents
-   larger than `ℚ` is held by the author (S3).
+   The paper's definition of hypogenous (P3, S7) comes after the main goal. The field of
+   exponents is `ℚ` (S3); the special expansion for a larger field of exponents is not formalized.

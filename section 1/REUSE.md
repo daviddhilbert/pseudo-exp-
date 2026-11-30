@@ -88,7 +88,7 @@ path inside the same clone). Section 2 already imports `Section2.*` modules this
   do not affect anything listed above. `OMinimalFieldTheoryExample` is a useful template for the
   language of M1, but it is not available at the pin, and it is not needed.
 
-## 4. Decisions (settled by the author on 30 November 2026, except S3)
+## 4. Decisions (settled by the author on 30 November 2026)
 
 **S1. The intended `T` and `T_exp` are universal axiomatizations** (approved). In Lean:
 - `T` is the set of universal `L_an^D`-sentences true in `ℝ_an^D`;
@@ -104,16 +104,20 @@ Hahn operations and order, together with an elementary embedding `ℝ ↪ₑ �
 (vdD–S, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11). The natural interpretation by Taylor expansion
 (P2.6) is not formalized unless the author asks for it.
 
-**S3. A field of exponents larger than `ℚ`: held by the author.** The intended `T_an^D` has
-`E = ℚ`, where the power scheme is automatic (`power_scheme_of_rat`), so M1–M4 do not depend on
-it. Nothing is started for `ℰ ≠ ℚ` until the author decides.
+**S3. The field of exponents is `ℚ`** (the author's decision, 30 November 2026). In Section 1
+the field of exponents is `ℚ`. Section 1 formalizes the example for hypogenous `T` with field of
+exponents `ℚ`, and in particular for `T_an^D`. Statements about a general hypogenous `T` are stated
+with `Hypogenous T ℚ`: M3's `hahnTKVFModel`, S7's `HypogenousPaper.toHypogenous` and the generic
+part of `HahnVF`. The special expansion for a field of exponents larger than `ℚ`, from the
+paragraph after Definition 2.2 (Kaplansky, the Wilkie inequality, vdD–S Lemma 10.2), is not
+formalized. For `E = ℚ` the power scheme is automatic (`power_scheme_of_rat`).
 
 **S4. `T`-convexity of `𝒪`** is cited: van den Dries–Lewenberg 1995, (2.7), through generalized
 Euler's `ConvexHullOfElementarySubstructureIsTConvex` (the author: citing van den Dries is
 enough).
 
 **S5. Saturation and the base for Section 4** (approved, amended). `𝕌` is a `κ`-saturated
-elementary extension of `𝕄` with `κ = (2^ℵ₀)⁺`, and `S = 𝕄`. Then `#S < κ` and
+elementary extension of `𝕄` with `κ = (#𝕄 + #L_TK)⁺` (`kappaHahn`), and `S = 𝕄`. Then `#S < κ` and
 `#(L_TK symbols) < κ`, as `Hyp4`/`Hyp4X` ask. As a target, `𝕄`-definable sets and `𝕄`-definable
 bijections of `𝕌` correspond to definable sets and definable bijections of `𝕄`, so that P17 is
 the diagram for the paper's `VF_*`.
@@ -138,12 +142,16 @@ topology*), van den Dries–Lewenberg 1995, DMM94, van den Dries–Speissegger 2
 Marker–Steinhorn 1994, Miller 1994 (*Expansions of the real field with power functions*), and Yin's
 papers. Outside it, and approved where the list does not cover the need:
 - Knight–Pillay–Steinhorn 1986 (o-minimality passes to all models of the theory);
-- Miller 1996 (growth dichotomy, for polynomial boundedness of all models);
+- Miller 1996 (growth dichotomy, for polynomial boundedness of all models); no longer used, since
+  van den Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2, gives it;
 - Engler–Prestel (S6).
 
-The numbering of DMM94 (Cor. 2.11; the universal axiomatizations and QE of `T_an` in `L_an^D` and
-of `T_an(exp, log)`) has not been checked against the paper yet and is marked unchecked in the
-README until it is.
+The DMM94 numbers were checked against the paper on 30 November 2026: Cor. 2.11 (the Hahn field),
+Thm. 2.14 and the paragraph after it (the axiomatization of `T_an`, universal in `L_an^D`; QE from
+Denef–van den Dries 1988, §4), Cor. 2.15 (definable functions are piecewise given by
+`L_an^D`-terms), Cors. 4.5 and 4.6 (QE, completeness and universal axiomatization of `T_an(exp)`
+in `L_an(exp, log)`), Cor. 5.13 (`(ℝ_an, exp)` is o-minimal). DMM94 does not prove that `ℝ_an` is
+o-minimal or polynomially bounded; those are cited from van den Dries–Lewenberg 1995.
 
 ## 5. The package and the build
 

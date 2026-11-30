@@ -26,8 +26,14 @@ cited hypotheses.
 
 [TARGETS.md](TARGETS.md) lists every claim of Section 1 with its intended Lean statement,
 prerequisites and status. [REUSE.md](REUSE.md) holds the reuse survey and the decisions S1–S8,
-settled by the author on 30 November 2026 except S3 (a field of exponents larger than `ℚ`), which is
-held.
+settled by the author on 30 November 2026.
+
+**Scope (the author's decision S3, 30 November 2026):** the field of exponents is `ℚ`. Section 1 formalizes the example for hypogenous `T` with field of
+exponents `ℚ`, and in particular for `T_an^D`. Statements about a general hypogenous `T` are stated
+with `Hypogenous T ℚ`: M3's `hahnTKVFModel`, S7's `HypogenousPaper.toHypogenous` and the generic
+part of `HahnVF`. The special expansion for a field of exponents larger than `ℚ`, from the
+paragraph after Definition 2.2 (Kaplansky, the Wilkie inequality, vdD–S Lemma 10.2), is not
+formalized.
 
 Run the following from this directory. The package requires Section 4 by path, and through it
 Sections 3 and 2. M6, S5 and P17 (`Definable`, `HahnVF`, `Highlight2`) import Section 4; the
@@ -144,20 +150,24 @@ statement is about the structures built here, with these conventions:
 
 The symbols `⁻¹` and `ⁿ√` have quantifier-free definitions, and the conventions for `ⁿ√` of a
 negative argument are interdefinable by terms. So each statement is a consequence of the source
-as stated there, and each holds in the intended model. The DMM94 theorem numbers have not been
-checked against the paper yet.
+as stated there, and each holds in the intended model. The DMM94 numbers were checked against the
+paper on 30 November 2026. DMM94 states QE and universal axiomatization in `L_an((-)^{-1})`,
+`L_an((-)^{-1}, (ⁿ√-)_n)` and `L_an(exp, log)`; `⁻¹` and `ⁿ√` have universal defining axioms there,
+so both properties pass to `L_an^D` and `L_an^D ∪ {exp, log}`. DMM94 does not prove that `ℝ_an` is
+o-minimal (its Introduction attributes this to van den Dries 1986) or polynomially bounded; those
+two are cited from van den Dries–Lewenberg 1995.
 
 | Lean hypothesis | Statement | Source | Used in |
 | --- | --- | --- | --- |
-| `DMM94UniversalTan` | the universal part of `Th(ℝ_an^D)` entails every sentence true in `ℝ_an^D` (`T_an` is universally axiomatizable in `L_an^D`) | van den Dries–Macintyre–Marker 1994 (number unchecked) | M1: `complete`; through it `qe`, `ominimal`, `polynomiallyBounded`, `exponents_full` |
-| `DMM94QETan` | `Th(ℝ_an^D)` eliminates quantifiers | DMM94 (number unchecked) | M1: `qe` |
-| `OMinimalTan` | every model of `Th(ℝ_an^D)` is o-minimal | DMM94 (o-minimality of `ℝ_an`); Knight–Pillay–Steinhorn 1986 (all models) | M1: `ominimal` |
-| `PolyBoundedTan` | every model of `Th(ℝ_an^D)` is polynomially bounded | DMM94 (`ℝ_an`); Miller 1996, growth dichotomy (all models) | M1: `polynomiallyBounded` |
+| `DMM94UniversalTan` | the universal part of `Th(ℝ_an^D)` entails every sentence true in `ℝ_an^D` (`T_an` is universally axiomatizable in `L_an^D`) | van den Dries–Macintyre–Marker 1994, Thm. 2.14 (an axiomatization of `T_an` by universal axioms and the `n`-th root axioms) and the paragraph after it (the extension by definitions with `⁻¹`, `ⁿ√` is universally axiomatized) | M1: `complete`; through it `qe`, `ominimal`, `polynomiallyBounded`, `exponents_full` |
+| `DMM94QETan` | `Th(ℝ_an^D)` eliminates quantifiers | DMM94, §2, the paragraph after Thm. 2.14 (QE in `L_an((-)^{-1})`, from Denef–van den Dries 1988, §4) | M1: `qe` |
+| `OMinimalTan` | every model of `Th(ℝ_an^D)` is o-minimal | van den Dries–Lewenberg 1995, Introduction, Example 2 (`T_an` is a complete o-minimal theory); Knight–Pillay–Steinhorn 1986 (all models) | M1: `ominimal` |
+| `PolyBoundedTan` | every model of `Th(ℝ_an^D)` is polynomially bounded | van den Dries–Lewenberg 1995, Remark 4.3(2) (`T_an` is polynomially bounded), with Prop. 4.2 (then every model is) | M1: `polynomiallyBounded` |
 | `RationalExponentsRan` | a multiplicative map `ℝ⁺ → ℝ⁺` definable without parameters in `ℝ_an^D` is a rational power | Miller 1994, *Expansions of the real field with power functions* (the field of exponents of `ℝ_an` is `ℚ`) | M1: `exponents_full` |
-| `DMM94UniversalTexp` | the universal part of `Th(ℝ_an^D, exp, log)` entails every sentence true there | DMM94 (number unchecked) | M2: `complete`; through it `qe`, `ominimal` |
-| `DMM94QETexp` | `Th(ℝ_an^D, exp, log)` eliminates quantifiers | DMM94 (number unchecked) | M2: `qe` |
-| `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94; Knight–Pillay–Steinhorn 1986 | M2: `ominimal` |
-| `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (number unchecked) | M3–M5 |
+| `DMM94UniversalTexp` | the universal part of `Th(ℝ_an^D, exp, log)` entails every sentence true there | DMM94, Cor. 4.6 (`T_an(exp)` is complete and universally axiomatized in `L_an(exp, log)`) | M2: `complete`; through it `qe`, `ominimal` |
+| `DMM94QETexp` | `Th(ℝ_an^D, exp, log)` eliminates quantifiers | DMM94, Cor. 4.5 (QE in `L_an(exp, log)`) | M2: `qe` |
+| `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94, Cor. 5.13 (`(ℝ_an, exp)` is o-minimal); Knight–Pillay–Steinhorn 1986 (all models) | M2: `ominimal` |
+| `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (`ℝ_an ≼ K` for real closed `K`, in particular `ℝ_an ≼ ℝ((t^Γ))_an` for divisible `Γ`) | M3–M5 |
 | `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
 | `ConvexHenselian` | a convex valuation ring of a real closed ordered field is henselian | Engler–Prestel, *Valued Fields*, Thm. 4.3.7 | P2.5: `henselian_hahnRing` only (decision S6) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an`; P16: `highlight_1` |
@@ -168,7 +178,8 @@ checked against the paper yet.
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
 further citation. `DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
-Knight–Pillay–Steinhorn 1986, Miller 1996 and Engler–Prestel. The author
+Knight–Pillay–Steinhorn 1986, Miller 1996 and Engler–Prestel; Miller 1996 is no longer needed,
+since van den Dries–Lewenberg 1995 (in the bibliography) gives polynomial boundedness. The author
 approved them on 30 November 2026 where the bibliography does not cover the need.
 
 ## Hand-over
@@ -182,7 +193,6 @@ approved them on 30 November 2026 where the bibliography does not cover the need
   (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous").
 - **Open:** nothing among M1–M7, P1–P14, P16, P17 and S7. On the author's request only: the
   natural interpretation of restricted analytic functions (P2.6), P15 and the closing Remark.
-- **Held:** a field of exponents larger than `ℚ` (S3).
 - **Local setup:**
   - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.
   - `lake-manifest.json` was written from Section 4's.

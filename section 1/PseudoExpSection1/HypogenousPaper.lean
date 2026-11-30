@@ -15,7 +15,8 @@ is read in `L_an^D = L_an((-)^{-1}, (ⁿ√-)_n)`, and `L_T` contains it through
 * `HypogenousPaper.orderedField`: every model of such a `T` is an ordered field through `inclTerms`
   (from `T ⊇ T_an` and M1, with no citation).
 * `HypogenousPaper.toHypogenous`: with the data that Section 2 adds (the language is functional,
-  and the field of exponents `E` with its power formulas), it gives Section 2's `Hypogenous T E`.
+  and the field of exponents `ℚ` with its power formulas), it gives Section 2's `Hypogenous T ℚ`.
+  The field of exponents is `ℚ` (decision S3 of the author).
 * `hypogenousPaper_TanD`: the intended `T` satisfies the paper's definition (from `DMMFacts`).
 -/
 
@@ -94,19 +95,19 @@ theorem HypogenousPaper.orderedField (P : HypogenousPaper.{u, v, w} T) (M : Type
         rw [LHom.map_onRelation]; exact hint.le x }
 
 /-- **S7.** The paper's definition, with the data that Section 2 adds, gives Section 2's
-`Hypogenous`: the language is functional, and `E` is the field of exponents, with formulas
-defining the power functions. -/
-def HypogenousPaper.toHypogenous (P : HypogenousPaper.{u, v, w} T) {E : Type w} [Field E]
+`Hypogenous T ℚ`: the language is functional, and `ℚ` is the field of exponents, with formulas
+defining the power functions. The field of exponents is `ℚ` (decision S3 of the author). -/
+def HypogenousPaper.toHypogenous (P : HypogenousPaper.{u, v, 0} T)
     (functional : ∀ n (r : L.Relations n), ∃ h : n = 2, h ▸ r = (inclTerms P.incl).le)
-    (graph : E → L.Formula (Fin 2))
-    (powers : ∀ (M : Type w) [Field M] [LinearOrder M] [IsStrictOrderedRing M] [L.Structure M]
+    (graph : ℚ → L.Formula (Fin 2))
+    (powers : ∀ (M : Type) [Field M] [LinearOrder M] [IsStrictOrderedRing M] [L.Structure M]
       [M ⊨ T], InterpretsOrderedFieldTerms (A := M) (inclTerms P.incl) →
         Nonempty (NamedFieldPowers M graph))
-    (exponents_full : ∀ (M : Type w) [Field M] [LinearOrder M] [IsStrictOrderedRing M]
+    (exponents_full : ∀ (M : Type) [Field M] [LinearOrder M] [IsStrictOrderedRing M]
       [L.Structure M] [M ⊨ T], InterpretsOrderedFieldTerms (A := M) (inclTerms P.incl) →
       ∀ g : PositiveField M →* PositiveField M, (∅ : Set M).Definable₂ L (powerGraph g) →
-        ∃ e : E, ∀ x : PositiveField M, (graph e).Realize ![(x : M), (g x : M)]) :
-    Hypogenous T E where
+        ∃ e : ℚ, ∀ x : PositiveField M, (graph e).Realize ![(x : M), (g x : M)]) :
+    Hypogenous T ℚ where
   terms := inclTerms P.incl
   functional := functional
   orderedField := P.orderedField

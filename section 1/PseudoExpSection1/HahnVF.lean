@@ -8,7 +8,7 @@ public import PseudoExpSection4.MainYinRing
 # S5 for `VF_*`: the category over `j(M)` in `N` is the category of definable sets of `M`
 
 Let `j : M ↪ₑ N` be an elementary embedding of models of `TKVF` (in `L_TK`) with `j 0 = 0` and
-`j 1 = 1`. Section 4's `VF_*` over the base `S = j(M)` in `N` has as objects the sets definable
+`j 1 = 1`, for any `T` with `Hypogenous T ℚ` (the field of exponents is `ℚ`, decision S3). Section 4's `VF_*` over the base `S = j(M)` in `N` has as objects the sets definable
 over `j(M)` and as isomorphisms the bijections with graph definable over `j(M)`. Section 4's
 `VF_*` of `M` over the base `S = M` has the definable sets and the definable bijections of `M`.
 
@@ -29,8 +29,6 @@ namespace PseudoExp.Section1
 
 open FirstOrder FirstOrder.Language GeneralizedEuler.Section2 PseudoExp.Section2
   PseudoExp.Section4 TKVFModel
-
-universe u
 
 /-! ### Grothendieck groups -/
 
@@ -91,11 +89,13 @@ end Groth
 
 /-! ### `VF_*` over `j(M)` and `VF_*` of `M` -/
 
-variable {L : Language.{u, u}} {T : L.Theory} {E : Type u} [Field E] {hT : Hypogenous T E}
+/- The field of exponents is `ℚ` (decision S3 of the author): `T` is any theory with
+`Hypogenous T ℚ`. -/
+variable {L : Language.{0, 0}} {T : L.Theory} {hT : Hypogenous T ℚ}
   {Texp : (Lexp L).Theory} {hexp : Epigenous T Texp hT.terms}
-  {M : Type u} [Field M] [LinearOrder M] [IsStrictOrderedRing M] [TopologicalSpace M]
+  {M : Type} [Field M] [LinearOrder M] [IsStrictOrderedRing M] [TopologicalSpace M]
   [OrderTopology M] [L.Structure M]
-  {N : Type u} [Field N] [LinearOrder N] [IsStrictOrderedRing N] [TopologicalSpace N]
+  {N : Type} [Field N] [LinearOrder N] [IsStrictOrderedRing N] [TopologicalSpace N]
   [OrderTopology N] [L.Structure N]
 
 /-- The whole field is closed under the symbols of `L_TK`. -/
