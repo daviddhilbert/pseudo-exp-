@@ -18,3 +18,15 @@ the author on 30 November 2026). The intended model:
 The goal is a term of `TKVFModel hT hexp M`, and with it `(TKVF hT Texp).IsSatisfiable`. Results
 about `ℝ_an` and `ℝ_an,exp`, such as quantifier elimination and universal axiomatization, enter as
 cited hypotheses.
+
+## Status
+
+Planning only (30 November 2026); no Lean code yet. [TARGETS.md](TARGETS.md) lists every claim of
+Section 1 with its intended Lean statement, prerequisites and status. [REUSE.md](REUSE.md) holds
+the reuse survey and the decisions S1–S8 proposed to the author.
+
+One point about the intended model is open with the author (decision S1). Section 2's
+`Hypogenous` requires `T` to consist of universal sentences (Mathlib's `Theory.IsUniversal`), and
+no complete theory does. So in Lean, `T` is the set of universal sentences true in `ℝ_an` (in the
+language `L_an((-)^{-1}, (ⁿ√-)_n)`), and `T_exp` likewise. By DMM94 they axiomatize `Th(ℝ_an)` and
+`Th(ℝ_an,exp)`. The model is unchanged.
