@@ -16,6 +16,9 @@ a nonempty definable `A ⊆ VF^n` has `dim(A) = 0` if and only if it has a defin
 some `K^l`. `dimDef_eq_zero_iff_KΔ` adds the equivalent form with `KΔ^l`: a point `w` of `KΔ` is
 determined by `ac(w)/vv(w) ∈ K` and `vv(w) ∈ K` (`kco_mul_dco`), so an injection into `KΔ^l` gives
 one into `K^{2l}`.
+
+Both statements assume `A` nonempty, as `remark_2_21_c` does: the empty set has dimension `⊥`
+(`dimDef`), yet it is definably bijective to the empty subset of `K^0`.
 -/
 
 public section

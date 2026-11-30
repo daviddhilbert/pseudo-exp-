@@ -12,19 +12,28 @@ The last sentence of Remark 3.3: for any `RV`-polydisc `𝔭 ⊆ RVH(A♯)` and 
 2. `R⁻¹(B)` is `KΔ(𝔭)`-`L_TRV`-definable,
 3. `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.
 
-Here `A` is an `RV`-pullback, so `RVH(A) = A` and `R = T` (the case the proofs of Section 3 use;
-for general `A` see `Remark33Hull`), and definability is over `S ∪ KΔ(𝔭)`.
+Here `A` is an `RV`-pullback, so `RVH(A) = A` and `R = T`, and definability is over `S ∪ KΔ(𝔭)`.
+This is the case the proofs of Section 3 use. (`Remark33Hull` builds the extension `R` of item (2)
+for a general `A`; (1)–(3) are not stated for it.)
 
 * (1): `GeoValid.preimage_subset_hullPolydisc`.
 * (2): `Valid.cDefOn_preimage`, from the definability of the graph of `T` between the polydisc of
   `A` and `𝔭` (`Valid.cDefOn_stepGraph`).
-* (3) **does not hold as stated.** A component of `T` may move a coordinate that is frozen in
-  `R⁻¹(B)`, and a special bijection on `R⁻¹(B)` cannot move a frozen coordinate (Definition 3.2:
-  frozen coordinates count among the `KΔ`-coordinates). On a point all of whose coordinates are in
-  `KΔ`, every special bijection keeps the nonzero coordinates (`GeoValid.chainFun_point`), and
-  `remark_3_3_four_counterexample` gives `A`, `T` and `B = 𝔭` with `R⁻¹(B)` such a point that `T`
-  moves. The same phenomenon is behind the repair of the proof of Corollary 3.5 (`Cor35Mod`). The
-  proofs of Section 3 use only (1), (2) and the definability of the graph of `T` on the polydisc.
+* (3) is **not formalized**, and no proof of Sections 3 or 4 uses it; the proofs use only (1), (2)
+  and the definability of the graph of `T` on the polydisc. A `KΔ(𝔭)`-`L_TRV`-definable special
+  bijection is, by the paper's convention just before Definition 3.2, a special bijection in the
+  sense of [Yin I, Definition 5.2], and (3) is a claim about that notion. It is not the notion of
+  Definition 3.2 formalized here (`GeoValid`, `Valid`): `Cited` translates Yin I's notion by
+  `GeoValid` only on images of full polydiscs.
+
+The difference between the two notions shows on points. In the sense of Definition 3.2, frozen
+coordinates count among the `KΔ`-coordinates and are never moved, so on a point all of whose
+coordinates are in `KΔ` every special bijection keeps the nonzero coordinates
+(`GeoValid.chainFun_point`). In Yin I the `RV`-hull of `{1}` is `rv⁻¹(1)`, and a special bijection on
+`{1}` may translate it. `exists_restriction_to_point_not_geoValid` records the consequence for
+Definition 3.2: the restriction of `T` to the preimage of a polydisc need not be a special bijection
+in that sense. It is a fact about Definition 3.2, not a counterexample to (3). The same feature of
+Definition 3.2 is why the proof of Corollary 3.5 needs a repair (`Cor35Mod`).
 -/
 
 public section
@@ -135,12 +144,18 @@ theorem lg_one' : D.lg (1 : M) = 1 := by
   have h := lg_one_add (D := D.toSignedValuedData) (e := 0) (by rw [D.vv_zero, abs_zero]; exact one_pos)
   rwa [add_zero] at h
 
-/-- **Remark 3.3 (4), third claim, fails as stated.** In `VF²`, let `A = {(a, 0) : lg a = 1}` and
-let `T` be the component that moves the first coordinate by the constant focus `1` and writes
-`lg` of it into the second. `A` is an `RV`-pullback and `T` is valid on `A` over `VF`. The point
-`x₀ = (1, 0)` goes to `(0, 1)`, whose polydisc `𝔭` in `T(A)` is a point, and `T⁻¹(𝔭) ∩ A = {x₀}`.
-Every special bijection on `{x₀}` keeps its first coordinate `1`, so none agrees with `T` there. -/
-theorem remark_3_3_four_counterexample :
+/-- **Restricting a special bijection to the preimage of a polydisc, in the sense of
+Definition 3.2.** In `VF²`, let `A = {(a, 0) : lg a = 1}` and let `T` be the component that moves
+the first coordinate by the constant focus `1` and writes `lg` of it into the second. `A` is an
+`RV`-pullback and `T` is valid on `A` over the base `S = VF` (`Set.univ`). The point `x₀ = (1, 0)`
+goes to `(0, 1)`, whose polydisc `𝔭` in `T(A)` is a point, and `T⁻¹(𝔭) ∩ A = {x₀}`. Every special
+bijection on `{x₀}` in the sense of Definition 3.2 (`GeoValid`) keeps its first coordinate `1`, so
+none agrees with `T` there.
+
+This is not a counterexample to the last claim of Remark 3.3 (4), which is about special
+bijections in the sense of [Yin I, Definition 5.2]: there the `RV`-hull of `{1}` is `rv⁻¹(1)`, and the
+translation by the focus `1` is a special bijection on `{1}`. See the module docstring. -/
+theorem exists_restriction_to_point_not_geoValid :
     ∃ (A : Set (Fin 2 → M)) (cs : List (SComp M 2)) (x₀ : Fin 2 → M),
       D.IsRVPullback A ∧ D.Valid Set.univ A cs ∧ x₀ ∈ A ∧
       {x ∈ A | D.chainFun cs x ∈ D.hullPolydisc (D.chainFun cs '' A) (D.chainFun cs x₀)} = {x₀} ∧

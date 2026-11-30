@@ -10,8 +10,8 @@ Elementary facts about open discs `{x | |vv (x - c)| < |vv r|}`, used in the pro
 
 * `abs_vv_add_eq_of_lt`: the strict ultrametric inequality.
 * `lg_sub_eq_of_not_mem`: seen from a point outside an open disc, `rv` is constant on the disc.
-* `oDisc_sub`, `oDisc_subset`, `lgFiber_eq_oDisc`: translation, smaller discs, and `rv`-discs as
-  open discs.
+* `oDisc_sub`, `oDisc_subset`, `oDisc_eq_of_mem`, `lg_eq_iff_mem_oDisc`: translation, smaller
+  discs, recentring, and `rv`-discs as open discs.
 -/
 
 public section

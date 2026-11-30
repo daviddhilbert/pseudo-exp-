@@ -20,8 +20,10 @@ Let `T` be a special bijection on `A` with components `T_i`.
 4. For every `RV`-polydisc `𝔭` of `T(A)`, the inverse of `T` on `𝔭` is `L_TRV`-definable over
    `S ∪ KΔ(𝔭)` (`Valid.cDefOn_stepGraph`), and `T⁻¹(B)` lies in one `RV`-polydisc of `A` and is
    `L_TRV`-definable over `S ∪ KΔ(𝔭)` for `B ⊆ 𝔭` definable there
-   (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, in `Remark33Inv`, which also
-   shows that the remaining claim of the remark fails as stated).
+   (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, in `Remark33Inv`). The
+   remaining claim, that `T ↾ T⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection, concerns
+   special bijections in the sense of [Yin I, Definition 5.2]; it is not formalized and not used
+   (see `Remark33Inv`).
 
 Item 4 is stated for `RV`-pullbacks `A`, the case the proofs of Section 3 use. The graph of `T`
 between the polydisc `𝔮` of `A` and the polydisc `𝔭 ⊆ T(𝔮)` is definable over `S ∪ KΔ(𝔭)`: each

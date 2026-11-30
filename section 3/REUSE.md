@@ -66,7 +66,7 @@ which Yin I proves the results.
 3. the bridge from a model of `TKVF` to `CanonicalQEModel` that Section 2 sketched but did not build,
    with generalized Euler's cited inputs then entering as well;
 4. translation between `RV0 O`-coordinates and points of `KΔ`, between generalized Euler's sorted
-   definability over a sorted substructure and `CDefOver (KΔ(𝔭))`, and between its prepared maps
+   definability over a sorted substructure and `CDefOn (S ∪ KΔ(𝔭))`, and between its prepared maps
    on `VF^n × RV^I` and special bijections on a polydisc with frozen coordinates.
 
 **(C) Instantiate generalized Euler's abstract theorems with the language `L_TK`.** The abstract
@@ -84,7 +84,7 @@ Option (A) can later be replaced by (B) without changing any statement of Sectio
 | **S1** | Yin I, Corollary 5.6 and Lemma 3.24 | Option (A): named cited hypotheses, formulated in our setting and listed in the README; (B) remains possible later. |
 | **S2** | Representation of special bijections | Our own definitions (`rvPolydisc` with frozen coordinates, `Component`, `SpecialChain`), with `KΔ`-coordinates as points of `VF`. Reuse generalized Euler's `Contractible`, `DiscToDiscOn` and `openDisc` from its section 3, which is already a dependency. No new dependency. |
 | **S3** | Regularization (Convention 3.1) | Each component appends `lg` of the coordinate it moves. Appending `lg` of the other coordinates only adds coordinates determined by the others, and changes no statement. |
-| **S4** | Parameter base of Lemma 2.18 and of `CDef` | Section 3 needs the `K`-partition `p` definable over the parameters of the defining formula (Lemma 3.9), and `T_convex`-definability over a given base. Section 2's `lemma_2_18` states the definability of `p` over all of `VF`, and `CDef` uses all of `VF` as parameters. Proposal: the based `CDefOver` is defined in Section 3. For Lemma 2.18, either Section 2 adds a based form of `lemma_2_18` (its proof seems to give it), or Section 3 proves one. A change to Section 2 needs the author's go-ahead. |
+| **S4** | Parameter base of Lemma 2.18 and of `CDef` | Section 3 needs the `K`-partition `p` definable over the parameters of the defining formula (Lemma 3.9), and `T_convex`-definability over a given base. Section 2's `lemma_2_18` states the definability of `p` over all of `VF`, and `CDef` uses all of `VF` as parameters. Proposal: the based `CDefOver` is defined in Section 3 (built as `CDefOn`). For Lemma 2.18, either Section 2 adds a based form of `lemma_2_18` (its proof seems to give it), or Section 3 proves one. A change to Section 2 needs the author's go-ahead. |
 | **S5** | The paragraph after Corollary 3.5 (`dim A = 0` ⇒ `A^♯` lies in `KΔ`) | A target, under the cited hypotheses of Remark 2.21 (a) in Section 2. The converse there is Remark 2.21 (c); decision D7 of Section 2 was later reversed and Section 2 proves it, so the second clause of the paragraph is now formalized too (`Cor35DimIff`). |
 | **S6** | Saturation | An explicit hypothesis `IsSat M κ` with `κ` regular and larger than `|S| + |L| + ℵ₀`, as in Section 2. Theorem 3.8 changes the base to `𝕊⟨a⟩`, which stays small. |
 

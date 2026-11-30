@@ -3,13 +3,15 @@ module
 public import PseudoExpSection3.Thm38GlueV
 
 /-!
-# Theorem 3.8: constant families, and the two splittings of the coordinates
+# Theorem 3.8: constant families
 
 * `constF`, `unifChain_const`, `locDefChain_const`: a special bijection on the first block, glued
   over the second block without depending on it (lifting `T_1` to the polydisc).
-* `dcOne`: the coordinates of `VF^(N+1) × {0}^ℓ₁` split into the coordinate `i` with the slots of
-  `T_1`, and the other coordinates.
-* `prodSet_dcOne`: the padded polydisc is the product.
+* `image_glue_chain`: the image of a product under a glued family of chains is the product of the
+  images.
+
+The splitting of the coordinates (`dcOne`) and the padded polydisc as a product
+(`padTo_rvPolydisc_eq_prodSet`) are in `Thm38Split`.
 -/
 
 public section

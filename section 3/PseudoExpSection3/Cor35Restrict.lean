@@ -8,9 +8,10 @@ public import PseudoExpSection3.Thm38Base
 Infrastructure for Corollary 3.5 in its literal form.
 
 * `restrictChain X cs`: the chain `cs`, valid on a union of polydiscs `X` of a set `Y`, with its
-  loci cut down to the `RV`-hull of `X` (stage by stage). It is valid on `Y`
-  (`valid_restrictChain`), acts as `cs` on `X`, and on the rest of `Y` only fills the slots
-  (`chainFun_restrictChain_of_not_mem`, `isRVPullback_image_inert`).
+  loci cut down to the `RV`-hull of `X` (stage by stage). By `valid_restrictChain` it is valid on
+  `Y`, acts as `cs` on `X` (componentwise: `compFun_restrictComp_of_mem`), and on the rest of `Y`
+  only fills the slots, so it keeps an `RV`-pullback there an `RV`-pullback
+  (`isRVPullback_image_inert`).
 * `isRVPullback_of_union`: a set that is the union of two parts, each a union of polydiscs and an
   `RV`-pullback, is an `RV`-pullback.
 -/

@@ -13,10 +13,10 @@ The proof in the revised manuscript builds a special bijection `T` on `VF^n` suc
 polydisc of `T(VF^n)` is either contained in `T(A)` or disjoint from it, and then restricts `T` to
 `A`. This file proves the first part, for any `S`-definable `RV`-pullback `B` in place of `VF^n`
 (`cor_3_5_ambient`); it is the form used in the proofs of Lemma 3.7 and Theorem 3.8 (the base case
-of Theorem 3.8 uses that `T(A ∖ ran λ)` is an `RV`-pullback). Whether the restriction `T ↾ A` is a
-special bijection on `A` in the sense of Definition 3.2 is a separate question (a component of `T`
-may move a coordinate that is frozen in the trace of `A`); it is reported to the author and not
-formalized here.
+of Theorem 3.8 uses that `T(A ∖ ran λ)` is an `RV`-pullback). The restriction `T ↾ A` need not be a
+special bijection on `A` in the sense of Definition 3.2 (a component of `T` may move a coordinate
+that is frozen in the trace of `A`). Corollary 3.5 itself, `cor_3_5`, is proved with a repaired
+argument in `Cor35Mod` and `Cor35Lit`.
 
 The proof follows the manuscript. By quantifier elimination (Section 2), `A` is defined by a
 quantifier-free formula with parameters from `S`; the predicate `K` is replaced by `t = ac(t)`. By

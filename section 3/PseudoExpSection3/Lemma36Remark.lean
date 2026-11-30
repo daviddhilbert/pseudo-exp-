@@ -5,27 +5,29 @@ public import PseudoExpSection3.Lemma36
 /-!
 # The paragraph after Lemma 3.6
 
-"Since `T(𝔭)` is itself an `RV`-pullback, the hypothesis just means that every point of `T(A_i)`
-is by itself the trace of `T(𝔭)` on its `rv`-fiber. […] It is not enough to require that `T(A_i)`
-be a set in `KΔ` since, in that case, it could still be a proper subset of an `RV`-pullback
-contained in `T(𝔭)`."
+The paragraph explains the hypothesis of Lemma 3.6. As `T(𝔭)` is an `RV`-pullback, the hypothesis
+amounts to each point of `T(A_i)` being, by itself, the trace of `T(𝔭)` on its `rv`-fiber. Then
+`T(A_i)` is an `RV`-pullback too, and a set in `KΔ`. Asking only that `T(A_i)` be a set in `KΔ` is
+not enough, because it could be a proper part of an `RV`-pullback contained in `T(𝔭)`.
 
 For an `RV`-pullback `B` and `C ⊆ B`:
 
 * `isRVPullback_diff_of_singleton`: if every point of `C` is by itself the trace of `B` on its
   `rv`-fiber, then `B ∖ C` is an `RV`-pullback. This is the direction the proofs use (Theorem 3.8,
   base case).
+* `isRVPullback_of_lgFiber_singleton`: under the same hypothesis, `C` is an `RV`-pullback and a set
+  in `KΔ`. The paper derives the second part from `dim T(A_i) = 0`; here it comes from the fact that
+  a point which is an `RV`-polydisc by itself has all its coordinates in `KΔ`.
 * `lgFiber_eq_singleton_of_isRVPullback_diff`: conversely, if `B ∖ C` is an `RV`-pullback and `C`
   has finite traces on the `rv`-fibers, every point of `C` is by itself the trace of `B` on its
   `rv`-fiber. The paper has `T(A_i)` of dimension `0`; the formal statement takes finite traces,
   which is what the argument uses: a free coordinate of the polydisc of a point of `C` would give
   infinitely many points of that polydisc, all outside `B ∖ C`.
-* `isRVPullback_diff_iff`: the two together.
-* `not_isRVPullback_diff_point`: the counterexample of the last sentence. For `lg`-data `w` in `KΔ`
-  with a nonzero coordinate, the point `C = {w}` is a set in `KΔ` and an `RV`-pullback, contained
-  in the `RV`-pullback `B = rv⁻¹(w)`, and `B ∖ C` is not an `RV`-pullback.
+* `isRVPullback_diff_iff`: the two directions together.
+* `not_isRVPullback_diff_point`: the example of the last point. For `lg`-data `w` in `KΔ` with a
+  nonzero coordinate, the point `C = {w}` is a set in `KΔ` and an `RV`-pullback, contained in the
+  `RV`-pullback `B = rv⁻¹(w)`, and `B ∖ C` is not an `RV`-pullback.
 -/
-
 public section
 
 namespace PseudoExp.Section2
@@ -93,6 +95,47 @@ theorem exists_lg_eq_ne_of_finite {a : M} (ha : a ∈ D.KΔ) (ha0 : a ≠ 0) {X 
     rcases mul_eq_zero.mp this with h'' | h''
     · exact ha0 h''
     · exact he0 ((pow_eq_zero_iff (Nat.succ_ne_zero k)).mp h'')
+
+/-- **The paragraph after Lemma 3.6: `C` is an `RV`-pullback in `KΔ`.** If every point of `C ⊆ B` is
+by itself the trace of the `RV`-pullback `B` on its `rv`-fiber, then `C` is an `RV`-pullback and a set
+in `KΔ`: a point that is an `RV`-polydisc by itself has all its coordinates in `KΔ`. -/
+theorem isRVPullback_of_lgFiber_singleton {B C : Set (Fin n → M)} (hB : D.IsRVPullback B)
+    (hCB : C ⊆ B) (hC : ∀ x ∈ C, D.lgFiber B (D.lgv x) ⊆ {x}) :
+    D.IsRVPullback C ∧ ∀ x ∈ C, ∀ j, x j ∈ D.KΔ := by
+  have hK : ∀ x ∈ C, ∀ j, x j ∈ D.KΔ := by
+    intro x hxC j
+    obtain ⟨F, hF⟩ := hB x (hCB hxC)
+    have hxP : x ∈ D.rvPolydisc (D.lgv x) F := hF ▸ ⟨hCB hxC, rfl⟩
+    by_cases hjF : j ∈ F
+    · rw [hxP.2 j hjF]
+      exact D.lg_mem_KΔ (x j)
+    · by_cases h0 : D.lg (x j) = 0
+      · have hx : x j = D.lg (x j) := by rw [h0]; exact D.lg_eq_zero_iff.mp h0
+        rw [hx]
+        exact D.lg_mem_KΔ (x j)
+      · obtain ⟨t, ht, -, htX⟩ :=
+          exists_lg_eq_ne_of_finite (D.lg_mem_KΔ (x j)) h0 (Set.finite_singleton (x j))
+        have hzP : Function.update x j t ∈ D.rvPolydisc (D.lgv x) F := by
+          refine ⟨lgv_update_of_lg ht, fun i hi => ?_⟩
+          have hij : i ≠ j := fun h => hjF (h ▸ hi)
+          rw [Function.update_of_ne hij]
+          exact hxP.2 i hi
+        rw [← hF] at hzP
+        have h1 := congrFun (Set.mem_singleton_iff.mp (hC x hxC hzP)) j
+        rw [Function.update_self] at h1
+        exact absurd (Set.mem_singleton_iff.mpr h1) htX
+  refine ⟨fun x hxC => ⟨Set.univ, ?_⟩, hK⟩
+  have hlx : D.lgv x = x := funext fun j => D.lg_of_mem_KΔ (hK x hxC j)
+  ext y
+  constructor
+  · rintro ⟨hyC, hyl⟩
+    have hy : y = x := Set.mem_singleton_iff.mp (hC x hxC ⟨hCB hyC, hyl⟩)
+    rw [hy]
+    exact ⟨rfl, fun j _ => (congrFun hlx j).symm⟩
+  · rintro ⟨-, hy⟩
+    have hyx : y = x := funext fun j => by rw [hy j (Set.mem_univ j), hlx]
+    rw [hyx]
+    exact ⟨hxC, rfl⟩
 
 /-- **The paragraph after Lemma 3.6, converse.** If `B` and `B ∖ C` are `RV`-pullbacks, `C ⊆ B`, and
 `C` has finite traces on the `rv`-fibers, then every point of `C` is by itself the trace of `B` on

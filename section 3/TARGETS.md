@@ -128,14 +128,19 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
      `R⁻¹(B) ⊆ RVH(A)` lies in one `RV`-polydisc and is `KΔ(𝔭)`-`L_TRV`-definable, and
      `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.
 - **Lean** (`Special`, `Remark33`, `Remark33Inv`, `Remark33Hull`). (1) `GeoValid.isRVPullback_image`.
-  (2), corrected (each `R_i` extended to whole polydiscs by resetting the frozen coordinates):
-  `remark_3_3_two`, `remark_3_3_two_appendForm`. (3) `KΔof_mono_chainFun`. (4), for `A` an
+  (2), corrected (each `R_i` extended to whole polydiscs by resetting the frozen coordinates; each
+  `T_i` is the restriction of `R_i`, `CompAgree`): `remark_3_3_two`, `remark_3_3_two_appendForm`. (3) `KΔof_mono_chainFun`. (4), for `A` an
   `RV`-pullback: `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, and the graph
   form `Valid.cDefOn_stepGraph`. Proved.
-- **Fails as stated:** the last claim of (4), that `R ↾ R⁻¹(B)` is a special bijection
-  (`remark_3_3_four_counterexample`: a component may move a coordinate frozen in `R⁻¹(B)`); and (2)
-  with the identity extension (`remark_3_3_two_counterexample`). Not used by the proofs; reported to
-  the author, who asked for the corrected (2) to be formalized.
+- **Fails as stated:** (2) with the identity extension (`remark_3_3_two_counterexample`). Not used
+  by the proofs; reported to the author, who asked for the corrected (2) to be formalized.
+- **Not formalized:** the last claim of (4), that `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable
+  special bijection. It is a claim about special bijections in the sense of [Yin I, Definition 5.2]
+  (the unnumbered sentence above), and no proof of Sections 3 or 4 uses it. For special bijections
+  in the sense of Definition 3.2 as formalized, the restriction can fail to be one, because frozen
+  coordinates are never moved (`exists_restriction_to_point_not_geoValid`, `GeoValid.chainFun_point`;
+  over the base `VF`). This is a fact about Definition 3.2, not a counterexample to the claim: in
+  Yin I the `RV`-hull of `{1}` is `rv⁻¹(1)`.
 - **Prerequisites:** Definition 3.2; the description of `rvHull` (above); recipes and compactness
   (as in Lemma 3.4) for the corrected (2).
 - Saturation: used for the corrected (2) (compactness), not otherwise.
@@ -193,7 +198,7 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   `cor_3_5_dim_zero`, with `dim` Section 2's `dimDef`, under the cited `TermContinuity` and
   `VFDimRankBound`. The second clause ("`A` is definably bijective to a set in `K` or `KΔ` iff
   `dim A = 0`") is Section 2's Remark 2.21 (c): `dimDef_eq_zero_iff_K`, `dimDef_eq_zero_iff_KΔ`
-  (`Cor35DimIff`). Proved.
+  (`Cor35DimIff`), for `A` nonempty (as `remark_2_21_c`; `dimDef ∅ = ⊥`). Proved.
 - Saturation: used.
 
 ## Lemma 3.6 · comparison of two special bijections on an `RV`-disc
@@ -222,8 +227,9 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   on its `rv`-fiber; then `T(A_i)` is an `RV`-pullback (in `KΔ`); requiring only that `T(A_i)` be a
   set in `KΔ` is not enough.
 - **Lean** (`Lemma36Remark`). `isRVPullback_diff_of_singleton` (the direction used),
-  `isRVPullback_diff_iff` (for `C` with finite traces on the `rv`-fibers), and the example
-  `not_isRVPullback_diff_point`. Proved.
+  `isRVPullback_of_lgFiber_singleton` (then `T(A_i)` is an `RV`-pullback and a set in `KΔ`, without
+  dimension theory: a point that is a polydisc by itself lies in `KΔ`), `isRVPullback_diff_iff` (for
+  `C` with finite traces on the `rv`-fibers), and the example `not_isRVPullback_diff_point`. Proved.
 
 ## Lemma 3.7 · special bijections for a definable function
 

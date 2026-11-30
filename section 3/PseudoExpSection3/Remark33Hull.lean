@@ -23,9 +23,9 @@ restriction of a special bijection `R_i` on `RVH(dom T_i)`, extended by the iden
   after resetting the coordinates frozen in `𝔮` to their values; it is the identity on the other
   polydiscs (`HullExt`). The local foci are chosen uniformly by compactness, with parameters given
   by recipes in the `lg`-data (`FocOpt`, as in the proof of Lemma 3.4), so that the foci of `R_i`
-  are definable over `S` and, on each polydisc `𝔭`, `L_TRV`-definable over `S ∪ KΔ(𝔭)`. The
-  composite is a special bijection on `RVH(A)` valid over `S`, agrees with `T` on `A`, and its image
-  contains `RVH(A♯)`. The slots are assumed pairwise distinct and `0` on `A`, as for a special
+  are definable over `S` and, on each polydisc `𝔭`, `L_TRV`-definable over `S ∪ KΔ(𝔭)`. Each `T_i`
+  is the restriction of `R_i` (`CompAgree`), the composite is a special bijection on `RVH(A)` valid
+  over `S`, it agrees with `T` on `A`, and its image contains `RVH(A♯)`. The slots are assumed pairwise distinct and `0` on `A`, as for a special
   bijection in append form (`remark_3_3_two_appendForm`).
 -/
 
@@ -809,19 +809,30 @@ theorem HullExt.slot_eq : ∀ {X : Set (Fin N → M)} {cs cs' : List (SComp M N)
   | _, _ :: _, _ :: _, ⟨_, _, _, _, h⟩, k + 1, hk, hk' =>
     h.slot_eq k (by simpa using hk) (by simpa using hk')
 
+variable (D) in
+/-- Each component of `cs` is the restriction of the corresponding component of `cs'`: component
+by component, `cs'` agrees with `cs` on `X_k`, the image of `X` under the earlier components of
+`cs`. -/
+@[expose] def CompAgree : Set (Fin N → M) → List (SComp M N) → List (SComp M N) → Prop
+  | _, [], [] => True
+  | X, c :: cs, c' :: cs' => (∀ x ∈ X, D.compFun c' x = D.compFun c x) ∧
+      CompAgree (D.compFun c '' X) cs cs'
+  | _, _, _ => False
+
 /-- The induction behind Remark 3.3 (2), corrected: from a chain valid on `X`, a corrected
-extension valid on any `Y ⊇ RVH(X)` on which the slots are `0`. -/
+extension valid on any `Y ⊇ RVH(X)` on which the slots are `0`, each component of which restricts
+to the corresponding component of the given chain. -/
 theorem exists_hullChain (hS : TKClosed D S) {κ : Cardinal.{u}}
     (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M κ)
     (hSκ : Cardinal.mk S < κ) :
     ∀ (cs : List (SComp M N)) (X Y : Set (Fin N → M)), D.Valid S X cs →
       cs.Pairwise (fun c c' => c.slot ≠ c'.slot) → (∀ c ∈ cs, ∀ y ∈ Y, y c.slot = 0) →
       D.rvHull X ⊆ Y → D.TKDef S X →
-      ∃ cs', D.HullExt X cs cs' ∧ D.Valid S Y cs' ∧
+      ∃ cs', D.HullExt X cs cs' ∧ D.CompAgree X cs cs' ∧ D.Valid S Y cs' ∧
         (∀ x ∈ X, D.chainFun cs' x = D.chainFun cs x) ∧
         D.rvHull (D.chainFun cs '' X) ⊆ D.chainFun cs' '' Y
   | [], X, Y, _, _, _, hXY, _ =>
-    ⟨[], trivial, trivial, fun _ _ => rfl, by simpa only [image_chainFun_nil] using hXY⟩
+    ⟨[], trivial, trivial, trivial, fun _ _ => rfl, by simpa only [image_chainFun_nil] using hXY⟩
   | c :: cs, X, Y, ⟨hc, hcs⟩, hpw, h0, hXY, hX => by
     obtain ⟨m, os, hcov⟩ := exists_focOpts hS hsat hSκ hX hc
     have hXY' : X ⊆ Y := (D.subset_rvHull X).trans hXY
@@ -838,11 +849,11 @@ theorem exists_hullChain (hS : TKClosed D S) {κ : Cardinal.{u}}
       exact h0 c₂ (List.mem_cons_of_mem _ hc₂) y hy
     have hXY₁ : D.rvHull (D.compFun c '' X) ⊆ D.compFun (D.hullComp X c os) '' Y :=
       (rvHull_image_subset hc.toGeoComp hcov).trans (Set.image_mono hXY)
-    obtain ⟨cs', hext, hval, heq, himg⟩ :=
+    obtain ⟨cs', hext, hagr, hval, heq, himg⟩ :=
       exists_hullChain hS hsat hSκ cs _ _ hcs hpw₂ h0' hXY₁ hX₁
     refine ⟨D.hullComp X c os :: cs',
       ⟨rfl, rfl, rfl, fun z z' hz hz' hl h => hullComp_focus_congr hz hz' hl h, hext⟩,
-      ⟨hc', hval⟩, fun x hx => ?_, ?_⟩
+      ⟨fun x hx => hullComp_eq hc.toGeoComp hcov hx, hagr⟩, ⟨hc', hval⟩, fun x hx => ?_, ?_⟩
     · rw [chainFun_cons, chainFun_cons, hullComp_eq hc.toGeoComp hcov hx]
       exact heq _ ⟨x, hx, rfl⟩
     · rw [image_chainFun_cons, image_chainFun_cons]
@@ -852,7 +863,8 @@ theorem exists_hullChain (hS : TKClosed D S) {κ : Cardinal.{u}}
 `S`-definable set `A`, with pairwise distinct slots that are `0` on `A`. There is a chain `cs'`,
 a corrected extension of `cs` (`HullExt`: on each polydisc of the current image of `RVH(A)` with
 the `lg`-data of a polydisc `𝔮` of the locus of a component, a focus on `𝔮` after resetting the
-coordinates frozen in `𝔮`; the identity on the other polydiscs), such that `cs'` is a special
+coordinates frozen in `𝔮`; the identity on the other polydiscs), such that each component of `cs`
+is the restriction of the corresponding component of `cs'` (`CompAgree`), `cs'` is a special
 bijection valid over `S` on `RVH(A)`, agrees with `cs` on `A`, and its image contains
 `RVH(cs(A))`. Assumes the base `S` closed under `L_TK` and `κ`-saturation with `#S < κ`. -/
 theorem remark_3_3_two (hS : TKClosed D S) {κ : Cardinal.{u}}
@@ -860,7 +872,7 @@ theorem remark_3_3_two (hS : TKClosed D S) {κ : Cardinal.{u}}
     (hSκ : Cardinal.mk S < κ) {A : Set (Fin N → M)} (hA : D.TKDef S A) {cs : List (SComp M N)}
     (hcs : D.Valid S A cs) (hslot : cs.Pairwise fun c c' => c.slot ≠ c'.slot)
     (h0 : ∀ c ∈ cs, ∀ x ∈ A, x c.slot = 0) :
-    ∃ cs', D.HullExt A cs cs' ∧ D.Valid S (D.rvHull A) cs' ∧
+    ∃ cs', D.HullExt A cs cs' ∧ D.CompAgree A cs cs' ∧ D.Valid S (D.rvHull A) cs' ∧
       (∀ x ∈ A, D.chainFun cs' x = D.chainFun cs x) ∧
       D.rvHull (D.chainFun cs '' A) ⊆ D.chainFun cs' '' D.rvHull A :=
   exists_hullChain hS hsat hSκ cs A (D.rvHull A) hcs hslot
@@ -872,7 +884,7 @@ theorem remark_3_3_two_appendForm (hS : TKClosed D S) {κ : Cardinal.{u}}
     (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M κ)
     (hSκ : Cardinal.mk S < κ) {n ℓ : ℕ} {A : Set (Fin n → M)} (hA : D.TKDef S A)
     {cs : List (SComp M (n + ℓ))} (hAF : AppendForm cs) (hcs : D.Valid S (padTo ℓ A) cs) :
-    ∃ cs', AppendForm cs' ∧ D.HullExt (padTo ℓ A) cs cs' ∧
+    ∃ cs', AppendForm cs' ∧ D.HullExt (padTo ℓ A) cs cs' ∧ D.CompAgree (padTo ℓ A) cs cs' ∧
       D.Valid S (D.rvHull (padTo ℓ A)) cs' ∧
       (∀ x ∈ padTo ℓ A, D.chainFun cs' x = D.chainFun cs x) ∧
       D.rvHull (D.chainFun cs '' padTo ℓ A) ⊆ D.chainFun cs' '' D.rvHull (padTo ℓ A) := by
@@ -882,9 +894,9 @@ theorem remark_3_3_two_appendForm (hS : TKClosed D S) {κ : Cardinal.{u}}
     obtain ⟨a, -, rfl⟩ := hx
     rw [hAF.2 k hk]
     exact padPt_natAdd ℓ a _
-  obtain ⟨cs', hext, hval, heq, himg⟩ :=
+  obtain ⟨cs', hext, hagr, hval, heq, himg⟩ :=
     remark_3_3_two hS hsat hSκ (tkDef_padTo hA ℓ) hcs hAF.pairwise_slot h0
-  refine ⟨cs', ⟨hext.length_eq.trans hAF.1, fun k hk => ?_⟩, hext, hval, heq, himg⟩
+  refine ⟨cs', ⟨hext.length_eq.trans hAF.1, fun k hk => ?_⟩, hext, hagr, hval, heq, himg⟩
   rw [hext.slot_eq k (by rw [← hext.length_eq]; exact hk) hk]
   exact hAF.2 k _
 
