@@ -1,7 +1,8 @@
 # Section 4 · Universal additive invariant
 
 Lean 4 formalization of Section 4 of the paper. All items are proved, under the cited hypotheses
-below, except the index of Lemma 4.21 (see Open). Run the following from this directory.
+below, except the index of Lemma 4.21 and Lemma 4.17 in its general form (see Open). Run the
+following from this directory.
 
 ```sh
 lake build
@@ -61,14 +62,19 @@ proved in this sense, under the cited hypotheses listed further down.
 | The standard contraction of an `RV`-pullback has the class of the set; that of `𝕃U` (padded) has the class of `U` | `Hyp4X.contrVal_of_isRVPullback`, `Hyp4X.contrVal_padN_liftG` | `ContrPullback`, `Prop425` |
 | Lemma 4.21 without the index `k + l` (see Open): fiberwise equal classes give equal classes of the standard contractions, in any common order | `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` | `Lemma421Base`, `Lemma421`, `OrderIndep` |
 | Corollary 4.22 | `Hyp4X.cor_4_22` | `Cor422` |
-| Lemma 4.24 (from Lemma 4.23, a cited input) | `Hyp4X.lemma_4_24`, `Hyp4X.swap_two` | `Lemma424` |
+| Lemma 4.24 (from Lemma 4.23) | `Hyp4X.lemma_4_24`, `Hyp4X.swap_two`; from Yin I: `Hyp4X.lemma_4_24_yin` | `Lemma424`, `MainYin` |
 | The paragraph before Proposition 4.25, first part: the class of a standard contraction does not depend on the order of the coordinates; for a fixed order it is unique | `Hyp4X.ordInv`, `Hyp4X.contrVal_perm`, `Hyp4X.contrVal_unique` | `OrderIndep` |
 | The paragraph before Proposition 4.25, second part: relatively unary bijections, and compositions of them, do not change the class of a standard contraction | `RelUnaryV`, `RUChainV`, `Hyp4X.contrVal_eq_of_relUnary`, `Hyp4X.contrVal_eq_of_chain` | `Prop425` |
 | The class of a standard contraction is additive along a `KΔ`-coordinate and over definable finite partitions | `Hyp4X.contrVal_tsl`, `Hyp4X.contrVal_union`, `Hyp4X.contrVal_iUnion` | `TagAdd`, `Prop425` |
 | Standard contractions of definably bijective sets have the same class | `Hyp4X.contrVal_eq_of_bij` | `Prop425` |
-| **Proposition 4.25** | `Hyp4X.prop_4_25` | `Prop425` |
-| **Theorem 4.26**: `∫ : gsk VF_* ≃+ 𝒪 ⌞ 𝒪`, with `∫ [A] = [U] / isp` iff `[A] = [𝕃U]`; for each `n`, `∫` maps the classes of `VF_n` bijectively onto those of `Λ[≤ n]` modulo `isp`; upon groupification `ggk VF_* ≃+ ℤ` | `Hyp4X.integral`, `Hyp4X.integral_mk_eq_iff`, `Hyp4X.integral_inDim`, `Hyp4X.groupEquiv` | `Theorem426` |
-| **Theorem 4.26**, semirings: the product of `VF_*` on classes, `𝕃` multiplicative, `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` and `≃+* gsk Λ[*] / isp`; `gsk VF_*` is a commutative semiring | `VFObj.prod_congr`, `VFObj.sigma_prod`, `liftOne_prod`, `Hyp4K.mk_liftG_mul`, `Hyp4X.integralRing`, `Hyp4X.integralRingIsp`, `Hyp4X.gvfCommSemiring` | `Theorem426Ring` |
+| Standard contractions over a larger base; the first `k` steps restrict to the fibers over the leading coordinates; comparison over the leading coordinates | `ContrVal.mono`, `Hyp4X.contrVal_fibK`, `Hyp4X.fiber_compare` | `ContrBase` |
+| `KΔ`-coordinates copied in front as `VF`-coordinates keep the class; gluing classes over a `KΔ`-valued map; appended `KΔ`-coordinates; flags of constant degree | `Hyp4X.contrVal_frontJ`, `Hyp4X.glue_slices`, `Hyp4X.contrVal_appTail`, `Hyp4X.contrVal_flags_shift` | `ContrGlue`, `ContrTail` |
+| The fibers of a `K`-partition are definable in the `T_convex`-reduct (an `L_TΓ`-formula compares values of terms only by `=` and the order, since the language of `T` is functional) | `cDefOn_realize_isTΓ`, `KPartition.cDefOn_slice` | `KPartReduct` |
+| **Lemma 4.23** (from Yin I, Lemma 5.26, by a `K`-partition): the two orders of two coordinates give the same class; in the form `Lemma423Input` | `Hyp4X.swap2_of_yin`, `Hyp4X.lemma423Input_of_yin` | `Lemma423Derive` |
+| Standard contractions of definably bijective sets have the same class (the use of Lemma 4.17 in Proposition 4.25), from Yin I, Lemma 5.24, by a `K`-partition of the graph; also from Lemma 4.17 itself | `Hyp4X.BijInv`, `Hyp4X.bijInv_of_yin`, `Hyp4X.bijInv_of_lemma417` | `Lemma417Derive`, `Prop425` |
+| **Proposition 4.25** | `Hyp4X.prop_4_25`; from Yin I: `Hyp4X.prop_4_25_yin` | `Prop425`, `MainYin` |
+| **Theorem 4.26**: `∫ : gsk VF_* ≃+ 𝒪 ⌞ 𝒪`, with `∫ [A] = [U] / isp` iff `[A] = [𝕃U]`; for each `n`, `∫` maps the classes of `VF_n` bijectively onto those of `Λ[≤ n]` modulo `isp`; upon groupification `ggk VF_* ≃+ ℤ` | `Hyp4X.integral`, `Hyp4X.integral_mk_eq_iff`, `Hyp4X.integral_inDim`, `Hyp4X.groupEquiv`; from Yin I: `Hyp4X.integralRingYin_mk_eq_iff`, `Hyp4X.integral_inDim_yin`, `Hyp4X.groupEquivYin` | `Theorem426`, `MainYin` |
+| **Theorem 4.26**, semirings: the product of `VF_*` on classes, `𝕃` multiplicative, `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪` and `≃+* gsk Λ[*] / isp`; `gsk VF_*` is a commutative semiring | `VFObj.prod_congr`, `VFObj.sigma_prod`, `liftOne_prod`, `Hyp4K.mk_liftG_mul`, `Hyp4X.integralRing`, `Hyp4X.integralRingIsp`, `Hyp4X.gvfCommSemiring`; from Yin I: `Hyp4X.integralRingYin` | `Theorem426Ring`, `MainYin` |
 
 Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 
@@ -83,19 +89,22 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `YinCor56` | Section 3: Yin I, Corollary 5.6 | Proposition 4.6 (through Corollary 3.5) |
 | `YinLemma324` | Section 3: Yin I, Lemma 3.24 | Lemma 4.19 (through Lemma 3.9); an explicit argument of `Hyp4.lemma_4_19` |
 | `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), as in Section 3 | `Hyp4X` (Theorem 3.8 in the fibers, for the existence of standard contractions) |
-| `Lemma423Input` | Lemma 4.23 of the paper, for sets with graded `KΔ`-coordinates, over the bases `𝕊⟨F⟩` with `F` finite. The paper derives it from Yin I, Lemma 5.26, by a `K`-partition and compactness; that derivation is not formalized | Lemma 4.24, the independence of the order, Proposition 4.25, Theorem 4.26 |
-| `Lemma417Input` | Lemma 4.17 of the paper (`k ≥ 1`), in the representation of the standard contractions. The paper derives it from Yin I, Lemma 5.24, by a `K`-partition and compactness; that derivation is not formalized | Proposition 4.25, Theorem 4.26 |
+| `YinLemma524` | Yin I, Lemma 5.24 (a definable bijection is, on the pieces of a definable finite partition, a composition of relatively unary bijections), in the `T_convex`-reduct over parameters `P` with `Γ(P)` nontrivial, with the `RV`-coordinates read as `KΔ`-coordinates; the output is required to be definable in `L_TK` over `P` only (decision U5) | Proposition 4.25, Theorem 4.26 (through `Hyp4X.bijInv_of_yin`) |
+| `YinLemma526` | Yin I, Lemma 5.26 (after appending definable `RV`-coordinates, a set in `VF^2 × RV^m` has standard contractions in the two orders with the same class), in the same reading; the equality of classes is taken in `𝒪 ⌞ 𝒪` (Remark 4.12), and the steps are required to be definable in `L_TK` over `P` only (decision U5) | Lemma 4.23, Lemma 4.24, the independence of the order, Proposition 4.25, Theorem 4.26 |
 
 They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`; `Hyp4` adds those of
 Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`); `Hyp4X` adds
 `YinLemma324`, `TermContinuity` and `#(function symbols of L_TK) < κ`, for the changes of base.
-`VdDFamily`, `Lemma423Input` and `Lemma417Input` are separate arguments of the results that use
-them.
+`VdDFamily`, `YinLemma524` and `YinLemma526` are separate arguments of the results that use them.
 
-Decision U5 planned Yin I, Lemmas 5.24 and 5.26 as the cited inputs. The derivations of Lemmas 4.17
-and 4.23 from them (a `K`-partition, the cited lemma in each fiber, compactness) are not formalized,
-so Lemmas 4.17 and 4.23 themselves are the inputs. This is a change from the plan, for the author to
-confirm.
+As planned in decision U5 and chosen by the author on 29 November 2026, Yin I, Lemmas 5.24 and 5.26
+are the cited inputs, and Lemmas 4.17 and 4.23 are derived from them by `K`-partitions. The fibers
+of a `K`-partition are definable in the `T_convex`-reduct with no new hypothesis: Section 2's
+`Hypogenous` already requires the language of `T` to be functional, with the order as its only
+relation symbol, so the `L_TΓ`-formula of a `K`-partition compares values of terms only by `=` and
+the order (`KPartReduct`). The earlier inputs `Lemma423Input` (now derived:
+`Hyp4X.lemma423Input_of_yin`) and `Lemma417Input` (now only one of two ways to `Hyp4X.BijInv`)
+remain as definitions.
 
 ## Notes on the statements
 
@@ -168,22 +177,33 @@ confirm.
 - **Relatively unary bijections** are used in the form of Definition 4.15 with `A' = A` and
   `i = j` (the simplification the paper allows), for sets in `VF^n × KΔ^m` (`RelUnaryV`). Its
   relation to `RelUnary` is a relabelling of the arity.
-- **Lemma 4.23** enters with a definable injection that keeps both `VF`-coordinates and the degree
-  (relatively unary in both coordinates), in the form for sets with graded `KΔ`-coordinates that the
-  proof of Lemma 4.24 uses in the fibers.
-- **Lemma 4.17** enters in its stated form: a definable finite partition with a composition of
-  relatively unary bijections on each piece. The remark after it (a bijection that is piecewise
-  such a composition is such a composition) is not used: the pieces are separated by a tag in `K`,
-  and the class of a standard contraction is additive along a `KΔ`-coordinate (`TagAdd`), because a
-  slice along a `KΔ`-coordinate is saturated for the `lg`-data.
-- **Proposition 4.25** is proved through the stronger statement `Hyp4X.contrVal_eq_of_bij`, applied
-  to `𝕃U` and `𝕃V` padded with zeros to a common arity, all coordinates read as `VF`-coordinates.
+- **Lemma 4.23** is proved in the form that the proof of Lemma 4.24 uses in the fibers: for a
+  definable `A ⊆ VF^2 × KΔ^m` with graded `KΔ`-coordinates, the two orders give the same class
+  (`Hyp4X.swap2_of_yin`). The `K`-partition `p` is extended by the `KΔ`-coordinates of the point,
+  so that the flags are constant in each fiber; appending `p(x)` does not change the class; Yin I,
+  Lemma 5.26 applies in each fiber; and the classes are glued over the values of `p`
+  (`glue_slices`: the values are copied in front as `VF`-coordinates and Lemma 4.21 compares the
+  fibers). The paper glues the data of Yin I by compactness instead; gluing the classes avoids it.
+- **Lemma 4.17** is used in Proposition 4.25 only through `Hyp4X.BijInv` (definably bijective sets
+  have standard contractions with the same class). This is derived from Yin I, Lemma 5.24 in the
+  fibers of a `K`-partition of the graph, the classes being glued over its values
+  (`Hyp4X.bijInv_of_yin`). Lemma 4.17 itself, for every definable bijection (a definable partition
+  of `A` with a composition of relatively unary bijections on each piece), is not formalized: the
+  uniform choice of the pieces and chains over the values of the partition is not needed for the
+  later results. Within the fibers, the pieces given by Yin I are handled as follows. The remark
+  after Lemma 4.17 (a bijection that is piecewise such a composition is such a composition) is not
+  used: the pieces are separated by a tag in `K`, and the class of a standard contraction is
+  additive along a `KΔ`-coordinate (`TagAdd`), because a slice along a `KΔ`-coordinate is saturated
+  for the `lg`-data.
+- **Proposition 4.25** is proved through the stronger statement `Hyp4X.BijInv`, applied to `𝕃U`
+  and `𝕃V` padded with zeros to a common arity, all coordinates read as `VF`-coordinates.
 - **Theorem 4.26** is stated with `gsk Λ[*] / isp` identified with `𝒪 ⌞ 𝒪` (Remark 4.12,
   `ispQuotEquiv`). For `VF_n` it uses Proposition 4.6 for `VF_n` (`Hyp4.prop_4_6_graded`, with
   Section 2's dimension theory under `DimHyp`), and not the index of Lemma 4.21.
 
 ## Open
 
+- **Lemma 4.17 for every definable bijection** (see the notes); the later results do not need it.
 - **The index `k + l` of Lemma 4.21.** Lemma 4.21 is proved for the classes in `𝒪 ⌞ 𝒪`. The
   statement that the standard contractions are objects of `Λ[≤ k + l]`, with `l` the dimension of
   the base, is not formalized. It needs a lower bound for the dimension of a set in terms of its
