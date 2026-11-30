@@ -12,13 +12,16 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 # The formalization of Yin I (arXiv:1509.07695), approved by the author on 28 November 2026.
 # Its section 3 requires its section 2 by path inside the same clone, so both are available.
-# Pinned at release v1.0.2 (commit 1a631ea) on 30 November 2026, on the author's instruction:
-# it corrects IsOMinimalFieldTheory and ResidueSectionsOnElementaryPullbacks, which at the
-# previous pin b2682573 quantified over orders not tied to the language (see README, REUSE).
+# Pinned at release v1.0.4 (commit fc88d5f) on 30 November 2026, on the author's instruction.
+# v1.0.2 (1a631ea) corrected IsOMinimalFieldTheory and ResidueSectionsOnElementaryPullbacks, which
+# at the earlier pin b2682573 quantified over orders not tied to the language. v1.0.4 repairs two
+# literature inputs that had no instances up to v1.0.3 (the Macpherson-Marker-Steinhorn dimension
+# statements without density, and RestrictedAnalyticHahnFacts.universal); no declaration of this
+# repository depends on either (see README, REUSE).
 [[require]]
 name = "generalized_euler_section3"
 git = "https://github.com/daviddhilbert/generalized-Euler.git"
-rev = "1a631ea688a0dba6159d4e3858181584586c7c26"
+rev = "fc88d5f750fe0d29e71ce1a211514256ac0e4ada"
 subDir = "section 3"
 
 [[lean_lib]]

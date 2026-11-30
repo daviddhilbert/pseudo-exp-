@@ -34,10 +34,10 @@
    "type": "git",
    "subDir": "section 3",
    "scope": "",
-   "rev": "1a631ea688a0dba6159d4e3858181584586c7c26",
+   "rev": "fc88d5f750fe0d29e71ce1a211514256ac0e4ada",
    "name": "generalized_euler_section3",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "1a631ea688a0dba6159d4e3858181584586c7c26",
+   "inputRev": "fc88d5f750fe0d29e71ce1a211514256ac0e4ada",
    "inherited": true,
    "configFile": "lakefile.toml"
   },
