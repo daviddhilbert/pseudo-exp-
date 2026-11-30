@@ -2,15 +2,14 @@
 
 This file lists every numbered item of Section 3 of the paper, and the unnumbered definitions and
 claims that later items use. For each one it gives the intended Lean statement and the
-prerequisites, and it says where each prerequisite comes from. The Lean statements are sketches.
-They will be fixed once the definitions below exist, and they will not be weakened without the
-author's approval. [REUSE.md](REUSE.md) is the reuse survey; the open decisions are listed there.
+prerequisites, and it says where each prerequisite comes from. The **Lean.** entries name the
+declarations that were built; statements are not weakened without the author's approval.
+[REUSE.md](REUSE.md) is the reuse survey and records the decisions.
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 
 Progress is recorded in [README.md](README.md) (status table, cited hypotheses, notes on the
-statements). The Lean sketches below predate the representation that was built; the README gives
-the names actually used.
+statements).
 
 ## How prerequisites are marked
 
@@ -29,20 +28,21 @@ the names actually used.
   The cited hypotheses of Theorem 2.13 (`TConvexQE`, `ResidualStep`, `ValuationalStep`) are
   carried wherever quantifier elimination or Corollary 2.15 is used.
 - **The base `𝕊`.** "From here on let `𝕊` be a fixed small substructure of `𝕌`, which is a
-  `TKVF`-model and is regarded as a part of the language." Lean: `S : (LTK L).Substructure M`. It is
-  a model of `TKVF` by Section 2 (`TKVF.substructure_models`, decision D6). "Definable" means
-  `(S : Set M).Definable (LTK L)`; the base stays visible in every statement.
+  `TKVF`-model and is regarded as a part of the language." Lean: `S : Set M` closed under the
+  symbols of `L_TK` (`TKClosed D S`), with `Γ(S)` nontrivial. "Definable" means `TKDef S`
+  (`(S : Set M).Definable (LTK L)`); the base stays visible in every statement.
 - **Saturation.** "Small" and "by compactness" refer to the saturation of `𝕌`. Lean:
-  `SaturatedExtension.IsSat (L := LTK L) M κ` with `κ` regular and `κ > max ℵ₀ (|S| + |L|)`, as in
-  Section 2. Each item records whether saturation is used.
+  `SaturatedExtension.IsSat (L := LTK L) M κ` with `#S < κ` (and, in Theorem 3.8, fewer than `κ`
+  function symbols of `L_TK`); the regularity of `κ` is not used. Each item records whether
+  saturation is used.
 - **`L_TRV`-definable over `B`.** `RV` is not a sort of `L_TK`; it is the definable sort
   `VF^× / (1 + 𝔪)`, represented inside `VF` by `sn` (Notation 2.16 (d), `existsUnique_sn`). An
   `L_TRV`-definable set in `VF^n` with parameters `B ⊆ VF` is a set definable in the
   `T_convex`-reduct `(VF, 𝒪)` over `S ∪ B`, since `L_TRV` is a definitional expansion of the
-  `T_convex`-reduct. Lean: `D.CDefOver B X := (↑S ∪ B : Set M).Definable (convexLanguage L) X`
-  (in `convexStructure D.valuationSubring L`), the based version of Section 2's `CDef`.
+  `T_convex`-reduct. Lean: `D.CDefOn (S ∪ B) X`, that is
+  `(S ∪ B).Definable (convexLanguage L) X` in `convexStructure D.valuationSubring L`.
 - **`KΔ(𝔭)`.** For an `RV`-polydisc `𝔭` with `lg`-data `w`, `KΔ(𝔭)` is `KΔ(S ∪ {w})` in the sense
-  of Notation 2.16: Section 2's `KΔrel (S ∪ range w)`, built from `dclK`.
+  of Notation 2.16: `KΔof S w`, Section 2's `KΔrel (S ∪ range w)`, built from `dclK`.
 
 ## Unnumbered paragraph before Convention 3.1: `RV`-polydiscs, `RV`-pullbacks, `RV`-hulls
 
@@ -52,18 +52,17 @@ the names actually used.
   `t ∈ rv(A)`. The `RV`-hull `RVH(A)` is the intersection of all `RV`-pullbacks containing `A`, and it
   is an `RV`-pullback. The `RV`-hull of an `RV`-pullback is itself; the `RV`-hull of a set in `KΔ`
   is itself. A set `rv⁻¹(t)` contains more than one `RV`-polydisc.
-- **Lean.** The representation below uses `lg` in place of `rv`: `rv x = rv y ↔ lg x = lg y`
-  (Section 2, `abs_vv_lg_div_sub_one_lt`, `lg_eq_iff`), so the `rv`-fibers are the `lg`-fibers.
-  - `rvPolydisc (w : Fin n → M) (F : Set (Fin n)) : Set (Fin n → M) :=
-    {x | ∀ i, D.lg (x i) = w i ∧ (i ∈ F → x i = w i)}`, for `w` in `KΔ^n` and `F` containing every
-    `i` with `w i = 0`. The coordinates in `F` are frozen at `w i = sn(t_i)`; they are the
-    `KΔ`-coordinates of the polydisc.
-  - `IsRVPolydisc P`, `IsRVPullback A : ∀ x ∈ A, ∃ F, A ∩ lgFiber x = rvPolydisc (lg ∘ x) F`.
-  - `rvHull A := ⋂₀ {B | A ⊆ B ∧ IsRVPullback B}`; `rvHull_eq` describes it fiber by fiber (the
-    frozen coordinates of the fiber over `w` are those on which `A ∩ lg⁻¹(w)` is constant at `w`).
-  - Claims: `isRVPullback_rvHull`, `rvHull_eq_self_iff`, `rvHull_of_subset_KΔ`, and an example
-    showing that `lg⁻¹(w)` contains two `RV`-polydiscs when `w ≠ 0`.
-- **Prerequisites:** `lg`, `KΔ`, `sn` (Section 2, **import**); the rest **bridge**.
+- **Lean** (`Geometry`). `lg` replaces `rv`: `rv x = rv y ↔ lg x = lg y` (`lg_eq_lg_iff`), so the
+  `rv`-fibers are the `lg`-fibers.
+  - `rvPolydisc w F = {x | lgv x = w ∧ ∀ i ∈ F, x i = w i}`, for `w` in `KΔ^n`. The coordinates in
+    `F` are frozen at `w i = sn(t_i)`; they are the `KΔ`-coordinates of the polydisc.
+  - `IsRVPolydisc`, `lgFiber`, `IsRVPullback A : ∀ x ∈ A, ∃ F, lgFiber A (lgv x) = rvPolydisc (lgv x) F`.
+  - `rvHull A`, defined fiber by fiber with `frozen A w`; `rvHull_eq_sInter`: it is the
+    intersection of the `RV`-pullbacks containing `A`. `hullPolydisc A x` is its polydisc through `x`.
+  - Claims: `isRVPullback_rvHull`, `rvHull_eq_self_iff`, `rvHull_of_subset_KΔ`, and
+    `rvPolydisc_ne_of_mem_diff` (an `rv`-fiber over nonzero `lg`-data contains several
+    `RV`-polydiscs; `rvPolydisc_empty_ne_univ` for `n = 1`). Proved.
+- **Prerequisites:** `lg`, `KΔ`, `sn` (Section 2, **import**).
 - Saturation: not used.
 
 ## Convention 3.1 · regularization
@@ -71,11 +70,10 @@ the names actually used.
 - **Statement.** `can : A → can(A) = {(a, lg(a)) | a ∈ A} ⊆ VF^n × KΔ^n`, tacitly substituted for
   `A`.
 - **Lean.** Sets carry their `KΔ`-coordinates as ordinary coordinates (frozen in every polydisc).
-  Regularization appends `lg` of the coordinate that a centripetal transformation moves
-  (`can1 i : (Fin n → M) → (Fin (n + 1) → M)`). Appending `lg` of the coordinates that do not move
-  adds coordinates determined by the others; it changes no fiber over `lg`-data and no statement
-  below. This is a choice of representation, recorded for the author.
-- **Prerequisites:** **bridge**.
+  Regularization writes `lg` of the coordinate that a component moves into the component's slot
+  (`compFun`; in append form the slots are the appended coordinates, `AppendForm`). Appending `lg`
+  of the coordinates that do not move adds coordinates determined by the others; it changes no
+  fiber over `lg`-data and no statement below (decision S3).
 
 ## Unnumbered sentence: `L_TRV`-definable special bijections
 
@@ -85,7 +83,9 @@ the names actually used.
   3.2. On `𝔭 = 𝔭' × a`, `𝔭' = rv⁻¹(t)`, such a map is the identity or the centripetal
   transformation `x ↦ (x_i - λ(x_{≠i}), x_{≠i}, lg x_i)` with focus `λ : pr_{≠i}(𝔭) → VF` whose
   graph lies in `𝔭`; its locus is all of `𝔭`, since `RVH(𝔭' × a) = 𝔭' × a` is a single polydisc of
-  [Yin I]. `IsLocalCentripetal B 𝔭 i λ` adds the definability: the graph of `λ` is `CDefOver B`.
+  [Yin I]. In Lean this is the local condition `IsComp.local_def` (the focus agrees on the polydisc
+  with a function whose graph is `CDefOn (S ∪ KΔof S w)`), and `YinValid P X cs` is a chain whose
+  loci and foci are `CDefOn P` (`Cited`).
 
 ## Definition 3.2 · special bijections
 
@@ -97,19 +97,19 @@ the names actually used.
   frozen in `𝔭`. The locus `C ⊆ RVH(A)` is the union of the `𝔭` with `T_𝔭` of length `1`; the focus
   map is `λ = ⋃_𝔭 λ_𝔭 ↾ (𝔭 ∩ A)_{>1}`. A special bijection of length `n` is a composition of `n`
   special bijections of length `1`, its components.
-- **Lean.**
-  - `structure Component (A : Set (Fin n → M))`: the targeted coordinate `i`, the locus `C` (a union
-    of polydiscs of `rvHull A` in which `i` is not frozen), the focus `λ : (Fin n → M) → M`
-    (depending only on `x_{≠i}`, with `lg (λ x) = lg (x i)` on `C`), and the two definability
-    conditions: the map is definable over `S` (in `L_TK`), and on each polydisc `𝔭 ⊆ rvHull A` the
-    focus is `CDefOver (KΔ(𝔭))`. `Component.toFun : (Fin n → M) → (Fin (n + 1) → M)`, the
-    centripetal transformation on `C ∩ A`, the identity elsewhere, followed by regularization.
-  - `inductive SpecialChain : (n : ℕ) → Set (Fin n → M) → Type`, a list of components, each on the
-    image of the previous ones; `SpecialChain.toFun`, `SpecialChain.length`, `SpecialChain.target`
-    (`A^♯`), and the components, loci and focus maps by index (used in Lemma 3.6 and Theorem 3.8).
-  - Basic facts: `Component.injOn`, `SpecialChain.injOn`, the image of a polydisc of the locus
-    (`(𝔭' - λ) × a`, an open polydisc around `0` in coordinate `i`, regularized).
-- **Prerequisites:** the definitions above (**bridge**); `KΔrel`, `dclK` (Section 2, **import**).
+- **Lean** (`Special`, `Cited`).
+  - `SComp M N`: the targeted coordinate, the slot, the locus, the focus. `compFun c`: the
+    centripetal transformation on the locus, the identity elsewhere, followed by regularization into
+    the slot. `chainFun cs`: a chain of components applied from the head of the list.
+  - `GeoComp A c`: the geometric conditions on `A` (the locus is a union of polydiscs of `rvHull A`
+    in which the targeted coordinate is not frozen; the focus depends only on the other coordinates
+    and `lg` of the targeted one, and lies in its `rv`-fiber). `IsComp S A c`: in addition, locus and
+    focus are definable over `S` and the local condition (`local_def`) holds on each polydisc.
+    `GeoValid A cs`, `Valid S A cs`: each component on the image of the previous ones.
+  - A special bijection of length `ℓ` on `A ⊆ VF^n` is a chain on `padTo ℓ A` in append form
+    (`AppendForm`). Basic facts: `GeoValid.injOn`, `GeoValid.lgv_eq_of_lgv_eq`,
+    `GeoValid.isRVPullback_image`. Proved.
+- **Prerequisites:** `KΔrel`, `dclK` (Section 2, **import**).
 - Saturation: not used.
 
 ### Unnumbered paragraph after Definition 3.2
@@ -127,11 +127,14 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   4. For every `RV`-polydisc `𝔭 ⊆ RVH(A^♯)` and every `KΔ(𝔭)`-`L_TRV`-definable `B ⊆ 𝔭`, the set
      `R⁻¹(B) ⊆ RVH(A)` lies in one `RV`-polydisc and is `KΔ(𝔭)`-`L_TRV`-definable, and
      `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.
-- **Lean.** `remark_3_3_pullback`, `SpecialChain.extendHull` (with `extendHull_target_supset`),
-  `KΔ_mono_of_subset_image`, `remark_3_3_preimage`.
-- **Prerequisites:** Definition 3.2; the description of `rvHull` (above); Notation 2.16 (a),
-  `notation_2_16_a` (Section 2, **import**, assumes `ValuationalStep`) for item 3. **plan**; items
-  2 and 3 were added in the revision, **plan (hand)**.
+- **Lean** (`Special`, `Remark33`, `Remark33Inv`). (1) `GeoValid.isRVPullback_image`. (3)
+  `KΔof_mono_chainFun`. (4), for `A` an `RV`-pullback: `GeoValid.preimage_subset_hullPolydisc`,
+  `Valid.cDefOn_preimage`, and the graph form `Valid.cDefOn_stepGraph`. Proved.
+- **Fails as stated:** the last claim of (4), that `R ↾ R⁻¹(B)` is a special bijection
+  (`remark_3_3_four_counterexample`: a component may move a coordinate frozen in `R⁻¹(B)`); and (2)
+  with the identity extension (an example by hand in the README, with a proposed correction). Not
+  used by the proofs; reported to the author.
+- **Prerequisites:** Definition 3.2; the description of `rvHull` (above).
 - Saturation: not used.
 
 ## The complexity `μ` and top `ζ`-terms (paragraph before Lemma 3.4)
@@ -139,20 +142,17 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 - **Statement.** `μ` is the nesting depth of `vv, ac, π, exp, log` (as in the proof of Lemma 2.18);
   `ζ` ranges over these five symbols; `ζ`-terms and top `ζ`-terms of a quantifier-free formula or
   term.
-- **Lean.** On `(LTK L).Term α`: `zetaDepth` (`μ`), `IsZetaSubterm`, `topZetaTerms`. Section 2 inducts
-  on terms instead of on `μ` (Lemma 2.18, Lemma 2.8); its term-level tools (`Part`,
-  `Part.exists_ext_repT`, `zeta_eq_of_lg_eq`) are reused where they fit (**import**), and `μ` is
-  defined here only if the inductions below need it (**bridge**).
+- **Lean.** Not defined. As Section 2 (Lemma 2.18, Lemma 2.8), the proofs induct on terms instead
+  of on `μ`; the `ζ`-subterms of a term are handled by `zetas` and `ltPart` (proof of Theorem 3.8).
+  Recorded in the README.
 
 ## Lemma 3.4 · special bijections for a term
 
 - **Statement.** Let `τ(X) : VF^n → VF` be a term, `𝔭 ⊆ VF^n` an `RV`-polydisc and `R : 𝔭 → A` a
   special bijection. Then there is a special bijection `T` on `A` such that `τ ∘ R⁻¹ ∘ T⁻¹` is
   `rv`-contractible.
-- **Lean.** `lemma_3_4 (τ : (LTK L).Term (Fin n ⊕ Fin q)) (c : Fin q → S) (𝔭 polydisc, definable)
-  (R : SpecialChain n 𝔭) : ∃ T : SpecialChain _ R.target, RvContractible (τ ∘ R⁻¹ ∘ T⁻¹) T.target`,
-  where `RvContractible f X : ∀ x y ∈ X, lg ∘ x = lg ∘ y → lg (f x) = lg (f y)`. Parameters of `τ`
-  come from `S`.
+- **Lean.** `lemma_3_4` (for an `S`-definable `RV`-pullback in place of `𝔭`) and
+  `lemma_3_4_polydisc`. Parameters of `τ` come from `S`. Proved.
 - **Proof plan (the corrected proof).** Finitely many terms at once; induction on the complexity
   of the `ζ`-terms `ζ(F_{ki})`. At each stage, on one polydisc `𝔭_0`:
   1. `R ↾ R⁻¹(𝔭_0)` is `KΔ(𝔭_0)`-`L_TRV`-definable (Remark 3.3 (4));
@@ -178,22 +178,19 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 
 - **Statement.** For any definable `A ⊆ VF^n` there is a special bijection `T : A → A^♯` such that
   `A^♯` is an `RV`-pullback.
-- **Lean.** `corollary_3_5 (hA : (S : Set M).Definable (LTK L) A) : ∃ T : SpecialChain n A,
-  IsRVPullback T.target`. The proof constructs `T` on all of `VF^n` (or on an ambient polydisc)
-  and restricts it; the stronger form `corollary_3_5_ambient` (the restriction to `A` and to its
-  complement both have `RV`-pullback images) is stated separately, since Theorem 3.8 uses it
- .
+- **Lean.** `cor_3_5`; the ambient form `cor_3_5_ambient` (the images of `B ∩ X` and `B ∖ X` are
+  both `RV`-pullbacks), which Lemma 3.7 and Theorem 3.8 use. The restriction step of the paper's proof
+  is repaired (`modChain`; see the README). Proved.
 - **Proof plan (the paper's).** A quantifier-free defining formula (Theorem 2.13, Section 2,
   **import**); Lemma 3.4 for its top `ζ`-terms; on each polydisc the formula becomes an `L_T`-formula
   with parameters in `KΔ(𝔭)` (Remark 2.17: `K` eliminated); convert to an `L_TRV`-formula with all
   `L_T`-terms under `rv` [Yin I, Convention 3.1] (**bridge**: for an ordered field, `f ≤ g` iff
   `rv(f - g) ≤ 0`); Lemma 3.4 for its top `L_T`-terms; then each `T⁻¹(𝔭)` lies in `A` or outside it.
 - **Paragraph after the corollary.** "If `dim(A) = 0` then `A^♯` is a set in `KΔ`." Lean:
-  `corollary_3_5_dim_zero`, with `dim` the dimension of Remark 2.21 (a). Needs that special
-  bijections preserve `dim` and that an `RV`-pullback with a non-frozen coordinate has `dim ≥ 1`
-  (**plan**; uses Section 2's `remark_2_21_a_saturated` and its cited hypotheses). The converse
-  remark ("`A` is definably bijective to a set in `K` iff `dim A = 0`") is Remark 2.21 (c), left
-  open by decision D7 of Section 2; it is not a target here.
+  `cor_3_5_dim_zero`, with `dim` Section 2's `dimDef`, under the cited `TermContinuity` and
+  `VFDimRankBound`. The second clause ("`A` is definably bijective to a set in `K` or `KΔ` iff
+  `dim A = 0`") is Section 2's Remark 2.21 (c): `dimDef_eq_zero_iff_K`, `dimDef_eq_zero_iff_KΔ`
+  (`Cor35DimIff`). Proved.
 - Saturation: used.
 
 ## Lemma 3.6 · comparison of two special bijections on an `RV`-disc
@@ -202,8 +199,8 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   the components of `R`, `R̂_i = R_i ∘ ⋯ ∘ R_1`, `R̂_0 = id`, `λ_i` the focus map of `R_i`, and
   `A_i ⊆ 𝔭` the image of the graph of `λ_i` under `R̂_{i-1}⁻¹`. If `T(𝔭) ∖ T(A_i)` is an
   `RV`-pullback for every `i`, then `R ∘ T⁻¹` is `rv`-contractible.
-- **Lean.** `lemma_3_6 (T R : SpecialChain 1 𝔭) (h : ∀ i, IsRVPullback (T.target ∖ T '' R.focusPre i)) :
-  RvContractibleMap (R.toFun ∘ T⁻¹) T.target`.
+- **Lean.** `SignedValuedData.lemma_3_6`, for a disc followed by constant `KΔ`-coordinates
+  (`padSet k w`), with `focusPts` for the sets `A_i`. Proved.
 - **Proof plan.** By contradiction, take the least `i` and an `RV`-polydisc `𝔮 ⊆ T(𝔭)` with
   `(rv ∘ R̂_i ∘ T⁻¹)(𝔮)` a singleton and `(rv ∘ R̂_{i+1} ∘ T⁻¹)(𝔮)` not. Then
   `(R̂_i ∘ T⁻¹)(𝔮) = 𝔞 × a` is an open polydisc; since `rv` is constant on `𝔞 - c` for `c ∉ 𝔞`,
@@ -221,13 +218,14 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 - **Statement.** The hypothesis means that every point of `T(A_i)` is by itself the trace of `T(𝔭)`
   on its `rv`-fiber; then `T(A_i)` is an `RV`-pullback (in `KΔ`); requiring only that `T(A_i)` be a
   set in `KΔ` is not enough.
-- **Lean.** `isRVPullback_diff_iff` (the reformulation), and an example for the last sentence.
-  **bridge**.
+- **Lean** (`Lemma36Remark`). `isRVPullback_diff_of_singleton` (the direction used),
+  `isRVPullback_diff_iff` (for `C` with finite traces on the `rv`-fibers), and the example
+  `not_isRVPullback_diff_point`. Proved.
 
 ## Lemma 3.7 · special bijections for a definable function
 
 - **Statement.** Lemma 3.4 holds for a definable function `τ : VF^n → VF` in place of a term.
-- **Lean.** `lemma_3_7 (hτ : definable over S) (R : SpecialChain n 𝔭) : ∃ T, RvContractible (τ ∘ R⁻¹ ∘ T⁻¹) T.target`.
+- **Lean.** `lemma_3_7` (for an `S`-definable `RV`-pullback in place of `𝔭`). Proved.
 - **Proof plan (the paper's).** Corollary 2.15 (Section 2, **import**:
   `terms_cover_params_TKVF`) gives a partition `B_i` of `𝔭` with `τ = τ_i` on `B_i`; Remark 3.3 and
   Corollary 3.5 make each `(T ∘ R)(B_i)` an `RV`-pullback; Lemma 3.4 for the `τ_i`.
@@ -294,10 +292,11 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
     **import** through a bridge; see REUSE.md, decision S1);
   - the argument of [Yin I, Lemma 5.10] (**plan**: it is reproduced here, since its definability
     clause is new);
-  - Lemma 2.18 with its parameter base visible (Section 2's `lemma_2_18` states the definability of
-    `p` over all of `VF`; Section 3 needs it over the parameters `c` of the formula. See REUSE.md,
-    decision S4);
-  - Notation 2.16 (a) (`notation_2_16_a`, **import**).
+  - Notation 2.16 (a) (`relNotation_2_16_a`, `mem_KΔof_of_tkDef`).
+  - The formal proof does not use a `K`-partition: after Lemma 3.4, `f` is locally
+    `L_TRV`-definable, the cited lemma is applied on each polydisc, and the partitions are made
+    uniform by compactness (README). So Lemma 2.18 with a visible parameter base (decision S4) is
+    not needed.
 - Saturation: used (through Corollary 3.5 and Lemma 3.7).
 
 ## Infrastructure used tacitly in the proofs (**infra**)
@@ -316,10 +315,14 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   (compactness cover, then definition by cases, then padding by identities).
 - **Restriction and composition.** Restricting a special bijection to a definable subset, composing
   two special bijections, and `rv`-contractibility being preserved by further special bijections.
+- **Lean.** Compactness cover: `exists_finite_subcover` (`Compactness`). Schemes: `Sch`,
+  `exists_finite_schs`, `exists_sch_global` (`Thm38Comp`, `Thm38Blocks`). Gluing: `glue_valid`,
+  `glue_sch_valid` (`Thm38GlueV`, `Thm38GlueC`). Restriction: `restrictChain`, `modChain`
+  (`Cor35Restrict`, `Cor35Mod`). Composition: list append (`chainFun_append`). Proved.
 
-## Summary of cited inputs (named hypotheses, proposed)
+## Summary of cited inputs (named hypotheses)
 
-| Source | Use | Lean (proposed) |
+| Source | Use | Lean |
 | --- | --- | --- |
 | Yin I, Corollary 5.6, applied in the `T_convex`-reduct over parameters (a `TCVF`-model with `Γ` of the base nontrivial) | Lemma 3.4, hence everything after it | `YinCor56` (stated in `Cited`; decision S1) |
 | Yin I, Definition 3.23 and Lemma 3.24 (finite partition into pieces with the disc-to-disc property), in the `T_convex`-reduct over parameters | Lemma 3.9 | `YinLemma324` (stated in `Dtdp`; decision S1) |

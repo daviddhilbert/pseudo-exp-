@@ -23,24 +23,38 @@ proved in this sense, under the cited hypotheses listed further down.
 | Item | Lean | Module |
 | --- | --- | --- |
 | Definition 3.2: components, special bijections (chains), validity over the base `S` | `SComp`, `compFun`, `chainFun`, `GeoComp`, `GeoValid`, `IsComp`, `Valid`, `AppendForm` | `Special`, `Cited` |
+| The paragraph before Convention 3.1: `RV`-polydiscs, `RV`-pullbacks, the `RV`-hull (the intersection of the `RV`-pullbacks containing the set, itself an `RV`-pullback; the hull of an `RV`-pullback, and of a set in `KΔ`, is itself) | `rvPolydisc`, `IsRVPullback`, `rvHull`, `rvHull_eq_sInter`, `isRVPullback_rvHull`, `rvHull_eq_self_iff`, `rvHull_of_subset_KΔ` | `Geometry` |
+| The same paragraph: an `rv`-fiber contains more than one `RV`-polydisc | `rvPolydisc_ne_of_mem_diff` (any arity), `rvPolydisc_empty_ne_univ` | `Geometry` |
+| Convention 3.1 (regularization) | built into `compFun`: a component writes `lg` of the moved coordinate into its slot (see Representation) | `Special` |
 | Remark 3.3, first sentence: the image of an `RV`-pullback is an `RV`-pullback | `GeoValid.isRVPullback_image` | `Special` |
 | Remark 3.3 (3): `KΔ(𝔮) ⊆ KΔ(𝔭)` along a special bijection | `KΔof_mono_chainFun` | `Remark33` |
-| Remark 3.3 (4): the inverse on a polydisc of the image is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph` | `Remark33` |
+| Remark 3.3 (4), for `A` an `RV`-pullback: the graph of `R` between a polydisc of `A` and the polydisc `𝔭` of its image is `L_TRV`-definable over `S ∪ KΔ(𝔭)`; `R⁻¹(B)` lies in one polydisc; `R⁻¹(B)` is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph`, `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage` | `Remark33`, `Remark33Inv` |
+| Remark 3.3 (4), last claim (`R ↾ R⁻¹(B)` is a special bijection): **fails as stated**, counterexample | `remark_3_3_four_counterexample`, `GeoValid.chainFun_point` | `Remark33Inv` |
 | Notation 2.16 (a), relative to the base `S` | `relNotation_2_16_a` | `RelNotation` |
 | Notation 2.16 (a) with the definable closure (via Corollary 2.15) | `mem_KΔof_of_tkDef` | `Dcl` |
 | Lemma 3.4 | `lemma_3_4`, `lemma_3_4_polydisc` | `Lemma34` |
 | Corollary 3.5 | `cor_3_5` | `Cor35Restrict`, `Cor35Mod`, `Cor35Lit` |
 | Corollary 3.5, ambient form (the construction in its proof) | `cor_3_5_ambient`, `cor_3_5_univ` | `Cor35` |
 | The paragraph after Corollary 3.5: if `dim(A) = 0` then `A♯` is a set in `KΔ` | `cor_3_5_dim_zero` | `Cor35Dim` |
+| The same paragraph: `A` is definably bijective to a set in `K`, or equivalently in `KΔ`, if and only if `dim(A) = 0` (Remark 2.21 (c) of Section 2) | `dimDef_eq_zero_iff_K`, `dimDef_eq_zero_iff_KΔ` | `Cor35DimIff` |
 | Lemma 3.6 | `SignedValuedData.lemma_3_6` | `Lemma36` |
+| The paragraph after Lemma 3.6: for `C ⊆ B` with finite traces on the `rv`-fibers, `B ∖ C` is an `RV`-pullback iff every point of `C` is by itself the trace of `B` on its fiber; being a set in `KΔ` is not enough | `isRVPullback_diff_of_singleton`, `isRVPullback_diff_iff`, `not_isRVPullback_diff_point` | `Lemma36Remark` |
 | Lemma 3.7 | `lemma_3_7` | `Lemma37` |
 | Theorem 3.8 | `theorem_3_8`, `Hyp38.theorem_3_8` | `Thm38Hyp`, `Thm38Glue`, `Thm38Fiber`, `Thm38Fam`, `Thm38Param`, `Thm38Sch`, `Thm38Comp`, `Thm38Blocks`, `Thm38Data`, `Thm38T1`, `Thm38GlueV`, `Thm38Lift`, `Thm38Split`, `Thm38GlueC`, `Thm38` |
 | Theorem 3.8 for `n = 1` (the base case of its proof) | `theorem_3_8_base`, `Hyp34.base_list` | `Thm38Slice`, `Thm38One`, `Thm38Base`, `Thm38Data` |
 | Lemma 3.9 | `lemma_3_9`, `Hyp34.lemma39` | `Disc`, `Mirror`, `Dtdp`, `Lemma39Prep`, `Lemma39Dtdp`, `Lemma39` |
 
-Remark 3.3 (2), the extension of each component by the identity outside the `RV`-hull of its
-domain, is built into the representation: a component is a map on all of `VF^N`, and the conditions
-of Definition 3.2 are read on the `RV`-hull of its domain.
+Not formalized, with the reason in the notes below:
+
+- Remark 3.3 (2): the composite `R` of the extensions `R_i` is a special bijection on `RVH(A)`
+  with `R(RVH(A)) ⊇ RVH(A♯)`. As revised (each `R_i` extended by the identity outside
+  `RVH(dom T_i)`) it fails; see the note on Remark 3.3. The formal proofs do not use it: a
+  component is a map on all of `VF^N`, and the conditions of Definition 3.2 are read on the
+  `RV`-hull of its domain.
+- The complexity `μ`, `ζ`-terms and top `ζ`-terms (paragraph before Lemma 3.4) are not defined: the
+  proofs of Lemma 3.4 and Corollary 3.5 induct on terms instead (`zetas`, `ltPart` in the proof of
+  Theorem 3.8 play the role of the `ζ`-terms of a term).
+- `rvContr_iff_contractible` (`Reuse`) relates `RvContr` to generalized Euler's `Contractible`.
 
 ## Representation
 
@@ -61,7 +75,7 @@ of Definition 3.2 are read on the `RV`-hull of its domain.
 
 | Hypothesis | Source | Used in |
 | --- | --- | --- |
-| `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7, Theorem 3.8 |
+| `YinCor56` | Yin, *T-convex valued fields* I, Corollary 5.6, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` (decision S1) | Lemma 3.4, Corollary 3.5, Lemma 3.7, Theorem 3.8, Lemma 3.9 (through `Hyp34`, for Lemma 3.4) |
 | `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2: the cited hypotheses of Theorem 2.13 (van den Dries–Lewenberg; van den Dries) | quantifier elimination (Corollary 3.5), Corollary 2.15 and Notation 2.16 (a) (Lemmas 3.4, 3.7) |
 | `YinLemma324` | Yin, *T-convex valued fields* I, Lemma 3.24 (disc-to-disc property on the pieces of a finite partition, Definition 3.23), for a bijection between subsets of `VF`, in the `T_convex`-reduct over a set of parameters with nontrivial `Γ` | Lemma 3.9 |
 | `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), through statement (*) of the proof of Lemma 2.20 (`maxIdealNotInDcl_of_isSat`, `hasNewPointExtension`) | Theorem 3.8 (base case: `T(ran λ)` has dimension `0`; the inductive step uses the base case); the paragraph after Corollary 3.5 |
@@ -113,6 +127,27 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   `RV`-polydisc `𝔭`, since the proof of Corollary 3.5 applies Lemma 3.4 with `VF^n`. The form with
   an `RV`-polydisc is `lemma_3_4_polydisc`; it asks that `𝔭` be `S`-definable, as the domain of a
   special bijection is. The term `τ` takes its parameters from `S`.
+- **Remark 3.3, last sentence and item (2).** Two claims of the remark fail as stated; the
+  proofs of Section 3 use neither.
+  - *`R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.* A component may move a
+    coordinate that is frozen in `R⁻¹(B)`, and no special bijection on `R⁻¹(B)` moves a frozen
+    coordinate. `remark_3_3_four_counterexample` (in `VF²`): `A = {(a, 0) : lg a = 1}`, `T` moves
+    the first coordinate by the focus `1`; `T(1, 0) = (0, 1)` is a polydisc of `T(A)` by itself, its
+    preimage is `{(1, 0)}`, and every special bijection on `{(1, 0)}` keeps the first coordinate `1`.
+    What holds, and what Lemma 3.4 and Theorem 3.8 use, is that `R⁻¹(B)` lies in one polydisc, is
+    `KΔ(𝔭)`-`L_TRV`-definable, and that the graph of `R` on that polydisc is
+    (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, `Valid.cDefOn_stepGraph`).
+  - *Item (2), with each `R_i` extended by the identity outside `RVH(dom T_i)`* (checked by hand,
+    not in Lean). In `VF²`, let `A = {w, b} × rv⁻¹(1)` with `lg b = w`, `b ≠ w` and
+    `d = b - w ∈ KΔ`. Let `T_1` move the first coordinate by the focus `w` on `RVH(A) = rv⁻¹(w) ×
+    rv⁻¹(1)`, and let `T_2` move the second coordinate by the focus `1` on the polydisc
+    `{d} × rv⁻¹(1)` of `RVH(T_1(A)) = T_1(A)`. `R_1` is forced, and `R_1(RVH(A))` contains the
+    polydisc `rv⁻¹(d) × rv⁻¹(1)`. On it, `R_2` moves exactly the points with first coordinate `d`,
+    so it is neither the identity nor a centripetal transformation there, and `R_2 ∘ R_1` is not a
+    special bijection on `RVH(A)`. A corrected reading (not formalized):
+    on each polydisc `𝔭` of `R_{i-1} ∘ ⋯ ∘ R_1(RVH(A))` with the `lg`-data of a polydisc `𝔮` of the
+    locus of `T_i`, let `R_i` be `T_𝔮` after resetting the coordinates frozen in `𝔮` to their values
+    (which lie in `KΔ(𝔭) = KΔ(𝔮)`), and the identity on the other polydiscs.
 - **Corollary 3.5.** The proof in the manuscript builds a special bijection `T` on `VF^n` such that
   each polydisc of `T(VF^n)` lies in `T(A)` or misses it, and then restricts `T` to `A`. The first
   part is `cor_3_5_ambient` (for any `S`-definable `RV`-pullback in place of `VF^n`; also
@@ -122,7 +157,8 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   statement `cor_3_5` is proved with a repaired argument: `T` is built on the `RV`-hull of `A` and
   run on `A` with the polydiscs where this happens dropped from its loci (`modChain`); the points
   never dropped end in an `RV`-pullback, and the dropped ones have fewer non-frozen coordinates and
-  are treated by induction on that number. The statement is the paper's.
+  are treated by induction on that number. The statement is the paper's; the manuscript's proof,
+  which restricts `T` to `A`, needs this repair.
 - **Lemma 3.9** is stated as revised: `A ⊆ VF × KΔ^m`, `B ⊆ VF × KΔ^{m'}`, `f` a bijection, all
   `S`-definable. The conclusion gives `T_A`, `T_B` (append form, valid over `S`), `A♯`, `B♯`
   `RV`-pullbacks, and the bijection `f♯_↓ : lg(A♯) → lg(B♯)` making the diagram commute; it also
@@ -138,8 +174,51 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   disc, and `rv` of differences is preserved (`Dtdp.lg_sub_iff`). The focus of a mirrored component
   is definable over `S` and the `lg`-data of its polydisc, hence `L_T`-definable over `S` and `KΔ`
   of the polydisc (`cFun1_const_of_mem_tkClosure`), as the revised proof says.
+- **The paragraph after Lemma 3.6.** The paper has `T(A_i)` of dimension `0`; the converse
+  direction (`lgFiber_eq_singleton_of_isRVPullback_diff`) assumes that `C` has finite traces on the
+  `rv`-fibers, which is what its argument uses. The direction used in the proofs needs no such
+  hypothesis (`isRVPullback_diff_of_singleton`).
 - **The paragraph after Corollary 3.5** is stated for any special bijection `T` on `A` with `T(A)`
   an `RV`-pullback (in particular the one of Corollary 3.5), with `dim` Section 2's `dimDef`
   (Remark 2.21 (a)), under the cited hypotheses of Remark 2.21 (a) (decision S5). The proof uses
   `VFDimRankBound` to place the points of a set of dimension `0` in `dcl_T(K ∪ Δ ∪ c)`, and statement
   (*) to exclude an `rv`-disc there, as in the base case of Theorem 3.8.
+  The second clause, "`A` is definably bijective to a set in `K` or, equivalently, `KΔ` if and only
+  if `dim(A) = 0`", is Section 2's Remark 2.21 (c) in its setting `DimHyp` (definability with
+  parameters, as there); `dimDef_eq_zero_iff_KΔ` adds the form with `KΔ`. `cor_3_5_dim_zero` does not
+  assume Yin I, Corollary 5.6.
+
+## The cited results of Yin I as translations
+
+`YinCor56` and `YinLemma324` are translations of [Yin I, Corollary 5.6] and [Yin I, Lemma 3.24] into
+the representation of this project: a model of `TKVF`, its `T_convex`-reduct `(VF, 𝒪)` with
+parameters `P` (`CDefOn P`), `Γ(P)` nontrivial, and special bijections as chains (`YinValid`,
+`AppendForm`) or the disc-to-disc property `Dtdp`. Yin I proves them in a sufficiently saturated
+model of `TCVF` over a small base with nontrivial `Γ` [Yin I, Hypothesis 4.1]. The transfer is argued,
+not formalized: `(VF, 𝒪)` is a model of `TCVF` (`T` is polynomially bounded, hence power-bounded);
+the statements are first-order in the reduct over the parameters, so they pass from Yin I's monster
+model to `(VF, 𝒪)` by elementarity; and `YinValid` matches [Yin I, Definition 5.2] once `RV`-sorted
+coordinates are read through `sn`, which is why `KΔ`-coordinates appear as frozen coordinates.
+
+generalized Euler v1.0.2 formalizes both results in its own sorted `(VF, RV)` setting:
+- Lemma 3.24: `GeneralizedEuler.Section3.definable_mixed_discToDisc_partition` and
+  `mixed_discToDisc_partition` (in the package already required); they assemble the partition from
+  index functions whose pieces send open discs to points or open discs, which its section 5
+  supplies in its canonical model (`PositioningChartHypotheses.unary_chart_partition`,
+  `canonical_elementary_extension_named_disc_results`);
+- Corollary 5.6: `GeneralizedEuler.Section5.preparedMap_of_definable`, `PreparedMap.graph_contracts`,
+  `PreparedMap.domain_image_whole` (its section 5, not a dependency), for its `canonicalStructure`
+  with the inputs `sat` and `immediate`, and for its own `SpecialChain`.
+
+Replacing the named hypotheses by these needs a bridge from a model of `TKVF` to generalized Euler's
+canonical sorted structure, translations of definability, discs and special chains, and for
+Corollary 5.6 a dependency on generalized Euler's section 5 (see `REUSE.md`, option (B)). Section 2
+is in the same position with Yin I, Lemma 3.28 (`Lemma328`). This is left to the author's decision.
+
+## Namespaces
+
+The calculus of definable sets and functions in `Calculus` (`DefFun`, `DefFun1`, `definable_exists`,
+…) is stated for an arbitrary language and lives in `FirstOrder.Language.Calc`; `Cor35` and `Reach`
+add a few lemmas there. These are general facts about Mathlib's `Set.Definable`, not results of the
+paper. They stay there because Section 4 opens `Calc`; moving them would rename public declarations
+used by Section 4.

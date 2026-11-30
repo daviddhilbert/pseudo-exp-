@@ -41,7 +41,12 @@ only for `CanonicalQEModel`, from generalized Euler's own cited inputs (`T_conve
 inequality, Tyne, residue sections, and others). Theorem 5.5 is formalized as a preparation of
 `RV`-valued tests on all of `VF^n × RV^I`, not in the form "given `R : u^♯ → A`".
 
-**Revision.** Everything named above exists at the pinned revision `b2682573`.
+**Revision.** Everything named above exists at the revision `b2682573` of the survey and at the
+release v1.0.2 (`1a631ea`) to which Section 2 moved the pin on 30 November 2026 (on the author's
+instruction; the earlier revision's `IsOMinimalFieldTheory` could not be satisfied). Between the two
+revisions generalized Euler's sections 2 and 3 changed only by additions, edits inside proofs, and
+the corrected `IsOMinimalFieldTheory`, which Section 3 does not use. The blueprint of v1.0.2 lists
+the counterparts of Yin I, Lemma 3.24 and Corollary 5.6 given in section 1 above.
 
 ## 3. Options for the results of Yin I
 
@@ -80,7 +85,7 @@ Option (A) can later be replaced by (B) without changing any statement of Sectio
 | **S2** | Representation of special bijections | Our own definitions (`rvPolydisc` with frozen coordinates, `Component`, `SpecialChain`), with `KΔ`-coordinates as points of `VF`. Reuse generalized Euler's `Contractible`, `DiscToDiscOn` and `openDisc` from its section 3, which is already a dependency. No new dependency. |
 | **S3** | Regularization (Convention 3.1) | Each component appends `lg` of the coordinate it moves. Appending `lg` of the other coordinates only adds coordinates determined by the others, and changes no statement. |
 | **S4** | Parameter base of Lemma 2.18 and of `CDef` | Section 3 needs the `K`-partition `p` definable over the parameters of the defining formula (Lemma 3.9), and `T_convex`-definability over a given base. Section 2's `lemma_2_18` states the definability of `p` over all of `VF`, and `CDef` uses all of `VF` as parameters. Proposal: the based `CDefOver` is defined in Section 3. For Lemma 2.18, either Section 2 adds a based form of `lemma_2_18` (its proof seems to give it), or Section 3 proves one. A change to Section 2 needs the author's go-ahead. |
-| **S5** | The paragraph after Corollary 3.5 (`dim A = 0` ⇒ `A^♯` lies in `KΔ`) | A target, under the cited hypotheses of Remark 2.21 (a) in Section 2. The converse there is Remark 2.21 (c), left open by D7, and is not a target. |
+| **S5** | The paragraph after Corollary 3.5 (`dim A = 0` ⇒ `A^♯` lies in `KΔ`) | A target, under the cited hypotheses of Remark 2.21 (a) in Section 2. The converse there is Remark 2.21 (c); decision D7 of Section 2 was later reversed and Section 2 proves it, so the second clause of the paragraph is now formalized too (`Cor35DimIff`). |
 | **S6** | Saturation | An explicit hypothesis `IsSat M κ` with `κ` regular and larger than `|S| + |L| + ℵ₀`, as in Section 2. Theorem 3.8 changes the base to `𝕊⟨a⟩`, which stays small. |
 
 ## 5. Proof details that differ from the paper (statements unchanged)
@@ -93,3 +98,16 @@ Option (A) can later be replaced by (B) without changing any statement of Sectio
   formalized once, as general lemmas: a compactness cover in a saturated model, schemes of special
   bijections given uniformly by formulas with parameters from `KΔ` of the polydisc, and gluing with
   padding by identities.
+
+## 6. How the decisions were carried out
+
+- **S2.** The representation is our own, as proposed: `rvPolydisc` with frozen coordinates, `SComp`
+  components and chains (`GeoComp`, `IsComp`, `GeoValid`, `Valid`) instead of the names `Component`
+  and `SpecialChain` of the proposal. generalized Euler's `Contractible`, `DiscToDiscOn` and
+  `openDisc` were not reused: `rv`-contractibility is stated inline (and as `RvContr`), and the
+  disc-to-disc property and open discs are `Dtdp` and `oDisc`, written with the signed valuation
+  `vv`. generalized Euler writes discs with a valuation subring and its value group, and the
+  translation between `vv` and that valuation is not built. `RvContr` is generalized Euler's
+  `Contractible` read on the subtype of the domain (`rvContr_iff_contractible`, in `Reuse`).
+- **S4.** `T_convex`-definability over a base is `CDefOn P` (`Definability`); Lemma 3.9 does not use
+  a based form of Lemma 2.18 (see the README).

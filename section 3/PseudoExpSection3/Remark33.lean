@@ -9,14 +9,18 @@ public import PseudoExpSection3.Special
 Let `T` be a special bijection on `A` with components `T_i`.
 
 1. If `A` is an `RV`-pullback then so is `T(A)` (`GeoValid.isRVPullback_image`, in `Special`).
-2. Each component is the restriction of one on `RVH(dom T_i)`, extended by the identity outside.
-   In the formalization a component is a map on all of `VF^N`, and its validity conditions refer to
-   the hull of its domain (`GeoComp.locus_sat`, read on `c.locus ∩ RVH(A)`), so this holds by
-   construction.
+2. Each component is the restriction of one on `RVH(dom T_i)`, extended by the identity outside,
+   and the composite is a special bijection on `RVH(A)`. Not formalized: with the identity extension
+   this fails (an example is in the README). The formal proofs do not need it: a component is a map
+   on all of `VF^N`, and its validity conditions refer to the hull of its domain
+   (`GeoComp.locus_sat`, read on `c.locus ∩ RVH(A)`).
 3. Regularization keeps the `lg`-data of the earlier stages, so `KΔ(𝔮) ⊆ KΔ(𝔭)` whenever
    `𝔭 ⊆ T_i(𝔮)` (`KΔof_mono_compFun`, `KΔof_mono_chainFun`).
 4. For every `RV`-polydisc `𝔭` of `T(A)`, the inverse of `T` on `𝔭` is `L_TRV`-definable over
-   `S ∪ KΔ(𝔭)`, and `T⁻¹(𝔭)` lies in one `RV`-polydisc of `A` (`remark_3_3_inverse`).
+   `S ∪ KΔ(𝔭)` (`Valid.cDefOn_stepGraph`), and `T⁻¹(B)` lies in one `RV`-polydisc of `A` and is
+   `L_TRV`-definable over `S ∪ KΔ(𝔭)` for `B ⊆ 𝔭` definable there
+   (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, in `Remark33Inv`, which also
+   shows that the remaining claim of the remark fails as stated).
 
 Item 4 is stated for `RV`-pullbacks `A`, the case the proofs of Section 3 use. The graph of `T`
 between the polydisc `𝔮` of `A` and the polydisc `𝔭 ⊆ T(𝔮)` is definable over `S ∪ KΔ(𝔭)`: each
@@ -272,7 +276,7 @@ theorem IsComp.cDefOn_stepGraph {S : Set M} {A : Set (Fin N → M)} {c : SComp M
 /-- **Remark 3.3 (4).** For a chain valid on an `RV`-pullback `A`, the graph of the chain between
 the polydisc of `x₀` in `A` and the polydisc of its image is `L_TRV`-definable over `S ∪ KΔ` of the
 image polydisc. In particular, the inverse of the chain on a polydisc `𝔭` of its image is
-`L_TRV`-definable over `S ∪ KΔ(𝔭)` (`remark_3_3_inverse`). -/
+`L_TRV`-definable over `S ∪ KΔ(𝔭)` (see also `Valid.cDefOn_preimage`). -/
 theorem Valid.cDefOn_stepGraph {S : Set M} {A : Set (Fin N → M)} {cs : List (SComp M N)}
     (h : D.Valid S A cs) (hA : D.IsRVPullback A) {x₀ : Fin N → M} (hx₀ : x₀ ∈ A) :
     D.CDefOn (S ∪ D.KΔof S (D.lgv (D.chainFun cs x₀)))

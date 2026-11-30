@@ -11,8 +11,8 @@ To compose, restrict and glue special bijections without changing arities, a com
 fixed ambient arity `N` and writes `lg` of the moved coordinate into a designated coordinate, its
 slot, which is `0` on the current set. A special bijection of length `ℓ` on `A ⊆ VF^n` in the sense
 of the paper is a chain on `A × {0}^ℓ ⊆ VF^{n+ℓ}` whose slots are `n, n+1, …, n+ℓ-1` in this order:
-the same map as appending (`IsSpecialOn`). Slot coordinates are `0` before they are written and in
-`KΔ` afterwards, so they are frozen in every polydisc and are never moved.
+the same map as appending (`AppendForm`, in `Cited`). Slot coordinates are `0` before they are
+written and in `KΔ` afterwards, so they are frozen in every polydisc and are never moved.
 
 * `SComp`: the data of a component: the targeted coordinate, the slot, the locus, the focus.
 * `compFun`: `z ↦ z` with `z_i` replaced by `z_i - λ(z)` on the locus, and `lg(z_i)` written into
@@ -29,7 +29,7 @@ the same map as appending (`IsSpecialOn`). Slot coordinates are `0` before they 
   ones.
 
 Remark 3.3, first sentence: the image of an `RV`-pullback is an `RV`-pullback
-(`GeoComp.isRVPullback_image`, `Valid.isRVPullback_image`).
+(`GeoComp.isRVPullback_image`, `GeoValid.isRVPullback_image`).
 -/
 
 public section

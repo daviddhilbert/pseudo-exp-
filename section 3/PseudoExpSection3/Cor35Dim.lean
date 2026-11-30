@@ -104,8 +104,9 @@ with `A♯ = T(A)` an `RV`-pullback, then `A♯` is a set in `KΔ`: every coordi
 `A♯` lies in `KΔ`.
 
 Assumes the cited hypotheses of Remark 2.21 (a) in Section 2 (`TermContinuity`, through statement
-(*), and `VFDimRankBound`), besides the standing hypotheses of Corollary 3.5. -/
-theorem cor_3_5_dim_zero (hYin : D.YinCor56) {Tconvex : (convexLanguage L).Theory}
+(*), and `VFDimRankBound`), besides the standing hypotheses of Corollary 3.5 other than Yin I,
+Corollary 5.6, which is not used. -/
+theorem cor_3_5_dim_zero {Tconvex : (convexLanguage L).Theory}
     (hTc : TConvexQE hT Tconvex) (hres : ResidualStep hT hexp) (hval : ValuationalStep hT hexp)
     (hS : TKClosed D S) (hSΓ : ∃ s ∈ S, s ≠ 0 ∧ |D.vv s| ≠ 1) {κ : Cardinal.{u}}
     (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M κ)
@@ -114,7 +115,7 @@ theorem cor_3_5_dim_zero (hYin : D.YinCor56) {Tconvex : (convexLanguage L).Theor
     {Tch : List (SComp M (n + ℓ))} (hT' : D.Valid S (padTo ℓ A) Tch)
     (hpb : D.IsRVPullback (D.chainFun Tch '' padTo ℓ A)) :
     ∀ z ∈ D.chainFun Tch '' padTo ℓ A, ∀ j, z j ∈ D.KΔ := by
-  have H : D.Hyp34 S := ⟨hYin, ⟨Tconvex, hTc⟩, hres, hval, hS, hSΓ, ⟨κ, hsat, hSκ⟩⟩
+  have hmax : D.MaxIdealNotInDcl := maxIdealNotInDcl_of_base hTc hres hval hS hSΓ hsat hSκ hcont
   obtain ⟨sc, hsc⟩ := exists_params_of_dimDef_eq_zero hrank hdim
   obtain ⟨s₀, -, -, hcs⟩ := exists_finset_params hT' hA
   set s₁ : Finset M := s₀ ∪ sc
@@ -166,7 +167,7 @@ theorem cor_3_5_dim_zero (hYin : D.YinCor56) {Tconvex : (convexLanguage L).Theor
         exact D.dclKΔ_mono (Finset.coe_subset.mpr Finset.subset_union_right) (hsc xt hxt i)
     exact tkClosure_le hPsub (tkClosed_dclKΔ _) ht'
   -- the maximal ideal would be in `dcl_T(K ∪ Δ ∪ s₁)`
-  obtain ⟨ε, hε, hεn⟩ := H.maxIdealNotInDcl hcont s₁ s₁.finite_toSet
+  obtain ⟨ε, hε, hεn⟩ := hmax s₁ s₁.finite_toSet
   set w := D.lg (z j)
   have hw0 : w ≠ 0 := D.lg_ne_zero hz0
   have hwpos : 0 < |D.vv w| := abs_pos.mpr (D.vv_ne_zero w hw0)

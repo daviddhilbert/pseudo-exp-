@@ -23,8 +23,9 @@ same `rv` exactly when they have the same `lg` (`lg_eq_lg_iff`), so the `rv`-fib
 
 Claims of the paper: the hull is an `RV`-pullback (`isRVPullback_rvHull`), the hull of an
 `RV`-pullback is itself (`rvHull_eq_self_iff`), the hull of a set in `KΔ` is itself
-(`rvHull_of_subset_KΔ`), and an `rv`-fiber contains more than one `RV`-polydisc
-(`rvPolydisc_empty_ne_univ`).
+(`rvHull_of_subset_KΔ`), the hull is the intersection of the `RV`-pullbacks containing the set
+(`rvHull_eq_sInter`), and an `rv`-fiber over nonzero `lg`-data contains more than one `RV`-polydisc
+(`rvPolydisc_ne_of_mem_diff`, in any arity; `rvPolydisc_empty_ne_univ` for `n = 1`).
 -/
 
 public section
@@ -279,35 +280,51 @@ namespace SignedValuedData
 
 variable {M : Type*} [Field M] [LinearOrder M] [IsStrictOrderedRing M] {D : SignedValuedData M}
 
-/-- The paper's remark that, unlike in a model of `TCVF`, an `rv`-fiber `rv⁻¹(t)` contains more than
-one `RV`-polydisc: for `w ∈ KΔ` with `w ≠ 0`, the full fiber and the point `w` differ. -/
-theorem rvPolydisc_empty_ne_univ {w : Fin 1 → M} (hw : w 0 ∈ D.KΔ) (hw0 : w 0 ≠ 0) :
-    D.rvPolydisc w ∅ ≠ D.rvPolydisc w Set.univ := by
+/-- A nonzero element of the maximal ideal. -/
+theorem exists_ne_zero_abs_vv_lt_one : ∃ e : M, e ≠ 0 ∧ |D.vv e| < 1 := by
   obtain ⟨m, hm0, hm1⟩ := D.exists_abs_vv_ne_one
-  -- an element of `𝔪 ∖ {0}`
-  obtain ⟨e, he0, he⟩ : ∃ e : M, e ≠ 0 ∧ |D.vv e| < 1 := by
-    rcases lt_or_gt_of_ne hm1 with h | h
-    · exact ⟨m, hm0, h⟩
-    · refine ⟨m⁻¹, inv_ne_zero hm0, ?_⟩
-      rw [D.vv_inv hm0, abs_inv]
-      exact inv_lt_one_of_one_lt₀ h
+  rcases lt_or_gt_of_ne hm1 with h | h
+  · exact ⟨m, hm0, h⟩
+  · refine ⟨m⁻¹, inv_ne_zero hm0, ?_⟩
+    rw [D.vv_inv hm0, abs_inv]
+    exact inv_lt_one_of_one_lt₀ h
+
+theorem lg_one_add {e : M} (he : |D.vv e| < 1) : D.lg (1 + e) = 1 := by
+  rw [lg, D.vv_one_add he, D.ac_one_add he, D.π_one, div_one, one_mul]
+
+/-- The paper's remark that, unlike in a model of `TCVF`, an `rv`-fiber `rv⁻¹(t)` contains more than
+one `RV`-polydisc, in any arity: if the coordinate `i` of the `lg`-data `w` is nonzero, a polydisc
+over `w` in which `i` is free differs from one in which `i` is frozen. -/
+theorem rvPolydisc_ne_of_mem_diff {n : ℕ} {w : Fin n → M} (hw : ∀ j, w j ∈ D.KΔ) {i : Fin n}
+    (hw0 : w i ≠ 0) {F G : Set (Fin n)} (hiF : i ∉ F) (hiG : i ∈ G) :
+    D.rvPolydisc w F ≠ D.rvPolydisc w G := by
+  obtain ⟨e, he0, he⟩ := exists_ne_zero_abs_vv_lt_one (D := D)
   intro hEq
-  let y : Fin 1 → M := fun _ => w 0 * (1 + e)
-  have hy : y ∈ D.rvPolydisc w ∅ := by
-    refine ⟨funext fun i => ?_, fun _ hi => hi.elim⟩
-    have hi : i = 0 := Subsingleton.elim _ _
-    subst hi
-    simp only [lgv, y]
-    rw [D.lg_mul, show D.lg (1 + e) = 1 by
-      rw [lg, D.vv_one_add he, D.ac_one_add he, D.π_one, div_one, one_mul], mul_one,
-      D.lg_of_mem_KΔ hw]
+  let y : Fin n → M := Function.update w i (w i * (1 + e))
+  have hy : y ∈ D.rvPolydisc w F := by
+    refine ⟨funext fun j => ?_, fun j hj => ?_⟩
+    · by_cases hij : j = i
+      · subst hij
+        simp only [lgv, y, Function.update_self]
+        rw [D.lg_mul, lg_one_add he, mul_one, D.lg_of_mem_KΔ (hw j)]
+      · simp only [lgv, y, Function.update_of_ne hij]
+        exact D.lg_of_mem_KΔ (hw j)
+    · have hij : j ≠ i := fun h => hiF (h ▸ hj)
+      simp only [y, Function.update_of_ne hij]
   rw [hEq] at hy
-  have h0 := hy.2 0 (Set.mem_univ _)
-  simp only [y] at h0
-  have : w 0 * e = 0 := by linear_combination h0
+  have h0 := hy.2 i hiG
+  simp only [y, Function.update_self] at h0
+  have : w i * e = 0 := by linear_combination h0
   rcases mul_eq_zero.mp this with h | h
   · exact hw0 h
   · exact he0 h
+
+/-- The case `n = 1` of `rvPolydisc_ne_of_mem_diff`: for `w ∈ KΔ` with `w ≠ 0`, the full fiber
+and the point `w` differ. -/
+theorem rvPolydisc_empty_ne_univ {w : Fin 1 → M} (hw : w 0 ∈ D.KΔ) (hw0 : w 0 ≠ 0) :
+    D.rvPolydisc w ∅ ≠ D.rvPolydisc w Set.univ :=
+  rvPolydisc_ne_of_mem_diff (fun j => by rw [Fin.fin_one_eq_zero j]; exact hw) hw0
+    (Set.notMem_empty 0) (Set.mem_univ 0)
 
 end SignedValuedData
 

@@ -120,15 +120,25 @@ theorem Hyp34.aleph0_lt (H : D.Hyp34 S) {κ : Cardinal.{u}} (hSκ : Cardinal.mk 
   lt_of_le_of_lt (Cardinal.infinite_iff.mp (TKClosed.infinite H.closed H.gamma).to_subtype) hSκ
 
 /-- **Statement (*)** of Section 2, in our saturated model: for finite `s`, the maximal ideal is not
-contained in `dcl_T(K ∪ Δ ∪ s)`. Assumes, besides the standing hypotheses, the cited
-`TermContinuity` (through Section 2's `hasNewPointExtension`). -/
+contained in `dcl_T(K ∪ Δ ∪ s)`. Assumes the cited hypotheses of Theorem 2.13 and the cited
+`TermContinuity` (through Section 2's `hasNewPointExtension`); Yin I, Corollary 5.6 is not used. -/
+theorem maxIdealNotInDcl_of_base {Tconvex : (convexLanguage L).Theory}
+    (hTc : TConvexQE hT Tconvex) (hres : ResidualStep hT hexp) (hval : ValuationalStep hT hexp)
+    (hS : TKClosed D S) (hSΓ : ∃ s ∈ S, s ≠ 0 ∧ |D.vv s| ≠ 1) {κ : Cardinal.{u}}
+    (hsat : letI := D.toLTKStructure; SaturatedExtension.IsSat (L := LTK L) M κ)
+    (hSκ : Cardinal.mk S < κ) (hcont : TermContinuity hT) : D.MaxIdealNotInDcl := by
+  let _ := D.toLTKStructure
+  have hκ : Cardinal.aleph0 < κ :=
+    lt_of_le_of_lt (Cardinal.infinite_iff.mp (TKClosed.infinite hS hSΓ).to_subtype) hSκ
+  exact D.maxIdealNotInDcl_of_isSat (isSat_mono hsat hκ.le)
+    (D.hasNewPointExtension hTc hres hval hcont)
+
+/-- **Statement (*)** under the standing hypotheses `Hyp34` (see `maxIdealNotInDcl_of_base`). -/
 theorem Hyp34.maxIdealNotInDcl (H : D.Hyp34 S) (hcont : TermContinuity hT) :
     D.MaxIdealNotInDcl := by
   obtain ⟨Tc, hTc⟩ := H.tconvex
   obtain ⟨κ, hsat, hSκ⟩ := H.sat
-  letI := D.toLTKStructure
-  exact D.maxIdealNotInDcl_of_isSat (isSat_mono hsat (H.aleph0_lt hSκ).le)
-    (D.hasNewPointExtension hTc H.res H.val hcont)
+  exact maxIdealNotInDcl_of_base hTc H.res H.val H.closed H.gamma hsat hSκ hcont
 
 /-- `dcl_T(K ∪ Δ ∪ s)` is closed under the symbols of `L_TK`. -/
 theorem tkClosed_dclKΔ (s : Set M) : TKClosed D (D.dclKΔ s : Set M) := by
