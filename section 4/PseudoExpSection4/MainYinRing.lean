@@ -13,6 +13,8 @@ Lemmas 5.24 and 5.26), as in `MainYin`.
 
 * `Hyp4X.integralRingIspYin`, `Hyp4X.integralRingIspYin_mk_eq_iff`: **Theorem 4.26** onto
   `gsk Λ[*] / isp`.
+* `Hyp4X.integral_one_yin`: `∫ 1 = 1`; `Hyp4X.groupEquivYin_of`: the commuting square of
+  Theorem 4.26 (the groupification sends `x` to the Euler characteristic of `∫ x`).
 * `Hyp4X.gvfCommSemiringYin`: `gsk VF_*` as a commutative semiring, transported along `∫`. (The
   structure `Hyp4.gvfSemiring`, transported along `𝕃`, has the same operations and needs no input.)
 * `Hyp4X.ggkRingEquivYin`, `Hyp4X.ggk_of_mul_yin`, `Hyp4X.ggk_of_one_yin`: **Theorem 4.26, upon
@@ -57,6 +59,19 @@ theorem Hyp4X.integralRingIspYin_mk_eq_iff (H : D.Hyp4X S) (hF : VdDFamily H.vdd
         ((⟦U⟧ : GLam H.toHyp4K) : H.toHyp4K.ispLam.Quotient) ↔
       A.Iso (liftG H.closed U.2) :=
   H.integralRingIsp_mk_eq_iff (H.bijInv_of_yin hF hY4 hY6) A U
+
+/-- `∫ 1 = 1`, from Yin I. -/
+theorem Hyp4X.integral_one_yin (H : D.Hyp4X S) (hF : VdDFamily H.vdd) (hY4 : YinLemma524 D)
+    (hY6 : YinLemma526 D H.vdd) : H.integralRingYin hF hY4 hY6 1 = 1 :=
+  H.integral_one (H.bijInv_of_yin hF hY4 hY6)
+
+/-- **The commuting square of Theorem 4.26**, from Yin I: the groupification
+`ggk VF_* ≃+ ℤ` sends the image of `x ∈ gsk VF_*` to the Euler characteristic of `∫ x`. -/
+theorem Hyp4X.groupEquivYin_of (H : D.Hyp4X S) (hF : VdDFamily H.vdd) (hY4 : YinLemma524 D)
+    (hY6 : YinLemma526 D H.vdd) (x : GVF H.closed) :
+    H.groupEquivYin hF hY4 hY6 (Algebra.GrothendieckAddGroup.of x) =
+      DimEuler2.euler (H.integralRingYin hF hY4 hY6 x) :=
+  H.groupEquiv_of (H.bijInv_of_yin hF hY4 hY6) x
 
 /-- `gsk VF_*`, with the disjoint union and the product, is a commutative semiring (transported
 along `∫`), from Yin I. -/

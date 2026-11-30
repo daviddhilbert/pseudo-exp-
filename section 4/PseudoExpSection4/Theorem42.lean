@@ -159,9 +159,11 @@ theorem coe_kRead {m m' : ℕ} (f : (Fin m → M) → (Fin m' → M)) (y : Fin m
   funext j
   simp [kRead, h j]
 
-/-- The graph of the reading in `K` of an `S`-definable map is `L_exp(K)`-definable. -/
-theorem Hyp4K.edef_graph_kRead (H : D.Hyp4K S) {m m' : ℕ} {f : (Fin m → M) → (Fin m' → M)}
-    (hf : D.TKFunV S f) : D.EDef (D.graphOf (kRead (D := D) f)) := by
+/-- The graph of the reading in `K` of an `S`-definable map is the trace on `K` of an
+`S`-definable set. -/
+theorem Hyp4K.exists_tkDef_graph_kRead (H : D.Hyp4K S) {m m' : ℕ}
+    {f : (Fin m → M) → (Fin m' → M)} (hf : D.TKFunV S f) :
+    ∃ W : Set (Fin (m + m') → M), D.TKDef S W ∧ D.graphOf (kRead (D := D) f) = D.toK W := by
   classical
   let _ := D.toLTKStructure
   -- the graph in `VF`
@@ -180,11 +182,18 @@ theorem Hyp4K.edef_graph_kRead (H : D.Hyp4K S) {m m' : ℕ} {f : (Fin m → M) �
       FirstOrder.Language.Calc.DefFun1.ite hX hfj
         (FirstOrder.Language.Calc.defFun1_const H.zero_mem)
     exact (tkDef_eq hite (tkFun1_var (Fin.natAdd m j))).congr (by ext z; simp)
-  convert H.edef hW using 1
+  refine ⟨W, hW, ?_⟩
   ext z
   simp only [graphOf, toK, W, Set.mem_iInter, Set.mem_ofPred_eq, funext_iff, kRead]
   refine forall_congr' fun j => ?_
   split_ifs with h <;> simp [Subtype.ext_iff]
+
+/-- The graph of the reading in `K` of an `S`-definable map is `L_exp(K)`-definable. -/
+theorem Hyp4K.edef_graph_kRead (H : D.Hyp4K S) {m m' : ℕ} {f : (Fin m → M) → (Fin m' → M)}
+    (hf : D.TKFunV S f) : D.EDef (D.graphOf (kRead (D := D) f)) := by
+  obtain ⟨W, hW, e⟩ := H.exists_tkDef_graph_kRead hf
+  rw [e]
+  exact H.edef hW
 
 /-- **Theorem 4.2.** Two objects of `Def^C_K` are isomorphic if and only if they have the same
 o-minimal dimension and the same Euler characteristic. Assumes `Hyp4K`: the cited hypotheses of

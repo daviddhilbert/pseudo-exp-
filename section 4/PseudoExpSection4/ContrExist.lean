@@ -7,9 +7,10 @@ public import PseudoExpSection4.Cor422
 
 "By Corollary 3.5 there are abundant standard contractions in stock for any definable set."
 
-* `Hyp4X.step_point`: on the fiber of `A ⊆ VF^{n₀+1} × KΔ^m` over `a ∈ VF^{n₀}`, Corollary 3.5
-  over `𝕊⟨a⟩` gives a special bijection onto an `RV`-pullback; appending its output to the point
-  (the `VF`-coordinate replaced by the new one) is a step on the fiber.
+* `Hyp4X.step_fiber`: for `Y ⊆ VF × KΔ^m` definable over a base `S'` (applied to the fiber of
+  `A ⊆ VF^{n₀+1} × KΔ^m` over `a ∈ VF^{n₀}`, with `S' = 𝕊⟨a⟩`), Corollary 3.5 gives a special
+  bijection onto an `RV`-pullback; appending its output to the point (the `VF`-coordinate replaced
+  by the new one) is a step on the fiber.
 * `Hyp4X.exists_step`: these steps are described by `S`-definable families in `a` and glued by
   compactness into a step on `A`.
 * `Hyp4X.exists_contrVal`: every `S`-definable set with graded `KΔ`-coordinates has a standard

@@ -7,15 +7,16 @@ public import PseudoExpSection4.Prop425
 # Lemma 4.19 for all of `VF_1`
 
 `Hyp4.lemma_4_19` is the form the proof of Lemma 4.21 uses: sets in `VF × KΔ^m`, proved from
-Lemma 3.9 as in the paper. Here is the statement of the paper for sets of dimension at most `1`
-in any `VF^n`: if `[A] = [B]` in `gsk VF_1`, the final objects of any standard contractions of
-`A` and `B` are objects of `Λ[≤ 1]` with the same class in `𝒪 ⌞ 𝒪`, that is (Remark 4.12),
-`isp`-related.
+Lemma 3.9 as in the paper. Here is the statement of the paper for sets of dimension at most `1`:
+if `[A] = [B]` in `gsk VF_1`, the final objects of any standard contractions of `A` and `B` are
+objects of `Λ[≤ 1]` with the same class in `𝒪 ⌞ 𝒪`, that is (Remark 4.12), `isp`-related. It is
+stated for `A`, `B` in the same `VF^{n₀+1}`, with definably bijective `A`, `B`, and for standard
+contractions in the default order (from the last coordinate to the first, `ContrEnd`); the paper
+allows `A ⊆ VF^n`, `B ⊆ VF^{n'}` and any order.
 
 This form is obtained from `Hyp4X.BijInv` (standard contractions of definably bijective sets have
 the same class, from Lemma 4.17) and the index bound of Lemma 4.21 (`Hyp4X.contrEnd_deg_le`), not
-from Lemma 3.9. Sets in `VF^n` and `VF^{n'}` are compared after padding to the same arity
-(`padN`, `iso_padN`).
+from Lemma 3.9.
 -/
 
 @[expose] public section

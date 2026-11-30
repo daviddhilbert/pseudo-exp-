@@ -1,11 +1,12 @@
 # Section 4 · Universal additive invariant: targets
 
 This file lists every numbered item of Section 4 of the paper, and the unnumbered definitions and
-claims that later items use. For each one it gives the intended Lean statement and its
-prerequisites, and says where each prerequisite comes from. The Lean statements are sketches. They
-will be fixed once the definitions exist, and they will not be weakened without the author's
-approval. [REUSE.md](REUSE.md) is the reuse survey; the decisions U1–U9 that the author is asked to
-make are listed there.
+claims that later items use. For each one it gives the statement, the Lean declarations that
+formalize it, and its prerequisites, and says where each prerequisite comes from. The marks of the
+prerequisites and the proof plans record how the work was planned; the **Lean.** lines record what
+is proved. Where a statement was changed or is not formalized, the **Lean.** line says so, with the
+author's decision. [REUSE.md](REUSE.md) is the reuse survey; the decisions U1–U9, approved by the
+author on 29 November 2026, are listed there.
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 Numbers are those of the manuscript (one counter for all numbered environments of the section).
@@ -78,6 +79,16 @@ Motivation. No target.
   - `Hyp4K.edef_over`: such a `U` is `L_exp`-definable in `K` with parameters from `K(𝕊)`.
     Proof: Remark 2.14 gives parameters from `K`; the set of parameter tuples that define `U` is
     `S`-definable and nonempty, hence has a point in `S`.
+  - The converse: `tkDef_ofK_kS` (a subset of `K^m` definable in `K` over `K(𝕊)` is
+    `S`-definable in `𝕌`, by relativizing its formula to `K`: `tkDef_ofK_over`). Together:
+    `Hyp4K.tkDef_iff_edef_over` (objects) and `Hyp4K.iso_iff_edef_over` (isomorphisms: an
+    `S`-definable bijection is read in `K` as a bijection with `K(𝕊)`-definable graph, and such a
+    bijection, extended by `0` off `K`, is `S`-definable). So `Def^C_K` read inside `𝕌` is the core
+    of the category of `K(𝕊)`-definable sets of `K`.
+  - Not formalized: that the Grothendieck semiring is also that of the definable sets in any other
+    o-minimal field. It is Theorem 4.2 for an arbitrary o-minimal field (van den Dries, Chapter 8,
+    (2.11)) together with the computation of the semiring, and the cited `VdDEuler` is stated for
+    `K` only; only `K` is used. `𝒪` is the abstract semiring `DimEuler` (`GK.equiv`).
   - `Hyp4.vf0_equiv_kObj`: `𝕃_0` lands in `VF_0`, is fully faithful (`liftOne_zero_iso_iff`) and
     essentially surjective onto `VF_0` (through Proposition 4.6 for `VF_n`).
   - `Hyp4.vf0Equiv : GK ≃+*` the sub-semiring of `gsk VF_*` formed by the classes of `VF_0`
@@ -200,8 +211,10 @@ Motivation. No target.
 - **Statement.** For `U, V ∈* Λ[≤ n]` with `n > 0`, `U`, `V` have isomorphic blowups if and only if
   `χ([U]) = χ([V])`. If `U ∈* Λ[≤ n]` and `V ∉* Λ[≤ n]`, they have no isomorphic blowups.
 - **Lean.** `Hyp4K.lemma_4_10` (`H.Isp U V ↔ H.gchi U = H.gchi V` for `U`, `V` with `TopFull`);
-  `Hyp4K.not_isp_of_topFull`.
-- **Proof plan.** "Only if" by `euler_blowup`. "If" by Lemma 4.9 with `l` large, then Theorem 4.2.
+  `Hyp4K.not_isp_of_topFull` (`n > 0`), `Hyp4K.not_isp_of_topFull_zero` (`n = 0`, where `isp` is
+  isomorphism), `Hyp4K.not_isp_of_topFull'` (every `n`).
+- **Proof plan.** "Only if": blowups do not change the class in `𝒪 ⌞ 𝒪` (`toDE2_CBStar`), hence
+  `χ`. "If" by Lemma 4.9 with `l` large, then Theorem 4.2.
 - **Prerequisites:** Lemma 4.9, Theorem 4.2.
 
 ## Definition 4.11 · `isp`
@@ -257,7 +270,9 @@ Motivation. No target.
 ## Lemma 4.14 · special bijections give blowups
 
 - **Statement.** `U_T` is isomorphic to a blowup of `U`.
-- **Lean.** `Hyp4K.lemma_4_14` (the class of `U_T` is that of a blowup of `U`); for any
+- **Lean.** `Hyp4K.lemma_4_14` (the class of `U_T` is that of a blowup of `U`, with the
+  definability of `T(𝕃U)` as an argument `hY`), `Hyp4K.lemma_4_14'` (without `hY`, which follows
+  from the validity of `T`); for any
   `RV`-pullback: `Hyp4K.cbstar_comp`, `Hyp4K.cbstar_chain`, `Hyp4K.toDE2_chain`.
 - **Proof plan.** Induction on the length. One component on an `RV`-pullback `X`: a polydisc of the
   locus with `lg`-data `w` and targeted coordinate `i` goes to the points whose coordinate `i` is
@@ -283,8 +298,10 @@ Motivation. No target.
 
 - **Statement.** A special bijection of length `1` is relatively special; not conversely.
 - **Lean.** `example_4_16`, **for `RV`-pullbacks** (author's decision of 29 November 2026: for a
-  general definable set the statement fails; the counterexample is in the README). The converse is
-  not stated.
+  general definable set the statement fails; the counterexample is in the README). The converse
+  remark is not formalized: it asserts that some relatively special bijection is not a special
+  bijection of length `1`, which needs a particular bijection to be built in a model, and nothing
+  uses it.
 - **Prerequisites:** **bridge**.
 
 ## Lemma 4.17 · bijections are piecewise chains of relatively unary bijections
@@ -293,14 +310,16 @@ Motivation. No target.
   `f : A → B`, there is a definable finite partition `(A_i)` of `A` with each `f ↾ A_i` a
   composition of relatively unary bijections. A bijection that is piecewise such a composition is
   such a composition.
-- **Lean.** The first sentence: `Lemma417Input`, derived from `YinLemma524` in
+- **Lean.** The first sentence: `Lemma417Input` (for `k ≥ 1`, with chains of `RelUnaryV`; for
+  `k = 0` the only composition is the identity), derived from `YinLemma524` in
   `Hyp4X.lemma417Input_of_yin`, by the paper's route (decision of 29 November 2026). The second
   sentence is not stated: in `Hyp4X.contrVal_eq_of_pieces` the pieces are separated by a tag in
   `K` (see the README).
 - **Proof plan.** The paper: a `K`-partition of `f`, [Yin I, Lemma 5.24] in each fiber, compactness.
   Alternative (as Section 3 did for Lemma 3.9): Lemma 3.4 makes `f` locally `L_TRV` on polydiscs,
   the cited lemma is applied per polydisc over `S ∪ KΔ(𝔮)`, and the partitions are made uniform by
-  compactness with partition schemes. To be decided when the lemma is reached (U6).
+  compactness with partition schemes. The paper's route was taken (U6, the author's choice of
+  29 November 2026; see the README).
 - **Prerequisites:** [Yin I, Lemma 5.24] (**cited**, `YinLemma524`, U5); `lemma_2_18` or Section 3's
   `Hyp34.contract` and compactness schemes (**import**); **infra**.
 
@@ -337,7 +356,8 @@ Motivation. No target.
 - **Statement.** If `[A] = [B]` in `gsk VF_1` and `U`, `V ∈ Λ[≤ 1]` are standard contractions of
   `A`, `B`, then `(U, V) ∈ isp`.
 - **Lean.** `Hyp4.lemma_4_19` (sets in `VF × KΔ^m`); `Hyp4X.τG_eq_of_bijOn` (graded
-  `KΔ`-coordinates); `Hyp4X.lemma_4_19_vf1`, `Hyp4X.lemma_4_19_vf1_yin` (all of `VF_1`).
+  `KΔ`-coordinates); `Hyp4X.lemma_4_19_vf1`, `Hyp4X.lemma_4_19_vf1_yin` (all of `VF_1`, for `A`,
+  `B` in the same `VF^{n₀+1}` and standard contractions in the default order).
 - **Proof plan.** `𝕃U ≅ A ≅ B ≅ 𝕃V`; Lemma 3.9 gives special bijections `T`, `R` on `𝕃U`, `𝕃V`
   with `U_T ≅ V_R` (its `f♯_↓` is definable, its graph being the image of `A`; degrees match by its
   addendum on degenerate polydiscs); then Lemma 4.14 and Lemma 4.10.

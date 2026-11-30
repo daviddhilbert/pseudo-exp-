@@ -254,6 +254,24 @@ theorem Hyp4K.isp_zero_iff (H : D.Hyp4K S) (U V : D.GObj S 0) : H.Isp U V ↔ U.
     rw [h]
     exact ⟨rfl, fun _ => rfl, fun _ => rfl⟩
 
+/-- The observation after Lemma 4.10 for `n = 0`: if `U ∈* Λ[≤ 0]` and `V ∉* Λ[≤ 0]`, they have
+no isomorphic blowups (in degree `0`, `isp` is isomorphism). -/
+theorem Hyp4K.not_isp_of_topFull_zero (H : D.Hyp4K S) {U V : D.GObj S 0} (hU : U.TopFull)
+    (hV : ¬ V.TopFull) : ¬ H.Isp U V := by
+  rw [H.isp_zero_iff]
+  intro h
+  obtain ⟨f, -, hf⟩ := h (Fin.last 0)
+  obtain ⟨x, hx⟩ := hU
+  exact hV ⟨_, hf.mapsTo hx⟩
+
+/-- **The observation after Lemma 4.10**, for every `n`: if `U ∈* Λ[≤ n]` and `V ∉* Λ[≤ n]`,
+they have no isomorphic blowups. -/
+theorem Hyp4K.not_isp_of_topFull' (H : D.Hyp4K S) {n : ℕ} {U V : D.GObj S n} (hU : U.TopFull)
+    (hV : ¬ V.TopFull) : ¬ H.Isp U V := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · exact H.not_isp_of_topFull_zero hU hV
+  · exact H.not_isp_of_topFull hn hU hV
+
 /-- **`gsk Λ[0] ≅ 𝒪`**: objects of `Λ[≤ 0]` are classified by the class of their part in
 degree `0`, and every class occurs. -/
 theorem Hyp4K.gobj_zero_iso_iff (H : D.Hyp4K S) (U V : D.GObj S 0) :

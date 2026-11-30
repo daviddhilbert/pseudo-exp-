@@ -4,15 +4,17 @@ public import PseudoExpSection4.Tags
 public import PseudoExpSection4.OneAddSplit
 
 /-!
-# The canonical lifting `𝕃` (Definition 4.5) and Lemma 4.20
+# `gsk VF_*` as an additive monoid
 
-* `VFObj.iso_of_embeddings`: two objects that are unions of the injective images of the same
-  definable sets are isomorphic. All rearrangements of disjoint unions are instances.
-* `GVF hS`: the iso classes of `VF_*`, an additive commutative monoid under disjoint union.
-* `liftOne i X = (1 + 𝔪)^i × X` (Definition 4.5); `liftG U = ∐_i 𝕃_i(U_i)` for `U ∈ Λ[≤ n]`.
-* `Hyp4K.lift_class`: the class of `𝕃U` depends only on the class of `U` in `𝒪[X]`, additively.
-* `Hyp4K.liftOne_blowup`: `𝕃_j(C) ≅ 𝕃_j(C × Q) ⊔ 𝕃_{j−1}(C)`, by `(1 + 𝔪) ∖ {1} ≅ (1 + 𝔪) × Q`.
-* `Hyp4K.lemma_4_20`: blowups do not change `𝕃`.
+* `piece_iso`: two injective `S`-definable images of the same `S`-definable set are definably
+  bijective. The rearrangements of disjoint unions below are instances.
+* `GVF hS`: the iso classes of `VF_*`; `vsum`, the disjoint union (with a tag coordinate);
+  `vsum_congr`, `vsum_comm`, `vsum_assoc`, `vsum_empty`: an additive commutative monoid under
+  disjoint union (`GVF.mk_add`); `GVF.mk_sigma`: the class of a finite disjoint union is the sum of
+  the classes.
+
+The canonical lifting `𝕃` (Definition 4.5) is in `Lift2`, `𝕃_{j+1}(C) ≅ 𝕃_{j+1}(C × Q) ⊔ 𝕃_j(C)`
+in `Lift3`, and Lemma 4.20 in `Lemma420`.
 -/
 
 @[expose] public section

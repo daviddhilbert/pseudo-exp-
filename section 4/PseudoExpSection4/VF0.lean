@@ -143,6 +143,164 @@ theorem Hyp4K.edef_over (H : D.Hyp4K S) (U : D.KObj S) :
   funext a
   rcases a with a | a <;> rfl
 
+/-- The parameters `K(S)`, read in `VF`, lie in `S`. -/
+theorem val_image_kS_subset : Subtype.val '' {k : D.kSubstructure | (k : M) ∈ S} ⊆ S := by
+  rintro _ ⟨k, hk, rfl⟩
+  exact hk
+
+/-- The trace on `K` of any `S`-definable subset of `VF^m` is definable in `K` over `K(S)`. -/
+theorem Hyp4K.edef_over_set (H : D.Hyp4K S) {m : ℕ} {W : Set (Fin m → M)} (hW : D.TKDef S W) :
+    letI := D.kExpLogStructure
+    {k : D.kSubstructure | (k : M) ∈ S}.Definable (Lexp L) (D.toK W) := by
+  let := D.kExpLogStructure
+  have hW' : D.TKDef S (W ∩ {x : Fin m → M | ∀ i, x i ∈ D.K}) := by
+    let _ := D.toLTKStructure
+    exact hW.inter tkDef_coords_K
+  have h := H.edef_over ⟨m, W ∩ {x | ∀ i, x i ∈ D.K}, hW', fun x hx => hx.2⟩
+  have e : D.toK (W ∩ {x : Fin m → M | ∀ i, x i ∈ D.K}) = D.toK W := by
+    ext y
+    exact ⟨fun hy => hy.1, fun hy => ⟨hy, fun i => (y i).2⟩⟩
+  rw [← e]
+  exact h
+
+/-- **The converse** (paragraph after Definition 4.1): a subset of `K^m` definable in the
+`T_exp`-model `K` over `K(S)` is `S`-definable in `𝕌`. -/
+theorem tkDef_ofK_kS {m : ℕ} {B : Set (Fin m → D.kSubstructure)}
+    (hB : letI := D.kExpLogStructure;
+      {k : D.kSubstructure | (k : M) ∈ S}.Definable (Lexp L) B) :
+    D.TKDef S (D.ofK B) := by
+  let _ := D.toLTKStructure
+  exact (tkDef_ofK_over hB).mono val_image_kS_subset
+
+/-- **`Def^C_K` is the core of the category of `K(S)`-definable sets of the field `K`: objects**
+(paragraph after Definition 4.1). A subset of `K^m` is `S`-definable in `𝕌` if and only if it is
+definable in the `T_exp`-model `K` over `K(S)`. -/
+theorem Hyp4K.tkDef_iff_edef_over (H : D.Hyp4K S) {m : ℕ} {U : Set (Fin m → M)}
+    (hU : ∀ x ∈ U, ∀ i, x i ∈ D.K) :
+    D.TKDef S U ↔
+      (letI := D.kExpLogStructure;
+        {k : D.kSubstructure | (k : M) ∈ S}.Definable (Lexp L) (D.toK U)) := by
+  refine ⟨fun h => H.edef_over_set h, fun h => ?_⟩
+  rw [← ofK_toK hU]
+  exact tkDef_ofK_kS h
+
+/-- **`Def^C_K` is the core of the category of `K(S)`-definable sets of the field `K`:
+morphisms** (paragraph after Definition 4.1). Objects `U`, `V` of `Def^C_K` are isomorphic (there
+is an `S`-definable bijection in `𝕌`) if and only if there is a bijection between their traces on
+`K` whose graph is definable in `K` over `K(S)`. -/
+theorem Hyp4K.iso_iff_edef_over (H : D.Hyp4K S) (U V : D.KObj S) :
+    U.Iso V ↔ ∃ g : (Fin U.m → D.kSubstructure) → (Fin V.m → D.kSubstructure),
+      (letI := D.kExpLogStructure;
+        {k : D.kSubstructure | (k : M) ∈ S}.Definable (Lexp L) (D.graphOf g)) ∧
+      Set.BijOn g (D.toK U.carrier) (D.toK V.carrier) := by
+  classical
+  constructor
+  · -- an `S`-definable bijection, read in `K`
+    rintro ⟨f, hf, hbij⟩
+    have hKf : ∀ y ∈ D.toK U.carrier, ∀ j, f (fun i => (y i : M)) j ∈ D.K :=
+      fun y hy j => V.subK _ (hbij.mapsTo hy) j
+    obtain ⟨W, hW, hWe⟩ := H.exists_tkDef_graph_kRead hf
+    refine ⟨kRead (D := D) f, ?_, ⟨fun y hy => ?_, fun y hy y' hy' e => ?_, fun z hz => ?_⟩⟩
+    · rw [hWe]
+      exact H.edef_over_set hW
+    · show (fun j => (kRead (D := D) f y j : M)) ∈ V.carrier
+      rw [coe_kRead f y (hKf y hy)]
+      exact hbij.mapsTo hy
+    · have e' := congrArg (fun w : Fin V.m → D.kSubstructure => fun j => (w j : M)) e
+      rw [coe_kRead f y (hKf y hy), coe_kRead f y' (hKf y' hy')] at e'
+      exact coe_injective_K (hbij.injOn hy hy' e')
+    · obtain ⟨x, hx, hxz⟩ := hbij.surjOn hz
+      refine ⟨fun i => ⟨x i, U.subK x hx i⟩, hx, coe_injective_K ?_⟩
+      show (fun j => (kRead (D := D) f _ j : M)) = _
+      rw [coe_kRead f _ (hKf _ hx)]
+      exact hxz
+  · -- a bijection definable in `K` over `K(S)`, extended by `0` off `K`
+    rintro ⟨g, hg, hbij⟩
+    let g' : (Fin U.m → M) → (Fin V.m → M) := fun x =>
+      if h : ∀ i, x i ∈ D.K then fun j => (g (fun i => ⟨x i, h i⟩) j : M) else 0
+    have hg' : ∀ x (h : ∀ i, x i ∈ D.K), g' x = fun j => (g (fun i => ⟨x i, h i⟩) j : M) :=
+      fun x h => by simp [g', h]
+    refine ⟨g', ?_, ⟨fun x hx => ?_, fun x hx x' hx' e => ?_, fun y hy => ?_⟩⟩
+    · have hG : D.TKDef S (D.ofK (D.graphOf g)) := tkDef_ofK_kS hg
+      let e : Fin (U.m + V.m) → Fin U.m ⊕ Fin V.m := finSumFinEquiv.symm
+      have h1 : D.TKDef S {v : Fin U.m ⊕ Fin V.m → M | v ∘ e ∈ D.ofK (D.graphOf g)} :=
+        tkDef_comp e hG
+      have hKX : D.TKDef S {v : Fin U.m ⊕ Fin V.m → M | ∀ i, v (Sum.inl i) ∈ D.K} := by
+        have : {v : Fin U.m ⊕ Fin V.m → M | ∀ i, v (Sum.inl i) ∈ D.K} =
+            ⋂ i, {v | D.ac (v (Sum.inl i)) = v (Sum.inl i)} := by
+          ext v; simp [D.toSignedValuedData.mem_K_iff_ac_eq]
+        rw [this]
+        let _ := D.toLTKStructure
+        exact Set.definable_iInter_of_finite fun i =>
+          tkDef_eq (tkFun1_var (Sum.inl i)).ac (tkFun1_var (Sum.inl i))
+      have hZ : D.TKDef S {v : Fin U.m ⊕ Fin V.m → M | ∀ j, v (Sum.inr j) = 0} := by
+        have : {v : Fin U.m ⊕ Fin V.m → M | ∀ j, v (Sum.inr j) = 0} =
+            ⋂ j, {v | v (Sum.inr j) = 0} := by
+          ext v; simp
+        rw [this]
+        let _ := D.toLTKStructure
+        exact Set.definable_iInter_of_finite fun j =>
+          tkDef_eq (tkFun1_var (Sum.inr j)) (tkFun1_const H.zero_mem)
+      have hset : {v : Fin U.m ⊕ Fin V.m → M | v ∘ Sum.inr = g' (v ∘ Sum.inl)} =
+          ({v | ∀ i, v (Sum.inl i) ∈ D.K} ∩ {v | v ∘ e ∈ D.ofK (D.graphOf g)}) ∪
+            ({v | ∀ i, v (Sum.inl i) ∈ D.K}ᶜ ∩ {v | ∀ j, v (Sum.inr j) = 0}) := by
+        ext v
+        change v ∘ Sum.inr = g' (v ∘ Sum.inl) ↔
+          ((∀ i, v (Sum.inl i) ∈ D.K) ∧ v ∘ e ∈ D.ofK (D.graphOf g)) ∨
+            (¬ (∀ i, v (Sum.inl i) ∈ D.K) ∧ ∀ j, v (Sum.inr j) = 0)
+        by_cases h : ∀ i, v (Sum.inl i) ∈ D.K
+        · rw [hg' (v ∘ Sum.inl) h]
+          constructor
+          · intro hv
+            refine Or.inl ⟨h, Fin.append (fun i => ⟨v (Sum.inl i), h i⟩)
+              (g fun i => ⟨v (Sum.inl i), h i⟩), ?_, ?_⟩
+            · simp [graphOf]
+            · funext k
+              refine Fin.addCases (fun i => ?_) (fun j => ?_) k
+              · simp [e]
+              · have := congrFun hv j
+                simp only [Function.comp_apply] at this
+                simp [e, this]
+          · rintro (⟨-, z, hz, hzv⟩ | ⟨hn, -⟩)
+            · have hz1 : (fun i => z (Fin.castAdd V.m i)) = fun i => ⟨v (Sum.inl i), h i⟩ := by
+                funext i
+                apply Subtype.ext
+                have := congrFun hzv (Fin.castAdd V.m i)
+                simpa [e] using this
+              have hz2 : g (fun i => z (Fin.castAdd V.m i)) = fun j => z (Fin.natAdd U.m j) := hz
+              rw [hz1] at hz2
+              funext j
+              have := congrFun hzv (Fin.natAdd U.m j)
+              simp only [e, Function.comp_apply, finSumFinEquiv_symm_apply_natAdd] at this
+              simp only [Function.comp_apply, hz2]
+              exact this.symm
+            · exact absurd h hn
+        · have hv : g' (v ∘ Sum.inl) = 0 := by simp [g', h]
+          rw [hv]
+          constructor
+          · intro hv0
+            exact Or.inr ⟨h, fun j => congrFun hv0 j⟩
+          · rintro (⟨h', -⟩ | ⟨-, hz⟩)
+            · exact absurd h' h
+            · exact funext hz
+      show D.TKDef S {v : Fin U.m ⊕ Fin V.m → M | v ∘ Sum.inr = g' (v ∘ Sum.inl)}
+      rw [hset]
+      let _ := D.toLTKStructure
+      exact (hKX.inter h1).union (hKX.compl.inter hZ)
+    · rw [hg' x (U.subK x hx)]
+      exact hbij.mapsTo (show _ ∈ D.toK U.carrier from hx)
+    · rw [hg' x (U.subK x hx), hg' x' (U.subK x' hx')] at e
+      have := hbij.injOn (show _ ∈ D.toK U.carrier from hx)
+        (show _ ∈ D.toK U.carrier from hx') (coe_injective_K e)
+      funext i
+      exact congrArg (fun w => (w i : M)) this
+    · obtain ⟨y', hy', e⟩ := hbij.surjOn (show (fun j => (⟨y j, V.subK y hy j⟩ :
+        D.kSubstructure)) ∈ D.toK V.carrier from hy)
+      refine ⟨fun i => (y' i : M), hy', ?_⟩
+      rw [hg' _ (fun i => (y' i).2)]
+      funext j
+      exact congrArg (fun w => (w j : M)) e
+
 /-! ### `𝕃_0` -/
 
 /-- A point of `𝕃_0(X)` read as a point of `K^m`. -/

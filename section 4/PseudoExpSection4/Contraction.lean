@@ -5,20 +5,19 @@ public import PseudoExpSection4.Uniform
 /-!
 # Standard contractions (the paragraph before Definition 4.18, and Definition 4.18)
 
-Representation (decision U8 continued). A set `A ⊆ VF^n × KΔ^m` with graded `KΔ`-coordinates is a
-subset of `M^N` together with
+Representation (decision U8 continued). A set `A ⊆ VF^n × KΔ^m` is a subset of `M^(n + m)`: the
+first `n` coordinates are its `VF`-coordinates and the last `m` lie in `KΔ` (`KTail`). Its
+`KΔ`-coordinates are graded by a finite set `Fl ⊆ Fin m` of flags, with values `0` or `1`
+(`FlagsIn`); the degree of a point is the number of flags equal to `1` (`deg`).
 
-* a finite set `Vf` of positions, its `VF`-coordinates; the other coordinates lie in `KΔ`
-  (`VFIn`);
-* a finite set `Fl` of positions, its degree flags, with values `0` or `1` (`FlagsIn`); the degree
-  of a point is the number of flags equal to `1` (`deg`).
-
-A contraction step in the coordinate `i ∈ Vf` (`IsStep`) is an `S`-definable injection
-`x ↦ (x[i ↦ g x], h x)` that changes only the coordinate `i` and appends `KΔ`-coordinates, such
-that the image of every fiber over the other `VF`-coordinates is an `RV`-pullback. It is in
-particular relatively unary in the `(i, i)`-coordinate (Definition 4.15). Then the coordinate `i` is
-`lg`-contracted (`contr`): it is replaced by its `lg`, and a new flag records whether it is not
-frozen in its polydisc in the fiber, so that the degree of the polydisc is carried along.
+A contraction step (`IsStep S A g h`) acts on the last `VF`-coordinate. Over each
+`a ∈ VF^{n₀}`, the fiber `fib1 A a ⊆ VF × KΔ^m` is mapped injectively by
+`y ↦ (g a y, y_1, …, y_m, h a y)` (`stepMap`), which changes only the `VF`-coordinate and appends
+`r` coordinates in `KΔ`, onto an `RV`-pullback; and the whole is `S`-definable. Such a step is in
+particular relatively unary in that coordinate (Definition 4.15). Then the coordinate is
+`lg`-contracted (`cfib`, `contr`): the coordinates of the image of each fiber are replaced by their
+`lg`, and a new flag (`flag0`) records whether the moved coordinate is not frozen in its polydisc,
+so that the degree of the polydisc is carried along; the flags become `newFl Fl r`.
 
 The paper requires the step to be relatively special. On a fiber, a relatively special bijection
 onto an `RV`-pullback is in particular a definable bijection onto an `RV`-pullback, and by
@@ -26,9 +25,10 @@ Lemma 4.19 the class in `𝒪 ⌞ 𝒪` of the contracted fiber does not depend 
 So the results below are stated for this wider class of steps, which contains the steps of the
 paper.
 
-A standard contraction along an order `σ` of `Vf` is a sequence of such steps, one for each
-coordinate of `σ` in turn; when no `VF`-coordinate is left, the result is a graded set in `KΔ`,
-an object of `Λ[*]`. `ContrVal S Vd N Vf Fl A σ c`: some standard contraction of `A` along `σ` has
+A standard contraction contracts the `VF`-coordinates from the last to the first, one step each;
+when no `VF`-coordinate is left, the result is a graded set in `KΔ`, an object of `Λ[*]`. Other
+orders are obtained by permuting the `VF`-coordinates first (`permV`, in `OrderIndep`).
+`ContrVal S Vd n m Fl A c`: some standard contraction of `A ⊆ VF^n × KΔ^m` with flags `Fl` has
 the class `c` in `𝒪 ⌞ 𝒪` (`τG`, computed with the cited invariant `Vd` of van den Dries).
 -/
 

@@ -1,4 +1,4 @@
-# Section 4 · reuse survey and decisions to make
+# Section 4 · reuse survey and decisions
 
 This survey was done on 29 November 2026 and is read-only: no sibling repository and no other
 section of this project was edited, and nothing was downloaded or built.
@@ -12,7 +12,7 @@ bridged, cited or proved here.
 | `TKVF`, `lg`, `av`, `KΔ`, `Λ₀`, `tkClosure`, `dclK` | throughout | Section 2 (**import**) |
 | Dimension `dimDef` of definable sets (Remark 2.21 (a)), `K`-partitions (Lemma 2.18) | 4.1, 4.5, 4.6, 4.17, 4.23 | Section 2: `dimDef`, `remark_2_21_a_saturated`, `lemma_2_18` (**import**) |
 | Subsets of `K^m` definable in `L_TK` are `L_exp(K)`-definable (Remark 2.14) | 4.2, paragraph after 4.1 | Section 2: `remark_2_14` (**import**, with its cited inputs) |
-| `dim_K` well defined (Remark 2.21 (d)) | 4.2, 4.8 | Section 2: `remark_2_21_d`, cited `OminimalDimInvariant` (**import**) |
+| `dim_K` well defined (Remark 2.21 (d)) | 4.2, 4.8 | Section 2: `remark_2_21_d`, cited `OminimalDimInvariant` (planned; **not used**: `dim_K` is the dimension of the cited `VdDEuler`) |
 | Quantifier elimination; substructures are models | elementarity of `S` | Section 2: `eliminatesQuantifiers_TKVF`, `TKVF.substructure_models` (**import**) |
 | Special bijections, `RV`-pullbacks, frozen coordinates, validity over `S` | 4.14 onwards | Section 3: `SComp`, `chainFun`, `Valid`, `AppendForm`, `IsRVPullback`, `frozen` (**import**) |
 | Corollary 3.5 and the paragraph after it | 4.6, paragraph after 4.1, 4.25 | Section 3: `cor_3_5`, `cor_3_5_ambient`, `cor_3_5_dim_zero` (**import**) |
@@ -29,7 +29,8 @@ bridged, cited or proved here.
 
 Section 5 of generalized Euler formalizes Yin I, Section 5, including Lemma 5.38 and Proposition
 5.39, without `sorry`. It is not a dependency of this project; Section 2 requires generalized Euler's
-section 3 only (revision `b2682573`).
+section 3 only (revision `b2682573` at the time of this survey; release v1.0.2, `1a631ea`, since
+30 November 2026).
 
 **The generic core** uses nothing but Mathlib:
 
@@ -98,6 +99,13 @@ and `contraction_class_along_unary_chain` were removed: the independence of the 
 contraction (`OrderIndep`) and the chain step (`Hyp4X.contrVal_eq_of_chain`) are proved directly,
 without them. The source file, `BlowupIteration.lean`, is
 the same at revision `b2682573` and at release v1.0.2 (`1a631ea`).
+
+Note of 30 November 2026 on U1. The agreement of `Def^C_K` with the `K(𝕊)`-definable sets of the
+field `K` is proved in both directions, for objects and for isomorphisms: `Hyp4K.edef_over` and its
+converse `tkDef_ofK_kS` give `Hyp4K.tkDef_iff_edef_over`; `Hyp4K.iso_iff_edef_over` does the same
+for definable bijections (module `VF0`). That the Grothendieck semiring is also that of the
+definable sets in any other o-minimal field is not formalized: the cited `VdDEuler` is stated for
+`K` only (see the README).
 
 ## 5. Size
 

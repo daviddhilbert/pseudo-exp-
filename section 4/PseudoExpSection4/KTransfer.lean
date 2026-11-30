@@ -16,8 +16,8 @@ powers of `K` (decision U1). This file relates them to the sets definable in the
 * `ofK B ⊆ VF^m` for `B ⊆ K^m`, and `toK U ⊆ K^m` for `U ⊆ VF^m`.
 * `edef_toK`: an `L_TK`-definable subset of `K^m` is `L_exp(K)`-definable in `K` (Remark 2.14,
   with its cited inputs).
-* `tkDef_ofK`: an `L_exp(K)`-definable subset of `K^m` is `L_TK`-definable over `K`, by
-  relativizing its defining formula to the predicate `K`.
+* `tkDef_ofK_over`: a subset of `K^m` definable in `K` over `A ⊆ K` is `L_TK`-definable over
+  `A`, by relativizing its defining formula to the predicate `K`; `tkDef_ofK`: over all of `K`.
 -/
 
 public section
@@ -93,19 +93,21 @@ theorem kExp_compat :
     · rfl
     · exact r.elim
 
-/-- **`L_exp(K)`-definable sets are `L_TK`-definable over `K`.** -/
-theorem tkDef_ofK {m : ℕ} {B : Set (Fin m → D.kSubstructure)}
-    (hB : letI := D.kExpLogStructure; (Set.univ : Set D.kSubstructure).Definable (Lexp L) B) :
-    D.TKDef (D.K : Set M) (D.ofK B) := by
-  letI := D.kExpLogStructure
-  letI := D.toLTKStructure
-  obtain ⟨q, c, θ, hθ⟩ := exists_formula_of_definable hB
+/-- **Subsets of `K^m` definable in `K` over `A ⊆ K` are `L_TK`-definable over `A`.** -/
+theorem tkDef_ofK_over {m : ℕ} {A : Set D.kSubstructure} {B : Set (Fin m → D.kSubstructure)}
+    (hB : letI := D.kExpLogStructure; A.Definable (Lexp L) B) :
+    D.TKDef (Subtype.val '' A) (D.ofK B) := by
+  let := D.kExpLogStructure
+  let := D.toLTKStructure
+  obtain ⟨A0, hA0A, hA0⟩ := Set.definable_iff_finitely_definable.mp hB
+  obtain ⟨q, c, θ, hcA, hθ⟩ := exists_formula_of_definable_finite A0.finite_toSet hA0
+  have hc : ∀ j, (c j : M) ∈ Subtype.val '' A := fun j => ⟨c j, hA0A (hcA ⟨j, rfl⟩), rfl⟩
   obtain ⟨hfun, hrel⟩ := kExp_compat (D := D)
   set θ' : (LTK L).Formula (Fin m ⊕ Fin q) := relativizeMap (expToTK L) (kSym L) θ
   have hreal : ∀ v : Fin m ⊕ Fin q → D.kSubstructure,
       θ'.Realize (fun a => (v a : M)) ↔ θ.Realize v := by
     intro v
-    letI : (Lexp L).Structure (D.kSubstructure : Set M) :=
+    let : (Lexp L).Structure (D.kSubstructure : Set M) :=
       inferInstanceAs ((Lexp L).Structure D.kSubstructure)
     have := realize_relativizeMap (expToTK L) (kSym L) (S := (D.kSubstructure : Set M))
       (fun x => Iff.rfl) hfun hrel θ v (default : Fin 0 → D.kSubstructure)
@@ -131,15 +133,16 @@ theorem tkDef_ofK {m : ℕ} {B : Set (Fin m → D.kSubstructure)}
       rw [e, hreal] at hx
       exact (hθ _).mpr hx
   rw [hset]
-  have hKset : D.TKDef (D.K : Set M) {x : Fin m → M | ∀ i, x i ∈ D.K} := by
+  have hKset : D.TKDef (Subtype.val '' A) {x : Fin m → M | ∀ i, x i ∈ D.K} := by
     have : {x : Fin m → M | ∀ i, x i ∈ D.K} = ⋂ i, {x | D.ac (x i) = x i} := by
       ext x; simp [D.toSignedValuedData.mem_K_iff_ac_eq]
     rw [this]
     let _ := D.toLTKStructure
     exact Set.definable_iInter_of_finite fun i => tkDef_eq (tkFun1_var i).ac (tkFun1_var i)
   refine hKset.inter ?_
-  -- the formula with parameters `c ∈ K`
-  refine (Set.definable_iff_exists_formula_sum (L := LTK L)).mpr ⟨θ'.relabel (Sum.elim Sum.inr (fun j => Sum.inl ⟨(c j : M), (c j).2⟩)), ?_⟩
+  -- the formula with parameters `c ∈ A`
+  refine (Set.definable_iff_exists_formula_sum (L := LTK L)).mpr
+    ⟨θ'.relabel (Sum.elim Sum.inr (fun j => Sum.inl ⟨(c j : M), hc j⟩)), ?_⟩
   ext x
   show θ'.Realize (Sum.elim x fun j => (c j : M)) ↔ _
   simp only [Set.mem_ofPred_eq, Formula.realize_relabel]
@@ -147,6 +150,13 @@ theorem tkDef_ofK {m : ℕ} {B : Set (Fin m → D.kSubstructure)}
   congr 1
   funext a
   rcases a with a | a <;> rfl
+
+/-- **`L_exp(K)`-definable sets are `L_TK`-definable over `K`.** -/
+theorem tkDef_ofK {m : ℕ} {B : Set (Fin m → D.kSubstructure)}
+    (hB : letI := D.kExpLogStructure; (Set.univ : Set D.kSubstructure).Definable (Lexp L) B) :
+    D.TKDef (D.K : Set M) (D.ofK B) := by
+  let _ := D.toLTKStructure
+  exact (tkDef_ofK_over hB).mono (by rintro _ ⟨k, -, rfl⟩; exact k.2)
 
 /-- **`L_TK`-definable subsets of `K^m` are `L_exp(K)`-definable in `K`** (Remark 2.14). Assumes
 the cited hypotheses of Remark 2.14. -/

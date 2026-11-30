@@ -12,7 +12,9 @@ graded `lg`-data has the class of `U` (`Hyp4K.gcls_pullbackG_liftG`): in degree 
 the image of `U_i` under an injective `S`-definable map.
 
 With Lemma 4.14 for `RV`-pullbacks (`Hyp4K.cbstar_chain`) this gives Lemma 4.14 as stated: for a
-special bijection `T` on `𝕃U`, `U_T` has the class of a blowup of `U` (`Hyp4K.lemma_4_14`).
+special bijection `T` on `𝕃U`, `U_T` has the class of a blowup of `U` (`Hyp4K.lemma_4_14`, which
+takes the definability of `T(𝕃U)` as an argument; `Hyp4K.lemma_4_14'` derives it from the validity
+of `T`).
 -/
 
 @[expose] public section
@@ -360,6 +362,16 @@ theorem Hyp4K.lemma_4_14 (H : D.Hyp4K S) {n : ℕ} (U : D.GObj S n) {ℓ : ℕ}
     (isRVPullback_padTo (isRVPullback_liftG (hS := H.closed) (U := U)) ℓ) hv hY
   rw [H.gcls_padTo hL ℓ hpad, H.gcls_pullbackG_liftG U hL] at h
   exact H.exists_blowupStar U h
+
+/-- **Lemma 4.14**, without the hypothesis that `T(𝕃U)` is `S`-definable: it follows from the
+validity of `T` over `S` (`Valid.tkFunV_chainFun`). -/
+theorem Hyp4K.lemma_4_14' (H : D.Hyp4K S) {n : ℕ} (U : D.GObj S n) {ℓ : ℕ}
+    {Tc : List (SComp M ((liftG H.closed U).m + ℓ))}
+    (hv : D.Valid S (padTo ℓ (liftG H.closed U).carrier) Tc) :
+    ∃ W : D.GObj S n, H.BlowupStar U W ∧
+      H.gcls W = H.gcls (pullbackG H.closed
+        (tkDef_image (tkDef_padTo (liftG H.closed U).tkDef ℓ) hv.tkFunV_chainFun)) :=
+  H.lemma_4_14 U hv _
 
 end TKVFModel
 
