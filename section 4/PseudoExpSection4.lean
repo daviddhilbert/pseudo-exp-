@@ -38,6 +38,7 @@ public import PseudoExpSection4.FCPoint
 public import PseudoExpSection4.FCGlue
 public import PseudoExpSection4.Lemma421Base
 public import PseudoExpSection4.Lemma421
+public import PseudoExpSection4.Cor422
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 
