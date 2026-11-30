@@ -58,6 +58,7 @@ public import PseudoExpSection2.DimensionExamples
 public import PseudoExpSection2.Notation216
 public import PseudoExpSection2.PrimeModel
 public import PseudoExpSection2.DimensionK
+public import PseudoExpSection2.RVBridge
 
 /-!
 # Section 2: Quantifier elimination
