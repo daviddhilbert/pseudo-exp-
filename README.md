@@ -7,7 +7,8 @@ valued fields* ([arXiv:1509.07695](https://arxiv.org/abs/1509.07695)), formalize
 
 ## Status
 
-The project is set up. No result of the paper is formalized yet.
+Sections 2, 3 and 4 are in progress; each section's README lists what is proved and the cited
+results it assumes. Section 1 is formalized last.
 
 ## Layout
 
@@ -28,6 +29,9 @@ Lean 4.35.0 and the Mathlib revision pinned in `section 2/lakefile.toml`. From a
 ```sh
 lake build
 ```
+
+The workflow [Lean CI](.github/workflows/lean.yml) builds each section's package on every push to
+`main` and on pull requests.
 
 ## License
 
