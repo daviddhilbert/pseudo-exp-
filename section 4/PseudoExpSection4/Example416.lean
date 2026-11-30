@@ -10,8 +10,10 @@ public import PseudoExpSection4.RelUnary
 whose slot is the appended coordinate) that targets the `VF`-coordinate `i`. Then `T` is
 relatively special in the `(i, i)`-coordinate (Definition 4.15).
 
-**Change from the paper** (author's decision of 29 November 2026). The paper states this for every
-definable `A`. That fails when `A` is not an `RV`-pullback: if a fiber `A_a` meets an `rv`-fiber in
+**For `RV`-pullbacks** (author's decision of 29 November 2026 for the formalization; the paper was
+corrected accordingly with the author's approval on 30 November 2026, and now gives the
+counterexample below). The statement was made for every definable `A`. That fails when `A` is not
+an `RV`-pullback: if a fiber `A_a` meets an `rv`-fiber in
 the single point `sn(t)` in the coordinate `i`, then `i` is frozen in the `RV`-hull of `A_a`, so no
 special bijection on `A_a` moves it, while `T` may move it because `i` is not frozen in `RVH(A)`.
 For example, the diagonal of `rv⁻¹(t)²` with the focus map `λ(x₂) = x₂`: over `x₂ = sn(t)`, `T`
@@ -581,8 +583,8 @@ end Chart
 
 /-! ### Example 4.16 -/
 
-/-- **Example 4.16, for `RV`-pullbacks** (changed from the paper, which states it for every
-definable `A`; see the module docstring). A special bijection `T` of length `1` on an
+/-- **Example 4.16, for `RV`-pullbacks**, as the paper states it since its correction of
+30 November 2026 (for an arbitrary definable `A` it fails; see the module docstring). A special bijection `T` of length `1` on an
 `S`-definable `RV`-pullback `A ⊆ VF^(k+1) × KΔ^(N − k − 1)`, targeting the `VF`-coordinate `i`, is
 relatively special in the `(i, i)`-coordinate. `T` is the component `c`, valid over `S` on
 `A × {0}`, with slot the appended coordinate. -/

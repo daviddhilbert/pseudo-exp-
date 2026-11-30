@@ -8,7 +8,10 @@ is proved. Where a statement was changed or is not formalized, the **Lean.** lin
 author's decision. [REUSE.md](REUSE.md) is the reuse survey; the decisions U1–U9, approved by the
 author on 29 November 2026, are listed there.
 
-The statements follow the corrected manuscript that the author approved. Notation is the author's.
+The statements follow the corrected manuscript that the author approved, including the corrections
+that the author approved on 30 November 2026 after the formalization (Example 4.16, the paragraph
+before Definition 4.18, Corollary 4.22, Lemmas 4.23 and 4.24); for those items the earlier form is
+recorded too. Notation is the author's.
 Numbers are those of the manuscript (one counter for all numbered environments of the section).
 
 The **Lean.** lines were brought up to date with the code on 30 November 2026: they name the
@@ -296,9 +299,12 @@ Motivation. No target.
 
 ## Example 4.16
 
-- **Statement.** A special bijection of length `1` is relatively special; not conversely.
-- **Lean.** `example_4_16`, **for `RV`-pullbacks** (author's decision of 29 November 2026: for a
-  general definable set the statement fails; the counterexample is in the README). The converse
+- **Statement.** A special bijection of length `1` on an `RV`-pullback is relatively special in the
+  coordinate it targets; not conversely. For a set that is not an `RV`-pullback the first claim
+  fails (the diagonal of `rv⁻¹(t)²`, with the focus map `λ(x₂) = x₂`). Corrected in the paper with
+  the author's approval on 30 November 2026; it was stated for every definable set.
+- **Lean.** `example_4_16`, **for `RV`-pullbacks** (author's decision of 29 November 2026 for the
+  formalization; the counterexample is in the README). The converse
   remark is not formalized: it asserts that some relatively special bijection is not a special
   bijection of length `1`, which needs a particular bijection to be built in a model, and nothing
   uses it.
@@ -314,7 +320,8 @@ Motivation. No target.
   `k = 0` the only composition is the identity), derived from `YinLemma524` in
   `Hyp4X.lemma417Input_of_yin`, by the paper's route (decision of 29 November 2026). The second
   sentence is not stated: in `Hyp4X.contrVal_eq_of_pieces` the pieces are separated by a tag in
-  `K` (see the README).
+  `K` (see the README); the author accepted this for the formalization on 30 November 2026, with
+  the paper unchanged.
 - **Proof plan.** The paper: a `K`-partition of `f`, [Yin I, Lemma 5.24] in each fiber, compactness.
   Alternative (as Section 3 did for Lemma 3.9): Lemma 3.4 makes `f` locally `L_TRV` on polydiscs,
   the cited lemma is applied per polydisc over `S ∪ KΔ(𝔮)`, and the partitions are made uniform by
@@ -327,11 +334,16 @@ Motivation. No target.
 
 - **Statement.** For `A ⊆ VF^n` and a bijection `T_i` relatively special in the `(i, i)`-coordinate,
   passing on the `KΔ`-coordinates of `A`, with each `T_i(A_a)` an `RV`-pullback over `a`:
-  `A_{−i} = ⋃_a a × lg(T_i(A_a)) ⊆ VF^{n−1} × KΔ^{m_i}`, and `T̂_i : A → A_{−i}`. Repeating along a
-  permutation `σ` gives `T̂_σ : A → KΔ^l` and its lift `T_σ = T_{σ(n)} ∘ ⋯ ∘ T_{σ(1)}`;
-  `T_σ⁻¹` is `rv`-contractible and `T_σ(A)` is an `RV`-pullback. `T̂_σ(A)` is an object of
-  `Λ[≤ n]`: the degree of a point is the number of coordinates of its polydisc that are not frozen.
-  In general, a subset of `KΔ^m` with such a degree function has graded `KΔ`-coordinates.
+  `A_{−i} = ⋃_a a × lg(T_i(A_a)) ⊆ VF^{n−1} × KΔ^{m_i}`, a point having the degree `1` if the
+  contracted coordinate is not frozen in its polydisc and `0` otherwise, added to the degree it
+  already carries; and `T̂_i : A → A_{−i}`. The next step is a relatively special bijection on
+  `A_{−i}`, the degrees carried along. Repeating along a permutation `σ` gives `T̂_σ : A → KΔ^l`,
+  and `T̂_σ(A)` with its degrees is an object of `Λ[≤ n]`. In general, a subset of `KΔ^m` with such
+  a degree function has graded `KΔ`-coordinates. Corrected in the paper with the author's approval
+  on 30 November 2026. Before, the steps were lifted to the uncontracted sets,
+  `T_σ = T_{σ(n)} ∘ ⋯ ∘ T_{σ(1)}`, with `T_σ⁻¹` `rv`-contractible and `T_σ(A)` an `RV`-pullback,
+  and the degrees were read from `T_σ(A)`; without the degrees the set after a step is not
+  determined by the contracted set, and `T_σ(A)` need not be an `RV`-pullback (see the README).
 - **Lean.**
   - Sets `A ⊆ VF^n × KΔ^m` with graded `KΔ`-coordinates: `KTail`, flags `Fl`, `deg`, `gpart`, and
     the class `τG` in `𝒪 ⌞ 𝒪`.
@@ -341,7 +353,9 @@ Motivation. No target.
     with its final object. Other orders through `permV`.
   - `Hyp4X.exists_contrVal`: standard contractions exist (Corollary 3.5 in the fibers over
     `𝕊⟨a⟩`, glued by compactness).
-  - The lift `T_σ` itself is not built (see the README).
+  - No lift is built, as in the corrected paper. The steps (`IsStep`) form a wider class than the
+    paper's relatively special bijections, accepted by the author for the formalization on
+    30 November 2026, with the paper unchanged.
 - **Prerequisites:** `cor_3_5`, `Reach`, `tkClosure`, the `Thm38Param`/`Thm38Sch`/`Thm38Comp`
   infrastructure (Section 3, **import**); **infra**.
 
@@ -395,21 +409,27 @@ Motivation. No target.
 
 ## Corollary 4.22 · contractions starting with the coordinate of a relatively unary bijection
 
-- **Statement.** If `A', A'' ⊆ VF^n` admit a definable bijection relatively unary in the
-  `(i, i)`-coordinate, then for every permutation `σ` with `σ(1) = i` and all standard
-  contractions `T̂_σ`, `R̂_σ` of `A'`, `A''`, `(T̂_σ(A'), R̂_σ(A'')) ∈ isp`.
-- **Lean.** `Hyp4X.cor_4_22`; two standard contractions along the same order have the same class:
-  `Hyp4X.contrVal_unique`.
+- **Statement.** If `A' ⊆ VF^n × KΔ^{m'}`, `A'' ⊆ VF^n × KΔ^{m''}` with graded `KΔ`-coordinates
+  admit a definable bijection relatively unary in the `(i, i)`-coordinate that preserves the
+  degrees, then for every permutation `σ` with `σ(1) = i` and all standard contractions `T̂_σ`,
+  `R̂_σ` of `A'`, `A''`, `(T̂_σ(A'), R̂_σ(A'')) ∈ isp`. Corrected in the paper with the author's
+  approval on 30 November 2026; it was stated for `A', A'' ⊆ VF^n`.
+- **Lean.** `Hyp4X.cor_4_22` (the degrees preserved: `hdeg`); two standard contractions along the
+  same order have the same class: `Hyp4X.contrVal_unique`.
 - **Prerequisites:** Lemmas 4.19, 4.21.
 
 ## Lemma 4.23 · a relatively unary injection with equal contractions in both orders
 
-- **Statement.** For definable `A ⊆ VF^2 × KΔ^m` there are a definable injection
-  `f : A → VF^2 × KΔ^l`, relatively unary in both coordinates, and standard contractions `T̂_12`,
-  `R̂_21` of `f(A)` with `[T̂_12(f(A))] = [R̂_21(f(A))]` in `gsk Λ[≤ 2]`.
+- **Statement.** For definable `A ⊆ VF^2 × KΔ^m` with graded `KΔ`-coordinates there are a
+  definable injection `f : A → VF^2 × KΔ^l`, relatively unary in both coordinates, with `f(A)`
+  graded so that `f` preserves the degrees, and standard contractions `T̂_12`, `R̂_21` of `f(A)` with
+  `(T̂_12(f(A)), R̂_21(f(A))) ∈ isp`. Corrected in the paper with the author's approval on
+  30 November 2026, with the proof below (gluing the classes over the values of the
+  `K`-partition); it was stated without grading and with `[T̂_12(f(A))] = [R̂_21(f(A))]` in
+  `gsk Λ[≤ 2]`, which is not proved here.
 - **Lean.** `Lemma423Input`, derived from `YinLemma526` in `Hyp4X.lemma423Input_of_yin`
-  (through `Hyp4X.swap2_of_yin`). The two classes agree in `𝒪 ⌞ 𝒪`, that is, modulo `isp`, not
-  in `gsk Λ[≤ 2]`; this is what Lemma 4.24 uses.
+  (through `Hyp4X.swap2_of_yin`). The two classes agree in `𝒪 ⌞ 𝒪`, that is, modulo `isp`; this is
+  what Lemma 4.24 uses.
 - **Proof plan.** A `K`-partition `p` of `A`, `a ↦ (a, p(a))`, [Yin I, Lemma 5.26] in the fibers,
   compactness.
 - **Prerequisites:** [Yin I, Lemma 5.26] (**cited**, `YinLemma526`, U5); `lemma_2_18`
@@ -417,9 +437,11 @@ Motivation. No target.
 
 ## Lemma 4.24 · exchange of the first two coordinates
 
-- **Statement.** For definable `A ⊆ VF^n`, distinct `i, j` and permutations `σ₁`, `σ₂` with
-  `σ₁(1) = σ₂(2) = i`, `σ₁(2) = σ₂(1) = j`, `σ₁ = σ₂` on `{3, …, n}`, any standard contractions
-  `T̂_σ₁`, `T̂_σ₂` of `A` are `isp`-related.
+- **Statement.** For definable `A ⊆ VF^n × KΔ^m` with graded `KΔ`-coordinates, distinct `i, j`
+  and permutations `σ₁`, `σ₂` with `σ₁(1) = σ₂(2) = i`, `σ₁(2) = σ₂(1) = j`, `σ₁ = σ₂` on
+  `{3, …, n}`, any standard contractions `T̂_σ₁`, `T̂_σ₂` of `A` are `isp`-related. Corrected in the
+  paper with the author's approval on 30 November 2026, with the proof of the formalization; it
+  was stated for `A ⊆ VF^n`, with the proof of [Yin I, Lemma 5.38] quoted.
 - **Lean.** `Hyp4X.lemma_4_24` (sets with graded `KΔ`-coordinates), `Hyp4X.swap_two`;
   `Hyp4X.lemma_4_24_yin`.
 - **Proof plan.** As [Yin I, Lemma 5.38]: Lemma 4.21 reduces to the fibers `A_a` over the other

@@ -14,9 +14,9 @@ coordinates of the order `σ` is exchanging the last two `VF`-coordinates (`swap
 * `Lemma423Input`: **Lemma 4.23**, for sets with graded `KΔ`-coordinates: a definable injection
   that keeps both `VF`-coordinates and the degree (relatively unary in both coordinates) after
   which the two orders give standard contractions with the same class in `𝒪 ⌞ 𝒪`, that is,
-  modulo `isp` (the paper states the equality in `gsk Λ[≤ 2]`). It is derived from Yin I,
-  Lemma 5.26 (the cited `YinLemma526`), by a `K`-partition and compactness:
-  `Hyp4X.lemma423Input_of_yin` (`Lemma423Derive`).
+  modulo `isp`, as the paper states it since its correction of 30 November 2026. It is derived
+  from Yin I, Lemma 5.26 (the cited `YinLemma526`), by a `K`-partition, gluing the classes over
+  its values (`Hyp4X.glue_slices`): `Hyp4X.lemma423Input_of_yin` (`Lemma423Derive`).
 * `Hyp4X.swap_two`: the case of two `VF`-coordinates (Lemma 4.23 and Corollary 4.22).
 * `Hyp4X.lemma_4_24`: **Lemma 4.24**: exchanging the first two coordinates of the order does not
   change the class of a standard contraction (Lemma 4.21 in the fibers over the other
@@ -299,8 +299,9 @@ section Swap2
 `𝕊⟨F⟩` with `F` finite: every definable `A ⊆ VF^2 × KΔ^m` has a definable injection `f`,
 relatively unary in both coordinates (it keeps both `VF`-coordinates), into `VF^2 × KΔ^{m'}`,
 keeping the degree, such that `f(A)` has standard contractions in the two orders with the same
-class in `𝒪 ⌞ 𝒪` (modulo `isp`; the paper has the same class in `gsk Λ[≤ 2]`). It is derived
-from Yin I, Lemma 5.26, by a `K`-partition and compactness, in `Hyp4X.lemma423Input_of_yin`. -/
+class in `𝒪 ⌞ 𝒪` (modulo `isp`, as in the paper since its correction of 30 November 2026). It is
+derived from Yin I, Lemma 5.26, by a `K`-partition, gluing the classes over its values, in
+`Hyp4X.lemma423Input_of_yin`. -/
 def Lemma423Input (D : TKVFModel hT hexp M) (S : Set M) (Vd : VdDEuler D) : Prop :=
   ∀ F : Set M, F.Finite → ∀ {m : ℕ} (Fl : Finset (Fin m)) (A : Set (Fin (0 + 1 + 1 + m) → M)),
     D.TKDef (tkClosure D (S ∪ F)) A → D.KTail A →

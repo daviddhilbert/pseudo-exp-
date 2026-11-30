@@ -23,7 +23,9 @@ The paper requires the step to be relatively special. On a fiber, a relatively s
 onto an `RV`-pullback is in particular a definable bijection onto an `RV`-pullback, and by
 Lemma 4.19 the class in `𝒪 ⌞ 𝒪` of the contracted fiber does not depend on which one is taken.
 So the results below are stated for this wider class of steps, which contains the steps of the
-paper.
+paper; the author accepted it for the formalization on 30 November 2026, with the paper unchanged.
+As in the paper since its correction of that day, each step records the degree of the contracted
+coordinate, and no lift of the steps is built.
 
 A standard contraction contracts the `VF`-coordinates from the last to the first, one step each;
 when no `VF`-coordinate is left, the result is a graded set in `KΔ`, an object of `Λ[*]`. Other

@@ -6,11 +6,13 @@ public import PseudoExpSection2.DimensionRank
 /-!
 # Lemma 4.23 from Yin I, Lemma 5.26
 
-The paper's proof: take a `K`-partition `p` of `A ⊆ VF^2 × KΔ^m`; the map `x ↦ (x, p(x))` is
-relatively unary in both coordinates, and Yin I, Lemma 5.26 applies to the fibers of `p`, which
-are definable in the `T_convex`-reduct (`KPartition.cDefOn_slice`); compactness glues.
+The proof: take a `K`-partition `p` of `A ⊆ VF^2 × KΔ^m`; the map `x ↦ (x, p(x))` is relatively
+unary in both coordinates, and Yin I, Lemma 5.26 applies to the fibers of `p`, which are definable
+in the `T_convex`-reduct (`KPartition.cDefOn_slice`). The paper first glued the data of Yin I by
+compactness; since its correction of 30 November 2026 it states the lemma modulo `isp` and glues
+the classes, as here.
 
-Here the gluing is done on the classes: the standard contractions of `A` and of
+The gluing is done on the classes: the standard contractions of `A` and of
 `{(x, p(x))}` have the same class (`contrVal_appTail`), and the classes are glued over the values
 of `p` (`glue_slices`). In each fiber the flags are constant (the `KΔ`-coordinates of `x` are put
 into `p`), so the class there is `X^δ` times the class without flags (`contrVal_flags_shift`), and

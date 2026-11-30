@@ -1,15 +1,20 @@
 # Section 4 · Universal additive invariant
 
-Lean 4 formalization of Section 4 of the paper. The items are proved under the cited hypotheses
-below, with these exceptions, recorded in the notes:
+Lean 4 formalization of Section 4 of the paper. On 30 November 2026 the author corrected the
+paper where the formalization showed it necessary (see the notes): Example 4.16 is stated for
+`RV`-pullbacks, with a counterexample for other sets; the paragraph before Definition 4.18 records
+the degree of each contracted coordinate and no longer lifts the steps; Lemma 4.23 holds modulo
+`isp`; and Corollary 4.22, Lemma 4.23 and Lemma 4.24 are stated for sets with graded
+`KΔ`-coordinates, with the proofs of the formalization. The items are proved under the cited
+hypotheses below, with these exceptions, recorded in the notes:
 
-- not formalized: the lift `T_σ` before Definition 4.18; the observation after Lemma 4.17;
-  the converse remark of Example 4.16; and, in the paragraph after Definition 4.1, that `𝒪` is also
-  the Grothendieck semiring of the definable sets in any other o-minimal field;
-- stated in a restricted form: Example 4.16, for `RV`-pullbacks; Lemma 4.17, for `k ≥ 1`;
-  Lemma 4.19 for all of `VF_1`, for sets in the same `VF^{n₀+1}` and standard contractions in the
-  default order;
-- Lemma 4.23 is proved modulo `isp`.
+- not formalized: the observation after Lemma 4.17 (accepted by the author with the paper
+  unchanged); the converse remark of Example 4.16; and, in the paragraph after Definition 4.1,
+  that `𝒪` is also the Grothendieck semiring of the definable sets in any other o-minimal field;
+- stated in a restricted form: Lemma 4.17, for `k ≥ 1`; Lemma 4.19 for all of `VF_1`, for sets in
+  the same `VF^{n₀+1}` and standard contractions in the default order;
+- the steps of standard contractions form a wider class than the paper's (accepted by the author
+  with the paper unchanged).
 
 Run the following from this directory.
 
@@ -94,20 +99,20 @@ All results:
 | Lemma 4.14: for a special bijection `T` on `𝕃U`, `U_T` has the class of (is isomorphic in `Λ[*]` to) a blowup of `U` (`lemma_4_14` takes the definability of `T(𝕃U)` as an argument `hY`; `lemma_4_14'` derives it from the validity of `T`) | `Hyp4K.lemma_4_14`, `Hyp4K.lemma_4_14'` | `LiftPullback` |
 | Fubini over definable families in `K`: the base is cut into definable pieces where all fiber classes are constant; graded families with fiberwise equal classes in `𝒪 ⌞ 𝒪` have equal classes in `𝒪 ⌞ 𝒪` (the assembly step of Lemma 4.21, decision U6) | `Hyp4K.exists_levels`, `Hyp4K.toDE2_fubini` | `KFubini` |
 | Definition 4.15: relatively unary and relatively special bijections (ambient arity kept, decision U8; a fiber is read through the chart `x ↦ (x_i, KΔ-coordinates)`, its special bijection is a chain valid over `tkClosure (S ∪ range a)`); the inverse of a relatively unary bijection is relatively unary; the form `RelUnaryV` used for standard contractions is `RelUnary` with `A' = A`, `B' = B`, `j = i` | `KDTail`, `prOther`, `vfFiber`, `vfChart`, `RelUnary`, `RelSpecial`, `RelUnary.symm`, `relUnaryV_iff_relUnary` | `RelUnary`, `Prop425` |
-| Example 4.16, **for `RV`-pullbacks** (a change from the paper; see the notes): a special bijection of length `1` on an `S`-definable `RV`-pullback `A ⊆ VF^(k+1) × KΔ^(N − k − 1)` that targets the `VF`-coordinate `i` is relatively special in the `(i, i)`-coordinate. On the way: a component on an `RV`-pullback restricts to a component on each slice (other coordinates fixed), over any base containing the constants of the slice | `example_4_16`, `IsComp.slice` (with `sliceEmb`, `frozen_slice_iff`, `hullPolydisc_slice`, `compFun_slice`) | `Example416` |
+| Example 4.16, **for `RV`-pullbacks** (as the paper states it since its correction of 30 November 2026; see the notes): a special bijection of length `1` on an `S`-definable `RV`-pullback `A ⊆ VF^(k+1) × KΔ^(N − k − 1)` that targets the `VF`-coordinate `i` is relatively special in the `(i, i)`-coordinate. On the way: a component on an `RV`-pullback restricts to a component on each slice (other coordinates fixed), over any base containing the constants of the slice | `example_4_16`, `IsComp.slice` (with `sliceEmb`, `frozen_slice_iff`, `hullPolydisc_slice`, `compFun_slice`) | `Example416` |
 | Two `RV`-pullbacks parametrized compatibly (same `lg`-fibers, same degrees) have the same graded class; padding does not change it | `Hyp4K.gcls_eq_of_span`, `Hyp4K.gcls_padTo` | `Lemma419` |
 | Lemma 4.19 (sets in `VF × KΔ^m`, any special bijections onto `RV`-pullbacks; the conclusion is the equality in `𝒪 ⌞ 𝒪`, which is `isp` by Remark 4.12) | `Hyp4.lemma_4_19`, `Hyp4.toDE2_eq_of_bijOn` | `Lemma419` |
 | Lemma 4.19 for all of `VF_1` (sets of dimension at most `1`, both in the same `VF^{n₀+1}`; standard contractions in the default order, from the last coordinate to the first): the final objects of standard contractions of definably bijective sets are in `Λ[≤ 1]` with the same class; from `BijInv` (Lemma 4.17) and the index bound, not from Lemma 3.9 | `Hyp4X.lemma_4_19_vf1`; from Yin I: `Hyp4X.lemma_4_19_vf1_yin` | `Lemma419Gen`, `MainYinRing` |
 | Base change to `𝕊⟨a⟩` for finitely many points `a` (the hypotheses are kept, with the same `VdDEuler`); fiberwise data glued by compactness into finitely many definable pieces | `Hyp4X`, `Hyp4X.change`, `exists_family`, `Hyp4X.exists_finite_cover`, `firstPiece` | `Uniform` |
-| The paragraph before Definition 4.18 and Definition 4.18: one contraction step on the last `VF`-coordinate (`IsStep`), the `lg`-contracted set with the flag of the contracted coordinate (`contr`), sets with graded `KΔ`-coordinates (`KTail`, flags, `deg`, `gpart`) and their class `τG` in `𝒪 ⌞ 𝒪`; `ContrVal S Vd n m Fl A c`: some standard contraction of `A` has the class `c` (see the notes) | `IsStep`, `contr`, `τG`, `ContrVal`; other orders: `permV` | `Contraction`, `OrderIndep` |
+| The paragraph before Definition 4.18 and Definition 4.18: one contraction step on the last `VF`-coordinate (`IsStep`), the `lg`-contracted set with the flag of the contracted coordinate (`contr`), sets with graded `KΔ`-coordinates (`KTail`, flags, `deg`, `gpart`) and their class `τG` in `𝒪 ⌞ 𝒪`; `ContrVal S Vd n m Fl A c`: some standard contraction of `A` has the class `c` (the paper records the degrees in the same way since its correction of 30 November 2026; see the notes) | `IsStep`, `contr`, `τG`, `ContrVal`; other orders: `permV` | `Contraction`, `OrderIndep` |
 | Lemma 4.19 for sets with graded `KΔ`-coordinates | `Hyp4X.τG_eq_of_bijOn` | `ContrClass` |
 | Standard contractions exist (Corollary 3.5 in the fibers over `𝕊⟨a⟩`, glued by compactness) | `Hyp4X.exists_fc`, `Hyp4X.exists_step`, `Hyp4X.exists_contrVal` | `FCPoint`, `FCGlue`, `ContrExist` |
 | The standard contraction of an `RV`-pullback has the class of the set; that of `𝕃U` (padded) has the class of `U` | `Hyp4X.contrVal_of_isRVPullback`, `Hyp4X.contrVal_padN_liftG` | `ContrPullback`, `Prop425` |
 | Lemma 4.21, the classes: fiberwise equal classes give equal classes of the standard contractions, in any common order | `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` | `Lemma421Base`, `Lemma421`, `OrderIndep` |
 | A contraction step adds `1` to the degree only over a set of smaller dimension: the points with new flag `1` lie over `E` with `dim E + 1 ≤ dim(pr_VF A)` (a rank argument with Section 2's toolkit, under `DimHyp`) | `vfProj`, `Hyp4X.projDim_flag_one` | `DimFlag` |
 | **Lemma 4.21 with the index `k + l`**: a standard contraction with its final object (`ContrEnd`); if the fibers have degrees at most `k` and `dim(pr_VF A) ≤ l`, the final object is in `Λ[≤ k + l]`; under the hypotheses of Lemma 4.21 the two objects are in `Λ[≤ k + l]` with the same class, that is, `isp`-related there | `ContrEnd`, `ContrEnd.tsl`, `Hyp4X.contrEnd_deg_le`, `Hyp4X.lemma_4_21_index`, `Hyp4X.lemma_4_21_index'` | `ContrIndex` |
-| Corollary 4.22 | `Hyp4X.cor_4_22` | `Cor422` |
-| Lemma 4.24 (from Lemma 4.23) | `Hyp4X.lemma_4_24`, `Hyp4X.swap_two`; from Yin I: `Hyp4X.lemma_4_24_yin` | `Lemma424`, `MainYin` |
+| Corollary 4.22, for sets with graded `KΔ`-coordinates and a bijection that preserves the degrees (as the paper states it since its correction of 30 November 2026) | `Hyp4X.cor_4_22` | `Cor422` |
+| Lemma 4.24 (from Lemma 4.23), for sets with graded `KΔ`-coordinates (as the paper states it since its correction of 30 November 2026) | `Hyp4X.lemma_4_24`, `Hyp4X.swap_two`; from Yin I: `Hyp4X.lemma_4_24_yin` | `Lemma424`, `MainYin` |
 | The paragraph before Proposition 4.25, first part: the class of a standard contraction does not depend on the order of the coordinates; for a fixed order it is unique | `Hyp4X.ordInv`, `Hyp4X.contrVal_perm`, `Hyp4X.contrVal_unique` | `OrderIndep` |
 | The paragraph before Proposition 4.25, second part: relatively unary bijections, and compositions of them, do not change the class of a standard contraction | `RelUnaryV`, `RUChainV`, `Hyp4X.contrVal_eq_of_relUnary`, `Hyp4X.contrVal_eq_of_chain` | `Prop425` |
 | The class of a standard contraction is additive along a `KΔ`-coordinate and over definable finite partitions | `Hyp4X.contrVal_tsl`, `Hyp4X.contrVal_union`, `Hyp4X.contrVal_iUnion` | `TagAdd`, `Prop425` |
@@ -115,7 +120,7 @@ All results:
 | Standard contractions over a larger base; the first `k` steps restrict to the fibers over the leading coordinates; comparison over the leading coordinates | `ContrVal.mono`, `Hyp4X.contrVal_fibK`, `Hyp4X.fiber_compare` | `ContrBase` |
 | `KΔ`-coordinates copied in front as `VF`-coordinates keep the class; gluing classes over a `KΔ`-valued map; appended `KΔ`-coordinates; flags of constant degree | `Hyp4X.contrVal_frontJ`, `Hyp4X.glue_slices`, `Hyp4X.contrVal_appTail`, `Hyp4X.contrVal_flags_shift` | `ContrGlue`, `ContrTail` |
 | The fibers of a `K`-partition are definable in the `T_convex`-reduct (an `L_TΓ`-formula compares values of terms only by `=` and the order, since the language of `T` is functional) | `cDefOn_realize_isTΓ`, `KPartition.cDefOn_slice` | `KPartReduct` |
-| **Lemma 4.23** (from Yin I, Lemma 5.26, by a `K`-partition): the two orders of two coordinates give the same class in `𝒪 ⌞ 𝒪`, that is, **modulo `isp`** (the paper: the same class in `gsk Λ[≤ 2]`); in the form `Lemma423Input` | `Hyp4X.swap2_of_yin`, `Hyp4X.lemma423Input_of_yin` | `Lemma423Derive` |
+| **Lemma 4.23** (from Yin I, Lemma 5.26, by a `K`-partition): for sets with graded `KΔ`-coordinates, the two orders of two coordinates give the same class in `𝒪 ⌞ 𝒪`, that is, **modulo `isp`** (as the paper states it since its correction of 30 November 2026); in the form `Lemma423Input` | `Hyp4X.swap2_of_yin`, `Hyp4X.lemma423Input_of_yin` | `Lemma423Derive` |
 | **Lemma 4.17** (from Yin I, Lemma 5.24, by a `K`-partition of the graph and compactness): a definable bijection is, on the pieces of a definable finite partition, a composition of relatively unary bijections; in the form `Lemma417Input` (for `k ≥ 1`, with chains of `RelUnaryV`) | `Hyp4X.lemma417Input_of_yin` (with `FChain`, `Cert`, `FChain.glue_chain`) | `ChainFam`, `Lemma417Cert`, `Lemma417Glue`, `Lemma417Full` |
 | Standard contractions of definably bijective sets have the same class (the use of Lemma 4.17 in Proposition 4.25): from Lemmas 4.17 and 4.23 (the paper's route), and directly from Yin I, Lemma 5.24 by gluing classes | `Hyp4X.BijInv`, `Hyp4X.bijInv_of_lemma417`, `Hyp4X.bijInv_of_lemmas_yin`, `Hyp4X.bijInv_of_yin` | `Prop425`, `Lemma417Full`, `Lemma417Derive` |
 | **Proposition 4.25** | `Hyp4X.prop_4_25`; from Yin I: `Hyp4X.prop_4_25_yin` | `Prop425`, `MainYin` |
@@ -217,10 +222,13 @@ derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
   one step each, in the same degrees (steps in different degrees commute; in the same degree the
   complements are chosen by dimension and Euler characteristic), then the exact-length grid, and
   each step is realized by a blowup of objects.
-- **Example 4.16 is stated for `RV`-pullbacks** (author's decision of 29 November 2026). The
-  paper states it for every definable `A`, and in that generality it fails, in the paper's own
-  definitions as well as in this representation. Counterexample: `N = 2`, `k = 1`, `t ≠ 0`, and
-  `A = {(x, x) : rv(x) = t}`, the diagonal of `rv⁻¹(t)²`. No coordinate of `A` is frozen, so
+- **Example 4.16 is stated for `RV`-pullbacks** (author's decision of 29 November 2026 for the
+  formalization). The paper stated it for every definable `A`, and in that generality it fails, in
+  the paper's own definitions as well as in this representation. On 30 November 2026 the author
+  corrected the paper: the example is now stated for special bijections of length `1` on
+  `RV`-pullbacks, and the paper gives the following counterexample for other sets.
+  Counterexample: `N = 2`, `k = 1`, `t ≠ 0`, and `A = {(x, x) : rv(x) = t}`, the diagonal of
+  `rv⁻¹(t)²`. No coordinate of `A` is frozen, so
   `RVH(A) = rv⁻¹(t)²`. The centripetal transformation `T(x₁, x₂) = (x₁ − x₂, x₂)` with focus map
   `λ(x₂) = x₂` (followed by regularization) is a special bijection of length `1` on `A`. Take the
   `(1, 1)`-coordinate and the fiber over `a = sn(t)`. That fiber is the single point `sn(t)`, which
@@ -265,35 +273,57 @@ derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
   `y ↦ (g(y), y_1, …, y_m, h(y))` with `h(y)` in `KΔ` and image an `RV`-pullback, followed by `lg`
   and the flag of the contracted coordinate (`1` where it is not frozen). This class of steps is
   wider than the paper's relatively special bijections; every standard contraction of the paper is
-  one, and all results hold for the wider class. A contraction in another order `σ` is a
-  contraction of `permV σ A`, the set with its `VF`-coordinates permuted.
+  one, and all results hold for the wider class. The author accepted the wider class for the
+  formalization on 30 November 2026, with the paper unchanged. A contraction in another order `σ`
+  is a contraction of `permV σ A`, the set with its `VF`-coordinates permuted.
+- **The paragraph before Definition 4.18** was corrected in the paper with the author's approval
+  on 30 November 2026, following the formalization. Each contraction step gives a point of the
+  contracted set the degree `1` if the contracted coordinate is not frozen in its polydisc and `0`
+  otherwise, added to the degree it already carries; the next step acts on the contracted set; and
+  the object of a standard contraction is read from these degrees. The lift of the steps to the
+  uncontracted sets, with the claims that its inverse is `rv`-contractible, that the image of the
+  set under it is an `RV`-pullback, and that the set after a step is recovered from the contracted
+  set, was dropped. Without the degrees the last two claims fail: `rv⁻¹(t)` and `{sn(t)}` have the
+  same `lg`-image, and when a contracted coordinate is frozen at `sn(t)` over some points and not
+  over others with the same `lg`-data, the image of the lift need not be an `RV`-pullback. The
+  formalization's representation (`contr`, `flag0`, `newFl`, `ContrVal`, the class `τG`; decision
+  U8) is now that of the paper, so the earlier deviations from this paragraph are resolved.
 - **Relatively unary bijections** are used in the form of Definition 4.15 with `A' = A` and
   `i = j` (the simplification the paper allows), for sets in `VF^n × KΔ^m` (`RelUnaryV`). It is
   `RelUnary` with `A' = A`, `B' = B` and `j = i`, read in `M^(k+1+m)`, together with the
   definability of `B` (`relUnaryV_iff_relUnary`).
 - **Lemma 4.23** is proved in the form that the proof of Lemma 4.24 uses in the fibers: for a
   definable `A ⊆ VF^2 × KΔ^m` with graded `KΔ`-coordinates, the two orders give the same class
-  (`Hyp4X.swap2_of_yin`). The class is taken in `𝒪 ⌞ 𝒪`, so the equality holds modulo `isp`; the
-  paper states it in `gsk Λ[≤ 2]`. Lemma 4.24 needs only the equality modulo `isp`. The
+  (`Hyp4X.swap2_of_yin`). The class is taken in `𝒪 ⌞ 𝒪`, so the equality holds modulo `isp`.
+  The paper claimed the same class in `gsk Λ[≤ 2]`, which is not proved here (the cited input
+  gives Yin I's equality only in `𝒪 ⌞ 𝒪`); Lemma 4.24 needs only the equality modulo `isp`. On
+  30 November 2026 the author corrected the paper: Lemma 4.23 holds modulo `isp`, for sets with
+  graded `KΔ`-coordinates (the injection preserving the degrees), with the proof below. The
   `K`-partition `p` is extended by the `KΔ`-coordinates of the point, so that the flags are constant
   in each fiber; appending `p(x)` does not change the class; Yin I, Lemma 5.26 applies in each
   fiber; and the classes are glued over the values of `p` (`glue_slices`: the values are copied in
-  front as `VF`-coordinates and Lemma 4.21 compares the fibers). The paper glues the data of Yin I
-  by compactness instead; gluing the classes avoids it.
-- **Not formalized** (documented deviations, not used by any result):
-  1. the paragraph before Definition 4.18, on the lift `T_σ` itself ("`T_σ⁻¹` is
-     `rv`-contractible", "`T_σ(A)` is an `RV`-pullback", "`A♯` is recovered from `A_{-i}`"):
-     standard contractions are represented by their classes, with a wider class of steps (see
-     below), and no lift is built;
-  2. the observation after Lemma 4.17 (a bijection that is piecewise a composition of
+  front as `VF`-coordinates and Lemma 4.21 compares the fibers). The paper glued the data of Yin I
+  by compactness; gluing the classes avoids it, and the corrected paper does the same.
+- **Corollary 4.22 and Lemma 4.24** are proved for sets `A ⊆ VF^n × KΔ^m` with graded
+  `KΔ`-coordinates, Corollary 4.22 for a bijection that is relatively unary in the
+  `(i, i)`-coordinate and preserves the degrees (`hdeg`; without it the identity of a set with two
+  gradings would be a counterexample). The paper stated them for subsets of `VF^n`, the case
+  `m = 0`, which no argument needs on its own: the chain step of Proposition 4.25 works with sets
+  in `VF^k × KΔ^m`, and the independence of the order and the proof of Lemma 4.24 with sets that
+  have graded `KΔ`-coordinates. On 30 November 2026 the author corrected the paper: both are stated
+  for sets with graded `KΔ`-coordinates, and the proof of Lemma 4.24 is that of the formalization
+  (Lemma 4.23 and Corollary 4.22 in the fibers over the other coordinates, then Lemma 4.21).
+- **Not formalized** (not used by any result):
+  1. the observation after Lemma 4.17 (a bijection that is piecewise a composition of
      relatively unary bijections is such a composition): it is not stated separately. Each
      piece carries an identity tag, so the steps on different pieces do not interfere; this
      is how the pieces are used in `contrVal_eq_of_pieces` (a tag in `K`, and the additivity
-     of `TagAdd`), see the note on Lemma 4.17;
-  3. the converse remark of Example 4.16 (some relatively special bijection is not a special
+     of `TagAdd`), see the note on Lemma 4.17. The author accepted this for the formalization
+     on 30 November 2026, with the paper unchanged;
+  2. the converse remark of Example 4.16 (some relatively special bijection is not a special
      bijection of length `1`): an existence claim, which needs a particular bijection to be built
      in a model; the counterexample above concerns the other direction;
-  4. in the paragraph after Definition 4.1, that `𝒪` is also the Grothendieck semiring of the
+  3. in the paragraph after Definition 4.1, that `𝒪` is also the Grothendieck semiring of the
      definable sets in any other o-minimal field (see the note on that paragraph).
 - **Lemma 4.17** is stated for `k ≥ 1` (`A ⊆ VF^{n₀+1} × KΔ^m`), the compositions being chains of
   relatively unary bijections in the form `RelUnaryV` (`RUChainV`). For `k = 0` there is no
