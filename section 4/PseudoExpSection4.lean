@@ -59,6 +59,8 @@ public import PseudoExpSection4.ChainFam
 public import PseudoExpSection4.Lemma417Cert
 public import PseudoExpSection4.Lemma417Glue
 public import PseudoExpSection4.Lemma417Full
+public import PseudoExpSection4.DimFlag
+public import PseudoExpSection4.ContrIndex
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
 

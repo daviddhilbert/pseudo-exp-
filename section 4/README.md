@@ -1,7 +1,7 @@
 # Section 4 · Universal additive invariant
 
 Lean 4 formalization of Section 4 of the paper. All items are proved, under the cited hypotheses
-below, except the index of Lemma 4.21 (see Open). Run the following from this directory.
+below. Run the following from this directory.
 
 ```sh
 lake build
@@ -59,7 +59,9 @@ proved in this sense, under the cited hypotheses listed further down.
 | Lemma 4.19 for sets with graded `KΔ`-coordinates | `Hyp4X.τG_eq_of_bijOn` | `ContrClass` |
 | Standard contractions exist (Corollary 3.5 in the fibers over `𝕊⟨a⟩`, glued by compactness) | `Hyp4X.exists_fc`, `Hyp4X.exists_step`, `Hyp4X.exists_contrVal` | `FCPoint`, `FCGlue`, `ContrExist` |
 | The standard contraction of an `RV`-pullback has the class of the set; that of `𝕃U` (padded) has the class of `U` | `Hyp4X.contrVal_of_isRVPullback`, `Hyp4X.contrVal_padN_liftG` | `ContrPullback`, `Prop425` |
-| Lemma 4.21 without the index `k + l` (see Open): fiberwise equal classes give equal classes of the standard contractions, in any common order | `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` | `Lemma421Base`, `Lemma421`, `OrderIndep` |
+| Lemma 4.21, the classes: fiberwise equal classes give equal classes of the standard contractions, in any common order | `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` | `Lemma421Base`, `Lemma421`, `OrderIndep` |
+| A contraction step adds `1` to the degree only over a set of smaller dimension: the points with new flag `1` lie over `E` with `dim E + 1 ≤ dim(pr_VF A)` (a rank argument with Section 2's toolkit, under `DimHyp`) | `vfProj`, `Hyp4X.projDim_flag_one` | `DimFlag` |
+| **Lemma 4.21 with the index `k + l`**: a standard contraction with its final object (`ContrEnd`); if the fibers have degrees at most `k` and `dim(pr_VF A) ≤ l`, the final object is in `Λ[≤ k + l]`; under the hypotheses of Lemma 4.21 the two objects are in `Λ[≤ k + l]` with the same class, that is, `isp`-related there | `ContrEnd`, `ContrEnd.tsl`, `Hyp4X.contrEnd_deg_le`, `Hyp4X.lemma_4_21_index`, `Hyp4X.lemma_4_21_index'` | `ContrIndex` |
 | Corollary 4.22 | `Hyp4X.cor_4_22` | `Cor422` |
 | Lemma 4.24 (from Lemma 4.23) | `Hyp4X.lemma_4_24`, `Hyp4X.swap_two`; from Yin I: `Hyp4X.lemma_4_24_yin` | `Lemma424`, `MainYin` |
 | The paragraph before Proposition 4.25, first part: the class of a standard contraction does not depend on the order of the coordinates; for a fixed order it is unique | `Hyp4X.ordInv`, `Hyp4X.contrVal_perm`, `Hyp4X.contrVal_unique` | `OrderIndep` |
@@ -206,13 +208,13 @@ derived (`Hyp4X.lemma423Input_of_yin`, `Hyp4X.lemma417Input_of_yin`).
   `ispQuotEquiv`). For `VF_n` it uses Proposition 4.6 for `VF_n` (`Hyp4.prop_4_6_graded`, with
   Section 2's dimension theory under `DimHyp`), and not the index of Lemma 4.21.
 
-## Open
+## Remarks
 
-- **The index `k + l` of Lemma 4.21.** Lemma 4.21 is proved for the classes in `𝒪 ⌞ 𝒪`. The
-  statement that the standard contractions are objects of `Λ[≤ k + l]`, with `l` the dimension of
-  the base, is not formalized. It needs a lower bound for the dimension of a set in terms of its
-  fibers (a fiber with a polydisc open in the contracted coordinate raises the dimension by one),
-  which Section 2's dimension theory does not provide. Theorem 4.26 for `VF_n` does not use it
-  (see the notes).
+- **The index `k + l` of Lemma 4.21** uses Section 2's dimension theory under its bundle `DimHyp`
+  (`ω`-saturation and the cited hypotheses of Remark 2.21 (a); no new cited hypothesis): generic
+  points (`exists_indep`), the rank bound (`indep_le_projectionDimension`) and definable closure
+  (`mem_dclKΔ_of_unique`). The dimension of `A` is that of its `VF`-projection, as projection
+  dimension; `Hyp4X.lemma_4_21_index'` states it with `dimDef`, which agrees under `DimHyp`.
+  Theorem 4.26 for `VF_n` uses Proposition 4.6 for `VF_n` instead of the index.
 - **Fubini over definable families in `K`** is proved (`KFubini`) from the cited `VdDFamily` and
   `VdDEuler.fiber`; it is the assembly step of Lemma 4.21.
