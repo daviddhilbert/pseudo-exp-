@@ -1,4 +1,4 @@
-# Section 1 · reuse survey and decisions to make
+# Section 1 · reuse survey and decisions
 
 This survey was done on 30 November 2026. It was read-only: no sibling repository and no other
 section of this project was edited, and nothing was downloaded or built.
@@ -88,84 +88,69 @@ path inside the same clone). Section 2 already imports `Section2.*` modules this
   do not affect anything listed above. `OMinimalFieldTheoryExample` is a useful template for the
   language of M1, but it is not available at the pin, and it is not needed.
 
-## 4. Decisions to make (proposed)
+## 4. Decisions (settled by the author on 30 November 2026, except S3)
 
-**S1. The intended `T` and `T_exp` are universal axiomatizations.** In Lean:
-- `T` is the set of universal `L_an^D`-sentences true in `ℝ_an^D`, not `Th(ℝ_an)`;
+**S1. The intended `T` and `T_exp` are universal axiomatizations** (approved). In Lean:
+- `T` is the set of universal `L_an^D`-sentences true in `ℝ_an^D`;
 - `T_exp` is the set of universal `L_an^D ∪ {exp, log}`-sentences true in `(ℝ_an^D, exp, log)`.
 
-Reason: `Hypogenous.universal` and `Epigenous.universal` are syntactic, and no complete theory
-satisfies them. The paper asks `T` to be universally axiomatized, so this is the precise reading.
-The cited DMM94 result (universal axiomatizability) becomes the input for `complete`. The README's
-line `T = Th(ℝ_an)` is read this way; the model itself does not change. *Recommended.*
+`Hypogenous.universal` and `Epigenous.universal` are syntactic, and no complete theory satisfies
+them. DMM94's universal axiomatization is the cited input behind `complete`. The README's line on
+`T` is corrected accordingly; the model does not change.
 
-**S2. The `L_an^D`-structure on `ℝ((t^ℝ))` is cited, not constructed.** The hypothesis
+**S2. The `L_an^D`-structure on `ℝ((t^ℝ))` is cited, not constructed** (approved). The hypothesis
 `HahnExpansion` asks for an `L`-structure on `𝕄` that interprets the ordered-field terms as the
-Hahn operations and order, together with an elementary embedding `ℝ ↪ₑ 𝕄` equal to `C`. This is
-how the paper itself proceeds for a general hypogenous `T`: it cites vdD–S, Cor. 10.3, and fixes
-such an expansion. The text of vdD–S (§10: Lemma 10.2, Cor. 10.3, Prop. 10.4) was read for this.
+Hahn operations and order, together with an elementary embedding `ℝ ↪ₑ 𝕄` equal to `C`
+(vdD–S, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11). The natural interpretation by Taylor expansion
+(P2.6) is not formalized unless the author asks for it.
 
-The natural interpretation by Taylor expansion at standard parts (P2.6) would need multivariate
-summable families in Hahn series, which Mathlib lacks, and it would still need DMM94, Cor. 2.11
-cited for elementarity. It is left out unless the author asks for it. *Recommended.*
+**S3. A field of exponents larger than `ℚ`: held by the author.** The intended `T_an^D` has
+`E = ℚ`, where the power scheme is automatic (`power_scheme_of_rat`), so M1–M4 do not depend on
+it. Nothing is started for `ℰ ≠ ℚ` until the author decides.
 
-**S3. Only `E = ℚ`.** The intended `T_an^D` has `E = ℚ`, and then the power scheme is automatic
-(`power_scheme_of_rat`). The special expansion for `ℰ ≠ ℚ` (the paragraph after Definition 2.2)
-is a proof plan checked by hand only. It would cite Kaplansky's embedding theorem, the Wilkie
-inequality and vdD–S, Lemma 10.2. It is optional. *Recommended: not now.*
+**S4. `T`-convexity of `𝒪`** is cited: van den Dries–Lewenberg 1995, (2.7), through generalized
+Euler's `ConvexHullOfElementarySubstructureIsTConvex` (the author: citing van den Dries is
+enough).
 
-**S4. `T`-convexity of `𝒪`** has two routes:
-- (a) cite vdD–L (2.7) through generalized Euler's existing
-  `ConvexHullOfElementarySubstructureIsTConvex`;
-- (b) prove the case of elementary extensions of `ℝ` directly. A continuous `∅`-definable `f`
-  is bounded on `[-r, r]` in `ℝ` by compactness, and the bound transfers by elementarity. This
-  is roughly 200 lines and removes one cited input from the model witness.
+**S5. Saturation and the base for Section 4** (approved, amended). `𝕌` is a `κ`-saturated
+elementary extension of `𝕄` with `κ = (2^ℵ₀)⁺`, and `S = 𝕄`. Then `#S < κ` and
+`#(L_TK symbols) < κ`, as `Hyp4`/`Hyp4X` ask. As a target, `𝕄`-definable sets and `𝕄`-definable
+bijections of `𝕌` correspond to definable sets and definable bijections of `𝕄`, so that P17 is
+the diagram for the paper's `VF_*`.
 
-*Recommended: (a) first, (b) afterwards if the author wants the witness with fewer citations.*
-
-**S5. Saturation and the base for Section 4.** Use `𝕌`, a `κ`-saturated elementary extension of
-`𝕄` with `κ = (2^ℵ₀)⁺`, and `S = 𝕄`. Then `#S < κ` and `#(L_TK symbols) < κ`, as `Hyp4`/`Hyp4X`
-ask. With this base, `S`-definable sets of `𝕌` are the definable sets of `𝕄`, which is the
-paper's `VF_*`. Proving that correspondence is optional. *Recommended.*
-
-**S6. Not formalized**, unless the author asks:
+**S6. Not formalized** (approved):
 - the closing Remark (weak o-minimality, dp-minimality);
 - "`exp` cannot be extended to a total function on `ℝ((t^ℝ))`" (Kuhlmann–Kuhlmann–Shelah 1997;
   unused);
 - the "ample supply" of epigenous theories (vdD–S, Thm. B);
 - the natural interpretation (S2).
 
-Henselianity of `𝒪` (P2.5) is stated "well known" and used nowhere else. It is derived from real
-closedness, which is proved, and the general theorem "a convex valuation ring of a real closed
-field is henselian" (Engler–Prestel, Thm. 4.3.7), which is cited.
+Henselianity of `𝒪` (P2.5) is derived from real closedness, which is proved, and the cited
+theorem "a convex valuation ring of a real closed field is henselian" (Engler–Prestel,
+Thm. 4.3.7).
 
-**S7. The paper's definition of "hypogenous"** (with "extends `T_an`" and "`ℝ ⊨ T`") as
-`HypogenousPaper`, and the lemma that it gives Section 2's `Hypogenous`. Section 2's `Setting`
-announces this lemma for Section 1. The lemma needs the data that Section 2 adds:
-- a functional language;
-- an inverse term (not available from the paper's definition alone);
-- `E` with `graph`.
+**S7. The paper's definition of "hypogenous"** as `HypogenousPaper`, with the lemma that it gives
+Section 2's `Hypogenous` (approved: after the main goal, low priority).
 
-*Recommended: after the main goal; low priority.*
-
-**S8. Cited sources outside van den Dries.** The author's standing rule admits van den Dries's
-results. These also enter and need approval:
+**S8. Sources** (approved). Citations come from the paper's bibliography wherever it covers the
+need: van den Dries 1997 (*T-convexity and tame extensions II*), van den Dries 1998 (*Tame
+topology*), van den Dries–Lewenberg 1995, DMM94, van den Dries–Speissegger 2000, Kaplansky 1942,
+Marker–Steinhorn 1994, Miller 1994 (*Expansions of the real field with power functions*), and Yin's
+papers. Outside it, and approved where the list does not cover the need:
 - Knight–Pillay–Steinhorn 1986 (o-minimality passes to all models of the theory);
-- Miller 1994 (the field of exponents of `ℝ_an` is `ℚ`; it also follows from DMM94's Puiseux
-  expansions);
 - Miller 1996 (growth dichotomy, for polynomial boundedness of all models);
 - Engler–Prestel (S6).
 
 The numbering of DMM94 (Cor. 2.11; the universal axiomatizations and QE of `T_an` in `L_an^D` and
-of `T_an(exp, log)`) has not been checked against the paper yet. generalized Euler cites
-"Corollary 2.11 and Theorem 2.14". The numbers are fixed in the README once checked.
+of `T_an(exp, log)`) has not been checked against the paper yet and is marked unchecked in the
+README until it is.
 
 ## 5. The package and the build
 
 - `section 1/lakefile.toml`: the package `pseudo_exp_section1`, which requires
   `pseudo_exp_section4` by path `../section 4`; the library `PseudoExpSection1`. `lean-toolchain`
   is `v4.35.0`, copied from Section 4; the Mathlib pin comes through Section 2, unchanged.
-- **Local setup without downloads.**
+- **Local setup without downloads** (approved).
   - `section 1/.lake/packages`: an APFS clone (`cp -c -R`) of `section 2/.lake/packages`, which
     already holds Mathlib, generalized Euler and their dependencies at the pinned revisions.
   - `lake-manifest.json`: written from Section 4's, with the paths rebased, so `lake update` is

@@ -1,0 +1,15 @@
+name = "pseudo_exp_section1"
+version = "0.1.0"
+defaultTargets = ["PseudoExpSection1"]
+
+# Section 1 of the paper: Introduction by way of an example.
+# It comes last and uses Sections 2-4; Section 4 requires Section 3, which requires Section 2.
+# Pins follow the sibling projects; change them only with the author's approval (see AGENTS.md).
+
+[[require]]
+name = "pseudo_exp_section4"
+path = "../section 4"
+
+[[lean_lib]]
+name = "PseudoExpSection1"
+globs = ["PseudoExpSection1", "PseudoExpSection1.+"]

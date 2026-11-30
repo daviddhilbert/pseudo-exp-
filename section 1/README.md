@@ -9,8 +9,11 @@ Nothing in Lean shows yet that the setting of Sections 2–4 has a model. For ex
 builds the example of the paper, the Hahn field `ℝ((t^ℝ))`, and is to supply this model (decided by
 the author on 30 November 2026). The intended model:
 
-- `T = Th(ℝ_an)`, with exponent field `E = ℚ`;
-- `T_exp = Th(ℝ_an,exp)` in `L ∪ {exp, log}`;
+- `T` the universal part of `Th(ℝ_an)`, the set of universal sentences true in `ℝ_an`, in the
+  language `L_an((-)^{-1}, (ⁿ√-)_n)`; by DMM94 it axiomatizes `Th(ℝ_an)`. Exponent field
+  `E = ℚ`. (Corrected on 30 November 2026, with the author's approval: Section 2's `Hypogenous`
+  asks every sentence of `T` to be universal, and no complete theory is.);
+- `T_exp` the universal part of `Th(ℝ_an,exp)` in `L ∪ {exp, log}`, with `log x = 0` for `x ≤ 0`;
 - `M = ℝ((t^ℝ))`, with `vv(x) = sign(x)·e^{−v(x)}`, `ac` the leading coefficient,
   `π(c) = c·t^{−log|c|}`, and `𝒪` the convex hull of `ℝ`;
 - for the results that assume saturation, a `κ`-saturated elementary extension of it.
@@ -21,12 +24,119 @@ cited hypotheses.
 
 ## Status
 
-Planning only (30 November 2026); no Lean code yet. [TARGETS.md](TARGETS.md) lists every claim of
-Section 1 with its intended Lean statement, prerequisites and status. [REUSE.md](REUSE.md) holds
-the reuse survey and the decisions S1–S8 proposed to the author.
+[TARGETS.md](TARGETS.md) lists every claim of Section 1 with its intended Lean statement,
+prerequisites and status. [REUSE.md](REUSE.md) holds the reuse survey and the decisions S1–S8,
+settled by the author on 30 November 2026 except S3 (a field of exponents larger than `ℚ`), which is
+held.
 
-One point about the intended model is open with the author (decision S1). Section 2's
-`Hypogenous` requires `T` to consist of universal sentences (Mathlib's `Theory.IsUniversal`), and
-no complete theory does. So in Lean, `T` is the set of universal sentences true in `ℝ_an` (in the
-language `L_an((-)^{-1}, (ⁿ√-)_n)`), and `T_exp` likewise. By DMM94 they axiomatize `Th(ℝ_an)` and
-`Th(ℝ_an,exp)`. The model is unchanged.
+Run the following from this directory. The package requires Section 4 by path, and through it
+Sections 3 and 2. The modules so far import Section 2 only.
+
+```sh
+lake build
+```
+
+### The model of the setting (M1–M5): proved
+
+Each result below compiles without `sorry`. `#print axioms` shows only `propext`,
+`Classical.choice` and `Quot.sound`; a check of all 471 declarations of the library finds no other
+axiom. The main statement is:
+
+```lean
+theorem isSatisfiable_TKVF_an (h : DMMFacts) (X : HahnExpansion) (hull : VdDL27) :
+    (TKVF (hypogenous_TanD h) TexpD).IsSatisfiable
+```
+
+`TKVF (hypogenous_TanD h) TexpD` does not depend on the proof `h`, since `DMMFacts` is a
+proposition. `DMMFacts`, `HahnExpansion` and `VdDL27` are the cited results listed below.
+
+| Target | Lean (`PseudoExp.Section1`) | Module |
+| --- | --- | --- |
+| M1: the intended `T` (the universal part of `Th(ℝ_an^D)`) is hypogenous in Section 2's sense, with `E = ℚ` | `hypogenous_TanD` | `Hypogenous` |
+| M1: the order of `ℚ` agrees with the powers (Section 2's `PowersMatchOrder`) | `powersMatchOrder_TanD` | `Hypogenous` |
+| M1, no citation: every model of `T` is an ordered field through the terms | `hasOrderedFieldStructure_TanD` (with `modelField`, `modelLinearOrder`) | `ModelField` |
+| M1, no citation: the rational powers of every model, named by `graphQ` | `namedFieldPowers_TanD`, `ratPow` | `ModelPowers`, `RatPow` |
+| M1: the field of exponents of every model is `ℚ`. This is cited at `ℝ` only and moved to every model through completeness | `exponents_full_TanD` | `Hypogenous` |
+| M2: the intended `T_exp` (the universal part of `Th(ℝ_an^D, exp, log)`) is epigenous | `epigenous_TexpD` | `Hypogenous` |
+| M2, no citation: `T ⊆ T_exp`; the laws of `exp` and `log` in every model of `T_exp` | `onTheory_TanD_subset`, `expLogLaws_TexpD` | `ExpLaws` |
+| M3: a model of `TKVF` on `ℝ((t^ℝ))`, for every `T` with `Hypogenous T ℚ`, given an expansion of `𝕄` that is elementary over `ℝ` | `hahnTKVFModel` | `HahnModel` |
+| M3, no citation: (Ax. 2)–(Ax. 4) on `ℝ((t^ℝ))`: `vv(x) = sgn(a_q) e^{-q}`, `ac(x) = a_q`, `π(c) = c t^{-log|c|}` | `hahnSignedValuedData` (with `hvv`, `hac`, `hπ`, `hK`) | `HahnModel` |
+| M3 for the intended theories | `exists_hahnTKVFModel_an` | `HahnModel` |
+| M4: `TKVF` is satisfiable | `isSatisfiable_TKVF_an` | `HahnModel` |
+| M4, consequences (Theorem 2.13): `TKVF` is complete and has a prime model; these use Section 2's cited `TConvexQE`, `ResidualStep`, `ValuationalStep` | `isComplete_TKVF_an`, `exists_prime_model_TKVF_an` | `HahnModel` |
+| M5: `TCVF^♭` has a model (`M^♭` of the Hahn model) | `exists_model_TCVFflat_an` | `HahnModel` |
+| Why `T` is a universal part: no complete theory is syntactically universal | `not_isUniversal_completeTheory` | `Universal` |
+
+Other parts of Section 1 proved along the way:
+
+| Manuscript | Lean (`PseudoExp.Section1`) | Module |
+| --- | --- | --- |
+| P1: restricted analytic functions; `L_an`, `L_an^D`, `ℝ_an^D`, `T_an` | `RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`, `TexpD` | `RestrictedAnalytic`, `LanguageAn` |
+| P2: the Hahn field with its order; `a ↦ a t^0` preserves and reflects the order | `RealHahn`, `hC`, `hC_le_hC` | `HahnField` |
+| P2, P3: the leading exponent decreases along positive elements; the valuation ring `{min supp ≥ 0}` is the convex hull of `ℝ` | `ord_le_ord_of_le`, `exists_hC_le_le_iff`, `hahn_valuationSubring_iff` | `HahnField`, `HahnModel` |
+| P9, in the `TKVF` form: `π` is a homomorphism and a cross-section, and `acπ = id` | `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`) | `HahnModel` |
+
+**Construction.** `T` is the set of universal sentences of `L_an^D` true in `ℝ_an^D` (`TanD`).
+`T_exp` is the same for `(ℝ_an^D, exp, log)` (`TexpD`).
+- *Uncited facts.* The universal axioms of ordered fields, of the root symbols and of `exp`, `log`
+  belong to them, so every model has these properties with no citation.
+- *Cited facts.* Completeness (DMM94's universal axiomatization), quantifier elimination,
+  o-minimality, polynomial boundedness and the exponents at `ℝ`.
+
+On `𝕄 = ℝ((t^ℝ))`:
+- `K` is the set of constant series;
+- `exp` and `log` on `K` are the real ones;
+- `K ≅ (ℝ, exp, log)` as `L_exp`-structures, which gives `K ⊨ T_exp`;
+- the power scheme follows from Section 2's `power_scheme_of_rat`, since `E = ℚ`.
+
+## Cited hypotheses
+
+Each published result that is used but not formalized is an explicit, named hypothesis. Each
+statement is about the structures built here, with these conventions:
+- restricted analytic functions are indexed by the functions, each given on the cube by a power
+  series absolutely convergent on some `[-ρ, ρ]^n` with `ρ > 1`;
+- `0⁻¹ = 0`;
+- `ⁿ√x = 0` for `x < 0`;
+- `log x = 0` for `x ≤ 0`.
+
+The symbols `⁻¹` and `ⁿ√` have quantifier-free definitions, and the conventions for `ⁿ√` of a
+negative argument are interdefinable by terms. So each statement is a consequence of the source
+as stated there, and each holds in the intended model. The DMM94 theorem numbers have not been
+checked against the paper yet.
+
+| Lean hypothesis | Statement | Source | Used in |
+| --- | --- | --- | --- |
+| `DMM94UniversalTan` | the universal part of `Th(ℝ_an^D)` entails every sentence true in `ℝ_an^D` (`T_an` is universally axiomatizable in `L_an^D`) | van den Dries–Macintyre–Marker 1994 (number unchecked) | M1: `complete`; through it `qe`, `ominimal`, `polynomiallyBounded`, `exponents_full` |
+| `DMM94QETan` | `Th(ℝ_an^D)` eliminates quantifiers | DMM94 (number unchecked) | M1: `qe` |
+| `OMinimalTan` | every model of `Th(ℝ_an^D)` is o-minimal | DMM94 (o-minimality of `ℝ_an`); Knight–Pillay–Steinhorn 1986 (all models) | M1: `ominimal` |
+| `PolyBoundedTan` | every model of `Th(ℝ_an^D)` is polynomially bounded | DMM94 (`ℝ_an`); Miller 1996, growth dichotomy (all models) | M1: `polynomiallyBounded` |
+| `RationalExponentsRan` | a multiplicative map `ℝ⁺ → ℝ⁺` definable without parameters in `ℝ_an^D` is a rational power | Miller 1994, *Expansions of the real field with power functions* (the field of exponents of `ℝ_an` is `ℚ`) | M1: `exponents_full` |
+| `DMM94UniversalTexp` | the universal part of `Th(ℝ_an^D, exp, log)` entails every sentence true there | DMM94 (number unchecked) | M2: `complete`; through it `qe`, `ominimal` |
+| `DMM94QETexp` | `Th(ℝ_an^D, exp, log)` eliminates quantifiers | DMM94 (number unchecked) | M2: `qe` |
+| `OMinimalTexp` | every model of `Th(ℝ_an^D, exp, log)` is o-minimal | DMM94; Knight–Pillay–Steinhorn 1986 | M2: `ominimal` |
+| `HahnExpansion` | `ℝ((t^ℝ))` expands to an `L_an^D`-structure that is an elementary extension of `ℝ_an^D` through the constant series and has the Hahn field operations and order | van den Dries–Speissegger 2000, Cor. 10.3; for `T_an`, DMM94, Cor. 2.11 (number unchecked) | M3–M5 |
+| `VdDL27` | in a model of `Th(ℝ_an^D)`, the convex hull of an elementary substructure is `T`-convex (generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`) | van den Dries–Lewenberg 1995, (2.7) | M3: `tconvex` |
+| `TConvexQE`, `ResidualStep`, `ValuationalStep` | Section 2's cited hypotheses of Theorem 2.13 | see Section 2's README | M4: `isComplete_TKVF_an`, `exists_prime_model_TKVF_an` |
+
+`DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
+Knight–Pillay–Steinhorn 1986, Miller 1996 and, for a later target, Engler–Prestel. The author
+approved them on 30 November 2026 where the bibliography does not cover the need.
+
+## Hand-over
+
+- **Done (30 November 2026):** M1–M5. The setting of Sections 2–4 has a model for the intended
+  theories: `TKVF`, and `TCVF^♭`, are satisfiable from the cited results above.
+- **Next:**
+  - P2: the residue section, real closedness from the expansion, and henselianity.
+  - P4, P5: `RV ≅ ℝ ⊕ ℝ^×`, the order on `RV`, `Γ ≅ ℝ^×`, and the `TCVF`-model via Section 2's
+    `exists_canonical_TCVF`.
+  - P8, P10–P14: `exp` on `𝒪`, tempered powers and their derivative, idempotence, `ϱ_a`, `exp̄_a`.
+  - M6 and P16, P17: the saturated extension, the correspondence of `𝕄`-definable sets of `𝕌`
+    with definable sets of `𝕄`, and the two highlighted results. P17 imports Section 4.
+  - S7: the paper's definition of "hypogenous".
+- **Held:** a field of exponents larger than `ℚ` (S3).
+- **Local setup:**
+  - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.
+  - `lake-manifest.json` was written from Section 4's.
+  - generalized Euler's `Section2.HahnCanonicalExample` was compiled in the clone; it was not built
+    before.

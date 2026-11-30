@@ -1,10 +1,10 @@
 # Section 1 · Introduction by way of an example: targets
 
 This file lists every claim of Section 1 of the paper, in the order of the text. For each one it
-gives the intended Lean statement, its prerequisites and its status. Nothing is formalized yet
-(30 November 2026); the Lean names are sketches and will be fixed when the modules exist. They
+gives the intended Lean statement, its prerequisites and its status. M1–M5 are proved (30 November 2026; see the README); the other
+Lean names are sketches and will be fixed when the modules exist. They
 will not be weakened without the author's approval. [REUSE.md](REUSE.md) holds the reuse survey
-and the decisions S1–S8 proposed to the author.
+and the decisions S1–S8; the author settled S1, S2 and S4–S8 on 30 November 2026, and S3 is held.
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 Section 1 has no numbered results apart from the equations (1.1)–(1.3) and the closing Remark, so
@@ -46,12 +46,13 @@ paragraphs of the text.
   `T_an`, DMM94, Cor. 2.11); decision S2.
 - **Generality.** The construction of the model (M3) is stated for every `T` with
   `Hypogenous T ℚ` and `Epigenous T T_exp`, given an `ℝ`-model and an expansion of `𝕄` as above.
-  It is then instantiated at `T_an^D`. A field of exponents larger than `ℚ` needs the special
-  expansion of the paragraph after Definition 2.2. That expansion is optional; see S3.
+  It is then instantiated at `T_an^D`. A field of exponents larger than `ℚ` is held by the author
+  (decision S3) and not started.
 - **Saturation.** Where a result of Sections 2–4 assumes saturation, it is applied to a
   `κ`-saturated elementary extension `𝕌 ≽ 𝕄`, with `κ = (2^ℵ₀)⁺`. Such an extension exists by
-  generalized Euler's `SaturatedExtension.exists_extension`. The base is `S = 𝕄` inside `𝕌`, so
-  `S`-definable sets of `𝕌` correspond to definable sets of `𝕄` (decision S5).
+  generalized Euler's `SaturatedExtension.exists_extension`. The base is `S = 𝕄` inside `𝕌`.
+  `𝕄`-definable sets and bijections of `𝕌` correspond to definable sets and bijections of `𝕄`;
+  this correspondence is a target (decision S5, as amended by the author).
 - Lean names below are in the namespace `PseudoExp.Section1`; Section 2 names are relative to
   `PseudoExp.Section2`.
 
@@ -73,11 +74,11 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
     instances are built from the terms (**plan**, no citation).
   - `complete`: `TanD` axiomatizes `Th(ℝ_an^D)` (**cited**, DMM94: `T_an` is universally
     axiomatizable in `L_an^D`).
-  - `qe`: quantifier elimination for `Th(ℝ_an^D)` (**cited**, DMM94; Denef–van den Dries 1988),
+  - `qe`: quantifier elimination for `Th(ℝ_an^D)` (**cited**, DMM94),
     moved to `TanD` by `complete` (**plan**).
-  - `ominimal`: every model is o-minimal (**cited**: van den Dries 1986 for `ℝ_an`, with
+  - `ominimal`: every model is o-minimal (**cited**: DMM94 for `ℝ_an`, with
     Knight–Pillay–Steinhorn 1986 for all models).
-  - `polynomiallyBounded`: every model is polynomially bounded (**cited**: van den Dries 1986 for
+  - `polynomiallyBounded`: every model is polynomially bounded (**cited**: DMM94 for
     `ℝ_an`; Miller 1996, the growth dichotomy, for all models, since a model that defines an
     exponential would make `ℝ_an` define one).
   - `powers`: in every model, `graph q` defines the rational powers with the scalar laws. The
@@ -85,12 +86,12 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
     of positive roots holds in any ordered field (**plan**, no citation).
   - `exponents_full`: in `ℝ_an`, every multiplicative map `ℝ^{>0} → ℝ^{>0}` that is definable
     without parameters is `x ↦ x^q` with `q ∈ ℚ` (**cited**: the field of exponents of `ℝ_an` is
-    `ℚ`, Miller 1994, from DMM94's Puiseux expansions). It is moved to every model through
+    `ℚ`, Miller 1994, *Expansions of the real field with power functions*). It is moved to every model through
     `complete`: "the formula defines a multiplicative map of the positive elements" is a sentence
     (**plan**).
 - **Also.** `PowersMatchOrder (hypogenous_TanD h)` (Section 2, `TCVFGamma`): for `E = ℚ`,
   `0 < q` exactly when `x^q > 1` for `x > 1` (**plan**).
-- **Status.** Not started.
+- **Status.** **Proved**: `hypogenous_TanD`, `powersMatchOrder_TanD` (module `Hypogenous`), with `hasOrderedFieldStructure_TanD`, `namedFieldPowers_TanD`, `exponents_full_TanD`. The cited facts are the fields of `DMMFacts`.
 
 ### M2. The intended `T_exp` is epigenous
 
@@ -105,9 +106,8 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
   - `complete`, `qe`: DMM94, the universal axiomatization of `T_an(exp, log)` and its quantifier
     elimination, read in `L_an^D(exp, log)` (**cited**). `⁻¹` and `ⁿ√` have quantifier-free
     definitions, so adding them preserves both properties.
-  - `ominimal`: every model is o-minimal (**cited**: van den Dries–Miller 1994 or DMM94, with
-    Knight–Pillay–Steinhorn 1986).
-- **Status.** Not started.
+  - `ominimal`: every model is o-minimal (**cited**: DMM94, with Knight–Pillay–Steinhorn 1986).
+- **Status.** **Proved**: `epigenous_TexpD` (module `Hypogenous`), with `onTheory_TanD_subset`, `expLogLaws_TexpD` (module `ExpLaws`).
 
 ### M3. A model of `TKVF` on the Hahn field
 
@@ -129,10 +129,9 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
   - `K_models`: `K` with `exp`, `log` is isomorphic to `(ℝ, exp, log)` (**plan**).
   - `tconvex`: the valuation ring `{|vv x| ≤ 1}` is the convex hull of `K`, and the convex hull of
     an elementary substructure is `T`-convex (**cited**, van den Dries–Lewenberg 1995, (2.7);
-    generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`). The short proof via
-    elementarity and compactness of `[-r, r] ⊆ ℝ` may replace the citation (decision S4).
+    generalized Euler's `ConvexHullOfElementarySubstructureIsTConvex`; decision S4).
   - `power_scheme`: Section 2's `power_scheme_of_rat`, since `E = ℚ` (**import**).
-- **Status.** Not started.
+- **Status.** **Proved**: `hahnTKVFModel`, `hahnSignedValuedData`, and for the intended theories `exists_hahnTKVFModel_an` (module `HahnModel`). The `L_T`-structure on `𝕄` is an explicit argument (`e : ℝ ↪ₑ[L] 𝕄` with `e = hC`, and the terms interpreted as the Hahn operations); for `T_an^D` it comes from the cited `HahnExpansion`.
 
 ### M4. `TKVF` is satisfiable
 
@@ -143,13 +142,13 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
   universe of `TKVFModel.isSatisfiable` and of `Theory.IsSatisfiable` for `LTK LanD`.
 - **Consequences** (**bridge**): the hypotheses `IsSatisfiable` of `isComplete_TKVF` and
   `exists_prime_model_TKVF` are discharged for the intended theories.
-- **Status.** Not started.
+- **Status.** **Proved**: `isSatisfiable_TKVF_an`; consequences `isComplete_TKVF_an`, `exists_prime_model_TKVF_an` (module `HahnModel`).
 
 ### M5. `TCVF^♭` is satisfiable
 
 - **Lean.** `isSatisfiable_TCVFflat_an`, from Section 2's `TKVFModel.flat_modelsTheory`. In the
   model `M^♭`, `Γ = K` and `acπ = id`, which is the paper's identification of `Γ_0` with `ℝ`.
-- **Status.** Not started.
+- **Status.** **Proved**: `exists_model_TCVFflat_an` (module `HahnModel`).
 
 ### M6. Saturated models
 
@@ -163,8 +162,8 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
 
 ### M7. The intended model as recorded in the README
 
-The README says `T = Th(ℝ_an)`. In Lean `T` is its universal part (S1). The model is unchanged, but
-the README's line is read this way. This is reported to the author.
+In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author on 30 November
+2026); the README's line is corrected accordingly. The model is unchanged.
 
 ## P · The paragraphs of Section 1
 
@@ -182,7 +181,7 @@ the README's line is read this way. This is reported to the author.
     `Lan →ᴸ LanD`.
   - `TanD ⊨ Tan` along the inclusion (**plan**, from `complete`).
 - **Prerequisites.** The facts are **cited** as in M1.
-- **Status.** Not started.
+- **Status.** **Definitions in place** (`RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`); the facts on `T_an` are cited (`DMMFacts`). `TanD ⊨ Tan` along `lanToLanD` is not stated yet.
 
 ### P2. The Hahn field `ℝ((t^ℝ))`
 
@@ -212,7 +211,7 @@ the README's line is read this way. This is reported to the author.
      interpretation is **not formalized** for now (decision S2): Taylor expansions at standard
      parts, multivariate summable families of Hahn series. If wanted, vdD–S, Prop. 10.4 (`G`
      archimedean) shows that the cited expansion is the natural one.
-- **Status.** Not started.
+- **Status.** 1, 2 and the order: in place (`RealHahn`, `hC`, `hC_le_hC`, `ord_le_ord_of_le`); 3: the valuation ring as `{ord ≥ 0}` is `hahn_valuationSubring_iff` (module `HahnModel`), as the convex hull of `ℝ` (`exists_hC_le_le_iff`). 4, 5: not started. 6: cited (`HahnExpansion`).
 
 ### P3. A hypogenous `T`; the expansion of `ℝ((t^ℝ))`; `T`-convexity of `𝒪`
 
@@ -229,8 +228,8 @@ the README's line is read this way. This is reported to the author.
     embedding `ℝ ↪ₑ[L] 𝕄` equal to `C`, and the terms interpreted as the Hahn operations and
     order. For `T_an^D` it is the `L_an^D`-reduct of the expansion in vdD–S. The field of
     exponents is `ℚ`, and `ℝ` is an ordered `ℚ`-vector space.
-  - `hahnRing_tConvex`: from vdD–L (2.7) (**cited**, or proved; S4).
-- **Status.** Not started.
+  - `hahnRing_tConvex`: from vdD–L (2.7) (**cited**; S4).
+- **Status.** `HahnExpansion` and `T`-convexity (through `VdDL27`, in `hahnTKVFModel`) are in place (module `HahnModel`). `HypogenousPaper` (S7): not started.
 
 ### P4. `RV`, `rv`, leading terms, `ac`, and the order on `RV`
 
@@ -295,7 +294,7 @@ the README's line is read this way. This is reported to the author.
   supply of such theories.
 - **Lean.** `TexpD` and `epigenous_TexpD` (M2). The "ample supply" is a cited remark (**not
   formalized**).
-- **Status.** Not started.
+- **Status.** `TexpD` and `epigenous_TexpD` are **proved** (M2).
 
 ### P8. `exp` on `𝒪`, `log`, and the power functions (1.1), (1.2)
 
@@ -334,7 +333,7 @@ the README's line is read this way. This is reported to the author.
 - **Lean.** `hahnΔ`, with `π_mul`, `vv_π`, `ac_π` from M3. `acπ = id` on `K` is the `TKVF` form
   of (Ax♭ 6), and the `T_exp`-isomorphism is M5's `M^♭`, with `Γ = K`. A two-sorted version with
   `Γ = ℝˣ ∪ {0}` itself is the composite with P5.2 (**plan**).
-- **Status.** Not started.
+- **Status.** In the `TKVF` form, **proved** as fields of `hahnSignedValuedData` (`π_mul`, `vv_π`, `ac_π`). `hahnΔ` and the two-sorted version: not started.
 
 ### P10. Remark on cross-sections and `acπ`
 
@@ -433,8 +432,9 @@ No claim (**remark**).
   hypotheses for `T_an^D`: those of Theorems 2.13 and 4.2, Remark 2.14, `YinCor56`,
   `YinLemma324`, `TermContinuity`, `VdDFamily`, `YinLemma524` and `YinLemma526` (**import** and
   **bridge**).
-- **Optional** (decision S5): `S`-definable sets and bijections in `𝕌` correspond to definable
-  sets and bijections of `𝕄`, by elementarity. This makes `VF_*` literally the category of
+- **Target** (decision S5, as amended by the author): `𝕄`-definable sets and `𝕄`-definable
+  bijections of `𝕌` correspond to definable sets and definable bijections of `𝕄`, by
+  elementarity (**plan**). P17 then states the diagram for the paper's `VF_*`, the category of
   definable sets in `ℝ((t^ℝ))`.
 - **Status.** Not started. It needs Section 4 to be built (see REUSE, §5).
 
@@ -446,5 +446,6 @@ No claim (**remark**).
 3. P4, P5, P9, P10, P12: `RV`, `Γ`, the order, `Δ`, the `TCVF`-model.
 4. P8, P11, P13, P14: `exp` on `𝒪`, tempered powers, the derivative, `ϱ_a`.
 5. M6, P16, P17: saturated models and the two highlighted results (P17 imports Section 4).
-6. Optional, on the author's request: the natural interpretation (P2.6), the paper's
-   definition of hypogenous (P3), `ℰ ≠ ℚ` (S3), and the closing Remark.
+6. On the author's request only: the natural interpretation (P2.6) and the closing Remark.
+   The paper's definition of hypogenous (P3, S7) comes after the main goal. A field of exponents
+   larger than `ℚ` is held by the author (S3).
