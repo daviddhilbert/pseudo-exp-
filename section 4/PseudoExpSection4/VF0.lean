@@ -15,8 +15,9 @@ public import PseudoExpSection2.DimensionExamples
 * `liftOne_zero_iso_iff`, `liftOne_zero_inDim`, `Hyp4.exists_liftOne_zero`: `𝕃_0` is fully
   faithful from `Def^C_K` to `VF_*`, lands in `VF_0`, and every object of `VF_0` is isomorphic to
   some `𝕃_0(X)`. So `𝕃_0` is an equivalence of `Def^C_K` with `VF_0`.
-* `Hyp4.vf0Equiv`: on classes, `gsk Def^C_K = 𝒪 ≃+` the classes of `VF_0` in `gsk VF_*`
-  (`Hyp4.mem_vf0Hom_mrange`).
+* `Hyp4.vf0Equiv`: on classes, `gsk Def^C_K ≃+*` the sub-semiring of `gsk VF_*` formed by the
+  classes of `VF_0` (`Hyp4.mem_vf0RingHom_rangeS`), `[X] ↦ [𝕃_0(X)]` (`Hyp4.vf0Equiv_mk`); the
+  semiring structure of `gsk VF_*` is `Hyp4.gvfSemiring` (disjoint union and product).
 -/
 
 @[expose] public section
@@ -48,8 +49,8 @@ theorem Hyp4K.edef_over (H : D.Hyp4K S) (U : D.KObj S) :
     letI := D.kExpLogStructure
     {k : D.kSubstructure | (k : M) ∈ S}.Definable (Lexp L) (D.toK U.carrier) := by
   classical
-  letI := D.kExpLogStructure
-  letI := D.toLTKStructure
+  let := D.kExpLogStructure
+  let := D.toLTKStructure
   have hE := edef_toK H.ms H.thmA H.p58 H.l328 H.cell H.tconvex H.res H.val U.tkDef
   obtain ⟨q, c, θ, hθ⟩ := exists_formula_of_definable hE
   obtain ⟨hfun, hrel⟩ := kExp_compat (D := D)
@@ -57,7 +58,7 @@ theorem Hyp4K.edef_over (H : D.Hyp4K S) (U : D.KObj S) :
   have hreal : ∀ v : Fin U.m ⊕ Fin q → D.kSubstructure,
       θ'.Realize (fun a => (v a : M)) ↔ θ.Realize v := by
     intro v
-    letI : (Lexp L).Structure (D.kSubstructure : Set M) :=
+    let : (Lexp L).Structure (D.kSubstructure : Set M) :=
       inferInstanceAs ((Lexp L).Structure D.kSubstructure)
     have := realize_relativizeMap (expToTK L) (kSym L) (S := (D.kSubstructure : Set M))
       (fun x => Iff.rfl) hfun hrel θ v (default : Fin 0 → D.kSubstructure)
@@ -261,13 +262,38 @@ theorem Hyp4.mem_vf0Hom_mrange (H : D.Hyp4 S) (hd : D.DimHyp) (x : GVF H.closed)
     obtain ⟨X, hX⟩ := H.exists_liftOne_zero hd A hA
     exact ⟨H.toHyp4K.kcls X, by rw [H.toHyp4K.vf0Hom_kcls]; exact (Quotient.sound hX).symm⟩
 
-/-- **The paragraph after Definition 4.1, on classes**: `gsk Def^C_K ≅` the classes of `VF_0`
-(`Hyp4.mem_vf0Hom_mrange`), as additive monoids. -/
-noncomputable def Hyp4.vf0Equiv (H : D.Hyp4 S) : GK H.toHyp4K ≃+ AddMonoidHom.mrange H.toHyp4K.vf0Hom :=
-  (GK.equiv H.toHyp4K).toAddEquiv.trans
-    (AddEquiv.ofBijective (AddMonoidHom.mrangeRestrict H.toHyp4K.vf0Hom)
-      ⟨fun c c' h => H.toHyp4K.vf0Hom_injective (congrArg Subtype.val h),
-        AddMonoidHom.mrangeRestrict_surjective H.toHyp4K.vf0Hom⟩)
+/-- `𝒪 → gsk VF_*`, `[X] ↦ [𝕃_0(X)]`, as a semiring homomorphism. -/
+noncomputable def Hyp4.vf0RingHom (H : D.Hyp4 S) :
+    letI := H.gvfSemiring
+    DimEuler →+* GVF H.closed :=
+  letI := H.gvfSemiring
+  H.lbarRingHom.comp Polynomial.C
+
+theorem Hyp4.vf0RingHom_apply (H : D.Hyp4 S) (c : DimEuler) :
+    (letI := H.gvfSemiring; H.vf0RingHom c) = H.toHyp4K.vf0Hom c := rfl
+
+/-- The image of `𝒪` in `gsk VF_*`, a sub-semiring, is the set of classes of `VF_0`. -/
+theorem Hyp4.mem_vf0RingHom_rangeS (H : D.Hyp4 S) (hd : D.DimHyp) (x : GVF H.closed) :
+    (letI := H.gvfSemiring; x ∈ H.vf0RingHom.rangeS) ↔ ∃ A : D.VFObj S, A.InDim 0 ∧ ⟦A⟧ = x := by
+  let := H.gvfSemiring
+  rw [RingHom.mem_rangeS, ← H.mem_vf0Hom_mrange hd x, AddMonoidHom.mem_mrange]
+  rfl
+
+/-- **The paragraph after Definition 4.1, on classes**: `gsk Def^C_K ≅` the sub-semiring of
+`gsk VF_*` formed by the classes of `VF_0` (`Hyp4.mem_vf0RingHom_rangeS`), as semirings,
+`[X] ↦ [𝕃_0(X)]` (`Hyp4.vf0Equiv_mk`). -/
+noncomputable def Hyp4.vf0Equiv (H : D.Hyp4 S) :
+    letI := H.gvfSemiring
+    GK H.toHyp4K ≃+* H.vf0RingHom.rangeS :=
+  letI := H.gvfSemiring
+  (GK.equiv H.toHyp4K).trans
+    (RingEquiv.ofBijective H.vf0RingHom.rangeSRestrict
+      ⟨fun _ _ h => H.toHyp4K.vf0Hom_injective (congrArg Subtype.val h),
+        H.vf0RingHom.rangeSRestrict_surjective⟩)
+
+theorem Hyp4.vf0Equiv_mk (H : D.Hyp4 S) (X : D.KObj S) :
+    (letI := H.gvfSemiring; (H.vf0Equiv ⟦X⟧ : GVF H.closed)) = ⟦liftOne H.closed 0 X⟧ :=
+  H.toHyp4K.vf0Hom_kcls X
 
 end TKVFModel
 

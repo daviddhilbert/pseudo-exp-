@@ -7,11 +7,13 @@ public import PseudoExpSection4.TagAdd
 
 * `RelUnaryV`: Definition 4.15 (relatively unary in the `(i, i)`-coordinate, with `A' = A`) for
   sets `A ⊆ VF^n × KΔ^m`, `B ⊆ VF^n × KΔ^{m'}` in the representation of the standard
-  contractions. `RUChainV`: a composition of such bijections.
-* `Lemma417Input`: **Lemma 4.17** (cited input): a definable bijection `f : A → B` is, on the
-  pieces of a definable finite partition of `A`, a composition of relatively unary bijections.
-  The paper derives it from Yin I, Lemma 5.24, by a `K`-partition and compactness; this
-  derivation is not formalized.
+  contractions; `relUnaryV_iff_relUnary`: it is `RelUnary` with `A' = A`, `B' = B`, `j = i`
+  (and `B` definable). `RUChainV`: a composition of such bijections.
+* `Lemma417Input`: **Lemma 4.17**, the form used in this file: a definable bijection
+  `f : A → B` is, on the pieces of a definable finite partition of `A`, a composition of
+  relatively unary bijections. It is derived from Yin I, Lemma 5.24 (the cited `YinLemma524`),
+  by a `K`-partition and compactness, as in the paper: `Hyp4X.lemma417Input_of_yin`
+  (`Lemma417Full`).
 * `Hyp4X.contrVal_eq_of_relUnary`: a relatively unary bijection does not change the class of a
   standard contraction (Corollary 4.22 in an order that starts with the coordinate `i`, and the
   independence of the order).
@@ -64,6 +66,46 @@ structure RelUnaryV (D : TKVFModel hT hexp M) (S : Set M) {n m m' : ℕ} (i : Fi
   bij : Set.BijOn G A B
   unary : ∀ x ∈ A, ∀ j, j ≠ i → G x (Fin.castAdd m' j) = x (Fin.castAdd m j)
 
+/-- `RelUnaryV` is Definition 4.15 in the form `RelUnary` (module `RelUnary`) with `A' = A`,
+`B' = B` and `j = i`, read in `M^(k+1+m)` and `M^(k+1+m')`; `RelUnaryV` also records that `B` is
+definable. -/
+theorem relUnaryV_iff_relUnary {k m m' : ℕ} (i : Fin (k + 1)) (A : Set (Fin (k + 1 + m) → M))
+    (B : Set (Fin (k + 1 + m') → M)) (G : (Fin (k + 1 + m) → M) → (Fin (k + 1 + m') → M)) :
+    D.RelUnaryV S i A B G ↔
+      D.RelUnary S (Nat.le_add_right (k + 1) m) (Nat.le_add_right (k + 1) m') A A B B i i G ∧
+        D.TKDef S B := by
+  have htail : ∀ {q : ℕ} (X : Set (Fin (k + 1 + q) → M)), D.KTail X ↔ D.KDTail k X := by
+    intro q X
+    constructor
+    · intro h x hx l hl
+      obtain ⟨l', rfl⟩ : ∃ l' : Fin q, Fin.natAdd (k + 1) l' = l :=
+        ⟨⟨l.val - (k + 1), by omega⟩, Fin.ext (by simp; omega)⟩
+      refine h (fun r => x (Fin.castAdd q r)) (fun r => x (Fin.natAdd (k + 1) r)) ?_ l'
+      show Fin.append _ _ ∈ X
+      convert hx using 1
+      funext z
+      refine Fin.addCases (fun r => ?_) (fun r => ?_) z <;> simp
+    · intro h a c hc l
+      have := h _ hc (Fin.natAdd (k + 1) l) (by simp)
+      rwa [Fin.append_right] at this
+  have hcast : ∀ {q : ℕ} (j : Fin (k + 1)),
+      (Fin.castLE (Nat.le_add_right (k + 1) q) j : Fin (k + 1 + q)) = Fin.castAdd q j :=
+    fun _ => Fin.ext rfl
+  constructor
+  · intro h
+    refine ⟨⟨subset_rfl, subset_rfl, (htail A).mp h.tailA, (htail B).mp h.tailB, h.defA, h.defA,
+      h.tkFunV, h.bij, h.bij.image_eq, fun x hx => absurd hx.1 hx.2, fun x hx => ?_⟩, h.defB⟩
+    funext r
+    simp only [prOther, hcast]
+    exact h.unary x hx _ (Fin.succAbove_ne i r)
+  · rintro ⟨h, hB⟩
+    refine ⟨h.defA, hB, (htail A).mpr h.tailA, (htail B).mpr h.tailB, h.tkFunV, h.bij,
+      fun x hx j hj => ?_⟩
+    obtain ⟨r, rfl⟩ := Fin.exists_succAbove_eq hj
+    have := congrFun (h.unary x hx) r
+    simp only [prOther, hcast] at this
+    exact this
+
 /-- A composition of relatively unary bijections, from `A` onto `C`, with composite `F`. -/
 inductive RUChainV (D : TKVFModel hT hexp M) (S : Set M) (n : ℕ) : (m m' : ℕ) →
     Set (Fin (n + m) → M) → Set (Fin (n + m') → M) →
@@ -74,9 +116,11 @@ inductive RUChainV (D : TKVFModel hT hexp M) (S : Set M) (n : ℕ) : (m m' : ℕ
       {F : (Fin (n + m') → M) → (Fin (n + m'') → M)} (hG : D.RelUnaryV S i A B G)
       (hF : RUChainV D S n m' m'' B C F) : RUChainV D S n m m'' A C (F ∘ G)
 
-/-- **Lemma 4.17** (cited input): for `S`-definable `A ⊆ VF^k × KΔ^m`, `B ⊆ VF^k × KΔ^{m'}`
-(`k ≥ 1`) and an `S`-definable bijection `f : A → B`, there is an `S`-definable finite partition
-`(P t)` of `A` such that each `f ↾ P t` is a composition of relatively unary bijections. -/
+/-- **Lemma 4.17**, the form used in this file: for `S`-definable `A ⊆ VF^k × KΔ^m`,
+`B ⊆ VF^k × KΔ^{m'}` (`k ≥ 1`) and an `S`-definable bijection `f : A → B`, there is an
+`S`-definable finite partition `(P t)` of `A` such that each `f ↾ P t` is a composition of
+relatively unary bijections. It is derived from Yin I, Lemma 5.24, in
+`Hyp4X.lemma417Input_of_yin`. -/
 def Lemma417Input (D : TKVFModel hT hexp M) (S : Set M) : Prop :=
   ∀ {n₀ m m' : ℕ} (A : Set (Fin (n₀ + 1 + m) → M)) (B : Set (Fin (n₀ + 1 + m') → M))
     (f : (Fin (n₀ + 1 + m) → M) → (Fin (n₀ + 1 + m') → M)),

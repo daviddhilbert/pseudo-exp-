@@ -92,6 +92,13 @@ On 29 November 2026 the author approved all nine proposals below as stated.
 | **U8** | Representation of standard contractions | The ambient arity is kept. A contraction step replaces the moved coordinate by `lg` of its image (a point of `KΔ`) and raises the degree where that coordinate is not frozen. A relatively special map is an `S`-definable map whose restriction to each fiber `A_a` is a chain valid over `tkClosure (S ∪ range a)`, all of one length (shorter chains padded with empty components). Graded `KΔ`-coordinates become objects of `Λ[≤ k]` through `av`. Intermediate stages are sets in `VF^n × KΔ^m` with graded `KΔ`-coordinates (Yin I's head start). |
 | **U9** | Building against committed Section 3 | Section 4 requires `../section 3` by path, so `lake build` here also builds Section 3 in Section 3's own `.lake`, which the Section 3 session uses at the same time. Proposal: set up `section 4/.lake/packages` as Section 3 did (APFS clones of Section 3's packages, no download), and run Section 4's builds in a snapshot under `section 4/.scratch/` that holds the committed Section 3 (from `git archive HEAD`) with a clone of its build, until Section 3 is finished. Nothing outside `section 4` is written. |
 
+Note of 30 November 2026 on U4 (option (a) was taken). Only `BlowupSteps`, `blowupSteps_trans` and
+`blowup_exact_grid` are used (Lemma 4.13). The copies of `contraction_order_of_adjacent_exchange`
+and `contraction_class_along_unary_chain` were removed: the independence of the order of
+contraction (`OrderIndep`) and the chain step (`Hyp4X.contrVal_eq_of_chain`) are proved directly,
+without them. The source file, `BlowupIteration.lean`, is
+the same at revision `b2682573` and at release v1.0.2 (`1a631ea`).
+
 ## 5. Size
 
 Section 3 needed about sixty modules for special bijections. Section 4 adds the concrete

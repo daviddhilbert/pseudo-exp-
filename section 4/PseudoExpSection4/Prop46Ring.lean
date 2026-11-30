@@ -12,7 +12,9 @@ public import PseudoExpSection4.GroupRing
   operations, so no use is made of Lemma 4.17 (unlike `Hyp4X.gvfCommSemiring`, which goes through
   `∫`). The two structures have the same operations.
 * `Hyp4.lbarRingHom`, `Hyp4.lbarRingHom_surjective`: **Proposition 4.6**: `𝕃` induces a
-  surjective semiring homomorphism `gsk Λ[*] = 𝒪[X] → gsk VF_*`.
+  surjective semiring homomorphism `𝒪[X] → gsk VF_*`; `Hyp4.liftRingHom`,
+  `Hyp4.liftRingHom_mk`, `Hyp4.liftRingHom_surjective`: the same on the semiring `gsk Λ[*]`
+  itself (`GLam`), `[U] ↦ [𝕃U]`.
 * `Hyp4X.ggkRingEquiv`: **Theorem 4.26, groupification**: `ggk VF_* ≃+* ℤ`, with the
   multiplication for which `of : gsk VF_* → ggk VF_*` is multiplicative (`Hyp4X.ggk_of_mul`).
 -/
@@ -66,6 +68,7 @@ theorem Hyp4K.lbar_pow (H : D.Hyp4K S) (p : DimEuler[X]) (n : ℕ) :
     rfl
 
 /-- **`gsk VF_*` is a commutative semiring**, transported along `𝕃` (onto by Proposition 4.6). -/
+@[instance_reducible]
 noncomputable def Hyp4.gvfSemiring (H : D.Hyp4 S) : CommSemiring (GVF H.closed) :=
   Function.Surjective.commSemiring H.toHyp4K.lbar H.prop_4_6 (map_zero _) H.toHyp4K.lbar_one
     (map_add _) H.toHyp4K.lbar_mul (fun n x => map_nsmul _ n x) H.toHyp4K.lbar_pow
@@ -87,6 +90,24 @@ theorem Hyp4.lbarRingHom_apply (H : D.Hyp4 S) (p : DimEuler[X]) :
 theorem Hyp4.lbarRingHom_surjective (H : D.Hyp4 S) :
     (letI := H.gvfSemiring; Function.Surjective H.lbarRingHom) :=
   H.prop_4_6
+
+/-- **Proposition 4.6**: `𝕃` as a semiring homomorphism `gsk Λ[*] → gsk VF_*`,
+`[U] ↦ [𝕃U]` (`Hyp4.liftRingHom_mk`). -/
+noncomputable def Hyp4.liftRingHom (H : D.Hyp4 S) :
+    letI := H.gvfSemiring
+    GLam H.toHyp4K →+* GVF H.closed :=
+  letI := H.gvfSemiring
+  H.lbarRingHom.comp (GLam.equiv H.toHyp4K).toRingHom
+
+theorem Hyp4.liftRingHom_mk (H : D.Hyp4 S) (U : D.LamObj S) :
+    (letI := H.gvfSemiring; H.liftRingHom ⟦U⟧) = ⟦liftG H.closed U.2⟧ :=
+  (H.toHyp4K.lift_class U.2).symm
+
+/-- **Proposition 4.6**: the semiring homomorphism `𝕃 : gsk Λ[*] → gsk VF_*` is onto. -/
+theorem Hyp4.liftRingHom_surjective (H : D.Hyp4 S) :
+    (letI := H.gvfSemiring; Function.Surjective H.liftRingHom) := by
+  let := H.gvfSemiring
+  exact H.lbarRingHom_surjective.comp (GLam.equiv H.toHyp4K).surjective
 
 /-- `∫` preserves the multiplication of `gsk VF_*` and the unit, so `e ∘ of` is multiplicative
 for the groupification `e : ggk VF_* ≃+ ℤ`. -/

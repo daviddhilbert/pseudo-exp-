@@ -1,6 +1,7 @@
 module
 
 public import PseudoExpSection4.Theorem426
+public import PseudoExpSection4.GradedSemiring
 
 /-!
 # Theorem 4.26: the semiring isomorphism
@@ -12,7 +13,10 @@ The product of `VF_*` is the Cartesian product `VFObj.prod`; on classes it is a 
   disjoint unions), `liftOne_prod` (`𝕃_i(X) × 𝕃_j(Y) ≅ 𝕃_{i+j}(X × Y)`).
 * `Hyp4K.mk_liftG_mul`: `[𝕃U] [𝕃V] = 𝕃([U] [V])`; so `𝕃 : 𝒪[X] → gsk VF_*` is multiplicative.
 * `Hyp4X.integralRing`: **Theorem 4.26**, the canonical isomorphism of Grothendieck semirings
-  `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`; `Hyp4X.integralRingIsp`: the same onto `gsk Λ[*] / isp`.
+  `∫ : gsk VF_* ≃+* 𝒪 ⌞ 𝒪`; `Hyp4X.integralRingIsp`: the same onto `gsk Λ[*] / isp`, the
+  quotient of the semiring `gsk Λ[*]` by the congruence `isp[*]` (Remark 4.12,
+  `Hyp4K.ispLamQuotEquiv`), with `∫ [A] = [U] / isp` iff `[A] = [𝕃U]`
+  (`Hyp4X.integralRingIsp_mk_eq_iff`).
 * `Hyp4X.gvfCommSemiring`: `gsk VF_*`, with the disjoint union and the product, is a commutative
   semiring (transported along `∫`).
 -/
@@ -359,10 +363,20 @@ theorem Hyp4X.integral_one (H : D.Hyp4X S) (hbij : H.BijInv) :
 noncomputable def Hyp4X.integralRing (H : D.Hyp4X S) (hbij : H.BijInv) : GVF H.closed ≃+* DimEuler2 :=
   { H.integral hbij with map_mul' := H.integral_mul hbij }
 
-/-- **Theorem 4.26**, onto `gsk Λ[*] / isp` (Remark 4.12). -/
+/-- **Theorem 4.26**, onto `gsk Λ[*] / isp`: the quotient of the semiring `gsk Λ[*]` by the
+semiring congruence `isp[*]` (Remark 4.12). -/
 noncomputable def Hyp4X.integralRingIsp (H : D.Hyp4X S) (hbij : H.BijInv) :
-    GVF H.closed ≃+* ispCon.Quotient :=
-  (H.integralRing hbij).trans ispQuotEquiv.symm
+    GVF H.closed ≃+* H.toHyp4K.ispLam.Quotient :=
+  (H.integralRing hbij).trans H.toHyp4K.ispLamQuotEquiv.symm
+
+/-- **Theorem 4.26**, the characterization: `∫ [A] = [U] / isp` if and only if `[A] = [𝕃U]`. -/
+theorem Hyp4X.integralRingIsp_mk_eq_iff (H : D.Hyp4X S) (hbij : H.BijInv) (A : D.VFObj S)
+    (U : D.LamObj S) :
+    H.integralRingIsp hbij ⟦A⟧ = ((⟦U⟧ : GLam H.toHyp4K) : H.toHyp4K.ispLam.Quotient) ↔
+      A.Iso (liftG H.closed U.2) := by
+  show H.toHyp4K.ispLamQuotEquiv.symm (H.integralRing hbij ⟦A⟧) = _ ↔ _
+  rw [RingEquiv.symm_apply_eq, H.toHyp4K.ispLamQuotEquiv_mk]
+  exact H.integral_mk_eq_iff hbij A U.2
 
 section Semiring
 
@@ -378,6 +392,7 @@ end Semiring
 
 /-- `gsk VF_*`, with the disjoint union and the product, is a commutative semiring (transported
 along `∫`, which is injective and preserves the operations). -/
+@[instance_reducible]
 noncomputable def Hyp4X.gvfCommSemiring (H : D.Hyp4X S) (hbij : H.BijInv) :
     CommSemiring (GVF H.closed) :=
   Function.Injective.commSemiring (H.integral hbij) (H.integral hbij).injective

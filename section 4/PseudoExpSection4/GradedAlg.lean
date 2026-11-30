@@ -9,7 +9,8 @@ public import Mathlib.RingTheory.Congruence.Hom
 # `gsk Λ[*] = 𝒪[X]` and the map onto `𝒪 ⌞ 𝒪`
 
 The Grothendieck semiring of `Λ[*]` is identified with the polynomial semiring `𝒪[X]` (the
-coefficient of `X^i` is the class of the degree-`i` part). This file contains the algebra used in
+coefficient of `X^i` is the class of the degree-`i` part; the isomorphism of semirings is
+`GLam.equiv`, module `GradedSemiring`). This file contains the algebra on `𝒪[X]` used in
 Definition 4.8 and Remark 4.12.
 
 * `gEuler : 𝒪[X] →+* ℤ`, `p ↦ Σ_i (−1)^i χ(p_i)`: the Euler characteristic `χ([U])` of
@@ -18,7 +19,7 @@ Definition 4.8 and Remark 4.12.
   `𝒪`; a class of positive top degree `k` goes to `(k, χ)` in the dominator. It is a surjective
   semiring homomorphism (`toDE2_surjective`), and `toDE2_eq_iff` describes its kernel: equal top
   degree, and equal class in top degree `0`, equal Euler characteristic in positive top degree.
-  Remark 4.12 identifies this kernel with `isp`.
+  Remark 4.12 identifies this kernel with `isp` (`Hyp4K.isp_iff`, `Hyp4K.ispLam_eq`).
 -/
 
 @[expose] public section
@@ -223,10 +224,11 @@ theorem toDE2_eq_iff (p q : DimEuler[X]) :
     · rintro ⟨h1, h2⟩; exact ⟨by omega, fun h => by omega, fun _ => h2⟩
     · rintro ⟨h1, -, h3⟩; exact ⟨by omega, h3 hp⟩
 
-/-- The semiring congruence on `gsk Λ[*]` given by `toDE2`; Remark 4.12 identifies it with `isp`. -/
+/-- The semiring congruence on `𝒪[X]` given by `toDE2`. Under `gsk Λ[*] ≅ 𝒪[X]` it is
+`isp[*]` (Remark 4.12, `Hyp4K.ispLam_eq`). -/
 noncomputable def ispCon : RingCon DimEuler[X] := RingCon.ker toDE2
 
-/-- `gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪` (Remark 4.12, once `isp` is identified with `ispCon`). -/
+/-- `𝒪[X] / ker toDE2 ≅ 𝒪 ⌞ 𝒪`; for `gsk Λ[*] / isp` itself see `Hyp4K.ispLamQuotEquiv`. -/
 noncomputable def ispQuotEquiv : ispCon.Quotient ≃+* DimEuler2 :=
   RingCon.quotientKerEquivOfSurjective toDE2 toDE2_surjective
 

@@ -11,7 +11,7 @@ public import PseudoExpSection4.Groupification
 * `Hyp4X.lbar_eq_iff`: `𝕃 p = 𝕃 q` in `gsk VF_*` if and only if `p` and `q` have the same image
   in `𝒪 ⌞ 𝒪` (Proposition 4.25 and Remark 4.12).
 * `Hyp4X.integral`: **Theorem 4.26**, the canonical isomorphism `∫ : gsk VF_* ≃+ 𝒪 ⌞ 𝒪`
-  (`= gsk Λ[*] / isp` by Remark 4.12, `ispQuotEquiv`), with `∫ [A] = [U] / isp` if and only if
+  (`≅ gsk Λ[*] / isp` by Remark 4.12, `Hyp4K.ispLamQuotEquiv`), with `∫ [A] = [U] / isp` if and only if
   `[A] = [𝕃U]` (`Hyp4X.integral_mk_eq_iff`).
 * `Hyp4X.integral_inDim`: for each `n`, `∫` maps the classes of `VF_n` bijectively onto the
   classes of `Λ[≤ n]` modulo `isp` (with Proposition 4.6 for `VF_n`).

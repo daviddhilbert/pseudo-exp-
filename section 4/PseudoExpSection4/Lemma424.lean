@@ -13,9 +13,10 @@ coordinates of the order `σ` is exchanging the last two `VF`-coordinates (`swap
   `𝕊⟨a⟩`, whose class is that of the fiber over `a` of the twice contracted set.
 * `Lemma423Input`: **Lemma 4.23**, for sets with graded `KΔ`-coordinates: a definable injection
   that keeps both `VF`-coordinates and the degree (relatively unary in both coordinates) after
-  which the two orders give standard contractions with the same class. The paper derives it from Yin I,
-  Lemma 5.26, by a `K`-partition and compactness; this derivation is not formalized, and the lemma
-  enters as a named hypothesis.
+  which the two orders give standard contractions with the same class in `𝒪 ⌞ 𝒪`, that is,
+  modulo `isp` (the paper states the equality in `gsk Λ[≤ 2]`). It is derived from Yin I,
+  Lemma 5.26 (the cited `YinLemma526`), by a `K`-partition and compactness:
+  `Hyp4X.lemma423Input_of_yin` (`Lemma423Derive`).
 * `Hyp4X.swap_two`: the case of two `VF`-coordinates (Lemma 4.23 and Corollary 4.22).
 * `Hyp4X.lemma_4_24`: **Lemma 4.24**: exchanging the first two coordinates of the order does not
   change the class of a standard contraction (Lemma 4.21 in the fibers over the other
@@ -294,11 +295,12 @@ end Swap
 
 section Swap2
 
-/-- **Lemma 4.23** (cited input), for sets with graded `KΔ`-coordinates over any base
+/-- **Lemma 4.23**, the form used in this file, for sets with graded `KΔ`-coordinates over any base
 `𝕊⟨F⟩` with `F` finite: every definable `A ⊆ VF^2 × KΔ^m` has a definable injection `f`,
 relatively unary in both coordinates (it keeps both `VF`-coordinates), into `VF^2 × KΔ^{m'}`,
 keeping the degree, such that `f(A)` has standard contractions in the two orders with the same
-class. The paper derives it from Yin I, Lemma 5.26, by a `K`-partition and compactness. -/
+class in `𝒪 ⌞ 𝒪` (modulo `isp`; the paper has the same class in `gsk Λ[≤ 2]`). It is derived
+from Yin I, Lemma 5.26, by a `K`-partition and compactness, in `Hyp4X.lemma423Input_of_yin`. -/
 def Lemma423Input (D : TKVFModel hT hexp M) (S : Set M) (Vd : VdDEuler D) : Prop :=
   ∀ F : Set M, F.Finite → ∀ {m : ℕ} (Fl : Finset (Fin m)) (A : Set (Fin (0 + 1 + 1 + m) → M)),
     D.TKDef (tkClosure D (S ∪ F)) A → D.KTail A →

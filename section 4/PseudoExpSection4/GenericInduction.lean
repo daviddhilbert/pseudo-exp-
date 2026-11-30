@@ -1,75 +1,27 @@
 module
 
 public import Mathlib.Logic.Relation
-public import Mathlib.Data.List.Perm.Basic
 
 /-!
 # Generic induction lemmas from generalized Euler
 
 Decision U4: these lemmas are copied, with their proofs, from generalized Euler
-(`daviddhilbert/generalized-Euler`, revision `b2682573`, Apache License 2.0), section 5:
+(`daviddhilbert/generalized-Euler`, revision `b2682573`, Apache License 2.0; the file is unchanged
+at release v1.0.2, `1a631ea`), section 5, `Section5/BlowupIteration.lean`:
 
-* `contraction_order_of_adjacent_exchange` and `contraction_class_along_unary_chain`, from
-  `Section5/ContractionOrderInduction.lean`. They are the two steps of the proof of Proposition 4.25:
-  order independence of contractions from adjacent exchanges, then a chain of relatively unary
-  bijections one map at a time.
-* `BlowupSteps`, `blowupSteps_trans` and `blowup_exact_grid`, from `Section5/BlowupIteration.lean`:
-  exact complementary lengths from a one-step diamond, the formal content of [Yin I, Lemma 5.29]
-  (Lemma 4.13).
+* `BlowupSteps`, `blowupSteps_trans` and `blowup_exact_grid`: exact complementary lengths from a
+  one-step diamond, the formal content of [Yin I, Lemma 5.29] (Lemma 4.13).
 
-They use nothing but Mathlib. Only the namespace is changed.
+They use nothing but Mathlib. Only the namespace is changed. Decision U4 also copied
+`contraction_order_of_adjacent_exchange` and `contraction_class_along_unary_chain`, from
+`Section5/ContractionOrderInduction.lean`; they were removed on 30 November 2026, unused: the
+independence of the order of contraction (`OrderIndep`) and the chains of relatively unary
+bijections (`Hyp4X.contrVal_eq_of_chain`) are proved directly.
 -/
 
 @[expose] public section
 
 namespace PseudoExp.Section4.Generic
-
-section ContractionOrder
-
-variable {I C : Type*} (equivClass : C → C → Prop) (he : Equivalence equivClass)
-
-include he in
-/-- Comparison after an arbitrary common prefix is sufficient for independence of the entire
-contraction order. -/
-theorem contraction_order_of_adjacent_exchange
-    (contract : List I → C)
-    (exchange : ∀ pre post i j,
-      equivClass (contract (pre ++ i :: j :: post)) (contract (pre ++ j :: i :: post)))
-    {a b : List I} (order : a.Perm b) :
-    equivClass (contract a) (contract b) := by
-  suffices h : ∀ pre, equivClass (contract (pre ++ a)) (contract (pre ++ b)) from h []
-  induction order with
-  | nil => intro pre; exact he.refl _
-  | cons i _ ih =>
-    intro pre
-    simpa only [List.append_assoc, List.singleton_append] using ih (pre ++ [i])
-  | swap i j post =>
-    intro pre
-    exact exchange pre post j i
-  | trans _ _ ih₁ ih₂ =>
-    intro pre
-    exact he.trans (ih₁ pre) (ih₂ pre)
-
-variable {F : Type*} (unaryArrow : F → F → Prop)
-
-include he in
-/-- Use an admissible contraction order at each relatively unary arrow and order independence at
-its two endpoints. -/
-theorem contraction_class_along_unary_chain
-    (canonical : F → C) (chosen : F → List I → C)
-    (compareOrder : ∀ a order, equivClass (canonical a) (chosen a order))
-    (compareUnary : ∀ a b, unaryArrow a b →
-      ∃ order, equivClass (chosen a order) (chosen b order))
-    {a b : F} (chain : Relation.ReflTransGen unaryArrow a b) :
-    equivClass (canonical a) (canonical b) := by
-  induction chain with
-  | refl => exact he.refl _
-  | @tail x y _ hxy ih =>
-    obtain ⟨order, eq⟩ := compareUnary x y hxy
-    exact he.trans ih (he.trans (compareOrder x order)
-      (he.trans eq (he.symm (compareOrder y order))))
-
-end ContractionOrder
 
 section BlowupGrid
 

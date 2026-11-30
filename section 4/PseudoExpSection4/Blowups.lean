@@ -12,13 +12,15 @@ Remark 4.12)
 * `Hyp4K.gcls U ∈ 𝒪[X]`: its class (the coefficient of `X^i` is `[U_i]`); `giso_iff`: two objects
   are isomorphic iff they have the same class (so `gsk Λ[≤ n]` is the set of polynomials of degree
   at most `n`, and `gsk Λ[*] = 𝒪[X]`).
-* `Hyp4K.Q`: `Q = Q⁺ ∪ Q⁻ ⊆ Λ ⊆ K²`, of class `(2, 2)`.
+* `Hyp4K.Q`: `Q = Q⁺ ∪ Q⁻ ⊆ Λ ⊆ K²`, of class `(2, 2)`; `Hyp4K.Q0`: `Q₀ = Q ∪ {0}`.
 * `Hyp4K.IsBlowup U W`: `W` is (isomorphic to) the blowup of `U` at a locus `C` in degree `j ≥ 1`:
   `W_j ≅ (U_j ∖ C) ⊎ (C × Q)`, `W_{j−1} ≅ U_{j−1} ⊎ C`, the other parts unchanged (Definition 4.7,
   with `F` the identity of `C`). `BlowupStar`: finitely many blowups. `Isp`: isomorphic blowups
   (Definition 4.11).
 * `Hyp4K.isp_iff`: `(U, V) ∈ isp` iff `U`, `V` have the same class in `𝒪 ⌞ 𝒪` (Remark 4.12).
-* `Hyp4K.lemma_4_9`, `Hyp4K.lemma_4_10`.
+* `Hyp4K.sig`, `Hyp4K.sig_eq_iff`: the signature `(dim_K U_i, χ(U_i))_i` (Definition 4.8), which
+  determines `U` up to isomorphism.
+* `Hyp4K.lemma_4_9`, `Hyp4K.lemma_4_9_sig`, `Hyp4K.lemma_4_10`.
 -/
 
 @[expose] public section
@@ -137,6 +139,31 @@ def Hyp4K.Q (H : D.Hyp4K S) : D.KObj S where
     rintro z (hz | hz)
     · exact H.Qplus.subK z hz
     · exact H.Qminus.subK z hz
+
+/-- `Q₀ = Q ∪ {0} ⊆ K²` (the notation before Definition 4.7; it is not used later in the
+section). -/
+def Hyp4K.Q0 (H : D.Hyp4K S) : D.KObj S where
+  m := 2
+  carrier := H.Q.carrier ∪ {0}
+  tkDef := by
+    have h0 := tkFun1_const (D := D) (α := Fin 2) H.zero_mem
+    refine H.Q.tkDef.union
+      (((tkDef_eq (tkFun1_var 0) h0).inter (tkDef_eq (tkFun1_var 1) h0)).congr ?_)
+    ext z
+    simp only [Set.mem_inter_iff, Set.mem_ofPred_eq, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨e0, e1⟩
+      funext i
+      fin_cases i
+      · simpa using e0
+      · simpa using e1
+    · rintro rfl
+      exact ⟨rfl, rfl⟩
+  subK := by
+    rintro z (hz | hz)
+    · exact H.Q.subK z hz
+    · rw [Set.mem_singleton_iff.mp hz]
+      exact fun _ => D.K.zero_mem
 
 /-- Invariance of the class under `S`-definable bijections, for sets with explicit arities. -/
 theorem Hyp4K.cls_eq_of_bijOn (H : D.Hyp4K S) {m m' : ℕ} {A : Set (Fin m → M)}
@@ -411,6 +438,24 @@ theorem Hyp4K.isp_iff (H : D.Hyp4K S) {n : ℕ} (U V : D.GObj S n) :
 /-- The Euler characteristic `χ([U]) = Σ (−1)^i χ(U_i)` of a graded object (Definition 4.8). -/
 noncomputable def Hyp4K.gchi (H : D.Hyp4K S) {n : ℕ} (U : D.GObj S n) : ℤ := gEuler (H.gcls U)
 
+/-- The signature `sig(U) = (dim_K U_i, χ(U_i))_i` of a graded object (Definition 4.8). -/
+noncomputable def Hyp4K.sig (H : D.Hyp4K S) {n : ℕ} (U : D.GObj S n) :
+    Fin (n + 1) → WithBot ℕ × ℤ :=
+  fun i => (H.dimK (U.part i), H.chi (U.part i))
+
+/-- Definition 4.8: by Theorem 4.2 the signature determines the object up to isomorphism. -/
+theorem Hyp4K.sig_eq_iff (H : D.Hyp4K S) {n : ℕ} (U V : D.GObj S n) :
+    H.sig U = H.sig V ↔ U.Iso V := by
+  constructor
+  · intro h i
+    have e := congrFun h i
+    simp only [Hyp4K.sig, Prod.mk.injEq] at e
+    exact (H.iso_iff _ _).mpr (DimEuler.ext_dim_euler e.1 e.2)
+  · intro h
+    funext i
+    have e := H.kcls_eq_of_iso (h i)
+    simp only [Hyp4K.sig, Hyp4K.dimK, Hyp4K.chi, e]
+
 /-- `U ∈* Λ[≤ n]`: the degree-`n` part is nonempty. -/
 def GObj.TopFull {n : ℕ} (U : D.GObj S n) : Prop := (U.part (Fin.last n)).carrier.Nonempty
 
@@ -473,7 +518,8 @@ theorem Hyp4K.not_isp_of_topFull (H : D.Hyp4K S) {n : ℕ} (hn : 0 < n) {U V : D
 
 /-- **Lemma 4.9** (with `l ≥ 3`, as approved). For `n > 0`, `U ∈* Λ[≤ n]`, integers `m_i` with
 `Σ_i (−1)^i m_i = 0`, and `l ≥ max{3, dim_K(U_i) + 2}`, some blowup `U♯` of `U` has
-`sig(U♯) = ((l − 2, m_0 + χ(U_0)), (l, m_1 + χ(U_1)), …, (l, m_n + χ(U_n)))`. -/
+`sig(U♯) = ((l − 2, m_0 + χ(U_0)), (l, m_1 + χ(U_1)), …, (l, m_n + χ(U_n)))`, stated part by
+part (with `Hyp4K.sig`: `Hyp4K.lemma_4_9_sig`). -/
 theorem Hyp4K.lemma_4_9 (H : D.Hyp4K S) {n : ℕ} (hn : 0 < n) (U : D.GObj S n)
     (hU : U.TopFull) (m : Fin (n + 1) → ℤ) (hm : ∑ i : Fin (n + 1), (-1) ^ (i : ℕ) * m i = 0)
     (l : ℕ) (hl : 3 ≤ l) (hdim : ∀ i, H.dimK (U.part i) + 2 ≤ WithBot.some l) :
@@ -529,6 +575,22 @@ theorem Hyp4K.lemma_4_9 (H : D.Hyp4K S) {n : ℕ} (hn : 0 < n) (U : D.GObj S n)
     refine ⟨?_, ?_⟩
     · unfold Hyp4K.dimK; rw [hcW i, this, DimEuler.dim_pos]; congr 1; omega
     · unfold Hyp4K.chi; rw [hcW i, this, DimEuler.euler_pos, hc i, hmN i]
+
+/-- **Lemma 4.9** in terms of signatures: some blowup `U♯` of `U` has
+`sig(U♯) = ((l − 2, m_0 + χ(U_0)), (l, m_1 + χ(U_1)), …, (l, m_n + χ(U_n)))`. -/
+theorem Hyp4K.lemma_4_9_sig (H : D.Hyp4K S) {n : ℕ} (hn : 0 < n) (U : D.GObj S n)
+    (hU : U.TopFull) (m : Fin (n + 1) → ℤ) (hm : ∑ i : Fin (n + 1), (-1) ^ (i : ℕ) * m i = 0)
+    (l : ℕ) (hl : 3 ≤ l) (hdim : ∀ i, H.dimK (U.part i) + 2 ≤ WithBot.some l) :
+    ∃ W, H.BlowupStar U W ∧
+      H.sig W = fun i => if i = 0 then (WithBot.some (l - 2), m 0 + H.chi (U.part 0))
+        else (WithBot.some l, m i + H.chi (U.part i)) := by
+  obtain ⟨W, hW, h0, h0', hi⟩ := H.lemma_4_9 hn U hU m hm l hl hdim
+  refine ⟨W, hW, funext fun i => ?_⟩
+  show (H.dimK (W.part i), H.chi (W.part i)) = _
+  split_ifs with hi0
+  · subst hi0
+    rw [h0, h0']
+  · rw [(hi i hi0).1, (hi i hi0).2]
 
 end TKVFModel
 

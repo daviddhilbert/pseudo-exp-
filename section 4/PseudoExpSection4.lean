@@ -49,6 +49,7 @@ public import PseudoExpSection4.OrderIndep
 public import PseudoExpSection4.TagAdd
 public import PseudoExpSection4.Prop425
 public import PseudoExpSection4.Theorem426
+public import PseudoExpSection4.GradedSemiring
 public import PseudoExpSection4.Theorem426Ring
 public import PseudoExpSection4.KPartReduct
 public import PseudoExpSection4.YinCited
@@ -68,6 +69,7 @@ public import PseudoExpSection4.LambdaPrime
 public import PseudoExpSection4.Lemma419Gen
 public import PseudoExpSection4.DimGraded
 public import PseudoExpSection4.Prop46Graded
+public import PseudoExpSection4.MainYinRing
 
 /-!
 # Section 4: Universal additive invariant

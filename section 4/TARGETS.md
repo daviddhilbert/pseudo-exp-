@@ -10,6 +10,11 @@ make are listed there.
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 Numbers are those of the manuscript (one counter for all numbered environments of the section).
 
+The **Lean.** lines were brought up to date with the code on 30 November 2026: they name the
+declarations that exist, and say where a statement was changed by a decision of the author.
+The proof plans and prerequisites are kept as they were planned. The [README](README.md) is the
+record of what is proved and under which hypotheses.
+
 ## How prerequisites are marked
 
 | Mark | Meaning |
@@ -31,10 +36,11 @@ Numbers are those of the manuscript (one counter for all numbered environments o
   `#(function symbols of L_TK) < κ`, as in Section 3's `Hyp38` (decision U7).
 - The cited hypotheses of Sections 2 and 3 are carried where their results are used:
   `TConvexQE`, `ResidualStep`, `ValuationalStep` (Theorem 2.13); `MarkerSteinhornTame`,
-  `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` (Remark 2.14); `OminimalDimInvariant`
-  (Remark 2.21 (d)); `TermContinuity`, `VFDimRankBound` (Remark 2.21 (a), the paragraph after
-  Corollary 3.5); `YinCor56`, `YinLemma324` (Section 3). The new cited hypotheses of this section are
-  `VdDEuler` (U2), `YinLemma524` and `YinLemma526` (U5).
+  `TheoremA`, `Prop58b`, `Lemma328`, `CellCover` (Remark 2.14); `TermContinuity`, `VFDimRankBound`
+  (Remark 2.21 (a), the paragraph after Corollary 3.5); `YinCor56`, `YinLemma324` (Section 3). The
+  new cited hypotheses of this section are `VdDEuler` (U2), `VdDFamily`, `YinLemma524` and
+  `YinLemma526` (U5). (`OminimalDimInvariant`, Remark 2.21 (d), was listed here in the plan; it is
+  not used.)
 - `S` is an elementary substructure: since `TKVF` eliminates quantifiers and `S` is a model
   (`TKVF.substructure_models`), every nonempty `S`-definable set has a point in `S`. This is used to
   move parameters into `S` (Theorem 4.2, the paragraph after Definition 4.1). **bridge**.
@@ -48,14 +54,14 @@ Motivation. No target.
 - **Statement.** `VF_n` has as objects the definable sets of dimension at most `n` and as
   morphisms the definable bijections between them; `VF_*` is the union over `n`.
 - **Lean.**
-  - `structure VFObj (n : ℕ)`: an arity `m`, a carrier `A : Set (Fin m → M)` with `TKDef S A` and
-    `D.dimDef A ≤ n` (Section 2's dimension, Remark 2.21 (a)).
-  - `VFObj.Iso A B : ∃ f, TKFunV S f ∧ Set.BijOn f A B`; an equivalence relation.
-  - Disjoint union (by a tag coordinate in `K`, padding arities) and Cartesian product, with
-    `dimDef (A ⊔ B) = max`, `dimDef (A × B) ≤ dimDef A + dimDef B`.
-  - The Grothendieck semigroup `GVF n := Quotient (VFObj.setoid n)` with `+` from `⊔`
-    (`AddCommMonoid`), and the Grothendieck semiring `GVFStar` of `VF_*` (`CommSemiring`), with the
-    maps `GVF n → GVFStar`.
+  - `VFObj`: an arity `m` and an `S`-definable carrier `A : Set (Fin m → M)`; `VFObj.InDim n`:
+    `D.dimDef A ≤ n` (Section 2's dimension), so `VF_n` is the full subcategory of `InDim n`.
+  - `VFObj.Iso`: an `S`-definable bijection; an equivalence relation.
+  - Disjoint union `VFObj.sigma` (by a tag coordinate in `K`, padding arities) and Cartesian
+    product `VFObj.prod`.
+  - `GVF hS`: the classes of `VF_*`, an `AddCommMonoid` under disjoint union, with the product as
+    multiplication; `Hyp4.gvfSemiring`: a commutative semiring. The classes of `VF_n` are the
+    classes of objects with `InDim n` (no separate type).
 - **Prerequisites:** `dimDef`, `remark_2_21_a_saturated` (Section 2, **import**); the behaviour of
   `dimDef` under `⊔`, `×`, subsets and definable bijections (**bridge**, from Section 2's dimension
   theory and generalized Euler's `projectionDimension`).
@@ -69,13 +75,13 @@ Motivation. No target.
 - **Lean.**
   - `structure KObj`: an arity `m` and `U : Set (Fin m → M)` with `TKDef S U` and `U ⊆ K^m`;
     isomorphisms are definable bijections. This is `Def^C_K` read inside `𝕌` (decision U1).
-  - `kObj_edef_over`: such a `U` is `L_exp`-definable in `K` with parameters from `K(𝕊)`. Proof:
-    Remark 2.14 gives parameters from `K`; the set of parameter tuples that define `U` is
+  - `Hyp4K.edef_over`: such a `U` is `L_exp`-definable in `K` with parameters from `K(𝕊)`.
+    Proof: Remark 2.14 gives parameters from `K`; the set of parameter tuples that define `U` is
     `S`-definable and nonempty, hence has a point in `S`.
-  - `vf0_equiv_kObj`: every object of `VF_0` is definably bijective to a `KObj` (Corollary 3.5 and
-    the paragraph after it put `A♯` in `KΔ^N`; `av` maps `KΔ` bijectively onto `Λ₀ ⊆ K²`), and a
-    morphism of `VF_0` between `KObj`s is a morphism of `Def^C_K`. Hence `GVF 0 ≃+ GK`, the
-    Grothendieck semiring of `KObj`.
+  - `Hyp4.vf0_equiv_kObj`: `𝕃_0` lands in `VF_0`, is fully faithful (`liftOne_zero_iso_iff`) and
+    essentially surjective onto `VF_0` (through Proposition 4.6 for `VF_n`).
+  - `Hyp4.vf0Equiv : GK ≃+*` the sub-semiring of `gsk VF_*` formed by the classes of `VF_0`
+    (`Hyp4.mem_vf0RingHom_rangeS`).
 - **Prerequisites:** `remark_2_14`, `bijOn_av` (Section 2, **import**); `cor_3_5`,
   `cor_3_5_dim_zero` (Section 3, **import**); elementarity of `S` (**bridge**).
 
@@ -83,9 +89,8 @@ Motivation. No target.
 
 - **Statement.** For objects `A`, `B` of `Def^C_K`, `[A] = [B]` if and only if
   `dim_K(A) = dim_K(B)` and `χ(A) = χ(B)`, where `χ` is the o-minimal Euler characteristic.
-- **Lean.** `theorem_4_2 (H : VdDEuler …) (U V : KObj) : KObj.Iso U V ↔ dimK U = dimK V ∧ χ U = χ V`.
-  - `dimK` is the projection dimension in `K` (Section 2's `remark_2_21_d` setting); `χ` is the
-    Euler characteristic supplied by `VdDEuler` (decision U2).
+- **Lean.** `theorem_4_2`: `U.Iso V ↔ H.dimK U = H.dimK V ∧ H.chi U = H.chi V`, with `Hyp4K.dimK`
+  and `Hyp4K.chi` read off the class `Hyp4K.kcls` supplied by `VdDEuler` (decision U2).
   - "⇒": the graph of an `S`-definable bijection is `L_exp(K)`-definable (Remark 2.14), and
     `VdDEuler` gives invariance.
   - "⇐": `VdDEuler` gives an `L_exp(K)`-definable bijection with parameters; the parameters that
@@ -100,15 +105,13 @@ Motivation. No target.
   `(0, 0)` (the class of `∅`) being absorbing. Its groupification is `ℤ`. The sub-semiring on
   `{0} × ℕ` is `ℕ`.
 - **Lean.**
-  - `inductive DimEuler | fin (b : ℕ) | pos (a : ℕ+) (b : ℤ)`, with `CommSemiring DimEuler`
-    (`(0, 0) = fin 0` absorbing).
-  - `kClass : GK ≃+* DimEuler`, `[U] ↦ (dim_K U, χ U)` (with `fin (card U)` in dimension `0` and
-    `fin 0` for `∅`). Injective by Theorem 4.2; surjective by explicit sets (finite sets, boxes,
-    disjoint unions); additive and multiplicative by `VdDEuler`.
-  - `DimEuler.euler : DimEuler →+* ℤ`, `(a, b) ↦ b`, and the groupification: every additive map
-    `DimEuler →+ G` into an abelian group factors uniquely through `euler`; equivalently
-    `Algebra.GrothendieckAddGroup DimEuler ≃+ ℤ` (decision U3).
-  - `ℕ →+* DimEuler`, `b ↦ fin b`, injective with image `{0} × ℕ`.
+  - `DimEuler` (constructors `zero`, `fin b` for `b + 1` points, `pos a b` for dimension `a + 1`
+    and `χ = b`), a `CommSemiring` with `zero` absorbing.
+  - `GK.equiv : GK ≃+* DimEuler`, `[U] ↦ Hyp4K.kcls U`; `GK.mk_add` (disjoint union),
+    `GK.mk_mul` (product).
+  - `DimEuler.euler : DimEuler →+* ℤ` and `DimEuler.groupEquiv : ggk 𝒪 ≃+ ℤ` (decision U3);
+    `DimEuler.ringEquiv` as rings.
+  - `DimEuler.ofNatHom : ℕ →+* DimEuler`.
 - **Prerequisites:** Theorem 4.2; `VdDEuler` (**cited**); the rest **bridge**.
 
 ## Definition 4.3 and Remark 4.4 · the categories `Λ[n]`, `Λ[≤ n]`, `Λ[*]`
@@ -116,24 +119,24 @@ Motivation. No target.
 - **Statement.** `Λ[n]` is a copy of `Def^C_K` for each `n`; `Λ[≤ n]` is the coproduct over
   `i ≤ n`, `Λ[*]` over all `n`. `[U]_n` is the class of `U` in `gsk Λ[n]`. An object of `Λ[≤ n]`
   is a coproduct `∐_{i ≤ n} U_i`, and `U ∈* Λ[≤ n]` means `U_n ≠ ∅`.
-- **Lean.** `structure GObj (n : ℕ)`: `part : Fin (n + 1) → KObj`; `GObj.Iso` degreewise;
-  `TopDeg U = n` for `U ∈* Λ[≤ n]`; padding `Λ[≤ n] → Λ[≤ n']` by empty parts; sums degreewise,
-  products by `(U × V)_k = ∐_{i + j = k} U_i × V_j`.
+- **Lean.** `GObj n`: `part : Fin (n + 1) → KObj`; `GObj.Iso` degreewise; `GObj.TopFull` for
+  `U ∈* Λ[≤ n]`; padding `GObj.pad` by empty parts; the graded disjoint union `Hyp4K.gsum` and
+  product `Hyp4K.gprod`, `(U × V)_k = ∐_{i + j = k} U_i × V_j`; objects of `Λ[*]`: `LamObj`,
+  `LamObj.Iso`.
 - **Prerequisites:** **bridge**.
 
 ## Paragraph after Remark 4.4 · `gsk Λ[*] ≅ 𝒪[X]`, `ggk Λ[*] ≅ ℤ[X]`
 
-- **Lean.** `gClass : GLam ≃+* Polynomial DimEuler`, the coefficient of `X^i` being the class of the
-  degree-`i` part; `GLam` is the Grothendieck semiring of `Λ[*]`. The groupification statement via
-  `Polynomial.map DimEuler.euler` and the universal property (U3).
-- **Prerequisites:** `kClass`; **bridge**.
+- **Lean.** `GLam.equiv : GLam H ≃+* DimEuler[X]`, the coefficient of `X^i` being the class of the
+  degree-`i` part (`Hyp4K.gcls`, `Hyp4K.gcls_gsum`, `Hyp4K.gcls_gprod`); `GLam H` is the
+  Grothendieck semiring of `Λ[*]`. The groupification: `polyGroupEquiv`, `polyRingEquiv` (U3).
+- **Prerequisites:** `GK.equiv`; **bridge**.
 
 ## Definition 4.5 · the canonical lifting `𝕃`
 
 - **Statement.** `𝕃_n(U) = (1 + 𝔪)^n × U`; `𝕃_{≤ n} = ∐_{i ≤ n} 𝕃_i`; `𝕃 = ⋃_n 𝕃_{≤ n}`.
-- **Lean.** `liftSet n U : Set (Fin (n + m) → M)`, the points whose first `n` coordinates lie in
-  `1 + 𝔪` and whose last `m` coordinates lie in `U`; `liftObj : GObj n → VFObj n`
-  (`dimDef (liftSet i U) ≤ i`).
+- **Lean.** `liftOne hS n U : VFObj`, the points whose first `n` coordinates lie in `1 + 𝔪` and
+  whose last coordinates lie in `U`; `liftG hS U = ∐_i liftOne i U_i`; `liftG_inDim`.
 - **Prerequisites:** `dimDef` of `(1 + 𝔪)^i × U` (**bridge**: a `K`-partition with fibers
   `(1 + 𝔪)^i × {u}`).
 
@@ -141,8 +144,9 @@ Motivation. No target.
 
 - **Statement.** `𝕃` induces a surjective semiring homomorphism `gsk Λ[*] → gsk VF_*`; every class
   of `VF_n` is the image of a class of `Λ[≤ n]`.
-- **Lean.** `liftHom : GLam →+* GVFStar` with `liftHom [U] = [liftObj U]`; `liftHom_surjective`;
-  and the graded form `∀ A : VFObj n, ∃ U : GObj n, VFObj.Iso A (liftObj U)`.
+- **Lean.** `Hyp4.liftRingHom : GLam →+* GVF` with `Hyp4.liftRingHom_mk : [U] ↦ [liftG U]`;
+  `Hyp4.liftRingHom_surjective`; on polynomials `Hyp4.lbarRingHom`; `Hyp4.exists_lift`,
+  `Hyp4.prop_4_6`; the graded form `Hyp4.prop_4_6_graded`.
 - **Proof plan.** Well defined, additive and multiplicative by coordinate shuffles. Surjective:
   Corollary 3.5 makes `A` an `RV`-pullback `A♯`; a polydisc of `A♯` with `i` coordinates not frozen
   has `i ≤ dim A`; `x ↦ (x_j / lg(x_j))_{j not frozen}, av(lg x)` maps it onto
@@ -154,6 +158,8 @@ Motivation. No target.
 
 - `Q⁺ = K⁺ × (0, 1)`, `Q⁻ = K⁻ × (−1, 0)` (subsets of `Λ ⊆ K²`), `Q = Q⁺ ∪ Q⁻`, `Q₀ = Q ∪ {0}`.
   `dim_K Q = 2`, `χ(Q) = 2` (from `VdDEuler`). **bridge**.
+- **Lean.** `Hyp4K.Qplus`, `Hyp4K.Qminus`, `Hyp4K.Q`, `Hyp4K.Q0`; `Hyp4K.kcls_Q`. (`Q₀` is not used
+  later in the section.)
 
 ## Definition 4.7 · blowups
 
@@ -161,18 +167,17 @@ Motivation. No target.
   `Λ[n−1] ∐ Λ[n]`. For `V ∈ Λ[n]`, `C ⊆ V` and an isomorphism `F : U → C` of `Λ[n]`,
   `V♯_F = U♯ ⊎ (V ∖ C)` is a blowup of `V` with locus `C`; a blowup of length `n` is a composition
   of `n` blowups; for `n = 0` the only blowup is the identity.
-- **Lean.** On graded objects: `GObj.blowupAt (V : GObj n) (j : Fin (n + 1)) (C ⊆ V_j)`, the
-  object with `C` removed from degree `j`, `C × Q` added in degree `j`, and `C` added in degree
-  `j − 1` (empty locus for `j = 0`); `IsBlowup V W` (up to isomorphism), `BlowupN k V W`,
-  `BlowupStar V W` (some length).
+- **Lean.** `Hyp4K.IsBlowup U W` (up to isomorphism: `C` removed from degree `j ≥ 1`, `C × Q`
+  added in degree `j`, `C` added in degree `j − 1`), `Hyp4K.BlowupN` (exact length),
+  `Hyp4K.BlowupStar` (some length).
 - **Prerequisites:** **bridge**.
 
 ## Definition 4.8 · signature and Euler characteristic
 
 - **Statement.** `sig(U) = (dim_K U_i, χ(U_i))_i`, determined by `[U]` (Theorem 4.2);
   `χ([U]) = Σ_i (−1)^i χ(U_i)`. Since `χ(Q) = 2`, a blowup does not change `χ([U])`.
-- **Lean.** `GObj.sig`, `GObj.euler : GObj n → ℤ` (also on `Polynomial DimEuler`, as
-  `p ↦ Σ (−1)^i euler(p_i)`); `euler_blowup : IsBlowup U W → W.euler = U.euler`.
+- **Lean.** `Hyp4K.sig`, `Hyp4K.sig_eq_iff`; `Hyp4K.gchi` (and `gEuler` on `DimEuler[X]`);
+  blowups keep it: `toDE2_CBStar`, `Hyp4K.cbstar_of_blowupStar`.
 - **Prerequisites:** Theorem 4.2; `χ(Q) = 2`; **bridge**.
 
 ## Lemma 4.9 · prescribed signatures
@@ -181,9 +186,8 @@ Motivation. No target.
   `m_i` (`i ≤ n`) with `Σ_i (−1)^i m_i = 0`, and `l ≥ max{3, dim_K(U_i) + 2 : i ≤ n}`. Then some
   blowup `U♯` of `U` has
   `sig(U♯) = ((l − 2, m_0 + χ(U_0)), (l, m_1 + χ(U_1)), …, (l, m_n + χ(U_n)))`.
-- **Lean.** `lemma_4_9 (hn : 0 < n) (hU : U.TopDeg = n) (m : Fin (n + 1) → ℤ)
-  (hm : Σ i, (−1)^i * m i = 0) (hl : 3 ≤ l ∧ ∀ i, dimK (U.part i) + 2 ≤ l) :
-  ∃ W, BlowupStar U W ∧ W.sig = …`.
+- **Lean.** `Hyp4K.lemma_4_9` (part by part) and `Hyp4K.lemma_4_9_sig` (with `Hyp4K.sig`); on
+  classes `lemma_4_9_alg`.
 - **Proof plan** (the author's, as corrected in the revision). It needs `S`-definable cells of
   dimension `0` and `1` inside a set of dimension `≥ 2`, pairwise disjoint and with prescribed `χ`:
   points of `S` exist by elementarity of `S`; a definable subset of each class `(e, x)` with
@@ -195,9 +199,8 @@ Motivation. No target.
 
 - **Statement.** For `U, V ∈* Λ[≤ n]` with `n > 0`, `U`, `V` have isomorphic blowups if and only if
   `χ([U]) = χ([V])`. If `U ∈* Λ[≤ n]` and `V ∉* Λ[≤ n]`, they have no isomorphic blowups.
-- **Lean.** `lemma_4_10 (hn : 0 < n) (hU : U.TopDeg = n) (hV : V.TopDeg = n) :
-  (∃ U' V', BlowupStar U U' ∧ BlowupStar V V' ∧ GObj.Iso U' V') ↔ U.euler = V.euler`;
-  `topDeg_blowup` (blowups keep the top degree).
+- **Lean.** `Hyp4K.lemma_4_10` (`H.Isp U V ↔ H.gchi U = H.gchi V` for `U`, `V` with `TopFull`);
+  `Hyp4K.not_isp_of_topFull`.
 - **Proof plan.** "Only if" by `euler_blowup`. "If" by Lemma 4.9 with `l` large, then Theorem 4.2.
 - **Prerequisites:** Lemma 4.9, Theorem 4.2.
 
@@ -205,7 +208,7 @@ Motivation. No target.
 
 - **Statement.** `isp[n]` is the set of pairs `(U, V)` of objects of `Λ[≤ n]` with isomorphic
   blowups; `isp[*] = ⋃_n isp[n]`.
-- **Lean.** `Isp n U V : Prop`.
+- **Lean.** `Hyp4K.Isp` on `Λ[≤ n]`; `Hyp4K.LamIsp` on `Λ[*]`.
 - **Prerequisites:** Definition 4.7.
 
 ## Remark 4.12 · `isp` as a congruence; `𝒪 ⌞ 𝒪`
@@ -221,19 +224,22 @@ Motivation. No target.
      operations of `𝒪` inside each copy and, for `(c, d)` in the dominator,
      `(a, b) + (c, d) = (c, b + d)`, `(a, b)(c, d) = (c, bd)`, `(0, 0)` absorbing. Then
      `gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪` and `ggk Λ[*] / isp ≅ ℤ`.
-- **Lean.** `isp_iff` (1); `ispCon : RingCon GLam`, with `ispCon_iff` (2); `DimEuler2` with
-  `CommSemiring`, `lamQuot : ispCon.Quotient ≃+* DimEuler2` (4), the `Λ'[*]` statement (3), and the
-  groupification through `DimEuler2.euler : DimEuler2 →+* ℤ` (U3).
+- **Lean.** `Hyp4K.isp_iff`, `Hyp4K.isp_zero_iff` (1); `Hyp4K.isp_equivalence`,
+  `Hyp4K.isp_gsumN`, `Hyp4K.ispLam : RingCon (GLam H)` (2); `finPart`, `primeHom`,
+  `primeHom_eq_iff`, `Hyp4K.exists_gobj_finite` (3); `DimEuler2` with `CommSemiring`,
+  `Hyp4K.ispLamQuotEquiv : H.ispLam.Quotient ≃+* DimEuler2` and the groupification
+  `DimEuler2.groupEquiv`, `DimEuler2.ringEquiv` (4, U3). On polynomials: `toDE2`,
+  `ispCon = ker toDE2` (`Hyp4K.ispLam_eq`), `ispQuotEquiv`.
 - **Proof plan.** By Lemma 4.10 the invariant of a class is (top degree, `χ`) in positive top degree
   and `(dim, χ)` in top degree `0`; congruence and the operations are then computations in
   `Polynomial DimEuler`. The absorbing `(0, 0)` is part of the statement as approved.
-- **Prerequisites:** Lemma 4.10; `gClass`.
+- **Prerequisites:** Lemma 4.10; `GLam.equiv`.
 
 ## Lemma 4.13 · lengths of blowups
 
 - **Statement.** If `U, V ∈* Λ[≤ k]`, `[U] = [V]`, and `U₁`, `V₁` are blowups of `U`, `V` of lengths
   `m`, `n`, then `U₁`, `V₁` have blowups `U₂`, `V₂` of lengths `n`, `m` with `[U₂] = [V₂]`.
-- **Lean.** `lemma_4_13`.
+- **Lean.** `Hyp4K.lemma_4_13` (with `Generic.blowup_exact_grid`).
 - **Proof plan.** As [Yin I, Lemma 5.29]: a one-step diamond for blowups up to isomorphism
   (transport of loci along isomorphisms; blowups at disjoint or nested loci commute), then the
   exact-length grid. The grid is the generic `blowup_exact_grid` of generalized Euler (U4).
@@ -244,15 +250,15 @@ Motivation. No target.
 - **Statement.** For `U ∈* Λ[≤ n]` and a special bijection `T` on `𝕃U`, `U_T = (av ∘ lg ∘ T)(𝕃U)`,
   read as an object of `Λ[≤ n]` (the degree of a point is the number of coordinates of its polydisc
   that are not frozen; `T(𝕃U)` is an `RV`-pullback).
-- **Lean.** `GObj.ofPullback (X : Set (Fin N → M)) (hX : IsRVPullback X) : GObj N` (graded
-  `KΔ`-coordinates, with `av` into `K^{2N}`), and `U_T := ofPullback (chainFun T '' padTo ℓ (liftSet U))`.
+- **Lean.** `pullbackG`: the graded `lg`-data of an `RV`-pullback, an object of `Λ[≤ N]`;
+  `pullback_iso`, `isRVPullback_liftG`, `Hyp4K.gcls_pullbackG_liftG`.
 - **Prerequisites:** `IsRVPullback`, `frozen`, `chainFun` (Section 3, **import**); **bridge**.
 
 ## Lemma 4.14 · special bijections give blowups
 
 - **Statement.** `U_T` is isomorphic to a blowup of `U`.
-- **Lean.** `lemma_4_14 (hT : Valid S (padTo ℓ (liftSet U)) T) (hpb : IsRVPullback …) :
-  ∃ W, BlowupStar U W ∧ GObj.Iso (U_T) W`.
+- **Lean.** `Hyp4K.lemma_4_14` (the class of `U_T` is that of a blowup of `U`); for any
+  `RV`-pullback: `Hyp4K.cbstar_comp`, `Hyp4K.cbstar_chain`, `Hyp4K.toDE2_chain`.
 - **Proof plan.** Induction on the length. One component on an `RV`-pullback `X`: a polydisc of the
   locus with `lg`-data `w` and targeted coordinate `i` goes to the points whose coordinate `i` is
   `0` (one degree lower) or has `lg` in the open ball of radius `|vv w_i|`, which `av` and the
@@ -267,15 +273,18 @@ Motivation. No target.
   relatively unary in the `(i, j)`-coordinate if it is the identity off `A` and
   `pr_{j̃} ∘ G = pr_{ĩ}` on `A`; relatively special if moreover each `G ↾ A_a`,
   `a ∈ pr_{ĩ}(A)`, is a special bijection. Up to a permutation of coordinates one may take `i = j`.
-- **Lean.** `RelUnary (A A' B B') (i j) G`, `RelSpecial …`. A special bijection on a fiber `A_a` is
-  one valid over `tkClosure (S ∪ range a)`; the fiber maps have one ambient length, padded with
-  empty components (decision U8).
+- **Lean.** `RelUnary S hk hk' A' A B' B i j G`, `RelSpecial …`, `RelUnary.symm`. A special
+  bijection on a fiber `A_a` is one valid over `tkClosure (S ∪ range a)`; the fiber maps have one
+  ambient length, padded with empty components (decision U8). In the representation of standard
+  contractions: `RelUnaryV` (`A' = A`, `i = j`), with `relUnaryV_iff_relUnary`.
 - **Prerequisites:** `Valid`, `AppendForm`, `tkClosure` (Sections 2, 3, **import**).
 
 ## Example 4.16
 
 - **Statement.** A special bijection of length `1` is relatively special; not conversely.
-- **Lean.** `relSpecial_of_length_one` (the converse is not stated).
+- **Lean.** `example_4_16`, **for `RV`-pullbacks** (author's decision of 29 November 2026: for a
+  general definable set the statement fails; the counterexample is in the README). The converse is
+  not stated.
 - **Prerequisites:** **bridge**.
 
 ## Lemma 4.17 · bijections are piecewise chains of relatively unary bijections
@@ -284,7 +293,10 @@ Motivation. No target.
   `f : A → B`, there is a definable finite partition `(A_i)` of `A` with each `f ↾ A_i` a
   composition of relatively unary bijections. A bijection that is piecewise such a composition is
   such a composition.
-- **Lean.** `lemma_4_17`, `relUnaryChain_of_piecewise`.
+- **Lean.** The first sentence: `Lemma417Input`, derived from `YinLemma524` in
+  `Hyp4X.lemma417Input_of_yin`, by the paper's route (decision of 29 November 2026). The second
+  sentence is not stated: in `Hyp4X.contrVal_eq_of_pieces` the pieces are separated by a tag in
+  `K` (see the README).
 - **Proof plan.** The paper: a `K`-partition of `f`, [Yin I, Lemma 5.24] in each fiber, compactness.
   Alternative (as Section 3 did for Lemma 3.9): Lemma 3.4 makes `f` locally `L_TRV` on polydiscs,
   the cited lemma is applied per polydisc over `S ∪ KΔ(𝔮)`, and the partitions are made uniform by
@@ -302,16 +314,15 @@ Motivation. No target.
   `Λ[≤ n]`: the degree of a point is the number of coordinates of its polydisc that are not frozen.
   In general, a subset of `KΔ^m` with such a degree function has graded `KΔ`-coordinates.
 - **Lean.**
-  - `GradedSet m k`: `X ⊆ KΔ^m` with a definable `deg : X → Fin (k + 1)`, read as an object of
-    `Λ[≤ k]` through `av`. More generally sets `A ⊆ VF^n × KΔ^m` with graded `KΔ`-coordinates
-    (the degree depends on the `KΔ`-part only; head start in the sense of Yin I).
-  - `ContractStep A i T_i A₋ᵢ`: one step, `T_i` relatively special in coordinate `i`, the
-    coordinate `i` replaced by `lg` of its image and the degree raised by one where it is not
-    frozen.
-  - `StdContr A σ U`: a chain of `n` such steps along `σ`, ending in the graded object `U`.
-  - `exists_stdContr A σ`: standard contractions exist along every `σ`. **infra**: Corollary 3.5 in
-    each fiber over `𝕊⟨a⟩`, made uniform in `a` by compactness (Section 3's scheme machinery of the
-    proof of Theorem 3.8, or an extension of it, U7).
+  - Sets `A ⊆ VF^n × KΔ^m` with graded `KΔ`-coordinates: `KTail`, flags `Fl`, `deg`, `gpart`, and
+    the class `τG` in `𝒪 ⌞ 𝒪`.
+  - `IsStep`, `contr`: one step on the last `VF`-coordinate, the coordinate replaced by `lg` of its
+    image and the flag of the contracted coordinate.
+  - `ContrVal S Vd n m Fl A c`: some standard contraction of `A` has the class `c`; `ContrEnd`:
+    with its final object. Other orders through `permV`.
+  - `Hyp4X.exists_contrVal`: standard contractions exist (Corollary 3.5 in the fibers over
+    `𝕊⟨a⟩`, glued by compactness).
+  - The lift `T_σ` itself is not built (see the README).
 - **Prerequisites:** `cor_3_5`, `Reach`, `tkClosure`, the `Thm38Param`/`Thm38Sch`/`Thm38Comp`
   infrastructure (Section 3, **import**); **infra**.
 
@@ -319,13 +330,14 @@ Motivation. No target.
 
 - **Statement.** `T̂_σ`, or the object `T̂_σ(A) ∈ Λ[≤ n]`, is a standard contraction of `A`. They
   exist for every definable set (Corollary 3.5).
-- **Lean.** `StdContr` above; `exists_stdContr`.
+- **Lean.** `ContrVal`, `ContrEnd` above; `Hyp4X.exists_contrVal`.
 
 ## Lemma 4.19 · the kernel in dimension `1`
 
 - **Statement.** If `[A] = [B]` in `gsk VF_1` and `U`, `V ∈ Λ[≤ 1]` are standard contractions of
   `A`, `B`, then `(U, V) ∈ isp`.
-- **Lean.** `lemma_4_19`.
+- **Lean.** `Hyp4.lemma_4_19` (sets in `VF × KΔ^m`); `Hyp4X.τG_eq_of_bijOn` (graded
+  `KΔ`-coordinates); `Hyp4X.lemma_4_19_vf1`, `Hyp4X.lemma_4_19_vf1_yin` (all of `VF_1`).
 - **Proof plan.** `𝕃U ≅ A ≅ B ≅ 𝕃V`; Lemma 3.9 gives special bijections `T`, `R` on `𝕃U`, `𝕃V`
   with `U_T ≅ V_R` (its `f♯_↓` is definable, its graph being the image of `A`; degrees match by its
   addendum on degenerate polydiscs); then Lemma 4.14 and Lemma 4.10.
@@ -334,7 +346,7 @@ Motivation. No target.
 ## Lemma 4.20 · blowups do not change `𝕃`
 
 - **Statement.** If `U♯` is a blowup of `U ∈ Λ[≤ n]` of length `l`, then `𝕃U♯ ≅ 𝕃U`.
-- **Lean.** `lemma_4_20 : BlowupStar U W → VFObj.Iso (liftObj U) (liftObj W)`.
+- **Lean.** `Hyp4K.lemma_4_20` (with `Hyp4K.liftOne_blowup`); `Hyp4K.lift_iso_of_isp`.
 - **Proof plan.** Length `1`: on `𝕃_n(C) = (1 + 𝔪)^n × C`, the last coordinate `1 + 𝔪` is split
   into `1` and `(1 + 𝔪) ∖ {1}`; `t ↦ t − 1` and `lg` identify the second part with
   `(1 + 𝔪) × Q` and the first with `(1 + 𝔪)^{n−1} × C × {point}`.
@@ -348,7 +360,8 @@ Motivation. No target.
   of `A'`, `A''`, `(T̂_σ(A'), R̂_σ(A'')) ∈ isp[k + l]`. The fiber condition is a condition on the
   two sets alone (Lemma 4.10, Theorem 4.2), so it holds over any base over which they are
   definable. For `dim(A) = 0` the conclusion is in `isp[k]`.
-- **Lean.** `lemma_4_21`.
+- **Lean.** `Hyp4X.lemma_4_21_base`, `Hyp4X.lemma_4_21`, `Hyp4X.lemma_4_21_perm` (the classes);
+  `Hyp4X.lemma_4_21_index`, `Hyp4X.lemma_4_21_index'` (the index `k + l`).
 - **Proof plan** (**plan (hand)** for the parts added in the revision): reduction to `n = 1`;
   Theorem 3.8 for the signature function and the top terms; `B' = ⋃ F(a) × A'_a`; Lemma 4.19 in the
   fibers over `e`; the fiberwise results assembled; the gluing over each polydisc of `A♯`. The
@@ -365,8 +378,8 @@ Motivation. No target.
 - **Statement.** If `A', A'' ⊆ VF^n` admit a definable bijection relatively unary in the
   `(i, i)`-coordinate, then for every permutation `σ` with `σ(1) = i` and all standard
   contractions `T̂_σ`, `R̂_σ` of `A'`, `A''`, `(T̂_σ(A'), R̂_σ(A'')) ∈ isp`.
-- **Lean.** `cor_4_22`; with the identity map, `stdContr_same_order` (two standard contractions
-  along the same `σ` are `isp`-related).
+- **Lean.** `Hyp4X.cor_4_22`; two standard contractions along the same order have the same class:
+  `Hyp4X.contrVal_unique`.
 - **Prerequisites:** Lemmas 4.19, 4.21.
 
 ## Lemma 4.23 · a relatively unary injection with equal contractions in both orders
@@ -374,7 +387,9 @@ Motivation. No target.
 - **Statement.** For definable `A ⊆ VF^2 × KΔ^m` there are a definable injection
   `f : A → VF^2 × KΔ^l`, relatively unary in both coordinates, and standard contractions `T̂_12`,
   `R̂_21` of `f(A)` with `[T̂_12(f(A))] = [R̂_21(f(A))]` in `gsk Λ[≤ 2]`.
-- **Lean.** `lemma_4_23`.
+- **Lean.** `Lemma423Input`, derived from `YinLemma526` in `Hyp4X.lemma423Input_of_yin`
+  (through `Hyp4X.swap2_of_yin`). The two classes agree in `𝒪 ⌞ 𝒪`, that is, modulo `isp`, not
+  in `gsk Λ[≤ 2]`; this is what Lemma 4.24 uses.
 - **Proof plan.** A `K`-partition `p` of `A`, `a ↦ (a, p(a))`, [Yin I, Lemma 5.26] in the fibers,
   compactness.
 - **Prerequisites:** [Yin I, Lemma 5.26] (**cited**, `YinLemma526`, U5); `lemma_2_18`
@@ -385,8 +400,8 @@ Motivation. No target.
 - **Statement.** For definable `A ⊆ VF^n`, distinct `i, j` and permutations `σ₁`, `σ₂` with
   `σ₁(1) = σ₂(2) = i`, `σ₁(2) = σ₂(1) = j`, `σ₁ = σ₂` on `{3, …, n}`, any standard contractions
   `T̂_σ₁`, `T̂_σ₂` of `A` are `isp`-related.
-- **Lean.** `lemma_4_24`, and its form for sets with graded `KΔ`-coordinates, needed by
-  Proposition 4.25 (exchange at an intermediate stage).
+- **Lean.** `Hyp4X.lemma_4_24` (sets with graded `KΔ`-coordinates), `Hyp4X.swap_two`;
+  `Hyp4X.lemma_4_24_yin`.
 - **Proof plan.** As [Yin I, Lemma 5.38]: Lemma 4.21 reduces to the fibers `A_a` over the other
   coordinates; Lemma 4.23 gives `f`; Corollary 4.22 compares.
 - **Prerequisites:** Lemmas 4.21, 4.23, Corollary 4.22.
@@ -398,15 +413,17 @@ Motivation. No target.
   identity map; an exchange of adjacent coordinates by Lemma 4.24 in the fibers over the
   `KΔ`-coordinates, assembled as in Lemma 4.21; adjacent exchanges generate all permutations. Then a
   chain of relatively unary bijections of any length is treated one map at a time.
-- **Lean.** `contraction_order_independent : StdContr A σ U → StdContr A τ V → Isp U V`, through
-  the generic `contraction_order_of_adjacent_exchange`; the chain step through the generic
-  `contraction_class_along_unary_chain` (both from generalized Euler, section 5, U4).
-- **Prerequisites:** Corollary 4.22, Lemmas 4.21, 4.24; generic lemmas (U4).
+- **Lean.** `Hyp4X.ordInv`, `Hyp4X.contrVal_perm`, `Hyp4X.contrVal_perm_yin` (order
+  independence); `Hyp4X.contrVal_eq_of_relUnary`, `Hyp4X.contrVal_eq_of_chain` (chains). Both are
+  proved directly; the generic lemmas of generalized Euler planned here (U4) were not needed and
+  were removed.
+- **Prerequisites:** Corollary 4.22, Lemmas 4.21, 4.24.
 
 ## Proposition 4.25 · the kernel of `𝕃`
 
 - **Statement.** For `U, V ∈ Λ[≤ n]`, `[𝕃U] = [𝕃V]` if and only if `([U], [V]) ∈ isp`.
-- **Lean.** `prop_4_25 : VFObj.Iso (liftObj U) (liftObj V) ↔ Isp n U V`.
+- **Lean.** `Hyp4X.prop_4_25` (from `Hyp4X.BijInv`) and `Hyp4X.prop_4_25_yin`:
+  `(liftG U).Iso (liftG V) ↔ H.Isp U V`.
 - **Proof plan.** "If": Lemma 4.20. "Only if", the stronger claim that standard contractions of
   isomorphic sets are `isp`-related: a definable bijection `F : 𝕃U → 𝕃V`; Lemma 4.17 partitions
   `𝕃U` into pieces on which `F` is a chain of relatively unary bijections; Corollary 3.5 (ambient
@@ -421,9 +438,13 @@ Motivation. No target.
   `∫₊ : gsk VF_n → gsk Λ[≤ n] / isp` with `∫₊[A] = [U]/isp` iff `[A] = [𝕃U]`. Together they give a
   canonical isomorphism of Grothendieck semirings `gsk VF_* → gsk Λ[*] / isp ≅ 𝒪 ⌞ 𝒪`, and on
   groupification a ring isomorphism `ggk VF_* → ggk Λ[*] / isp ≅ ℤ`.
-- **Lean.** `integral n : GVF n ≃+ GLamLe n ⧸ isp[n]` with `integral_spec`;
-  `integralStar : GVFStar ≃+* ispCon.Quotient`, `integralStar_dimEuler : GVFStar ≃+* DimEuler2`;
-  the groupification `GVFStar → ℤ` with its universal property (U3).
+- **Lean.** `Hyp4X.integral : GVF ≃+ DimEuler2`, `Hyp4X.integral_mk_eq_iff`;
+  `Hyp4X.integral_inDim` (for each `n`, a bijection from the classes of `VF_n` onto those of
+  `Λ[≤ n]` modulo `isp`); `Hyp4X.integralRing : GVF ≃+* DimEuler2`,
+  `Hyp4X.integralRingIsp : GVF ≃+* H.ispLam.Quotient`, `Hyp4X.integralRingIsp_mk_eq_iff`;
+  `Hyp4X.groupEquiv`, `Hyp4X.ggkRingEquiv` (U3). Each from `Hyp4X.BijInv`, and from Yin I:
+  `Hyp4X.integralRingYin`, `Hyp4X.integralRingIspYin`, `Hyp4X.integral_inDim_yin`,
+  `Hyp4X.groupEquivYin`, `Hyp4X.ggkRingEquivYin`.
 - **Prerequisites:** Propositions 4.6, 4.25, Remark 4.12.
 
 ## Not targets
