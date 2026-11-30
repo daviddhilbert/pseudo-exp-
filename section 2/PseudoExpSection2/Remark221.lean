@@ -14,9 +14,9 @@ have the same dimension by the invariance of o-minimal dimension under definable
 Euler's `projectionDimension` for the order topology of `K`, which for definable sets is the
 o-minimal dimension (van den Dries 1998, Chapter 4).
 
-In the paper the hypothesis is `dim(A) = 0`, which by Remark 2.21 (c) should mean that such an
-injection exists. That direction of (c) is open (decision D7), so the statement here assumes the
-injections.
+In the paper the hypothesis is `dim(A) = 0`; by Remark 2.21 (c) (`remark_2_21_c`) such injections
+then exist. The statement here assumes the injections. The form for `dim(A) = 0`, with the function
+`dimK`, is `remark_2_21_d_dim` in `DimensionK`.
 -/
 
 public section

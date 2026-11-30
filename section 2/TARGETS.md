@@ -29,9 +29,13 @@ The statements follow the corrected manuscript that the author approved. Notatio
 - "Definable" means definable with parameters in a stated set `A`. The base `A` stays visible in
   every statement.
 - From Corollary 2.6 on, the paper works in a sufficiently saturated model `𝕌`. The Lean
-  statements take `𝕌` with an explicit saturation hypothesis `IsSat 𝕌 κ`, where
-  `κ > |L_TK| + ℵ₀` is regular. This is generalized Euler's `SaturatedExtension.IsSat`. Each item
-  records whether saturation is actually used.
+  statements assume saturation only where it is used, through generalized Euler's
+  `SaturatedExtension.IsSat`: `ω`-saturation (`IsSat M ℵ₀`) for Lemma 2.20 and Remark 2.21 (in
+  `DimHyp`). The proofs of Theorems 2.5 and 2.13 build saturated elementary extensions themselves,
+  so those statements hold in every model. Each item records whether saturation is used.
+- Three fields of `Hypogenous` are used by no result of Section 2: `complete`,
+  `polynomiallyBounded` and `exponents_full` (**recorded** on 30 November 2026). They are
+  kept because the paper's notion of a hypogenous theory includes them.
 
 ## Unnumbered setting paragraph: `L_TΓ` and the `L_TΓ`-reduct of `TCVF`
 
@@ -48,6 +52,14 @@ The statements follow the corrected manuscript that the author approved. Notatio
   - the T-convex structure `IsTConvex`, `convexLanguage`, `canonicalStructure` (**import**);
   - the identification of `Γ` with signed values, `RV/K⁺`, via `SignedValue` (**import**, then **bridge**);
   - first-order axioms for the reduct (**bridge**).
+- **Status: open** (recorded on 30 November 2026). Not formalized. `TCVF^♭` is axiomatized directly
+  (Definition 2.2, with the `L_TΓ`-axioms read as Definition 2.11 (Ax. 2)), and no later result
+  uses the `L_TΓ`-reduct. Generalized Euler's release v1.0.2 now formalizes Yin I, Definition 2.7
+  (`TCVFAxioms`), proves that every model of it is isomorphic, over `VF`, to the canonical
+  expansion of its `T`-convex pair (`PaperTCVFBridge`), and that canonical expansions are models
+  (`PaperTCVFConverse`). Plan: take for the models of the `L_TΓ`-theory the `T`-convex pairs with a
+  signed valuation onto `Γ`, and obtain existence and uniqueness of the expansion from these two
+  results. For the author to schedule.
 
 ## Definition 2.1 · the language `L_TΓ^♭`
 
@@ -124,6 +136,10 @@ The statements follow the corrected manuscript that the author approved. Notatio
     `L_T`-isomorphism for the residue structure of a T-convex residue model (cited, generalized
     Euler's `TConvexResidueModel`): `TKVFModel.exists_resK_equiv`, through
     `TKVFModel.maximal_kSubstructure` (`K` is a maximal `L_T`-substructure inside `𝒪`).
+  - The paper does not define the `L_T`-structure of `𝕜`. It is the residue structure of van den
+    Dries–Lewenberg [Thm. 2.12], which enters as generalized Euler's cited `TConvexResidueModel`.
+    Without it, `𝕜` carries only the structure transported from `K` along `res`, for which the
+    claim is trivial (**recorded** on 30 November 2026).
 - **(b)** `K ≼ VF` as `T`-models. **proved**: `TKVFModel.kSubstructure_isElementary`.
 - **(c)** `O` is the convex hull of `K`, so `O = K + MM`. **proved**: `valuationSubring_eq_convexHull`,
   `exists_mem_K_abs_vv_sub_lt`.
@@ -131,8 +147,9 @@ The statements follow the corrected manuscript that the author approved. Notatio
   `exists_abs_vv_ne_one`.
 - **(e)** If (Ax♭ 6) is weakened to "monomorphism", the theory is universal.
   - Lean: `isUniversal_TCVFflat_mono`, stated as "every substructure of a model is a model".
-  - This is only needed in its `TKVF` form (see Theorem 2.13). **Proposed: formalize it in that
-    form** (decision D6).
+  - **Decided** (D6): formalized only in its `TKVF` form, `TKVF.substructure_models` (every
+    substructure of a model of `TKVF` is a model). The `TCVF^♭` form, with `acπ` only a
+    monomorphism, is not formalized; no result uses it.
 - **Prerequisites:**
   - for (a): the residue `L_T`-structure on `𝕜`, `TConvexResidueModel` (**import**);
   - for (b): QE and universality of `T` give `elementaryEmbeddingOfQE` (**import**);
@@ -150,8 +167,9 @@ The statements follow the corrected manuscript that the author approved. Notatio
 
 - `π` induces `RV ≅ Γ ⊕ 𝕜⁺`.
   - **proved** as `rvSplitting : RV ≃* K^× × K⁺`, with `RV = VF^× / (1 + 𝔪)`. The identification
-    with generalized Euler's `RV₀ O`, `RVValueSection` and `RVSplitCoordinates.coordinates` is a
-    **bridge**.
+    with generalized Euler's `RV 𝒪` and `RV₀ 𝒪` is **proved**: `oneAddMaximal_eq_principalUnitGroup`,
+    `rvEquiv`, `rv_eq_rvEquiv` (`RVBridge`). Its `RVValueSection` and
+    `RVSplitCoordinates.coordinates` are not needed.
 
 ## Remark 2.4
 
@@ -159,9 +177,11 @@ Motivation only, with no formal content. No target.
 
 ## Theorem 2.5 · `TCVF^♭` admits quantifier elimination
 
-- **Lean.** For every `φ : SortedFormula (LTΓflat L) α` there is `ψ` with `ψ.IsQF`, such that
-  `∀ P : TCVFflat.PointedModel α, P ⊨ φ ↔ P ⊨ ψ`.
-- **Proof structure.** The semantic core `extend_embedding_TCVFflat` comes first. Let `𝕊 ⊆ 𝕄`
+- **Lean.** For every `φ : FForm L nv ng` there is a quantifier-free `ψ` equivalent to it in every
+  model (`theorem_2_5`, `theorem_2_5_flat`; see the status). The first sketch used a sorted syntax
+  over `Sort2` (`SortedFormula (LTΓflat L) α`); it was replaced by `FlatSyntax`.
+- **Proof structure** (the paper's; the plan as first written, kept for reference; the Lean proof
+  is described in the status). The semantic core `extend_embedding_TCVFflat` comes first. Let `𝕊 ⊆ 𝕄`
   be a substructure, `σ : 𝕊 ↪ 𝕌` an embedding, and `𝕌` saturated. Then `σ` extends to `𝕄 ↪ 𝕌`.
   The core has three stages, following the paper:
   1. close `K(𝕊)` under `acπ`, through one-generator `T_exp`-steps on `Γ`;
@@ -214,12 +234,24 @@ Motivation only, with no formal content. No target.
   Then the `L_TΓ`-structure generated by `R ∪ π(acπ⁻¹ R)` is a `TCVF^♭`-substructure, its
   `K`-points are exactly `R`, and its `Γ`-points are exactly `acπ⁻¹ R`. It is unique up to
   isomorphism over `R`. Corollary 2.6 and Notation 2.16 both use it.
+  - Uniqueness for `R = dcl_K(∅)`, the case Corollary 2.6 uses: **proved** as
+    `corollary_2_6_unique`. In general (two models, isomorphic `R`): **open** (recorded on
+    30 November 2026). Plan: run the construction (★) (`star_construction`, `finalStage`,
+    `extension_of_partial`) from the graph of the isomorphism on `R` into a saturated extension of
+    the second model, as in `exists_embedding_of_sameFQF`; the embedding maps the generated
+    structure onto the generated structure of the image. No result uses the general form.
 - **Status: proved**, assuming the cited hypotheses of Theorem 2.13: completeness for all models
   of `TCVF^♭` (`corollary_2_6_complete_flat`); for the models `M^♭`,
   `corollary_2_6_complete` (any two models satisfy the same `L_TΓ^♭`-sentences) and
   `corollary_2_6_prime` (the `TKVF`-substructure generated by `∅` is a model, and its
   `TCVF^♭`-structure embeds into every model preserving all `L_TΓ^♭`-formulas). The description
-  of `P` through the prime model of `T_exp` is not formalized.
+  of `P`, in `TKVF` (where `Γ` is `K`): **proved** (`PrimeModel`). `P`, the substructure
+  generated by `∅`, is the `L_T`-structure generated by `R ∪ π(R)` with `R = dcl_K(∅)`, the
+  `T_exp`-submodel of `K` generated by `∅`; `K(P) = R` and `vv(P) = R`
+  (`corollary_2_6_description`, assuming `ValuationalStep`). `P` embeds into every model with
+  image its `P`, so it is independent of the model up to isomorphism (`corollary_2_6_unique`).
+  `R` is the prime model of `T_exp` read inside `K` (the substructure generated by `∅`, for a
+  universal theory with QE); an abstract prime model of `T_exp` is not introduced.
 
 ## Lemma 2.7 · `K`-traces of formulas without `vv, ac, π, exp, log`
 
@@ -251,24 +283,27 @@ Motivation only, with no formal content. No target.
 
 - **Statement.** Every `A ⊆ K^m` definable in `𝕌` (with parameters) is `L_exp(K)`-definable in
   `K`.
-- **Lean.** `stablyEmbedded_K`. The statement keeps the parameter base: the parameters of the
+- **Lean.** `prop_2_9_flat` and `TKVFModel.prop_2_9` (see the status; the planned name
+  `stablyEmbedded_K` was not used). The statement keeps the parameter base: the parameters of the
   `L_exp`-definition lie in `K(𝕌)`.
 - **Prerequisites:**
   - Theorem 2.5;
   - Lemma 2.8;
   - induction on `(μ, l)` ordered lexicographically: **plan**;
-  - [Yin I, Lemma 3.28] (`rv`-contractibility away from a set of lower `dim_RV`): **import** of
-    generalized Euler section 3, `DefinableContraction.definable_almost_contraction` and
-    `Contraction.Contractible`, then **bridge** to our model's `(VF, RV)` reduct;
-  - `dim_RV` [Yin I, Remark 2.27]: **import** (`projectionDimensionWithBot`, `RVPregeometry`);
+  - [Yin I, Lemma 3.28] (`rv`-contractibility away from a set of lower `dim_RV`): **cited**, as
+    `Lemma328`, for `L_T`-terms on polydiscs over nonzero residues. The bridge to generalized
+    Euler's `DefinableContraction.definable_almost_contraction` is not built (see the summary of
+    cited inputs);
+  - `dim_RV` [Yin I, Remark 2.27]: not needed; `Lemma328` and `CellCover` speak of sets that
+    contain no open box (`NoBox`);
   - [vdD 1997, Theorem A], the induced structure on `𝕜`: **cited**, as generalized Euler's
     `HasInducedResidueDefinability`;
   - definable functions of a hypogenous `T` are piecewise terms [DMM 1994, proof of Cor. 2.15]:
     **bridge**, generic (see Corollary 2.15);
   - [vdD 1997, Prop. 5.8], that definable maps `𝕜 → Γ` and `Γ → 𝕜` have finite image: **cited**,
-    a new hypothesis `ResidueValueFiniteImages`;
+    only the second half, as `Prop58b`;
   - the claim at the end of the proof (finite image for `m` residue variables, by induction on
-    `m`): **plan (hand)**.
+    `m`): **plan (hand)**, now **proved** (`finiteness_claim`).
 - Saturation: not used by the argument itself. The statement is in `𝕌` as in the paper.
 - **Status: core proved** in every model of `TKVF`, for the quantifier-free `L_TK`-formulas in
   which `π` is applied only to value terms (the images of the quantifier-free
@@ -342,13 +377,17 @@ Motivation only, with no formal content. No target.
   `exists_embedding_TKVF`; QE makes the embedding elementary. Completeness:
   `elementarilyEquivalent_TKVF`, `isComplete_TKVF` (given a model). Prime model: `prime_TKVF`,
   the substructure generated by `∅`.
-- **Status: proved**, assuming the cited `TConvexQE`, `ResidualStep`, `ValuationalStep`. The
-  description of the prime model through the prime model of `T_exp` is not formalized.
+- **Status: proved**, assuming the cited `TConvexQE`, `ResidualStep`, `ValuationalStep`.
+  Completeness assumes that `TKVF` has a model (`isComplete_TKVF`), and so does the existence of a
+  prime model (`exists_prime_model_TKVF`, `PrimeModel`); `prime_TKVF` is stated for a given model.
+  That `TKVF` has a model is its consistency, which needs a model and is left to Section 1, with
+  the Hahn field (D5) (**recorded** on 30 November 2026). The description of the prime model
+  is `corollary_2_6_description`.
 
 ## Remark 2.14
 
 - **Statement.** Viewing `𝕌` as a saturated `TKVF`-model, Proposition 2.9 holds in `TKVF`.
-- **Lean.** `stablyEmbedded_K_TKVF`.
+- **Lean.** `TKVFModel.remark_2_14` (the planned name `stablyEmbedded_K_TKVF` was not used).
 - **Prerequisites:** definable sets correspond under `M ↔ M^♭` (**bridge**).
 - **Status: proved** as `TKVFModel.remark_2_14`, assuming the cited inputs of Proposition 2.9:
   every subset of `K^m` defined by an `L_TK`-formula with parameters from `VF` is
@@ -370,7 +409,12 @@ Motivation only, with no formal content. No target.
   instance for `TKVF` is **proved** for parameter-free definitions: `terms_cover_TKVF` and
   `exists_term_eq_TKVF`, under the cited hypotheses of Theorem 2.13; with parameters,
   **proved** as `terms_cover_params_TKVF` (parameters become variables after the defining
-  formula is made total).
+  formula is made total). The second sentence, that the substructure generated by `A` is
+  `dcl(A)`: **proved** as `mem_tkClosure_iff_definable`, with `tkClosure_eq_closure`
+  (`Notation216`).
+- The functions are total and single-valued, `f : VF^n → VF`. A function on a definable domain is
+  covered by making it total (`totalize`, a fixed closed term off the domain), and a function into
+  `VF^m` coordinate by coordinate (**recorded** on 30 November 2026).
 - **Prerequisites:**
   - pointwise term representation `exists_term_of_uniquely_definable` and
     `mem_termClosure_iff_definable_singleton` (**import**, from generalized Euler's
@@ -387,17 +431,21 @@ Motivation only, with no formal content. No target.
   - `KΔ(A) = dcl_K(A)·Δ(A)`;
   - `Λ = (K⁺ × K⁺) ∪ (K⁻ × K⁻)` and `Λ₀ = Λ ∪ {0}`;
   - `lg a = π(ä)·ȧ/ä`, with `lg 0 = 0`.
+  - `dcl(A)` and `dcl_K(A)` are formalized as closures under the function symbols, `tkClosure` and
+    `dclK`. They are the definable closures: `mem_tkClosure_iff_definable` and
+    `mem_dclK_iff_definable` (`Notation216`).
 - **Claims:**
   - **(a)** For `A ⊆ KΔ`: `K(dcl A) = dcl_K A` and `KΔ(dcl A) = KΔ(A)`. **proved**, as
     `notation_2_16_a`, from Lemma P (`lemma_P`), assuming the cited `ValuationalStep`; the paper
     refers only to the construction in the proof of Theorem 2.5.
   - **(b)** `av` restricts to a bijection `KΔ → Λ₀`. **proved** for `dcl_K(A) = K`: `bijOn_av`.
   - **(c)** `lg(A) ⊆ KΔ(A)`, `lg(VF) = KΔ`, `lg a = a ↔ a ∈ KΔ`, and `rv(lg a) = rv a`.
-    **proved** for `dcl_K(A) = K`: `range_lg`, `lg_eq_self_iff`, `abs_vv_lg_div_sub_one_lt`.
-    The relative version over `A` comes with `dcl_K`.
+    **proved**: `lg(A) ⊆ KΔ(A)` for every `A` as `lg_image_subset_KΔrel` (`Notation216`); the
+    rest as `range_lg`, `lg_eq_self_iff`, `abs_vv_lg_div_sub_one_lt`, and `rv(lg a) = rv a` in
+    generalized Euler's `RV₀ 𝒪` as `rv_lg` (`RVBridge`).
   - **(d)** There is a unique group homomorphism `sn : RV → VF^×` with `lg = sn ∘ rv`.
-    **proved** with `RV = VF^× / (1 + 𝔪)`: `existsUnique_sn`. The identification with generalized
-    Euler's `RV₀ O` is a **bridge**.
+    **proved** with `RV = VF^× / (1 + 𝔪)`: `existsUnique_sn`; and on generalized Euler's `RV 𝒪`,
+    with `sn` a section of `rv`: `existsUnique_sn_RV` (`RVBridge`).
 
 ## Remark 2.17 · top terms
 
@@ -436,8 +484,8 @@ Motivation only, with no formal content. No target.
 - **Statement.** `p̄ := av ∘ p : A → K^{2m}`, with the formula `φ` as part of the data. Its
   dimension is `dim(p̄) = max_{b ∈ p(A)} dim_VF(p̄⁻¹(ḃ, b̈))`.
 - **Lean.** `structure KPartition A`, with fields `p`, `φ`, the definability base, and the two
-  properties of Lemma 2.18. `KPartition.dim`, using generalized Euler's `vfDimension` and
-  `dimensionWithBot`.
+  properties of Lemma 2.18. `KPartition.dim`, the maximum of generalized Euler's `projectionDimension` over the fibers
+  (`⊥` for `A = ∅`; the first sketch named `vfDimension` and `dimensionWithBot`).
 - **Claim.** `p̄(A)` is in bijection with `p(A)` via `av`, and it is `L_exp`-definable by
   Remark 2.14. **proved**: `KPartition.bijOn_bar`, and, for definable `A`,
   `KPartition.edef_bar_image` (assuming the cited inputs of Remark 2.14).
@@ -462,9 +510,13 @@ Motivation only, with no formal content. No target.
       `DiscPartitionFormula.partition_polydisc_images`, then **bridge**);
     - expanding an immediate extension to a `TKVF`-model with the same `K` and `π` (**plan**);
     - Theorem 2.13.
+
+    As formalized, Cor. 3.16 is not used (the discs are chosen by saturation) and the other steps
+    are done; see the status.
   - `dim_VF` equals the maximal `T`-rank of points over the parameters (the discussion after
-    [Yin I, Def. 2.25]): **import**, generalized Euler's `vfDimension_eq_max_fiber_rank`, with
-    its cited hypothesis [Macpherson–Marker–Steinhorn 2000, Thm. 4.12];
+    [Yin I, Def. 2.25]): **cited**, as `VFDimRankBound` (the first plan was to import generalized
+    Euler's `vfDimension_eq_max_fiber_rank`, with its cited hypothesis
+    [Macpherson–Marker–Steinhorn 2000, Thm. 4.12]);
   - choosing points `a_j ∉ D_{s a_1 … a_{j-1}}` (**plan (hand)**).
 - Saturation: used in (\*), as `ω`-saturation (`SaturatedExtension.IsSat M ℵ₀`): the type used is
   over a finite set.
@@ -502,10 +554,14 @@ Motivation only, with no formal content. No target.
 ## Remark 2.21 · dimension of definable sets
 
 - **(a)** `dim(A)` is the dimension of any `K`-partition of `A`.
-  - Lean: `dim A`. It is well defined by Lemma 2.20, and partitions exist by Lemma 2.18. **plan**.
+  - Lean: `dimDef`, well defined by Lemma 2.20, with partitions from Lemma 2.18; **proved**, see the
+    status.
 - **(b)** `dim(A)` is the least `k` such that there is a definable injection
   `A → VF^k × K^l`, similarly to [Yin I, Lemma 2.26].
 - **(c)** `A` is definably bijective to a set in `K` if and only if `dim A = 0`.
+- For `A = ∅`, `dim(∅) = ⊥` (the paper's `-∞`), while the least `k` in (b) is `0` and `∅` injects
+  into `K^0`. So (b) and (c) hold for nonempty `A`, and are stated so (`remark_2_21_b`,
+  `remark_2_21_c`) (**recorded** on 30 November 2026).
 - **Proof plan for (b), (c) and the behaviour of `dim`** (ours; the paper gives no proof). It
   follows the rank route of generalized Euler's `isLeast_definableMixedEmbeddingArities` (rank
   bounds the arity from below, charts from above), adapted to the `K` sort. It uses no new cited
@@ -570,7 +626,10 @@ Motivation only, with no formal content. No target.
   Lemma 2.20). `remark_2_21_a` is the form that assumes the claim about `K ∪ Δ`. (d) **proved** as
   `remark_2_21_d`, assuming the cited inputs of Remark 2.14 and `OminimalDimInvariant`, for sets
   with given definable injections into powers of `K`; by (c) such injections exist when
-  `dim(A) = 0`.
+  `dim(A) = 0`. For `dim(A) = 0` (30 November 2026): the function `dimK`, and
+  `remark_2_21_d_dim`: a nonempty definable `A` with `dim(A) = 0` has a definable injection into a
+  power of `K`, and `dimK A` is the dimension in `K` of the image under every such injection
+  (`DimensionK`, through `remark_2_21_d_isDefInj`, the form of `remark_2_21_d` for `IsDefInj`).
   (b) and (c) **proved in `ω`-saturated models from cited hypotheses only**, following the plan
   above, with the same hypotheses as Lemma 2.20 bundled with `ω`-saturation as `DimHyp`:
   `remark_2_21_b`, `remark_2_21_c` (`DimensionUpper`), with `IsDefInj`, `dimDef_le_of_isDefInj`,
@@ -590,14 +649,14 @@ Motivation only, with no formal content. No target.
 | Source | Use | Lean |
 | --- | --- | --- |
 | van den Dries–Lewenberg 1995, Thm. 3.10 | Theorem 2.13, final stage (`T_convex` QE) | `TConvexQE` (stated) |
-| van den Dries–Lewenberg 1995, §3, with van den Dries 1997, §5 (Wilkie inequality) | Theorem 2.13, construction (★) | `ResidualStep`, `ValuationalStep` (stated; formulations for the author to check) |
-| van den Dries–Lewenberg 1995, Thm. 2.12, Rem. 2.16 | residue sections, `K ≅ 𝕜` | generalized Euler `TConvexResidueModel`, `ResidueSectionsOnElementaryPullbacks` |
-| van den Dries 1997, Theorem A | Proposition 2.9 | `TheoremA` (stated; formulation for the author to check) |
-| van den Dries 1997, Prop. 5.8, second half | Proposition 2.9, finiteness claim | `Prop58b` (stated; formulation for the author to check) |
+| van den Dries–Lewenberg 1995, §3, with van den Dries 1997, §5 (Wilkie inequality) | Theorem 2.13, construction (★) | `ResidualStep`, `ValuationalStep` (stated; formulations ours, reviewed against the sources and kept, 28 November 2026) |
+| van den Dries–Lewenberg 1995, Thm. 2.12, Rem. 2.16 | residue sections, `K ≅ 𝕜` | generalized Euler `TConvexResidueModel` (`ResidueSectionsOnElementaryPullbacks` is not used) |
+| van den Dries 1997, Theorem A | Proposition 2.9 | `TheoremA` (stated; formulation ours, reviewed and kept, 28 November 2026) |
+| van den Dries 1997, Prop. 5.8, second half | Proposition 2.9, finiteness claim | `Prop58b` (stated; formulation ours, reviewed and kept, 28 November 2026) |
 | van den Dries 1998, Chs. 3–4 (cell decomposition) | Proposition 2.9, `lemmaV` | `CellCover` (stated) |
 | Marker–Steinhorn 1994 | Lemmas 2.7, 2.8 | `MarkerSteinhornTame` (stated) |
 | van den Dries 1998, Ch. 4 | Remark 2.21 (d) | `OminimalDimInvariant` (stated) |
-| Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms; the bridge to generalized Euler's formalization is not built) |
+| Yin I, Lemma 3.28 | Proposition 2.9, `lemmaV` | `Lemma328` (stated, for `L_T`-terms). The bridge to generalized Euler's formalized Lemma 3.28, `definable_almost_contraction`, is **open**: that theorem takes its Corollaries 3.16–3.17 and its boundary theorem as inputs, for its sorted `(VF, RV)` structures, so the bridge needs that framework instantiated for a model of `TKVF`. For the author to decide (recorded on 30 November 2026) |
 | Yin I, discussion after Def. 2.25 (MMS 2000, Thm. 4.12, with vdD–L 1995, Cor. 3.14) | Lemma 2.20, the claim about `K ∪ Δ`; Remark 2.21 (b), (c) and the behaviour of `dim` | `VFDimRankBound` (stated; approved by the author, 28 November 2026) |
 | van den Dries 1998, Ch. 3, (1.2) (monotonicity theorem) | Lemma 2.20, proof of (\*): the discs | `TermContinuity` (stated, through its consequence: a term function is continuous on a subinterval of every interval) |
 | Yin I, Cor. 3.16 | Lemma 2.20, proof of (\*) in the paper | not used: the discs are chosen by saturation instead (`exists_next`) |
