@@ -202,7 +202,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
     `Lan →ᴸ LanD`.
   - `TanD ⊨ Tan` along the inclusion (**plan**, from `complete`).
 - **Prerequisites.** The facts are **cited** as in M1.
-- **Status.** **Definitions in place** (`RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`); the facts on `T_an` are cited (`DMMFacts`). **Proved**: `models_Tan_of_TanD` (module `Reduct`): every model of `TanD`, with the `L_an`-structure along `lanToLanD`, is a model of `Tan`, from `DMM94UniversalTan`.
+- **Status.** **Definitions in place** (`RestrictedAnalytic`, `Lan`, `LanD`, `lanToLanD`, `realLanD`, `Tan`, `TanD`); the facts on `T_an` are cited (`DMMFacts`). **Proved**: `models_Tan_of_TanD` (module `Reduct`): every model of `TanD`, with the `L_an`-structure along `lanToLanD`, is a model of `Tan`, from `DMM94UniversalTan`. The paper's sources for the facts on `T_an` were corrected, with the author's approval on 30 November 2026, to those of the README's cited-hypotheses table.
 
 ### P2. The Hahn field `ℝ((t^ℝ))`
 
@@ -250,7 +250,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
     order. For `T_an^D` it is the `L_an^D`-reduct of the expansion in vdD–S. The field of
     exponents is `ℚ`, and `ℝ` is an ordered `ℚ`-vector space.
   - `hahnRing_tConvex`: from vdD–L (2.7) (**cited**; S4).
-- **Status.** `HahnExpansion` and `T`-convexity (through `VdDL27`, in `hahnTKVFModel`) are in place (module `HahnModel`). `HypogenousPaper` (S7), **proved**: `HypogenousPaper` with `incl : L_an^D →ᴸ L_T` (the paper's `T_an` is read in `L_an^D`), `HypogenousPaper.orderedField`, `HypogenousPaper.toHypogenous` (given the functional language and the field of exponents with `graph`, `powers`, `exponents_full`), and `hypogenousPaper_TanD` (module `HypogenousPaper`).
+- **Status.** `HahnExpansion` and `T`-convexity (through `VdDL27`, in `hahnTKVFModel`) are in place (module `HahnModel`). `HypogenousPaper` (S7), **proved**: `HypogenousPaper` with `incl : L_an^D →ᴸ L_T` (the paper's `T_an` is read in `L_an^D`), `HypogenousPaper.orderedField`, `HypogenousPaper.toHypogenous` (given the functional language and the field of exponents with `graph`, `powers`, `exponents_full`), and `hypogenousPaper_TanD` (module `HypogenousPaper`). The paper's definition now says that `L_T` contains `L_an((-)^{-1}, (ⁿ√-)_n)`, which is how `HypogenousPaper` reads it (corrected with the author's approval, 30 November 2026).
 
 ### P4. `RV`, `rv`, leading terms, `ac`, and the order on `RV`
 
@@ -298,7 +298,7 @@ In Lean `T` is the universal part of `Th(ℝ_an^D)` (S1, approved by the author 
      Section 2's cited `TConvexQE`, `TCVFExpansionInputs` and `PowersMatchOrder`; the last is proved
      in M1 (**import** and **bridge**). This replaces a port of generalized Euler's
      `ℚ`-specific `restrictedAnalyticHahn_canonicalModel` (see REUSE).
-- **Status.** **Proved**: `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv`, and the `TCVF`-model `hahn_TCVF` (module `HahnRV`). `hahn_TCVF` states that the canonical model has the field, the order and the `L_an^D`-structure of the Hahn field with the expansion `e` (Section 2's equalities `d.field`, `d.order`, `d.languageStructure`), and the valuation ring `𝒪`.
+- **Status.** **Proved**: `posResidues`, `mem_posResidues_of_le_le`, `hahnGammaEquiv`, `gamma_le_of_le`, `hC_gamma_rv`, and the `TCVF`-model `hahn_TCVF` (module `HahnRV`). `hahn_TCVF` states that the canonical model has the field, the order and the `L_an^D`-structure of the Hahn field with the expansion `e` (Section 2's equalities `d.field`, `d.order`, `d.languageStructure`), and the valuation ring `𝒪`. The paper now justifies the `TCVF`-structure on `ℝ((t^ℝ))` as the unique expansion of the `T`-convex pair `(ℝ((t^ℝ)), 𝒪)`, which is the route of `hahn_TCVF`, and cites Yin I, Example 2.10 for `ℝ((t^ℚ))` (corrected with the author's approval, 30 November 2026).
 
 ### P6. `Γ_0` as a `T`-model isomorphic to `𝕜` and `K`; a single target `K`
 

@@ -147,7 +147,9 @@ need: van den Dries 1997 (*T-convexity and tame extensions II*), van den Dries 1
 topology*), van den Dries–Lewenberg 1995, DMM94, van den Dries–Speissegger 2000, Kaplansky 1942,
 Marker–Steinhorn 1994, Miller 1994 (*Expansions of the real field with power functions*), and Yin's
 papers. Outside it, and approved where the list does not cover the need:
-- Knight–Pillay–Steinhorn 1986 (o-minimality passes to all models of the theory);
+- Knight–Pillay–Steinhorn 1986 (o-minimality passes to all models of the theory), since added to
+  the paper's bibliography together with van den Dries 1986, when the paper's sources for `T_an`
+  were corrected with the author's approval on 30 November 2026;
 - Engler–Prestel (S6).
 
 Sources for o-minimality and polynomial boundedness (the author's decision, 30 November 2026):

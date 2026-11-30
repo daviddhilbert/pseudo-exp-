@@ -169,6 +169,9 @@ Dries 1986) or polynomially bounded, and it is not cited for either:
 - polynomial boundedness: van den Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2;
 - Miller 1996 is not needed.
 
+The paper's own citations for these facts were corrected to match, with the author's approval on
+30 November 2026 (see "Corrections to the paper" below).
+
 | Lean hypothesis | Statement | Source | Used in |
 | --- | --- | --- | --- |
 | `DMM94UniversalTan` | the universal part of `Th(ℝ_an^D)` entails every sentence true in `ℝ_an^D` (`T_an` is universally axiomatizable in `L_an^D`) | van den Dries–Macintyre–Marker 1994, Thm. 2.14 (an axiomatization of `T_an` by universal axioms and the `n`-th root axioms) and the paragraph after it (the extension by definitions with `⁻¹`, `ⁿ√` is universally axiomatized) | M1: `complete`; through it `qe`, `ominimal`, `polynomiallyBounded`, `exponents_full`; P1: `models_Tan_of_TanD`; S7: `hypogenousPaper_TanD` |
@@ -190,9 +193,29 @@ Dries 1986) or polynomially bounded, and it is not cited for either:
 
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
-further citation. `DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
-Knight–Pillay–Steinhorn 1986 and Engler–Prestel, approved by the author on 30 November 2026 where
-the bibliography does not cover the need.
+further citation. `DMMFacts` bundles the first eight. Knight–Pillay–Steinhorn 1986 and van den
+Dries 1986 are now in the paper's bibliography. The one source outside it is Engler–Prestel,
+approved by the author on 30 November 2026 where the bibliography does not cover the need.
+
+## Corrections to the paper
+
+The formalization led to three corrections of Section 1 of the paper, each approved by the author
+on 30 November 2026:
+- **Sources for `T_an`.** The paper cites van den Dries 1986, van den Dries–Lewenberg 1995, (1.2),
+  Example 2 and Remark 4.3, and Knight–Pillay–Steinhorn 1986 for the o-minimality and polynomial
+  boundedness of `T_an` and of its models, and DMM94, Theorem 2.14 and the remark after it, for the
+  universal axiomatization of `T_an` and its quantifier elimination in `L_an((-)^{-1}, (ⁿ√-)_n)`.
+  DMM94 proves neither o-minimality nor polynomial boundedness. The Lean hypotheses `OMinimalTan`,
+  `PolyBoundedTan`, `DMM94UniversalTan` and `DMM94QETan` follow these sources; the formalization
+  does not use van den Dries 1986.
+- **Hypogenous theories.** The paper's definition says that `L_T` contains
+  `L_an((-)^{-1}, (ⁿ√-)_n)`, and that `T` extends `T_an` in that language, where `T_an` is
+  universally axiomatizable and has quantifier elimination. This is how `HypogenousPaper` reads it,
+  through a language map `L_an^D →ᴸ L_T`.
+- **The `TCVF`-structure on `ℝ((t^ℝ))`.** The paper justifies it as the unique expansion, up to
+  isomorphism, of the proper `T`-convex pair `(ℝ((t^ℝ)), 𝒪)` to a model of `TCVF`, and cites
+  Yin I, Example 2.10 for the same construction on `ℝ((t^ℚ))`. This is the route of `hahn_TCVF`,
+  through Section 2's `exists_canonical_TCVF`.
 
 ## Hand-over
 
