@@ -16,7 +16,12 @@ The package uses the Lean and Mathlib revisions of the sibling projects. Import
 prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions D1–D8, all settled on
 28 November 2026.
 
-The package requires generalized Euler (sections 2 and 3) at revision `b2682573`.
+The package requires generalized Euler (sections 2 and 3) at its release v1.0.2 (commit
+`1a631ea`). The pin was moved there from revision `b2682573` on 30 November 2026, on the author's
+instruction: v1.0.2 corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`,
+which at `b2682573` quantify over field orders not tied to the language, so that no theory
+satisfies them. Section 2 states none of its results with either predicate (see "Definitions in
+place"); its statements are unchanged.
 
 ### Proved
 
@@ -55,7 +60,11 @@ for every theory with a model that is an ordered field through terms of `L` (mov
 `L`-structure along a permutation of the carrier that is not monotone, and keep the field and the
 order). So no `TKVFModel` existed, and the theorems that assume one held vacuously. The two uses
 of the field (`isOMinimal_K`, `pw_strictMonoOn_or_strictAntiOn`) have the interpretation of the
-terms at hand, and nothing else changed.
+terms at hand, and nothing else changed. Generalized Euler's release v1.0.2, pinned since
+30 November 2026, corrects `IsOMinimalFieldTheory` in the same way, but asks for o-minimality under
+every family of ordered-field terms of `L`; it implies `IsOMinimalOrderedFieldTheory T F`
+(`isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory`, module `KModel`). `Hypogenous` keeps its
+own predicate, for the terms of `L_T` only, so its statement is that of 29 November 2026.
 | Definition 2.10: the language `L_TK` | `LTK`, `tkExtra`, `expToTK` | `LanguageTK` |
 | Definition 2.11: the theory `TKVF`, as first-order sentences | `TKVF` (with `closedAx`, `singleAx`, `relTexpAx`, `tconvexAx`, `powerAx`) | `TKVFTheory` |
 | Definition 2.11, semantic form: a model of `TKVF` given by its data | `TKVFModel` (extends `SignedValuedData`) | `TKVFModel` |
@@ -516,6 +525,12 @@ of (\*) the discs are chosen so that `rv` of the relevant terms is constant on t
   sets in `KΔ`), in
   `ω`-saturated models under `DimHyp` (modules `DimensionRank`, `DimensionTheory`,
   `DimensionUpper`, `DimensionExamples`). No new cited hypothesis.
+- **Done on 30 November 2026** (author's instruction): generalized Euler pinned at release v1.0.2,
+  commit `1a631ea` (previously `b2682573`), for its corrections of `IsOMinimalFieldTheory` and
+  `ResidueSectionsOnElementaryPullbacks`. Same Mathlib revision and toolchain. Section 2 builds
+  with no change to its statements, and the axioms of its main results are unchanged;
+  `isOMinimalOrderedFieldTheory_of_isOMinimalFieldTheory` relates the corrected predicate to
+  `Hypogenous.ominimal`.
 - **Next steps:** none open for Lemma 2.20 and Remark 2.21 (a)–(c); they rest on cited hypotheses
   only. Remark 2.21 (d) still takes the injections into powers of `K` as hypotheses; with
   `remark_2_21_c` it can be restated for `dim(A) = 0` if a later section needs that form.
