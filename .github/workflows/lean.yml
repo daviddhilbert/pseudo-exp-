@@ -2,7 +2,9 @@ name: Lean CI
 
 # Builds every tracked Lake package (one job per section folder), as in generalized-Euler.
 # Section N + 1 requires Section N by path, so the job for a later section also builds the
-# earlier ones and the pinned generalized-Euler packages.
+# earlier ones and the pinned generalized-Euler packages. Each job then runs the axiom audit
+# (verification/axiom_audit.py) on its package's libraries: it fails if a declaration depends
+# on an axiom other than propext, Classical.choice and Quot.sound.
 
 "on":
   push:
@@ -76,3 +78,7 @@ jobs:
           build: "true"
           use-mathlib-cache: "auto"
           use-github-cache: "false"
+      - name: Audit axioms
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: python3 verification/axiom_audit.py "$PACKAGE"

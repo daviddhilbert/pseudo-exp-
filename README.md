@@ -30,8 +30,16 @@ Lean 4.35.0 and the Mathlib revision pinned in `section 2/lakefile.toml`. From a
 lake build
 ```
 
-The workflow [Lean CI](.github/workflows/lean.yml) builds each section's package on every push to
-`main` and on pull requests.
+To check that no declaration of a built section depends on an axiom other than `propext`,
+`Classical.choice` and `Quot.sound` (so in particular that none uses `sorry`), run from the top
+of the repository:
+
+```sh
+python3 verification/axiom_audit.py "section 2"
+```
+
+The workflow [Lean CI](.github/workflows/lean.yml) builds each section's package and runs this
+audit on it, on every push to `main` and on pull requests.
 
 ## License
 
