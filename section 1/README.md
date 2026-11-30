@@ -24,8 +24,8 @@ cited hypotheses.
 
 ## Status
 
-[TARGETS.md](TARGETS.md) lists every claim of Section 1 with its intended Lean statement,
-prerequisites and status. [REUSE.md](REUSE.md) holds the reuse survey and the decisions S1–S8,
+[TARGETS.md](TARGETS.md) lists every claim of Section 1 with its Lean statement, prerequisites
+and status. [REUSE.md](REUSE.md) holds the reuse survey and the decisions S1–S8,
 settled by the author on 30 November 2026.
 
 **Scope (the author's decision S3, 30 November 2026):** the field of exponents is `ℚ`. Section 1 formalizes the example for hypogenous `T` with field of
@@ -196,8 +196,11 @@ the bibliography does not cover the need.
   result for the `VF_*` of `ℝ((t^ℝ))`. Then P1 (`T_an^D ⊨ T_an`), P2.3–P2.5 (maximal ideal,
   residue field, real closedness; henselianity from Engler–Prestel), P4.3 (`res ∘ ac`) and P9
   (`Δ`, two-sorted `π`), and S7 (the paper's definition of "hypogenous").
-- **Open:** nothing among M1–M7, P1–P14, P16, P17 and S7. On the author's request only: the
-  natural interpretation of restricted analytic functions (P2.6), P15 and the closing Remark.
+- **Open:** nothing. Every target is proved except what the author left out: the natural
+  interpretation of restricted analytic functions (P2.6, decision S2), the non-extendability of
+  `exp` to all of `ℝ((t^ℝ))` (P8.1, decision S6), the "ample supply" of epigenous theories (P7, S6),
+  P15 (no claim), the closing Remark (S6), and the expansion for a field of exponents larger than
+  `ℚ` (S3).
 - **Local setup:**
   - `.lake/packages` is an APFS clone of `section 2/.lake/packages`, with no download.
   - `lake-manifest.json` was written from Section 4's.

@@ -1,7 +1,10 @@
 # Section 1 · reuse survey and decisions
 
-This survey was done on 30 November 2026. It was read-only: no sibling repository and no other
-section of this project was edited, and nothing was downloaded or built.
+This survey was done on 30 November 2026, before the work. It was read-only: no sibling
+repository and no other section of this project was edited, and nothing was downloaded or built.
+The outcome is recorded in [TARGETS.md](TARGETS.md) and the README: every target is proved except
+what the author left out. Sections 1–3 and 5 below are kept as the plan was written, with the
+build notes of §5 brought up to date; the decisions of §4 are the author's.
 [TARGETS.md](TARGETS.md) lists the claims of Section 1 and marks each prerequisite as imported,
 bridged, cited or proved here.
 
@@ -118,9 +121,9 @@ enough).
 
 **S5. Saturation and the base for Section 4** (approved, amended). `𝕌` is a `κ`-saturated
 elementary extension of `𝕄` with `κ = (#𝕄 + #L_TK)⁺` (`kappaHahn`), and `S = 𝕄`. Then `#S < κ` and
-`#(L_TK symbols) < κ`, as `Hyp4`/`Hyp4X` ask. As a target, `𝕄`-definable sets and `𝕄`-definable
-bijections of `𝕌` correspond to definable sets and definable bijections of `𝕄`, so that P17 is
-the diagram for the paper's `VF_*`.
+`#(L_TK symbols) < κ`, as `Hyp4`/`Hyp4X` ask. `𝕄`-definable sets and `𝕄`-definable bijections of
+`𝕌` correspond to definable sets and definable bijections of `𝕄` (proved: `Definable`, `HahnVF`),
+so that P17 is the diagram for the paper's `VF_*` (proved: `highlight_2_hahn`).
 
 **S6. Not formalized** (approved):
 - the closing Remark (weak o-minimality, dp-minimality);
@@ -171,9 +174,8 @@ o-minimal or polynomially bounded.
   ignored by git); no tracked file of another section changes.
   - Steps 1–4 of TARGETS import Section 2 only, whose build is present, so they compile Section 1's
     own modules.
-  - P17 imports Section 4, which has no local build yet (`section 4/.lake` is absent), so the
-    first build of P17 compiles Section 4 (CI builds it in about 7 minutes).
-- **CI.** The workflow finds the new lakefile once it is tracked and pushed. The Section 1 job
-  builds Sections 2–4 and Section 1 from scratch: about the Section 4 job (7 minutes on 30 November
-  2026) plus Section 1, far below the 150-minute timeout.
-- **Size.** M1–M5 (the main goal): about 3,000–4,000 lines. All targets: about 8,000.
+  - P17 imports Section 4. Its first build compiled Section 4 in place (`section 4/.lake/build`),
+    as approved.
+- **CI.** The workflow builds Section 1 and runs the axiom audit on it now that its lakefile is
+  tracked and pushed.
+- **Size.** Estimated in the plan at about 8,000 lines for all targets; the library has about 5,800.

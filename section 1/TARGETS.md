@@ -1,11 +1,18 @@
 # Section 1 · Introduction by way of an example: targets
 
-This file lists every claim of Section 1 of the paper, in the order of the text. For each one it
-gives the intended Lean statement, its prerequisites and its status. M1–M5 are proved (30 November 2026; see the README); the other
-Lean names are sketches and will be fixed when the modules exist. They
-will not be weakened without the author's approval. [REUSE.md](REUSE.md) holds the reuse survey
-and the decisions S1–S8, all settled by the author on 30 November 2026. By S3 the field of
-exponents is `ℚ`.
+This file lists every claim of Section 1 of the paper, in the order of the text, with its Lean
+statement, its prerequisites and its status. Every target is proved (30 November 2026), from the
+cited hypotheses listed in the README, except what the author left out: the natural interpretation
+of restricted analytic functions (P2.6, decision S2), the non-extendability of `exp` to all of
+`ℝ((t^ℝ))` (P8.1, decision S6), the "ample supply" of epigenous theories (P7, S6), P15 (no claim),
+the closing Remark (S6), and the expansion for a field of exponents larger than `ℚ` (S3).
+
+For each item the **Status** line names the Lean declarations as they are. The **Lean** bullets
+above it are the plan written before the work, with the marks of the table below; where a name
+there differs from the Status line, the Status line is the actual one. Where a proved statement
+differs in form from the plan, its Status line says how (for example P17). [REUSE.md](REUSE.md)
+holds the reuse survey and the decisions S1–S8, all settled by the author on 30 November 2026. By
+S3 the field of exponents is `ℚ`.
 
 The statements follow the corrected manuscript that the author approved. Notation is the author's.
 Section 1 has no numbered results apart from the equations (1.1)–(1.3) and the closing Remark, so
@@ -13,6 +20,9 @@ the items are labelled here: `M1`–`M7` for the model of the setting, `P1`–`P
 paragraphs of the text.
 
 ## How prerequisites are marked
+
+The marks were assigned in the plan. Every item marked **bridge** or **plan** is now proved; see
+its Status line.
 
 | Mark | Meaning |
 | --- | --- |
@@ -459,14 +469,18 @@ No claim (**remark**).
   (module `Highlight2`), `Definable`, `HahnVF`. `∫ 1 = 1` is not stated, since Section 4 does not
   record it for `Hyp4X.integralRingYin`.
 
-## Order of work (proposed)
+## Order of work (followed)
 
 1. M1, M2: the language, the theories, and `Hypogenous`/`Epigenous` from the cited facts.
 2. P2, M3, M4, M5: the Hahn field, the `TKVFModel` and satisfiability. This is the main goal, and
    it imports Section 2 only.
 3. P4, P5, P9, P10, P12: `RV`, `Γ`, the order, `Δ`, the `TCVF`-model.
 4. P8, P11, P13, P14: `exp` on `𝒪`, tempered powers, the derivative, `ϱ_a`.
-5. M6, P16, P17: saturated models and the two highlighted results (P17 imports Section 4).
-6. On the author's request only: the natural interpretation (P2.6) and the closing Remark.
-   The paper's definition of hypogenous (P3, S7) comes after the main goal. The field of
-   exponents is `ℚ` (S3); the special expansion for a larger field of exponents is not formalized.
+5. M6, P16, P17: saturated models and the two highlighted results, with S5 (P17 imports
+   Section 4).
+6. P1, P2.3–P2.5, P4.3, the two-sorted P9, and the paper's definition of hypogenous (P3, S7).
+
+Left out by the author: the natural interpretation of restricted analytic functions (P2.6, decision
+S2), the non-extendability of `exp` to all of `ℝ((t^ℝ))` (P8.1, decision S6), the "ample supply" of
+epigenous theories (P7, S6), P15 (no claim), the closing Remark (S6), and the expansion for a field
+of exponents larger than `ℚ` (S3).
