@@ -19,6 +19,7 @@ public import PseudoExpSection4.DimFlag
 * `Hyp4X.lemma_4_21_index`: **Lemma 4.21 with the index**: under its hypotheses, the two
   standard contractions are objects of `Λ[≤ k + l]` with the same class in `𝒪 ⌞ 𝒪`, so they are
   `isp`-related in `Λ[≤ k + l]` (Remark 4.12).
+* `Hyp4X.dimHyp`: `DimHyp` follows from `Hyp4X` and Section 2's cited `VFDimRankBound`.
 -/
 
 @[expose] public section
@@ -215,6 +216,13 @@ theorem Hyp4X.lemma_4_21_index (H : D.Hyp4X S) (hF : VdDFamily H.vdd) (hd : D.Di
       τG H.vdd Fl₁ Z = τG H.vdd Fl₁' Z' :=
   ⟨H.contrEnd_deg_le hd n hA hK hdeg hdim hc, H.contrEnd_deg_le hd n hA' hK' hdeg' hdim' hc',
     H.lemma_4_21 hF n hA hA' hK hK' hfib hc.contrVal hc'.contrVal⟩
+
+/-- `DimHyp` adds only Section 2's cited rank characterization `VFDimRankBound` to `Hyp4X`:
+`ω`-saturation follows from `κ`-saturation, since `ℵ₀ < κ`. -/
+theorem Hyp4X.dimHyp (H : D.Hyp4X S) (hrank : D.VFDimRankBound) : D.DimHyp :=
+  letI := D.toLTKStructure
+  ⟨isSat_mono H.sat (H.toHyp34.aleph0_lt H.card).le, ⟨H.Tconvex, H.tconvex⟩, H.res, H.val,
+    H.cont, hrank⟩
 
 theorem projectionDimension_le_of_dimDef (hd : D.DimHyp) {n : ℕ} {X : Set (Fin n → M)}
     (hX : D.TKDef S X) {l : ℕ} (h : D.dimDef X ≤ l) : projectionDimension X ≤ l := by

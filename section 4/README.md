@@ -91,6 +91,7 @@ Generic lemmas copied from generalized Euler (decision U4): `GenericInduction`.
 | `YinCor56` | Section 3: Yin I, Corollary 5.6 | Proposition 4.6 (through Corollary 3.5) |
 | `YinLemma324` | Section 3: Yin I, Lemma 3.24 | Lemma 4.19 (through Lemma 3.9); an explicit argument of `Hyp4.lemma_4_19` |
 | `TermContinuity` | Section 2: the monotonicity theorem (van den Dries, *Tame topology*), as in Section 3 | `Hyp4X` (Theorem 3.8 in the fibers, for the existence of standard contractions) |
+| `VFDimRankBound` | Section 2: the rank characterization of `dim_VF` (Yin I, discussion after Definition 2.25, as cited in the proof of Lemma 2.20), as in Section 2 | through `DimHyp` (`Hyp4X.dimHyp`): the index `k + l` of Lemma 4.21 (`Hyp4X.projDim_flag_one`, `Hyp4X.contrEnd_deg_le`, `Hyp4X.lemma_4_21_index`), Proposition 4.6 for `VF_n` (`Hyp4.prop_4_6_graded`), Theorem 4.26 for `VF_n` (`Hyp4X.integral_inDim`) |
 | `YinLemma524` | Yin I, Lemma 5.24 (a definable bijection is, on the pieces of a definable finite partition, a composition of relatively unary bijections), in the `T_convex`-reduct over parameters `P` with `Γ(P)` nontrivial, with the `RV`-coordinates read as `KΔ`-coordinates; the output is required to be definable in `L_TK` over `P` only (decision U5) | Proposition 4.25, Theorem 4.26 (through `Hyp4X.bijInv_of_yin`) |
 | `YinLemma526` | Yin I, Lemma 5.26 (after appending definable `RV`-coordinates, a set in `VF^2 × RV^m` has standard contractions in the two orders with the same class), in the same reading; the equality of classes is taken in `𝒪 ⌞ 𝒪` (Remark 4.12), and the steps are required to be definable in `L_TK` over `P` only (decision U5) | Lemma 4.23, Lemma 4.24, the independence of the order, Proposition 4.25, Theorem 4.26 |
 
@@ -98,6 +99,8 @@ They are bundled with the base `S` (closed under `L_TK`) in `Hyp4K`; `Hyp4` adds
 Corollary 3.5 (`YinCor56`, `Γ(S)` nontrivial, `κ`-saturation with `#S < κ`); `Hyp4X` adds
 `YinLemma324`, `TermContinuity` and `#(function symbols of L_TK) < κ`, for the changes of base.
 `VdDFamily`, `YinLemma524` and `YinLemma526` are separate arguments of the results that use them.
+The results about `VF_n` and the index of Lemma 4.21 take Section 2's `DimHyp`; under `Hyp4X` it
+adds only `VFDimRankBound` (`Hyp4X.dimHyp`).
 
 As planned in decision U5 and chosen by the author on 29 November 2026, Yin I, Lemmas 5.24 and 5.26
 are the cited inputs, and Lemmas 4.17 and 4.23 are derived from them by `K`-partitions. The fibers
