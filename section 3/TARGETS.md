@@ -127,15 +127,18 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
   4. For every `RV`-polydisc `𝔭 ⊆ RVH(A^♯)` and every `KΔ(𝔭)`-`L_TRV`-definable `B ⊆ 𝔭`, the set
      `R⁻¹(B) ⊆ RVH(A)` lies in one `RV`-polydisc and is `KΔ(𝔭)`-`L_TRV`-definable, and
      `R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.
-- **Lean** (`Special`, `Remark33`, `Remark33Inv`). (1) `GeoValid.isRVPullback_image`. (3)
-  `KΔof_mono_chainFun`. (4), for `A` an `RV`-pullback: `GeoValid.preimage_subset_hullPolydisc`,
-  `Valid.cDefOn_preimage`, and the graph form `Valid.cDefOn_stepGraph`. Proved.
+- **Lean** (`Special`, `Remark33`, `Remark33Inv`, `Remark33Hull`). (1) `GeoValid.isRVPullback_image`.
+  (2), corrected (each `R_i` extended to whole polydiscs by resetting the frozen coordinates):
+  `remark_3_3_two`, `remark_3_3_two_appendForm`. (3) `KΔof_mono_chainFun`. (4), for `A` an
+  `RV`-pullback: `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, and the graph
+  form `Valid.cDefOn_stepGraph`. Proved.
 - **Fails as stated:** the last claim of (4), that `R ↾ R⁻¹(B)` is a special bijection
   (`remark_3_3_four_counterexample`: a component may move a coordinate frozen in `R⁻¹(B)`); and (2)
-  with the identity extension (an example by hand in the README, with a proposed correction). Not
-  used by the proofs; reported to the author.
-- **Prerequisites:** Definition 3.2; the description of `rvHull` (above).
-- Saturation: not used.
+  with the identity extension (`remark_3_3_two_counterexample`). Not used by the proofs; reported to
+  the author, who asked for the corrected (2) to be formalized.
+- **Prerequisites:** Definition 3.2; the description of `rvHull` (above); recipes and compactness
+  (as in Lemma 3.4) for the corrected (2).
+- Saturation: used for the corrected (2) (compactness), not otherwise.
 
 ## The complexity `μ` and top `ζ`-terms (paragraph before Lemma 3.4)
 

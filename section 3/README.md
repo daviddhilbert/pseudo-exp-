@@ -27,6 +27,8 @@ proved in this sense, under the cited hypotheses listed further down.
 | The same paragraph: an `rv`-fiber contains more than one `RV`-polydisc | `rvPolydisc_ne_of_mem_diff` (any arity), `rvPolydisc_empty_ne_univ` | `Geometry` |
 | Convention 3.1 (regularization) | built into `compFun`: a component writes `lg` of the moved coordinate into its slot (see Representation) | `Special` |
 | Remark 3.3, first sentence: the image of an `RV`-pullback is an `RV`-pullback | `GeoValid.isRVPullback_image` | `Special` |
+| Remark 3.3 (2), corrected: the extensions `R_i` (on each polydisc with the `lg`-data of a locus polydisc `𝔮` of `T_i`, a focus on `𝔮` after resetting the coordinates frozen in `𝔮`; the identity elsewhere) compose to a special bijection on `RVH(A)`, valid over `S`, agreeing with `T` on `A`, with `R(RVH(A)) ⊇ RVH(A♯)` | `remark_3_3_two`, `remark_3_3_two_appendForm`, `HullExt` | `Remark33Hull` |
+| Remark 3.3 (2), as revised (extension by the identity outside `RVH(dom T_i)`): **fails**, counterexample | `remark_3_3_two_counterexample` | `Remark33Hull` |
 | Remark 3.3 (3): `KΔ(𝔮) ⊆ KΔ(𝔭)` along a special bijection | `KΔof_mono_chainFun` | `Remark33` |
 | Remark 3.3 (4), for `A` an `RV`-pullback: the graph of `R` between a polydisc of `A` and the polydisc `𝔭` of its image is `L_TRV`-definable over `S ∪ KΔ(𝔭)`; `R⁻¹(B)` lies in one polydisc; `R⁻¹(B)` is `L_TRV`-definable over `S ∪ KΔ(𝔭)` | `Valid.cDefOn_stepGraph`, `GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage` | `Remark33`, `Remark33Inv` |
 | Remark 3.3 (4), last claim (`R ↾ R⁻¹(B)` is a special bijection): **fails as stated**, counterexample | `remark_3_3_four_counterexample`, `GeoValid.chainFun_point` | `Remark33Inv` |
@@ -46,11 +48,6 @@ proved in this sense, under the cited hypotheses listed further down.
 
 Not formalized, with the reason in the notes below:
 
-- Remark 3.3 (2): the composite `R` of the extensions `R_i` is a special bijection on `RVH(A)`
-  with `R(RVH(A)) ⊇ RVH(A♯)`. As revised (each `R_i` extended by the identity outside
-  `RVH(dom T_i)`) it fails; see the note on Remark 3.3. The formal proofs do not use it: a
-  component is a map on all of `VF^N`, and the conditions of Definition 3.2 are read on the
-  `RV`-hull of its domain.
 - The complexity `μ`, `ζ`-terms and top `ζ`-terms (paragraph before Lemma 3.4) are not defined: the
   proofs of Lemma 3.4 and Corollary 3.5 induct on terms instead (`zetas`, `ltPart` in the proof of
   Theorem 3.8 play the role of the `ζ`-terms of a term).
@@ -128,7 +125,8 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
   an `RV`-polydisc is `lemma_3_4_polydisc`; it asks that `𝔭` be `S`-definable, as the domain of a
   special bijection is. The term `τ` takes its parameters from `S`.
 - **Remark 3.3, last sentence and item (2).** Two claims of the remark fail as stated; the
-  proofs of Section 3 use neither.
+  proofs of Section 3 use neither (a component is a map on all of `VF^N`, and the conditions of
+  Definition 3.2 are read on the `RV`-hull of its domain).
   - *`R ↾ R⁻¹(B)` is a `KΔ(𝔭)`-`L_TRV`-definable special bijection.* A component may move a
     coordinate that is frozen in `R⁻¹(B)`, and no special bijection on `R⁻¹(B)` moves a frozen
     coordinate. `remark_3_3_four_counterexample` (in `VF²`): `A = {(a, 0) : lg a = 1}`, `T` moves
@@ -137,17 +135,23 @@ that the number of function symbols of `L_TK` be `< κ` (`Hyp38`; implied by dec
     What holds, and what Lemma 3.4 and Theorem 3.8 use, is that `R⁻¹(B)` lies in one polydisc, is
     `KΔ(𝔭)`-`L_TRV`-definable, and that the graph of `R` on that polydisc is
     (`GeoValid.preimage_subset_hullPolydisc`, `Valid.cDefOn_preimage`, `Valid.cDefOn_stepGraph`).
-  - *Item (2), with each `R_i` extended by the identity outside `RVH(dom T_i)`* (checked by hand,
-    not in Lean). In `VF²`, let `A = {w, b} × rv⁻¹(1)` with `lg b = w`, `b ≠ w` and
-    `d = b - w ∈ KΔ`. Let `T_1` move the first coordinate by the focus `w` on `RVH(A) = rv⁻¹(w) ×
-    rv⁻¹(1)`, and let `T_2` move the second coordinate by the focus `1` on the polydisc
-    `{d} × rv⁻¹(1)` of `RVH(T_1(A)) = T_1(A)`. `R_1` is forced, and `R_1(RVH(A))` contains the
-    polydisc `rv⁻¹(d) × rv⁻¹(1)`. On it, `R_2` moves exactly the points with first coordinate `d`,
-    so it is neither the identity nor a centripetal transformation there, and `R_2 ∘ R_1` is not a
-    special bijection on `RVH(A)`. A corrected reading (not formalized):
-    on each polydisc `𝔭` of `R_{i-1} ∘ ⋯ ∘ R_1(RVH(A))` with the `lg`-data of a polydisc `𝔮` of the
-    locus of `T_i`, let `R_i` be `T_𝔮` after resetting the coordinates frozen in `𝔮` to their values
-    (which lie in `KΔ(𝔭) = KΔ(𝔮)`), and the identity on the other polydiscs.
+  - *Item (2), with each `R_i` extended by the identity outside `RVH(dom T_i)`*
+    (`remark_3_3_two_counterexample`). In `VF²` (with two slots), let `A = {w, b} × rv⁻¹(1)` with
+    `w = 1`, `b = 1 + d`, `d ∈ KΔ`, `0 < |vv d| < 1`. `T_1` moves the first coordinate by the focus
+    `w`; `T_2` moves the second coordinate by the focus `1` on the polydisc `{d} × rv⁻¹(1)` of
+    `RVH(T_1(A)) = T_1(A)`. Any `R_1` valid on `RVH(A)` that agrees with `T_1` on `A` sends `RVH(A)`
+    onto a set containing the polydisc `rv⁻¹(d) × rv⁻¹(1)`. There an `R_2` that agrees with `T_2` on
+    `RVH(T_1(A))` and does not move its targeted coordinate outside it moves exactly the points with
+    first coordinate `d`, so it is not a component valid on `R_1(RVH(A))`, even geometrically.
+  - *Item (2), corrected* (`remark_3_3_two`). On each polydisc `𝔭` of `R_{i-1} ∘ ⋯ ∘ R_1(RVH(A))`
+    with the `lg`-data of a polydisc `𝔮` of the locus of `T_i`, `R_i` is a focus of `T_i` on `𝔮` after
+    resetting the coordinates frozen in `𝔮` to their values (which lie in `KΔ(𝔭) = KΔ(𝔮)`); it is the
+    identity on the other polydiscs (`HullExt`). The local foci are chosen uniformly by compactness,
+    with parameters given by recipes in the `lg`-data (`FocOpt`, `exists_focOpts`, as in the proof of
+    Lemma 3.4). Then `R` is a special bijection on `RVH(A)` valid over `S`, it agrees with `T` on
+    `A`, and `R(RVH(A)) ⊇ RVH(A♯)`. The statement assumes the base `S` closed under `L_TK` and
+    `κ`-saturation with `#S < κ`, and slots that are pairwise distinct and `0` on `A`, as for a special
+    bijection in append form (`remark_3_3_two_appendForm`).
 - **Corollary 3.5.** The proof in the manuscript builds a special bijection `T` on `VF^n` such that
   each polydisc of `T(VF^n)` lies in `T(A)` or misses it, and then restricts `T` to `A`. The first
   part is `cor_3_5_ambient` (for any `S`-definable `RV`-pullback in place of `VF^n`; also

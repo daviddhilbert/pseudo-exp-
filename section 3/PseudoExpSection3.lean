@@ -64,6 +64,7 @@ public import PseudoExpSection3.Lemma36Remark
 public import PseudoExpSection3.Cor35DimIff
 public import PseudoExpSection3.Remark33Inv
 public import PseudoExpSection3.Reuse
+public import PseudoExpSection3.Remark33Hull
 
 /-!
 # Section 3: Special bijections

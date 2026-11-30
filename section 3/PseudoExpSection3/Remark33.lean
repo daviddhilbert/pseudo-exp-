@@ -10,10 +10,11 @@ Let `T` be a special bijection on `A` with components `T_i`.
 
 1. If `A` is an `RV`-pullback then so is `T(A)` (`GeoValid.isRVPullback_image`, in `Special`).
 2. Each component is the restriction of one on `RVH(dom T_i)`, extended by the identity outside,
-   and the composite is a special bijection on `RVH(A)`. Not formalized: with the identity extension
-   this fails (an example is in the README). The formal proofs do not need it: a component is a map
-   on all of `VF^N`, and its validity conditions refer to the hull of its domain
-   (`GeoComp.locus_sat`, read on `c.locus ∩ RVH(A)`).
+   and the composite is a special bijection on `RVH(A)`. With the identity extension this fails
+   (`remark_3_3_two_counterexample`); with the extension to whole polydiscs that resets the frozen
+   coordinates it holds (`remark_3_3_two`), both in `Remark33Hull`. The formal proofs do not need it:
+   a component is a map on all of `VF^N`, and its validity conditions refer to the hull of its
+   domain (`GeoComp.locus_sat`, read on `c.locus ∩ RVH(A)`).
 3. Regularization keeps the `lg`-data of the earlier stages, so `KΔ(𝔮) ⊆ KΔ(𝔭)` whenever
    `𝔭 ⊆ T_i(𝔮)` (`KΔof_mono_compFun`, `KΔof_mono_chainFun`).
 4. For every `RV`-polydisc `𝔭` of `T(A)`, the inverse of `T` on `𝔭` is `L_TRV`-definable over
