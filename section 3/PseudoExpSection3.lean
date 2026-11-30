@@ -1,6 +1,5 @@
 module
 
-public import PseudoExpSection3.Basic
 public import PseudoExpSection3.Geometry
 public import PseudoExpSection3.Definability
 public import PseudoExpSection3.Special
