@@ -84,9 +84,10 @@ model in `Type u`. M1–M4 remove this caveat for the intended theories.
   - `qe`: quantifier elimination for `Th(ℝ_an^D)` (**cited**, DMM94, §2, the paragraph after
     Thm. 2.14, from Denef–van den Dries 1988, §4), moved to `TanD` by `complete`.
   - `ominimal`: every model is o-minimal (**cited**: van den Dries–Lewenberg 1995, Introduction,
-    Example 2, with Knight–Pillay–Steinhorn 1986 for all models; DMM94 does not prove it).
+    Example 2, with Knight–Pillay–Steinhorn 1986 for all models; the author's decision,
+    30 November 2026).
   - `polynomiallyBounded`: every model is polynomially bounded (**cited**: van den
-    Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2; DMM94 does not state it).
+    Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2; the author's decision, 30 November 2026).
   - `powers`: in every model, `graph q` defines the rational powers with the scalar laws. The
     roots come from `ⁿ√` by the universal sentence `x > 0 → (ⁿ√x > 0 ∧ (ⁿ√x)^n = x)`; uniqueness
     of positive roots holds in any ordered field (**plan**, no citation).

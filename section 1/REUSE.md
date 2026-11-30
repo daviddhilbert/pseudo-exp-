@@ -142,16 +142,20 @@ topology*), van den Dries–Lewenberg 1995, DMM94, van den Dries–Speissegger 2
 Marker–Steinhorn 1994, Miller 1994 (*Expansions of the real field with power functions*), and Yin's
 papers. Outside it, and approved where the list does not cover the need:
 - Knight–Pillay–Steinhorn 1986 (o-minimality passes to all models of the theory);
-- Miller 1996 (growth dichotomy, for polynomial boundedness of all models); no longer used, since
-  van den Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2, gives it;
 - Engler–Prestel (S6).
+
+Sources for o-minimality and polynomial boundedness (the author's decision, 30 November 2026):
+o-minimality of `ℝ_an` and of its models is cited from van den Dries–Lewenberg 1995, Introduction,
+Example 2, with Knight–Pillay–Steinhorn 1986; polynomial boundedness from van den Dries–Lewenberg
+1995, Remark 4.3(2) with Prop. 4.2. DMM94 is not cited for either property, and Miller 1996 is not
+needed.
 
 The DMM94 numbers were checked against the paper on 30 November 2026: Cor. 2.11 (the Hahn field),
 Thm. 2.14 and the paragraph after it (the axiomatization of `T_an`, universal in `L_an^D`; QE from
 Denef–van den Dries 1988, §4), Cor. 2.15 (definable functions are piecewise given by
 `L_an^D`-terms), Cors. 4.5 and 4.6 (QE, completeness and universal axiomatization of `T_an(exp)`
 in `L_an(exp, log)`), Cor. 5.13 (`(ℝ_an, exp)` is o-minimal). DMM94 does not prove that `ℝ_an` is
-o-minimal or polynomially bounded; those are cited from van den Dries–Lewenberg 1995.
+o-minimal or polynomially bounded.
 
 ## 5. The package and the build
 

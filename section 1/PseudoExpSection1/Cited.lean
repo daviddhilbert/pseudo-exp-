@@ -19,6 +19,9 @@ complete theories `Th(ℝ_an^D)` and `Th(ℝ_an^D, exp, log)` of the structures 
   Introduction, Example 2; Knight–Pillay–Steinhorn 1986 for all models).
 * `PolyBoundedTan`: every model of `Th(ℝ_an^D)` is polynomially bounded (van den Dries–Lewenberg
   1995, Remark 4.3(2) with Prop. 4.2).
+
+  These two sources are the author's decision (30 November 2026): DMM94 is not cited for either
+  property, and Miller 1996 is not needed.
 * `RationalExponentsRan`: every multiplicative map `ℝ⁺ → ℝ⁺` definable in `ℝ_an` without
   parameters is `x ↦ x ^ q` with `q ∈ ℚ` (Miller 1994, *Expansions of the real field with power
   functions*: the field of exponents of `ℝ_an` is `ℚ`).

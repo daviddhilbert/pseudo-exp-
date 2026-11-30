@@ -153,9 +153,15 @@ negative argument are interdefinable by terms. So each statement is a consequenc
 as stated there, and each holds in the intended model. The DMM94 numbers were checked against the
 paper on 30 November 2026. DMM94 states QE and universal axiomatization in `L_an((-)^{-1})`,
 `L_an((-)^{-1}, (ⁿ√-)_n)` and `L_an(exp, log)`; `⁻¹` and `ⁿ√` have universal defining axioms there,
-so both properties pass to `L_an^D` and `L_an^D ∪ {exp, log}`. DMM94 does not prove that `ℝ_an` is
-o-minimal (its Introduction attributes this to van den Dries 1986) or polynomially bounded; those
-two are cited from van den Dries–Lewenberg 1995.
+so both properties pass to `L_an^D` and `L_an^D ∪ {exp, log}`.
+
+**Sources for o-minimality and polynomial boundedness (the author's decision, 30 November 2026).**
+DMM94 does not prove that `ℝ_an` is o-minimal (its Introduction attributes this to van den
+Dries 1986) or polynomially bounded, and it is not cited for either:
+- o-minimality of `ℝ_an` and of its models: van den Dries–Lewenberg 1995, Introduction, Example 2,
+  with Knight–Pillay–Steinhorn 1986;
+- polynomial boundedness: van den Dries–Lewenberg 1995, Remark 4.3(2) with Prop. 4.2;
+- Miller 1996 is not needed.
 
 | Lean hypothesis | Statement | Source | Used in |
 | --- | --- | --- | --- |
@@ -178,9 +184,8 @@ two are cited from van den Dries–Lewenberg 1995.
 P8, P11, P13 and P14 are proved for the Hahn field with any `L_an^D`-expansion that is an elementary
 extension of `ℝ_an^D` through the constant series (the data of `HahnExpansion`); they use no
 further citation. `DMMFacts` bundles the first eight. Sources outside the paper's bibliography are
-Knight–Pillay–Steinhorn 1986, Miller 1996 and Engler–Prestel; Miller 1996 is no longer needed,
-since van den Dries–Lewenberg 1995 (in the bibliography) gives polynomial boundedness. The author
-approved them on 30 November 2026 where the bibliography does not cover the need.
+Knight–Pillay–Steinhorn 1986 and Engler–Prestel, approved by the author on 30 November 2026 where
+the bibliography does not cover the need.
 
 ## Hand-over
 
