@@ -6,9 +6,10 @@ public import PseudoExpSection2.DimensionUpper
 /-!
 # The paragraph after Corollary 3.5, second clause
 
-"In particular, if `dim(A) = 0` then `A♯` is a set in `KΔ`; of course, as we have pointed out above,
-`A` is definably bijective to a set in `K` or, equivalently, `KΔ` if and only if `dim(A) = 0`, so the
-point is just that we can choose a special bijection as a witness."
+The paragraph has two clauses. The first: if `dim(A) = 0`, then the image `A♯` under the special
+bijection of Corollary 3.5 lies in `KΔ`. The second recalls that a nonempty `A` is definably
+bijective to a set in `K`, or equivalently in `KΔ`, exactly when `dim(A) = 0`; the first clause adds
+that a special bijection can serve as the witness.
 
 The first clause is `cor_3_5_dim_zero` (`Cor35Dim`). The second is Remark 2.21 (c) of Section 2
 (`remark_2_21_c`), in the setting `DimHyp` of Section 2, for definable sets with parameters, as there:

@@ -389,7 +389,7 @@ Motivation (why `K`-partitions are not allowed in special bijections). No target
 | --- | --- | --- |
 | Yin I, Corollary 5.6, applied in the `T_convex`-reduct over parameters (a `TCVF`-model with `Γ` of the base nontrivial) | Lemma 3.4, hence everything after it | `YinCor56` (stated in `Cited`; decision S1) |
 | Yin I, Definition 3.23 and Lemma 3.24 (finite partition into pieces with the disc-to-disc property), in the `T_convex`-reduct over parameters | Lemma 3.9 | `YinLemma324` (stated in `Dtdp`; decision S1) |
-| The cited hypotheses of Theorem 2.13 (`TConvexQE`, `ResidualStep`, `ValuationalStep`) | quantifier elimination, Corollary 2.15, Lemma 2.18 | Section 2 |
+| The cited hypotheses of Theorem 2.13 (`TConvexQE`, `ResidualStep`, `ValuationalStep`) | quantifier elimination, Corollary 2.15 and Notation 2.16 (a), in Lemma 3.4 and everything after it; no proof of Section 3 applies Lemma 2.18, which enters only inside Section 2's Remark 2.21 (c), used for the second clause of the paragraph after Corollary 3.5 | Section 2 |
 | `TermContinuity`, a cited hypothesis of Remark 2.21 (a) | Theorem 3.8 (statement (*) of Section 2) and the paragraph after Corollary 3.5 | Section 2 |
 | `VFDimRankBound`, a cited hypothesis of Remark 2.21 (a) | only the paragraph after Corollary 3.5 | Section 2 |
 

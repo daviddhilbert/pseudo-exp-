@@ -302,7 +302,9 @@ sections 3 and 5 have the same names; see `REUSE.md`, "Revision"):
 Replacing the named hypotheses by these needs a bridge from a model of `TKVF` to generalized Euler's
 canonical sorted structure, translations of definability, discs and special chains, and for
 Corollary 5.6 a dependency on generalized Euler's section 5 (see `REUSE.md`, option (B)). Section 2
-is in the same position with Yin I, Lemma 3.28 (`Lemma328`). This is left to the author's decision.
+is in the same position with Yin I, Lemma 3.28 (`Lemma328`). The author chose to cite the two results
+(decision S1, approved on 28 November 2026, option (A) of `REUSE.md`); replacing them later by
+theorems imported through such a bridge (option (B)) remains possible and has not been decided.
 
 ## Namespaces
 

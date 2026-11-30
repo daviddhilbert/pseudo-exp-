@@ -5,9 +5,10 @@ public import PseudoExpSection3.Thm38Base
 /-!
 # The paragraph after Corollary 3.5
 
-"In particular, if `dim(A) = 0` then `A♯` is a set in `KΔ`." Here `dim` is Section 2's `dimDef`
-(Remark 2.21 (a)), and the statement holds for every special bijection `T` on `A` with `T(A)` an
-`RV`-pullback, in particular for the one of Corollary 3.5.
+The dimension-`0` case of Corollary 3.5: if `A` has dimension `0`, then its image `A♯` under the
+special bijection lies in `KΔ`. Here `dim` is Section 2's `dimDef` (Remark 2.21 (a)), and the
+statement holds for every special bijection `T` on `A` with `T(A)` an `RV`-pullback, in particular
+for the one of Corollary 3.5.
 
 The proof: by the cited rank characterization of `dim_VF` (`VFDimRankBound`), each point of a
 fiber of dimension `0` of a `K`-partition of `A` has its coordinates in `dcl_T(K ∪ Δ ∪ c)`, for the

@@ -9,9 +9,9 @@ Let `A` be an `RV`-pullback definable over `S` and `g` a function definable over
 `RV`-polydisc `𝔮` of `A`, `L_TRV`-definable over `S ∪ KΔ(𝔮)`. Then there is a special bijection `T`
 on `A` such that `g ∘ T⁻¹` is `rv`-contractible (`key_lemma`).
 
-This is the step "By compactness, we may concentrate on a single `RV`-polydisc … By [Yin I,
-Corollary 5.6] … there exists a `KΔ(𝔭_0)`-`L_TRV`-definable special bijection …" of the proof of
-Lemma 3.4, with the assembly of the local special bijections into one special bijection.
+This is the compactness step of the proof of Lemma 3.4, where the proof works on a single
+`RV`-polydisc `𝔭_0` and applies [Yin I, Corollary 5.6] over `KΔ(𝔭_0)` to obtain a local special
+bijection, together with the assembly of the local special bijections into one special bijection.
 
 * On each polydisc, `YinCor56` gives a local special bijection; it is the instance of a scheme
   (`exists_scheme`).
