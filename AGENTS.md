@@ -12,6 +12,9 @@ mathematical paper is written from it.
 - 28 November 2026. The paper was reviewed with the author before the formalization started. The
   revised manuscript and the review, kept outside version control, are the working source: a section
   is formalized from the statements as the author approved them there.
+- 30 November 2026. The formalization is complete. The revised paper, with the corrections the
+  formalization led to, is published in `manuscript/` and supersedes arXiv:2012.09993v1. A Lean
+  blueprint in `blueprint/` follows it and is published on GitHub Pages.
 
 ## Layout
 
@@ -60,8 +63,10 @@ cd "section 2" && lake build
 ## Publication
 
 - Commit and push only on the author's instruction. Before every push, scan the commits for private
-  information, as the author's standing instructions require. The review, the manuscript source and
-  private working notes are not published.
+  information, as the author's standing instructions require. The review, the working copies of
+  the manuscript and private working notes are not published. Only the clean final paper in
+  `manuscript/` is published, by the author's decision of 30 November 2026.
+  The author approves each change to that paper by name.
 - Standing rule for Palomar submissions (author instruction of 16 November 2026, carried over from
   integration-in-ACVF): select a couple of main mathematical results for Palomar, following the
   Special transformations submission example. Whole-paper coverage and registration of every

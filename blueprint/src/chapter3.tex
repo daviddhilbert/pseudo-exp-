@@ -1,0 +1,488 @@
+\section{Special bijections}
+
+Throughout, $\mathbb{U}$ is a sufficiently saturated model of $\TKVF$ and $\mathbb{S}$ is a small
+substructure of $\mathbb{U}$ that is a model of $\TKVF$ and is regarded as part of the language, so
+that ``definable'' means $\mathbb{S}$-definable. The sort $\RV$ is not a sort of $\LTK$; it is
+represented in $\VF$ through the section $\sn$, and $\lg = \sn \circ \rv$, so the $\rv$-fibers are the
+$\lg$-fibers. A set is $\LTRV$-definable over $B$ if it is definable in the $\Tconvex$-reduct
+$(\VF, \OO)$ over $\mathbb{S} \cup B$.
+
+In Lean the model is a structure \texttt{D : TKVFModel hT hexp M}, the base is a set
+\texttt{S : Set M} closed under the symbols of $\LTK$ (\texttt{TKClosed}) with $\Gamma(\mathbb{S})$
+nontrivial, and saturation is \texttt{SaturatedExtension.IsSat M}~$\kappa$ with $|\mathbb{S}| <
+\kappa$. Definability over $\mathbb{S}$ is \texttt{TKDef S}, and $\LTRV$-definability over $B$ is
+\texttt{CDefOn (S}~$\cup$~\texttt{B)}. A special bijection is a list of components acting in a fixed
+ambient arity; regularization writes $\lg$ of the moved coordinate into a designated slot
+coordinate. Lemmas~3.4 and~3.7, Corollary~3.5, Theorem~3.8 and Lemma~3.9 assume the literature input
+Yin~I, Corollary~5.6 (\texttt{YinCor56}) and the cited hypotheses of Theorem~2.13 (\texttt{TConvexQE},
+\texttt{ResidualStep}, \texttt{ValuationalStep}); Lemma~3.9 assumes \texttt{YinLemma324} as well.
+
+\subsection{Literature inputs}
+
+\begin{assumption}[Yin I, Corollary 5.6]
+\label{lit:YinCor56}
+Y.~Yin, \emph{Generalized Euler characteristic in power-bounded $T$-convex valued fields}
+(arXiv:1509.07695v2), Corollary~5.6, applied in the $\Tconvex$-reduct $(\VF, \OO)$ over a set of
+parameters $P$ with $\Gamma(P)$ nontrivial. Let $\gp$ be an $\RV$-polydisc whose data lie in $P$ and
+let $g$ be a function whose graph over $\gp$ is definable in $(\VF, \OO)$ over $P$. Then there is a
+special bijection $T$ on $\gp$ in the sense of Yin~I, Definition~5.2, whose loci and foci are
+definable in $(\VF, \OO)$ over $P$, such that $\rv \circ g \circ T^{-1}$ is constant on every
+$\RV$-polydisc of $T(\gp)$. The special bijections of Yin~I are read as chains of components in
+append form; on the image of a full polydisc the $\RV$-pullbacks of Yin~I and those of this section
+agree.
+\texttt{PseudoExp.Section2.TKVFModel.YinCor56}, with \texttt{PseudoExp.Section2.TKVFModel.YinValid}.
+\end{assumption}
+
+\begin{assumption}[Yin I, Lemma 3.24]
+\label{lit:YinLemma324}
+Y.~Yin, \emph{Generalized Euler characteristic in power-bounded $T$-convex valued fields}
+(arXiv:1509.07695v2), Lemma~3.24 with Definition~3.23, for a bijection between subsets of $\VF$, in
+the $\Tconvex$-reduct $(\VF, \OO)$ over a set of parameters $P$ with $\Gamma(P)$ nontrivial. If $h$ is
+injective on $A \subseteq \VF$ and its graph over $A$ is definable in $(\VF, \OO)$ over $P$, then $A$
+has a finite partition into pieces definable over $P$ on each of which $h$ has the disc-to-disc
+property: the image of every open disc contained in the piece is an open disc, and the preimage in
+the piece of every open disc contained in its image is an open disc.
+\texttt{PseudoExp.Section2.TKVFModel.YinLemma324}, with
+\texttt{PseudoExp.Section2.SignedValuedData.Dtdp}.
+\end{assumption}
+
+\subsection{Polydiscs, pullbacks and hulls}
+
+\begin{definition}[$\RV$-polydiscs, $\RV$-pullbacks and $\RV$-hulls]
+\label{s3:rv-polydisc}
+\lean{PseudoExp.Section2.SignedValuedData.rvPolydisc, PseudoExp.Section2.SignedValuedData.IsRVPullback, PseudoExp.Section2.SignedValuedData.lgFiber, PseudoExp.Section2.SignedValuedData.frozen, PseudoExp.Section2.SignedValuedData.rvHull, PseudoExp.Section2.SignedValuedData.hullPolydisc}
+\leanok
+A subset of $\VF^n \times \RV^m$ is translated into $\VF^n \times \KD^m$ by applying $\sn$ to the
+$\RV$-coordinates. A set $A \subseteq \VF^n$ is an $\RV$-polydisc if it is the translation of an
+$\RV$-polydisc in the sense of Yin~I, Definition~2.32: it consists of the points with given
+$\lg$-data in which some coordinates are frozen at the corresponding points $\sn(t_i)$. It is an
+$\RV$-pullback if its trace $\rv^{-1}(t) \cap A$ on every $\rv$-fiber that it meets is an
+$\RV$-polydisc. The $\RV$-hull $\RVH(A)$ is the intersection of the $\RV$-pullbacks that contain $A$;
+its traces on the $\rv$-fibers are the $\RV$-polydiscs of $\RVH(A)$. Lean: $\lg$ replaces $\rv$, since
+$\rv(x) = \rv(y)$ if and only if $\lg(x) = \lg(y)$; the hull is defined fiber by fiber, through the
+coordinates that are constant on the trace of $A$.
+\end{definition}
+
+\begin{lemma}[Properties of $\RV$-hulls]
+\label{s3:rv-hull}
+\lean{PseudoExp.Section2.SignedValuedData.rvHull_eq_sInter, PseudoExp.Section2.SignedValuedData.isRVPullback_rvHull, PseudoExp.Section2.SignedValuedData.rvHull_eq_self_iff, PseudoExp.Section2.SignedValuedData.rvHull_of_subset_KΔ, PseudoExp.Section2.SignedValuedData.rvPolydisc_ne_of_mem_diff}
+\leanok
+The $\RV$-hull of a set is an $\RV$-pullback. A set is its own $\RV$-hull exactly when it is an
+$\RV$-pullback; in particular a set in $\KD$ is its own $\RV$-hull. Unlike in models of $\TCVF$, an
+$\rv$-fiber over nonzero $\lg$-data contains more than one $\RV$-polydisc.
+\end{lemma}
+\begin{proof}
+\uses{s3:rv-polydisc}
+\leanok
+The fiberwise description of the hull shows that it is the intersection of the $\RV$-pullbacks
+containing the set. Two polydiscs that differ in whether one coordinate with nonzero $\lg$-value is
+frozen are different.
+\end{proof}
+
+\begin{definition}[3.1. Regularization]
+\label{s3:conv:3.1}
+\lean{PseudoExp.Section2.SignedValuedData.compFun, PseudoExp.Section2.TKVFModel.AppendForm, PseudoExp.Section2.padTo}
+\leanok
+\uses{s3:rv-polydisc}
+The regularization of $A \subseteq \VF^n$ is $A \to \{(a, \lg(a)) : a \in A\} \subseteq \VF^n \times
+\KD^n$, tacitly substituted for $A$. Lean: built into the components: a component writes $\lg$ of the
+coordinate that it moves into a slot coordinate that was $0$. A special bijection of length $\ell$ on
+$A \subseteq \VF^n$ is a chain on $A \times \{0\}^\ell$ in append form, the $k$-th component writing
+into the coordinate $n + k$. Appending $\lg$ of the coordinates that do not move changes no statement.
+\end{definition}
+
+\begin{definition}[$\LTRV$-definable special bijections]
+\label{s3:trv-special}
+\lean{PseudoExp.Section2.TKVFModel.YinValid, PseudoExp.Section2.TKVFModel.CDefOn}
+\leanok
+\uses{s3:rv-polydisc}
+A special bijection in the sense of Yin~I, Definition~5.2, is called an $\LTRV$-definable special
+bijection. Lean: a chain of components satisfying the geometric conditions of Definition~3.2 whose
+loci and foci are definable in $(\VF, \OO)$ over the given parameters.
+\end{definition}
+
+\subsection{Special bijections}
+
+\begin{definition}[3.2. Special bijections]
+\label{s3:def:3.2}
+\lean{PseudoExp.Section2.SComp, PseudoExp.Section2.SignedValuedData.chainFun, PseudoExp.Section2.SignedValuedData.GeoComp, PseudoExp.Section2.TKVFModel.IsComp, PseudoExp.Section2.SignedValuedData.GeoValid, PseudoExp.Section2.TKVFModel.Valid}
+\leanok
+\uses{s3:rv-polydisc, s3:conv:3.1, s3:trv-special}
+A definable bijection $T : A \to A^\sharp$ is a special bijection on $A$ of length $1$ if, for each
+$\RV$-polydisc $\gp = \gp' \times a$ of $\RVH(A)$, where $\gp' = \rv^{-1}(t)$ and $a$ is a tuple in
+$\KD$ (coordinates of $\gp$ frozen at a point $\sn(t_i)$ count among the $\KD$-coordinates), there is
+a $\KD(\gp)$-$\LTRV$-definable special bijection $T_\gp$ on $\gp' \times a$ of length at most $1$ that
+agrees with $T$ on $\gp \cap A$, all those of length $1$ targeting the same coordinate. The locus of
+$T$ is the union of the $\gp$ with $T_\gp$ of length $1$, and its focus map is the union of the focus
+maps of the $T_\gp$ restricted to $\gp \cap A$. A special bijection of length $n$ is a composition of
+$n$ special bijections of length $1$, its components. Lean: a component records the targeted
+coordinate, the slot, the locus and the focus; \texttt{GeoComp} collects the geometric conditions
+(the locus is a union of polydiscs of $\RVH(A)$ in which the targeted coordinate is not frozen, and the
+focus depends only on the other coordinates and on $\lg$ of the targeted one, in whose $\rv$-fiber it
+lies); \texttt{IsComp} adds definability over $\mathbb{S}$ and, on each polydisc $\gp$, agreement
+with a centripetal transformation whose focus is $\LTRV$-definable over $\mathbb{S} \cup \KD(\gp)$; a
+chain is valid if each component is valid on the image of the previous ones.
+\end{definition}
+
+\begin{definition}[$\rv$-contractibility]
+\label{s3:rv-contractible}
+\lean{PseudoExp.Section2.SignedValuedData.RvContr, PseudoExp.Section2.SignedValuedData.rvContr_iff_contractible}
+\leanok
+\uses{s3:def:3.2}
+For a special bijection $T$ on $A$ and a function $h$ on $A$, the function $h \circ T^{-1}$ is
+$\rv$-contractible (Yin~I, Definition~3.27) if $\rv \circ h \circ T^{-1}$ is constant on every
+$\RV$-polydisc of $T(A)$. Lean: points of $A$ whose images under $T$ have the same $\lg$-data have
+values of $h$ with the same $\lg$; this is generalized Euler's \texttt{Contractible} on the subtype.
+\end{definition}
+
+\begin{remark}[3.3 (1). Images of $\RV$-pullbacks]
+\label{s3:rem:3.3.1}
+\lean{PseudoExp.Section2.SignedValuedData.GeoValid.isRVPullback_image, PseudoExp.Section2.SignedValuedData.GeoComp.isRVPullback_image}
+\leanok
+If $T : A \to A^\sharp$ is a special bijection and $A$ is an $\RV$-pullback, then $A^\sharp$ is an
+$\RV$-pullback.
+\end{remark}
+\begin{proof}
+\uses{s3:def:3.2, s3:rv-hull}
+\leanok
+A component maps each polydisc of $A$ onto a set whose traces on the $\rv$-fibers are polydiscs, and
+regularization keeps the earlier $\lg$-data, so different polydiscs stay in different fibers.
+\end{proof}
+
+\begin{lemma}[Compactness]
+\label{s3:compactness}
+\lean{FirstOrder.Language.exists_finite_subcover}
+\leanok
+In a $\kappa$-saturated structure, if a definable set is covered by sets definable over a fixed set of
+fewer than $\kappa$ parameters, then finitely many of them cover it.
+\end{lemma}
+\begin{proof}
+\leanok
+Otherwise the type saying ``in the set and in none of the pieces'' is finitely satisfiable and not
+realized.
+\end{proof}
+
+\begin{remark}[3.3 (2). Extension to the $\RV$-hull]
+\label{s3:rem:3.3.2}
+\lean{PseudoExp.Section2.TKVFModel.remark_3_3_two, PseudoExp.Section2.TKVFModel.remark_3_3_two_appendForm, PseudoExp.Section2.TKVFModel.HullExt, PseudoExp.Section2.TKVFModel.CompAgree, PseudoExp.Section2.TKVFModel.remark_3_3_two_counterexample}
+\leanok
+Let $T : A \to A^\sharp$ be a special bijection with components $T_i$. Each $T_i$ is a restriction of
+a special bijection $R_i$ on $R_{i-1} \circ \cdots \circ R_1(\RVH(A))$: on an $\RV$-polydisc $\gr$ of
+that set containing an $\RV$-polydisc $\gq$ of $\RVH(\operatorname{dom} T_i)$ in the locus of $T_i$,
+$R_i$ targets the same coordinate as $T_i$, with focus map $\lambda_\gq \circ \rho_\gq$, where
+$\lambda_\gq$ is the focus map of $(T_i)_\gq$ and $\rho_\gq$ resets the coordinates frozen in $\gq$ to
+their values there; on the other polydiscs $R_i$ is the identity followed by regularization. The
+composition $R$ is a special bijection $\RVH(A) \to R(\RVH(A)) \supseteq \RVH(A^\sharp)$, and $R
+\upharpoonright A = T$. Lean: assumes the base closed under $\LTK$ and $\kappa$-saturation with
+$|\mathbb{S}| < \kappa$, used to choose the local foci uniformly, and slots that are pairwise
+distinct and $0$ on $A$, which holds in append form. Lean also shows that extending each $R_i$ by the
+identity outside $\RVH(\operatorname{dom} T_i)$ instead does not give a special bijection in general.
+\end{remark}
+\begin{proof}
+\uses{s3:rem:3.3.1, s3:def:3.2, s3:rv-hull, s3:compactness}
+\leanok
+By induction on the components, $\RVH(\operatorname{dom} T_i)$ lies in the domain of $R_i$. The
+local foci are chosen uniformly by compactness, with parameters given in terms of the $\lg$-data, so
+that each $R_i$ is a valid component agreeing with $T_i$ on $\operatorname{dom} T_i$.
+\end{proof}
+
+\begin{remark}[3.3 (3). Monotonicity of $\KD$ of polydiscs]
+\label{s3:rem:3.3.3}
+\lean{PseudoExp.Section2.TKVFModel.KΔof_mono_chainFun}
+\leanok
+Since regularization keeps the $\lg$-data of the earlier stages, $\KD(\gq) \subseteq \KD(\gp)$
+whenever $\gp \subseteq R_i(\gq)$.
+\end{remark}
+\begin{proof}
+\uses{s3:def:3.2, s3:conv:3.1}
+\leanok
+The $\lg$-data of $\gq$ are coordinates of the points of $R_i(\gq)$, in the slots.
+\end{proof}
+
+\begin{remark}[3.3 (4). Preimages of polydiscs]
+\label{s3:rem:3.3.4}
+\lean{PseudoExp.Section2.SignedValuedData.GeoValid.preimage_subset_hullPolydisc, PseudoExp.Section2.TKVFModel.Valid.cDefOn_preimage, PseudoExp.Section2.TKVFModel.Valid.cDefOn_stepGraph, PseudoExp.Section2.TKVFModel.remark_3_3_four}
+\leanok
+For every $\RV$-polydisc $\gp \subseteq \RVH(A^\sharp)$ and every $\KD(\gp)$-$\LTRV$-definable set $B
+\subseteq \gp$, the set $R^{-1}(B) \subseteq \RVH(A)$ is contained in an $\RV$-polydisc and is
+$\KD(\gp)$-$\LTRV$-definable. Lean: first for $A$ an $\RV$-pullback, where $R = T$, together with the
+$\LTRV$-definability of the graph of $T$ between a polydisc and the polydisc of its image (the form
+that the proofs use); then for any definable $A$, with $R$ as in Remark~3.3~(2).
+\end{remark}
+\begin{proof}
+\uses{s3:rem:3.3.2, s3:rem:3.3.3, s3:rv-hull}
+\leanok
+Points with the same image $\lg$-data have the same $\lg$-data, and the graph of each component on a
+polydisc is $\LTRV$-definable over $\KD$ of the image polydisc; composing gives the graph of $R$.
+\end{proof}
+
+\begin{remark}[3.3 (5). The restriction to a preimage]
+\label{s3:rem:3.3.5}
+\uses{s3:rem:3.3.4, s3:trv-special}
+Moreover $R \upharpoonright R^{-1}(B)$ is a $\KD(\gp)$-$\LTRV$-definable special bijection, that is,
+a special bijection in the sense of Yin~I, Definition~5.2. Not formalized: the claim concerns the
+special bijections of Yin~I, and no proof of Sections~3 or~4 uses it; by the author's decision of
+30~November~2026 it is not formalized. For special bijections in the sense of Definition~3.2 the
+restriction can fail to be one, since frozen coordinates are never moved
+(\texttt{PseudoExp.Section2.TKVFModel.exists\_restriction\_to\_point\_not\_geoValid}).
+\end{remark}
+
+\begin{definition}[The complexity $\mu$ and top $\zeta$-terms]
+\label{s3:zeta-terms}
+\uses{s2:lem:2.18}
+$\mu$ is the nesting depth of the function symbols $\vv$, $\ac$, $\pi$, $\exp$ and $\log$, as in the
+proof of Lemma~2.18; $\zeta$ stands for any of them. A $\zeta$-term of a quantifier-free formula or
+term $\phi$ is a term $\zeta(F(X))$ occurring in $\phi$, and a top $\zeta$-term is one not in the
+scope of another occurrence of $\zeta$. Not formalized: the proofs of Lemma~3.4 and Corollary~3.5
+induct on terms instead, as Section~2 does.
+\end{definition}
+
+\begin{lemma}[Notation 2.16 (a) relative to the base]
+\label{s3:kd-relative}
+\lean{PseudoExp.Section2.relNotation_2_16_a, PseudoExp.Section2.TKVFModel.mem_KΔof_of_tkDef}
+\leanok
+For $A \subseteq \KD$, $K(\dcl(\mathbb{S} \cup A)) = \dcl_K(\mathbb{S} \cup A)$ and
+$\KD(\dcl(\mathbb{S} \cup A)) = \KD(\mathbb{S} \cup A)$. Hence an element of $\KD$ that is definable
+over $\mathbb{S}$ and the $\lg$-data of a polydisc $\gp$ lies in $\KD(\gp)$.
+\end{lemma}
+\begin{proof}
+\uses{s2:nota:2.16, s2:cor:2.15, lit:ResidualStep, lit:ValuationalStep, lit:TConvexQE}
+\leanok
+The construction behind Notation~2.16~(a), carried out over the base; then Corollary~2.15.
+\end{proof}
+
+\subsection{Special bijections for terms and definable functions}
+
+\begin{lemma}[The compactness step of Lemma 3.4]
+\label{s3:key-lemma}
+\lean{PseudoExp.Section2.TKVFModel.key_lemma}
+\leanok
+Let $A$ be a definable $\RV$-pullback and $g$ a definable function that is, on each $\RV$-polydisc
+$\gq$ of $A$, $\LTRV$-definable over $\mathbb{S} \cup \KD(\gq)$. Then there is a special bijection $T$
+on $A$ such that $g \circ T^{-1}$ is $\rv$-contractible.
+\end{lemma}
+\begin{proof}
+\uses{lit:YinCor56, s3:compactness, s3:rem:3.3.4, s3:def:3.2, s3:rv-contractible}
+\leanok
+On each polydisc, Yin~I, Corollary~5.6 gives a local special bijection. Compactness reduces to
+finitely many uniform families, and running them in rounds through the coordinates assembles one
+special bijection.
+\end{proof}
+
+\begin{lemma}[3.4. Special bijections for a term]
+\label{s3:lem:3.4}
+\lean{PseudoExp.Section2.TKVFModel.lemma_3_4, PseudoExp.Section2.TKVFModel.lemma_3_4_polydisc}
+\leanok
+Let $\tau : \VF^n \to \VF$ be a term, $\gp \subseteq \VF^n$ a definable $\RV$-pullback (for instance
+a definable $\RV$-polydisc, or $\VF^n$) and $R : \gp \to A$ a special bijection. Then there is a
+special bijection $T$ on $A$ such that $\tau \circ R^{-1} \circ T^{-1}$ is $\rv$-contractible. Lean:
+$\tau$ is an $\LTK$-term with parameters from $\mathbb{S}$; $T$ is in append form and valid over
+$\mathbb{S}$.
+\end{lemma}
+\begin{proof}
+\uses{s3:key-lemma, s3:rem:3.3.4, s3:rem:3.3.1, s2:rem:2.17, s3:kd-relative, s3:rv-contractible}
+\leanok
+Induction on the terms: each $\zeta$-subterm becomes, after a special bijection, constant on every
+polydisc with value in $\KD$ of the polydisc, and is replaced by that constant; the compactness step
+applies at each stage, and once more for the remaining $\LT$-term.
+\end{proof}
+
+\begin{lemma}[Proof of 3.5, first part. Separation inside an $\RV$-pullback]
+\label{s3:cor-3.5-ambient}
+\lean{PseudoExp.Section2.TKVFModel.cor_3_5_ambient, PseudoExp.Section2.TKVFModel.cor_3_5_univ, PseudoExp.Section2.TKVFModel.Hyp34.sep}
+\leanok
+For every definable $\RV$-pullback $B$ and every definable set $X$ there is a special bijection $T$ on
+$B$ such that each $\RV$-polydisc of $T(B)$ lies in $T(B \cap X)$ or misses it; in particular
+$T(B \cap X)$ and $T(B \smallsetminus X)$ are $\RV$-pullbacks.
+\end{lemma}
+\begin{proof}
+\uses{s3:lem:3.4, s2:thm:2.13, s2:rem:2.17, lit:TConvexQE, s3:key-lemma}
+\leanok
+Take a quantifier-free definition of $X$ and make its top terms $\rv$-contractible by Lemma~3.4; on
+each polydisc the formula then has constant truth value. Lean: every term of the formula is made
+locally $\LTRV$-definable, and one compactness step makes the indicator of $X$ constant on the
+polydiscs of the image.
+\end{proof}
+
+\begin{corollary}[3.5. Every definable set is a deformed $\RV$-pullback]
+\label{s3:cor:3.5}
+\lean{PseudoExp.Section2.TKVFModel.cor_3_5, PseudoExp.Section2.TKVFModel.modChain_spec, PseudoExp.Section2.TKVFModel.Hyp34.cor35, PseudoExp.Section2.TKVFModel.valid_restrictChain}
+\leanok
+For every definable set $A \subseteq \VF^n$ there is a special bijection $T : A \to A^\sharp$ such
+that $A^\sharp$ is an $\RV$-pullback.
+\end{corollary}
+\begin{proof}
+\uses{s3:cor-3.5-ambient, s3:rv-hull, s3:rem:3.3.1, s3:def:3.2}
+\leanok
+Apply the first part to $B = \RVH(A)$ and run the resulting $T$ on $A$, leaving out the polydiscs of
+the image of $A$ that are not inside the image of $B$ or in which the targeted coordinate is frozen.
+The points never left out end in an $\RV$-pullback; the others have fewer coordinates that are not
+frozen and are treated by induction on that number, by a special bijection acting on them alone.
+\end{proof}
+
+\begin{corollary}[Paragraph after 3.5. Sets of dimension $0$]
+\label{s3:after-cor-3.5}
+\lean{PseudoExp.Section2.TKVFModel.cor_3_5_dim_zero}
+\leanok
+If $\dim(A) = 0$, then $A^\sharp$ is a set in $\KD$. Lean: for every special bijection $T$ on $A$ with
+$T(A)$ an $\RV$-pullback, with $\dim$ the dimension of Section~2; it assumes the cited
+\texttt{TermContinuity} and \texttt{VFDimRankBound} of Section~2, not Yin~I, Corollary~5.6.
+\end{corollary}
+\begin{proof}
+\uses{s3:cor:3.5, s2:rem:2.21, s2:lem:2.20, lit:TermContinuity, lit:VFDimRankBound}
+\leanok
+The points of a set of dimension $0$ lie in $\dcl_T(K \cup \Delta \cup c)$ for finitely many
+parameters $c$. A coordinate outside $\KD$ would not be frozen, so $T(A)$ would contain an open disc
+inside such a definable closure, and so would the maximal ideal, against $(*)$ in the proof of
+Lemma~2.20.
+\end{proof}
+
+\begin{corollary}[Paragraph after 3.5. Bijections into $K$ and $\KD$]
+\label{s3:after-cor-3.5-iff}
+\lean{PseudoExp.Section2.TKVFModel.dimDef_eq_zero_iff_K, PseudoExp.Section2.TKVFModel.dimDef_eq_zero_iff_KΔ}
+\leanok
+A nonempty definable set $A$ is definably bijective to a set in $K$, or equivalently in $\KD$, if and
+only if $\dim(A) = 0$. Lean: in the setting of Remark~2.21 of Section~2, with definability over
+parameters, as there.
+\end{corollary}
+\begin{proof}
+\uses{s2:rem:2.21}
+\leanok
+The form with $K$ is Remark~2.21. A point $w$ of $\KD$ is determined by $\ac(w)/\vv(w)$ and $\vv(w)$,
+both in $K$, so an injection into a power of $\KD$ gives one into a power of $K$.
+\end{proof}
+
+\subsection{Comparing special bijections}
+
+\begin{lemma}[3.6. Comparing two special bijections on an $\RV$-disc]
+\label{s3:lem:3.6}
+\lean{PseudoExp.Section2.SignedValuedData.lemma_3_6, PseudoExp.Section2.SignedValuedData.focusPts, PseudoExp.Section2.SignedValuedData.padSet}
+\leanok
+Let $T$, $R$ be special bijections on an $\RV$-disc $\gp \subseteq \VF$, let $R_i$ be the components
+of $R$, $\hat R_i = R_i \circ \cdots \circ R_1$ with $\hat R_0 = \operatorname{id}$, $\lambda_i$ the
+focus map of $R_i$, and $A_i \subseteq \gp$ the image of the graph of $\lambda_i$ under $\hat
+R_{i-1}^{-1}$. If $T(\gp) \smallsetminus T(A_i)$ is an $\RV$-pullback for every $i$, then $R \circ
+T^{-1}$ is $\rv$-contractible. Lean: for a disc followed by constant $\KD$-coordinates.
+\end{lemma}
+\begin{proof}
+\uses{s3:def:3.2, s3:rv-contractible, s3:rv-polydisc}
+\leanok
+Otherwise take the least $i$ and a polydisc $\gq$ of $T(\gp)$ on which $\rv \circ \hat R_i \circ
+T^{-1}$ is constant but $\rv \circ \hat R_{i+1} \circ T^{-1}$ is not; then the focus of $R_{i+1}$
+meets the open disc $(\hat R_i \circ T^{-1})(\gq)$, and $T(A_{i+1}) \cap \gq$ is a single point, so
+$\gq \smallsetminus T(A_{i+1})$ is not a polydisc. Lean: the single point comes from the focus being a
+function of the $\KD$-coordinates; no dimension theory is used.
+\end{proof}
+
+\begin{lemma}[Paragraph after 3.6. The hypothesis of Lemma 3.6]
+\label{s3:after-lem-3.6}
+\lean{PseudoExp.Section2.SignedValuedData.isRVPullback_diff_of_singleton, PseudoExp.Section2.SignedValuedData.isRVPullback_of_lgFiber_singleton, PseudoExp.Section2.SignedValuedData.isRVPullback_diff_iff, PseudoExp.Section2.SignedValuedData.not_isRVPullback_diff_point, PseudoExp.Section2.SignedValuedData.rvPolydisc_eq_or_disjoint, PseudoExp.Section2.SignedValuedData.hullPolydisc_eq_or_disjoint}
+\leanok
+For an $\RV$-pullback $B$ and $C \subseteq B$: if every point of $C$ is by itself the trace of $B$ on
+its $\rv$-fiber, then $B \smallsetminus C$ is an $\RV$-pullback, and $C$ is an $\RV$-pullback and a
+set in $\KD$; conversely, if $C$ has finite traces on the $\rv$-fibers and $B \smallsetminus C$ is an
+$\RV$-pullback, every point of $C$ is by itself the trace of $B$. Being a set in $\KD$ is not enough:
+a polydisc with more frozen coordinates can lie inside another, whereas polydiscs with the same
+frozen coordinates, and the polydiscs of one set, are equal or disjoint. Lean: the paper has $C$ of
+dimension $0$ in the converse; the formal statement assumes finite traces, which is what the argument
+uses.
+\end{lemma}
+\begin{proof}
+\uses{s3:rv-polydisc, s3:rv-hull}
+\leanok
+A point that is by itself a polydisc has all its coordinates in $\KD$; a free coordinate of the
+polydisc of a point of $C$ would give infinitely many points of that polydisc outside $B
+\smallsetminus C$.
+\end{proof}
+
+\begin{lemma}[3.7. Special bijections for a definable function]
+\label{s3:lem:3.7}
+\lean{PseudoExp.Section2.TKVFModel.lemma_3_7, PseudoExp.Section2.TKVFModel.Hyp34.sepFin}
+\leanok
+Lemma~3.4 holds for a definable function $\tau : \VF^n \to \VF$ in place of a term.
+\end{lemma}
+\begin{proof}
+\uses{s3:lem:3.4, s3:cor-3.5-ambient, s3:rem:3.3.1, s2:cor:2.15, s3:compactness}
+\leanok
+By Corollary~2.15 and compactness, $\tau$ is given by finitely many terms on the pieces of a
+definable partition; the first part of the proof of Corollary~3.5 makes the images of the pieces
+unions of polydiscs, and Lemma~3.4 applies to each term.
+\end{proof}
+
+\subsection{Uniformity in parameters and one $\VF$-coordinate}
+
+\begin{lemma}[Proof of 3.8, base case]
+\label{s3:thm-3.8-base}
+\lean{PseudoExp.Section2.TKVFModel.theorem_3_8_base, PseudoExp.Section2.TKVFModel.fiber_singleton}
+\leanok
+Theorem~3.8 holds for $n = 1$.
+\end{lemma}
+\begin{proof}
+\uses{s3:lem:3.7, s3:cor-3.5-ambient, s3:lem:3.6, s3:after-lem-3.6, s2:lem:2.20, lit:TermContinuity, s2:cor:2.15}
+\leanok
+One special bijection on $\gp \times \KD^m$ from Lemma~3.7 gives special bijections $T_c$ uniformly in
+$c$. Their focus points form a definable set, which the first part of the proof of Corollary~3.5
+separates; each polydisc of its image is a point, since otherwise an open disc would lie in
+$\dcl_T(K \cup \Delta \cup s)$ for a finite $s$, against $(*)$ in the proof of Lemma~2.20. Lemma~3.6
+then compares the result with every $T_c$.
+\end{proof}
+
+\begin{theorem}[3.8. Special bijections uniform in $\KD$-parameters]
+\label{s3:thm:3.8}
+\lean{PseudoExp.Section2.TKVFModel.theorem_3_8, PseudoExp.Section2.TKVFModel.Hyp38.theorem_3_8, PseudoExp.Section2.TKVFModel.Hyp38, PseudoExp.Section2.TKVFModel.thm38Prop}
+\leanok
+Let $\tau : \VF^n \times \KD^m \to \VF$ be a definable function, $\gp \subseteq \VF^n$ a definable
+$\RV$-polydisc and $R : \gp \to A$ a special bijection. Then there is a special bijection $T$ on $A$,
+independent of $c$, such that $\tau(-, c) \circ R^{-1} \circ T^{-1}$ is $\rv$-contractible for every
+$c \in \KD^m$. Lean: assumes moreover that the number of function symbols of $\LTK$ is less than
+$\kappa$, so that the bases $\mathbb{S}\langle a\rangle$ of the inductive step are small, and the
+cited \texttt{TermContinuity} of Section~2 for the base case.
+\end{theorem}
+\begin{proof}
+\uses{s3:thm-3.8-base, s3:lem:3.7, s3:rem:3.3.4, s3:compactness, s3:kd-relative}
+\leanok
+Reduce to $R = \operatorname{id}$ by Lemma~3.7 applied to the coordinates of a special bijection
+found on $\gp$, and induct on the number of coordinates that are not frozen: for each $a$ in the
+$\rv$-disc of one coordinate, the inductive hypothesis over $\mathbb{S}\langle a\rangle$ gives a
+special bijection on the other coordinates; compactness makes these uniform in $a$, the base case
+makes their data constant on the polydiscs of a special bijection of the chosen coordinate, and they
+glue.
+\end{proof}
+
+\begin{lemma}[Proof of 3.9. The construction of Yin I, Lemma 5.10]
+\label{s3:mirror}
+\lean{PseudoExp.Section2.TKVFModel.mirror}
+\leanok
+Let $f : A \to B$ be an $\rv$-contractible bijection between $\RV$-pullbacks with one $\VF$-coordinate,
+with the disc-to-disc property on each polydisc, and let $T$ be a special bijection on $B$ such that
+$(T \circ f)^{-1}$ is $\rv$-contractible. Then there is a special bijection $T_A$ on $A$, built
+component by component from $T$, such that $T \circ f \circ T_A^{-1}$ is $\rv$-contractible in both
+directions.
+\end{lemma}
+\begin{proof}
+\uses{s3:def:3.2, s3:kd-relative, s3:rv-contractible}
+\leanok
+The argument of Yin~I, Lemma~5.10: the component mirroring a component of $T$ has as focus the
+preimage of its focus point, which is definable over $\mathbb{S}$ and the $\lg$-data of its polydisc,
+hence $\LT$-definable over $\mathbb{S}$ and $\KD$ of the polydisc, as Definition~3.2 requires.
+\end{proof}
+
+\begin{lemma}[3.9. Simultaneous special bijections in one $\VF$-coordinate]
+\label{s3:lem:3.9}
+\lean{PseudoExp.Section2.TKVFModel.lemma_3_9}
+\leanok
+Let $A \subseteq \VF \times \KD^m$ and $B \subseteq \VF \times \KD^{m'}$ be definable sets and $f : A
+\to B$ a definable bijection. Then there are special bijections $T_A : A \to A^\sharp$ and $T_B : B
+\to B^\sharp$ with $A^\sharp$, $B^\sharp$ $\RV$-pullbacks, and a bijection $f^\sharp_\downarrow :
+\lg(A^\sharp) \to \lg(B^\sharp)$ with $\lg \circ T_B \circ f = f^\sharp_\downarrow \circ \lg \circ
+T_A$. Degenerate polydiscs of $A^\sharp$ correspond to degenerate polydiscs of $B^\sharp$. Lean: the
+cited Yin~I, Lemma~3.24 is applied on each polydisc, where $f$ is $\LTRV$-definable after Lemma~3.4,
+and the partitions are made uniform by compactness, instead of through a $K$-partition.
+\end{lemma}
+\begin{proof}
+\uses{s3:cor:3.5, s3:lem:3.7, s3:lem:3.4, lit:YinLemma324, s3:mirror, s3:compactness}
+\leanok
+Make $A$ and $B$ $\RV$-pullbacks and $f$ $\rv$-contractible; the disc-to-disc property of $f$ on the
+pieces of a definable partition, made into unions of polydiscs by Lemma~3.7, gives it on every
+polydisc; Lemma~3.7 again gives $T_B$, and the construction of Yin~I, Lemma~5.10 gives $T_A$.
+\end{proof}

@@ -1,0 +1,37 @@
+\section*{Scope and verification}
+
+This blueprint follows the paper
+\repoFile{manuscript/tconvex-tempered-exp.pdf}{\emph{$T$-convex valued fields with tempered
+exponentiation}}, which supersedes
+\href{https://arxiv.org/abs/2012.09993v1}{arXiv:2012.09993v1}. It sits in the repository's
+\texttt{manuscript} folder. Each node title gives the paper's number, or a short name for an
+unnumbered claim, and its statement restates the paper in brief. The web version links each Lean
+declaration to its source line at a pinned commit.
+
+The paper is formalized in four Lake packages, one for each section; Section~1 is formalized last.
+\begin{itemize}
+\item Section~2: quantifier elimination for the universal theory $\TKVF$.
+\item Section~3: special bijections.
+\item Section~4: the universal additive invariant, a generalized Euler characteristic.
+\item Section~1: the paper's example, the Hahn field $\RR$, as a model of the setting, together with
+  the two highlighted results.
+\end{itemize}
+The paper builds on \emph{Generalized Euler characteristic in power-bounded $T$-convex valued
+fields}, whose formalization (generalized-Euler, release v1.0.4) it uses.
+
+Results from the literature that the paper cites are explicit hypotheses of the Lean theorems; the
+amber nodes list them, at the beginning of the chapter of the section that introduces them.
+
+Every package builds with Lean~4.35.0 and the pinned Mathlib, and contains no \texttt{sorry}. No
+declaration depends on an axiom other than \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Continuous integration builds the packages and checks this for every
+declaration.
+
+A sentence beginning ``Lean:'' marks a node whose Lean statement differs from the paper. A sentence
+beginning ``Not formalized:'' marks a claim that is not formalized, with the reason. Each section's
+README lists the conventions, the cited results and the deviations in detail.
+
+\input{chapter1}
+\input{chapter2}
+\input{chapter3}
+\input{chapter4}

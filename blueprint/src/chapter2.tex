@@ -1,0 +1,605 @@
+\section{Quantifier elimination}
+
+This chapter follows Section~2 of the updated paper, whose numbering the node titles give. ``Yin~I''
+is Yin, \emph{Generalized Euler characteristic in power-bounded $T$-convex valued fields}
+(arXiv:1509.07695), formalized in generalized Euler. The Lean statements are in the namespace
+\texttt{PseudoExp.Section2}. Most are stated in the one-sorted theory $\TKVF$ of Definition~2.11,
+whose models $M$ give the models $M^\flat$ of $\TCVF^\flat$; results about $\TCVF^\flat$ are
+transferred along that correspondence. Results from the literature are explicit hypotheses of the
+Lean theorems and are listed first. A sentence beginning ``Lean:'' marks a node whose Lean statement
+differs from the paper.
+
+\subsection{Literature inputs}
+
+\begin{assumption}[Quantifier elimination in $\Tconvex$]
+\label{lit:TConvexQE}
+$\Tconvex$ eliminates quantifiers, and every proper $T$-convex pair is a model of it (van den
+Dries--Lewenberg 1995, Theorem~3.10).
+\texttt{PseudoExp.Section2.TConvexQE}.
+\end{assumption}
+
+\begin{assumption}[Residual one-generator extension]
+\label{lit:ResidualStep}
+In a model $N$ of $\TKVF$, let $D$ be an $\LT$-substructure whose residues come from $K \cap D$, and
+$f \colon D \to V$ an $\LT$-embedding into a model of $\TKVF$ that preserves and reflects the
+valuation ring and maps $K \cap D$ into $K$. If $c \in K$ has a residue outside those of $D$ and
+$d \in K(V)$ realizes over $f(K \cap D)$ the type corresponding to that of $c$ over $K \cap D$, then
+$f$ extends to $\langle D, c\rangle$ with $c \mapsto d$, preserving the valuation ring, with no new
+values and with residues from $\langle K \cap D, c\rangle$ (van den Dries--Lewenberg 1995, \S3,
+the proof of Theorem~3.10, with van den Dries 1997, \S5, the Wilkie inequality).
+\texttt{PseudoExp.Section2.ResidualStep}.
+\end{assumption}
+
+\begin{assumption}[Valuational one-generator extension]
+\label{lit:ValuationalStep}
+With $N$, $D$, $f$, $V$ as above, let $x > 0$ have a value outside the $\mathcal{E}$-span of the
+values of $D$, and $y > 0$ satisfy $|\vv d| \vv(x^e) < 1 \Leftrightarrow |\vv f(d)| \vv(y^e) < 1$
+for all $d \neq 0$ in $D$ and $e \in \mathcal{E}$. Then $f$ extends to $\langle D, x\rangle$ with
+$x \mapsto y$, preserving the valuation ring, with no new residues and with values
+$|\vv d| \vv(x^e)$ (same sources as the residual step).
+\texttt{PseudoExp.Section2.ValuationalStep}.
+\end{assumption}
+
+\begin{assumption}[Marker--Steinhorn]
+\label{lit:MarkerSteinhornTame}
+If $K$ is a tame elementary substructure of an o-minimal structure $M$, then the trace on $K^n$ of a
+set definable in $M$ with parameters is definable in $K$ with parameters from $K$ (Marker--Steinhorn
+1994).
+\texttt{PseudoExp.Section2.MarkerSteinhornTame}.
+\end{assumption}
+
+\begin{assumption}[Residue field of a $T$-convex valuation ring]
+\label{lit:TConvexResidueModel}
+The residue field of a $T$-convex valuation ring is a model of $T$, with residue sections given by
+maximal elementary substructures inside the ring (van den Dries--Lewenberg 1995, Theorem~2.12 and
+Remark~2.16). From generalized Euler.
+\texttt{GeneralizedEuler.Section2.TConvexResidueModel}.
+\end{assumption}
+
+\begin{assumption}[Induced structure on the residue field]
+\label{lit:TheoremA}
+In a model of $\TKVF$, with residues read as points of $K$ through $\res \colon K \cong \K$, a set of
+residue tuples definable in $(\VF, \OO)$ is $\LT(K)$-definable in $K$ (van den Dries 1997,
+Theorem~A).
+\texttt{PseudoExp.Section2.TheoremA}.
+\end{assumption}
+
+\begin{assumption}[Maps from values to residues]
+\label{lit:Prop58b}
+A map from a set of values to residues whose graph is definable in $(\VF, \OO)$ has finite image
+(van den Dries 1997, Proposition~5.8, second half).
+\texttt{PseudoExp.Section2.Prop58b}.
+\end{assumption}
+
+\begin{assumption}[Covering by graphs]
+\label{lit:CellCover}
+In a model of $T$, a definable subset of $K^{m+1}$ that contains no nonempty open box is covered by
+finitely many graphs of definable functions, each in one coordinate (van den Dries 1998,
+Chapters~3--4, cell decomposition).
+\texttt{PseudoExp.Section2.CellCover}.
+\end{assumption}
+
+\begin{assumption}[$\rv$-contractibility of terms]
+\label{lit:Lemma328}
+For an $\LT$-term $t(x, a)$ there is a set $V$ of residue tuples, definable in $(\VF, \OO)$ and
+containing no nonempty open box, such that $\vv t$ and $\ac t$ are constant on the polydisc over each
+tuple of nonzero residues outside $V$ (Yin~I, Lemma~3.28, restricted to $\LT$-terms).
+\texttt{PseudoExp.Section2.Lemma328}.
+\end{assumption}
+
+\begin{assumption}[Invariance of o-minimal dimension]
+\label{lit:OminimalDimInvariant}
+In the $\Texp$-model $K$, o-minimal dimension is invariant under $\Lexp(K)$-definable bijections
+and equals the projection dimension (van den Dries 1998, Chapter~4).
+\texttt{PseudoExp.Section2.OminimalDimInvariant}.
+\end{assumption}
+
+\begin{assumption}[Dimension and rank]
+\label{lit:VFDimRankBound}
+If $B \subseteq \VF^n$ is defined by an $\LTG$-formula with parameters $c$, and $a \in B$ has $d$
+coordinates, each outside the $\LT$-substructure generated by $c$ and the earlier ones, then
+$\dim_{\VF}(B) \geq d$ (Yin~I, the discussion after Definition~2.25: Macpherson--Marker--Steinhorn
+2000, Theorem~4.12, for the weakly o-minimal $\Tconvex$, van den Dries--Lewenberg 1995,
+Corollary~3.14). The formulation was approved by the author.
+\texttt{PseudoExp.Section2.TKVFModel.VFDimRankBound}.
+\end{assumption}
+
+\begin{assumption}[Inputs of the expansion to $\TCVF$]
+\label{lit:TCVFExpansionInputs}
+The function symbols of $\LT$ have definitions, uniform in the models of $T$, from function symbols
+that are continuous in every model (Yin~I, Remark~2.3); the residue field of a proper $T$-convex
+pair is a model of $T$, with matching continuous functions and residue sections (van den
+Dries--Lewenberg 1995, Theorem~2.12 and Remark~2.16); the named power functions are continuous
+(van den Dries 1998). The formulation was approved by the author.
+\texttt{PseudoExp.Section2.TCVFExpansionInputs}.
+\end{assumption}
+
+\begin{assumption}[Monotonicity theorem]
+\label{lit:TermContinuity}
+A function given by an $\LT$-term in one variable, with parameters, is continuous on some open
+subinterval of every nonempty open interval (van den Dries 1998, Chapter~3, (1.2)).
+\texttt{PseudoExp.Section2.TermContinuity}.
+\end{assumption}
+
+\subsection{The setting and the theory $\TCVF^\flat$}
+
+\begin{definition}[Setting. Hypogenous $T$, epigenous $\Texp$]
+\label{s2:setting}
+\lean{PseudoExp.Section2.Hypogenous, PseudoExp.Section2.Epigenous, PseudoExp.Section2.ExpLogLaws, PseudoExp.Section2.Lexp, PseudoExp.Section2.IsOMinimalOrderedFieldTheory, PseudoExp.Section2.IsPolynomiallyBoundedTheory}
+\leanok
+$T$ is a hypogenous $\LT$-theory in a functional language, with field of exponents $\mathcal{E}$, an
+ordered subfield of $\R$, and $\Texp$ is the epigenous $\Lexp$-theory of $(\R, \exp, \log)$, with
+$\log x = 0$ for $x \leq 0$. Lean: the structures record the properties that Section~2 uses ($T$
+complete, universal, with quantifier elimination, o-minimal and polynomially bounded for the
+ordered field given by the terms of $\LT$; the power functions named by formulas; $\Texp$ extending
+$T$, complete, universal, with quantifier elimination, o-minimal, with the laws of $\exp$ and
+$\log$). Universality is syntactic, so $T$ and $\Texp$ are read as universal axiomatizations; for
+the paper's example they are the universal parts of $\mathrm{Th}(\R_{\mathrm{an}})$ and of its
+expansion by $\exp$ and $\log$.
+\end{definition}
+
+\begin{proposition}[Setting. The $\LTG$-theory $\TCVF$]
+\label{s2:ltg-theory}
+\lean{PseudoExp.Section2.exists_canonical_TCVF, PseudoExp.Section2.tcvf_expansion_unique, PseudoExp.Section2.tcvf_expansions_iso, PseudoExp.Section2.canonicalQEModel_eq, PseudoExp.Section2.PowersMatchOrder, PseudoExp.Section2.strictMono_pow_of_powersMatchOrder}
+\leanok
+The $\LTG$-theory $\TCVF$ is $\Tconvex$ read in $\LTG$: $\VF$ is a model of $T$ and $\vv$ is a
+signed valuation onto $\Gamma_0$ whose valuation ring $\OO$ is proper and $T$-convex. Every model of
+it expands in a unique way, up to isomorphism, to a model of $\TCVF$ in $\LTRV$. Lean: read
+semantically, with the class \texttt{TCVF}$\Gamma$\texttt{Model} of proper $T$-convex pairs
+$(\VF, \OO)$; the expansion goes to generalized Euler's canonical structure on $(\VF, \RV_0)$, and
+is unique up to an isomorphism that is the identity on $\VF$. Existence assumes that the order of
+$\mathcal{E}$ agrees with the powers ($e > 0$ exactly when $x^e > 1$ for $x > 1$), which holds for
+$\mathcal{E} \subseteq \R$ with the order of $\R$.
+\end{proposition}
+\begin{proof}
+\uses{s2:setting, lit:TConvexQE, lit:TCVFExpansionInputs}
+\leanok
+Generalized Euler's construction of the canonical model and its characterization of models of
+$\TCVF$; the strict monotonicity of the positive powers follows from the agreement of the order with
+the powers and o-minimality.
+\end{proof}
+
+\begin{definition}[2.1. The language $\LTG^\flat$]
+\label{s2:def:2.1}
+\lean{PseudoExp.Section2.FSort, PseudoExp.Section2.FTerm, PseudoExp.Section2.FForm, PseudoExp.Section2.FForm.Realize}
+\leanok
+\uses{s2:setting}
+$\LTG^\flat$ expands $\LTG$ by a predicate $K$ on $\VF$, $\ac \colon \VF \to \VF$,
+$\pi \colon \Gamma_0 \to \VF$, a copy of $\LT$ on $\Gamma$ merged with the ordered-group language,
+and $\exp$, $\log$ on $\Gamma$ and on $\VF$. Lean: a two-sorted syntax of its own, with sorts $\VF$
+and $\Gamma$.
+\end{definition}
+
+\begin{definition}[2.2. The theory $\TCVF^\flat$]
+\label{s2:def:2.2}
+\lean{PseudoExp.Section2.TCVFflat, PseudoExp.Section2.FlatProps, PseudoExp.Section2.FlatData, PseudoExp.Section2.modelsTheory_TCVFflat_iff}
+\leanok
+\uses{s2:def:2.1, s2:ltg-theory}
+$\TCVF^\flat$ consists of the axioms of the $\LTG$-theory $\TCVF$ and (Ax$^\flat$~1)--(Ax$^\flat$~6):
+$K$ is a subfield of $\OO$ closed under $\LT$; $\ac$ is an angular component map into $K$; $\pi$ is a
+cross-section with $\pi(\gamma^r) = \pi(\gamma)^r$ for $\gamma \in \Gamma^+$ and $r \in \mathcal{E}$;
+$\Gamma_0 \models \Texp$; $\exp$, $\log$ vanish off $K$ and make $K$ a model of $\Texp$; and
+$\acpi = \ac \circ \pi \colon \Gamma_0 \to K$ is an $\Lexp$-isomorphism. Lean: sentences of the
+two-sorted syntax, and their models characterized by \texttt{FlatProps}.
+\end{definition}
+
+\begin{proposition}[After Definition 2.2. The power scheme]
+\label{s2:powers}
+\lean{PseudoExp.Section2.power_scheme_of_rat, PseudoExp.Section2.TKVFModel.vv_pw, PseudoExp.Section2.TKVFModel.ac_pw, PseudoExp.Section2.pw_strictMonoOn_or_strictAntiOn, PseudoExp.Section2.TKVFModel.abs_vv_pw_sub_one_lt}
+\leanok
+If $\mathcal{E} = \Q$, the power scheme follows from the other axioms. In general
+$\vv(x^r) = \vv(x)^r$ and $\ac(x^r) = \ac(x)^r$ for $x \in \VF^+$ and $r \in \mathcal{E}$. Lean:
+proved in models of $\TKVF$, where $\Gamma = K$. The expansion of $\RR$ for a field of exponents
+larger than $\Q$, described in the same paragraph, is not formalized: the Hahn model is built for
+$\mathcal{E} = \Q$.
+\end{proposition}
+\begin{proof}
+\uses{s2:def:2.11, s2:setting}
+\leanok
+Write $x = \pi(\vv x) u$ with $u$ a positive unit and use $\res(u^r) = \res(u)^r$; the named powers
+are strictly monotone by o-minimality, which gives the last identity.
+\end{proof}
+
+\begin{remark}[2.3. Consequences of the axioms]
+\label{s2:rem:2.3}
+\lean{PseudoExp.Section2.SignedValuedData.bijective_residue_K, PseudoExp.Section2.SignedValuedData.resK, PseudoExp.Section2.TKVFModel.exists_resK_equiv, PseudoExp.Section2.TKVFModel.maximal_kSubstructure, PseudoExp.Section2.TKVFModel.kSubstructure_isElementary, PseudoExp.Section2.SignedValuedData.valuationSubring_eq_convexHull, PseudoExp.Section2.SignedValuedData.exists_mem_K_abs_vv_sub_lt, PseudoExp.Section2.SignedValuedData.vv_surjOn, PseudoExp.Section2.SignedValuedData.exists_abs_vv_ne_one, PseudoExp.Section2.TKVFModel.models_T_K, PseudoExp.Section2.TKVFModel.isOMinimal_K}
+\leanok
+$K$ is an elementary $T$-submodel of $\VF$, $\OO = K + \MM$ is its convex hull, and
+$\res \colon K \to \K$ is an $\LT$-isomorphism; $\VF$ is nontrivially valued and $\vv$ is
+surjective. The first two axioms are universal, and the theory would be universal if $\acpi$ were
+only a monomorphism. Lean: the first clause holds by construction (the sentences are universal
+closures of quantifier-free formulas); universality is formalized in its $\TKVF$ form only
+(Definition~2.11, the claim after it).
+\end{remark}
+\begin{proof}
+\uses{s2:def:2.11, s2:setting, lit:TConvexResidueModel}
+\leanok
+Quantifier elimination of $T$ makes the $\LT$-reduct of $K$ elementary; $\res$ is an
+$\LT$-isomorphism for the residue structure of van den Dries--Lewenberg, since $K$ is a maximal
+$\LT$-substructure inside $\OO$.
+\end{proof}
+
+\begin{lemma}[After Remark 2.3. Signs of $\ac$]
+\label{s2:ac-sign}
+\lean{PseudoExp.Section2.SignedValuedData.pos_ac_iff, PseudoExp.Section2.SignedValuedData.sign_ac_eq_sign_vv}
+\leanok
+$\vv(\VF^+) = \Gamma^+$ and $\ac(\VF^+) = K^+$, so $\ac(a)$ and $\vv(a)$ have the same sign.
+\end{lemma}
+\begin{proof}
+\uses{s2:def:2.11}
+\leanok
+Lean: through the decomposition $x = \pi(\vv x) u$ with $\vv u = 1$, instead of squares.
+\end{proof}
+
+\begin{lemma}[Before Remark 2.4. $\RV$ and the cross-section]
+\label{s2:rv-splitting}
+\lean{PseudoExp.Section2.SignedValuedData.rvSplitting, PseudoExp.Section2.SignedValuedData.rvEquiv, PseudoExp.Section2.SignedValuedData.rv_eq_rvEquiv}
+\leanok
+The cross-section $\pi$ induces $\RV \cong \Gamma \oplus \K^+$. Lean: as
+$\RV \cong K^\times \times K^+$, $\rv(x) \mapsto (\vv x, \ac x / \vv x)$, with $\RV$ identified with
+generalized Euler's $\RV$.
+\end{lemma}
+\begin{proof}
+\uses{s2:def:2.11, s2:ac-sign}
+\leanok
+The kernel of $x \mapsto (\vv x, \ac x / \vv x)$ on $\VF^\times$ is $1 + \MM$.
+\end{proof}
+
+\begin{remark}[2.4. Why $\pi$ and $\ac$]
+\label{s2:rem:2.4}
+A cross-section together with a standard part map determine an angular component map, and a
+diagonal cross-section when an $\Lexp$-isomorphism $\Gamma_0 \to K$ is available; so it is leaner to
+have $\pi$ from the start. Not formalized: the remark is motivation only, with no target (the
+author's decision of 30 November 2026).
+\end{remark}
+
+\subsection{Quantifier elimination for $\TCVF^\flat$ and $\TKVF$}
+
+\begin{theorem}[2.5. Quantifier elimination for $\TCVF^\flat$]
+\label{s2:thm:2.5}
+\lean{PseudoExp.Section2.theorem_2_5, PseudoExp.Section2.theorem_2_5_flat, PseudoExp.Section2.exists_embedding_of_sameFQF, PseudoExp.Section2.exists_equiv_of_determinedQ}
+\leanok
+$\TCVF^\flat$ admits quantifier elimination. Lean: proved after Theorem~2.13. Tuples with the same
+quantifier-free $\LTG^\flat$-type are matched by an embedding into a saturated model, which is
+elementary by Theorem~2.13, and compactness gives the quantifier-free formula; first in the models
+$M^\flat$, then in all models.
+\end{theorem}
+\begin{proof}
+\uses{s2:def:2.2, s2:thm:2.13, s2:flat-models, lit:TConvexQE, lit:ResidualStep, lit:ValuationalStep}
+\leanok
+The Shoenfield test: the map $t(x) \mapsto t(y)$ on the values of the $\VF$-terms satisfies the
+invariants of the construction in the proof of Theorem~2.13, which extends it to an embedding of
+the whole model.
+\end{proof}
+
+\begin{proposition}[Proof of Theorem 2.13. The models of $\TCVF^\flat$ are those of $\TKVF$]
+\label{s2:flat-models}
+\lean{PseudoExp.Section2.TKVFModel.flat_modelsTheory, PseudoExp.Section2.exists_flatIso_of_models, PseudoExp.Section2.toFlat, PseudoExp.Section2.TKVFModel.toFlat_spec}
+\leanok
+A model $M$ of $\TKVF$ gives the model $M^\flat$ of $\TCVF^\flat$ with $\Gamma = K$ and $\acpi = \mathrm{id}$,
+and every model of $\TCVF^\flat$ is isomorphic to some $M^\flat$, by the identity on $\VF$ and
+$\acpi$ on $\Gamma$. Every $\LTK$-formula is equivalent in $M^\flat$ to an $\LTG^\flat$-formula.
+\end{proposition}
+\begin{proof}
+\uses{s2:def:2.2, s2:def:2.11}
+\leanok
+Set $\vv := \acpi \circ \vv$ and $\pi := \pi \circ \acpi^{-1}$ on the $\VF$-sort of a model of
+$\TCVF^\flat$; $z = \pi(y)$ is unnested through $\exists \gamma$.
+\end{proof}
+
+\begin{corollary}[2.6. Prime model and completeness of $\TCVF^\flat$]
+\label{s2:cor:2.6}
+\lean{PseudoExp.Section2.corollary_2_6_complete, PseudoExp.Section2.corollary_2_6_complete_flat, PseudoExp.Section2.corollary_2_6_prime, PseudoExp.Section2.corollary_2_6_description, PseudoExp.Section2.corollary_2_6_unique}
+\leanok
+$\TCVF^\flat$ has a prime model $P$ and is complete. $P$ is generated by $R_K$ and $\pi(R_\Gamma)$,
+where $R_K$ and $R_\Gamma$ are the copies of the prime model of $\Texp$ in $K$ and $\Gamma$, with
+$K(P) = R_K$ and $\Gamma(P) = R_\Gamma$; it is unique up to isomorphism. Lean: the description and the
+uniqueness are stated in $\TKVF$, with $R = \dcl_K(\emptyset)$.
+\end{corollary}
+\begin{proof}
+\uses{s2:thm:2.5, s2:thm:2.13, s2:flat-models, s2:lemma-P}
+\leanok
+Completeness from Theorem~2.13 through the correspondence of models; the prime model is the
+substructure generated by $\emptyset$, described by the construction below.
+\end{proof}
+
+\begin{lemma}[Proof of Theorem 2.5. The structure generated by a $\Texp$-submodel]
+\label{s2:lemma-P}
+\lean{PseudoExp.Section2.lemma_P, PseudoExp.Section2.lemma_P_unique}
+\leanok
+For a $\Texp$-submodel $K_0 \subseteq K$, the $\LT$-structure generated by $K_0 \cup \pi(K_0)$ is
+closed under the symbols of $\LTK$, its $K$-points are $K_0$, and $\vv$, $\ac$ map it into $K_0$; it is
+unique up to isomorphism over $K_0$.
+\end{lemma}
+\begin{proof}
+\uses{s2:def:2.11, lit:ValuationalStep, lit:TConvexQE, lit:ResidualStep}
+\leanok
+The invariants of the construction in the proof of Theorem~2.13, run inside one model with the
+identity on $K_0$, using only the valuational step; uniqueness by the same construction into a
+saturated model.
+\end{proof}
+
+\begin{lemma}[2.7. $K$-traces without $\vv$, $\ac$, $\pi$, $\exp$, $\log$]
+\label{s2:lem:2.7}
+\lean{PseudoExp.Section2.TKVFModel.lemma_2_7, PseudoExp.Section2.SignedValuedData.isTameIn_K}
+\leanok
+If none of $\vv$, $\ac$, $\pi$, $\exp$, $\log$ occurs in the quantifier-free formula $\phi(X, a)$,
+then $\phi(\VF) \cap K^m$ is $\LT(K)$-definable in $K$.
+\end{lemma}
+\begin{proof}
+\uses{s2:rem:2.3, lit:MarkerSteinhornTame}
+\leanok
+$K$ is tame in $\VF$ since $\OO = K + \MM$, so the Marker--Steinhorn theorem removes the $\LT$-literals,
+and the remaining literals $K(t(X))$ are handled directly.
+\end{proof}
+
+\begin{lemma}[2.8. $K$-traces without $\vv$, $\ac$, $\pi$]
+\label{s2:lem:2.8}
+\lean{PseudoExp.Section2.TKVFModel.lemma_2_8}
+\leanok
+If none of $\vv$, $\ac$, $\pi$ occurs in $\phi$, then $\phi(\VF) \cap K^m$ is $\Lexp(K)$-definable in
+$K$. Lean: by induction on terms instead of on the nesting depth of $\exp$ and $\log$; each $\exp(t)$
+and $\log(t)$ becomes one new $K$-valued coordinate.
+\end{lemma}
+\begin{proof}
+\uses{s2:lem:2.7}
+\leanok
+Every term is, on $K^m$, an $\LT$-term at $(x, g(x))$ with $g$ $\Lexp(K)$-definable; then
+Lemma~2.7.
+\end{proof}
+
+\begin{proposition}[2.9. $K$ is stably embedded]
+\label{s2:prop:2.9}
+\lean{PseudoExp.Section2.TKVFModel.prop_2_9, PseudoExp.Section2.prop_2_9_flat, PseudoExp.Section2.lemmaV, PseudoExp.Section2.finiteness_claim}
+\leanok
+Every subset of $K^m$ definable with parameters is $\Lexp(K)$-definable in $K$. Lean: proved in
+every model, for all models of $\TCVF^\flat$; the induction is on terms, and the finiteness claim at
+the end of the proof uses only the second half of van den Dries 1997, Proposition~5.8.
+\end{proposition}
+\begin{proof}
+\uses{s2:thm:2.5, s2:lem:2.8, s2:flat-models, s2:rem:2.3, lit:TheoremA, lit:Prop58b, lit:CellCover, lit:Lemma328}
+\leanok
+After quantifier elimination, $\pi$ is applied only to value terms; on finitely many
+$\Lexp(K)$-definable pieces each term is an $\LT$-term at $(X, g(X))$, $\vv$ is constant and $\ac$ is
+a new definable coordinate.
+\end{proof}
+
+\begin{definition}[2.10. The language $\LTK$]
+\label{s2:def:2.10}
+\lean{PseudoExp.Section2.LTK}
+\leanok
+\uses{s2:setting}
+$\LTK$ is one-sorted: $\LT$ on $\VF$, a unary predicate $K$, and unary function symbols $\vv$, $\ac$,
+$\pi$, $\exp$, $\log$.
+\end{definition}
+
+\begin{definition}[2.11. The theory $\TKVF$]
+\label{s2:def:2.11}
+\lean{PseudoExp.Section2.TKVF, PseudoExp.Section2.TKVFModel, PseudoExp.Section2.models_TKVF_iff}
+\leanok
+\uses{s2:def:2.10, s2:setting}
+(Ax.~1) $K$ is closed under $\LT$ and, with $\exp$, $\log$ vanishing off $K$, is a model of $\Texp$;
+(Ax.~2) $\vv \colon \VF^\times \to K^\times$ is a signed valuation with $K$ a subfield of $\OO$;
+(Ax.~3) $\ac$ is an angular component map; (Ax.~4) $\pi \colon K^\times \to \VF^\times$ is a section
+of $\vv$ and of $\ac$, with $\pi(c^r) = \pi(c)^r$ for $c \in K^+$ and $r \in \mathcal{E}$. Lean:
+explicit sentences, a structure of data \texttt{TKVFModel}, and the theorem that the models of the
+sentences are exactly the \texttt{TKVFModel}s.
+\end{definition}
+
+\begin{proposition}[After Definition 2.11. $\TKVF$ is universal]
+\label{s2:tkvf-universal}
+\lean{PseudoExp.Section2.TKVF.substructure_models}
+\leanok
+Every substructure of a model of $\TKVF$ is a model, in particular every $\dcl(A)$.
+\end{proposition}
+\begin{proof}
+\uses{s2:def:2.11, s2:setting}
+\leanok
+$T$ and $\Texp$ are universal; $T$-convexity passes to substructures because quantifier elimination
+of $T$ makes their $\LT$-reducts elementary.
+\end{proof}
+
+\begin{remark}[2.12. $\ac$ and $\vv$ as homomorphisms]
+\label{s2:rem:2.12}
+\lean{PseudoExp.Section2.SignedValuedData.equalizer_eq, PseudoExp.Section2.SignedValuedData.range_ac_div_vv}
+\leanok
+The equalizer of $\ac$ and $\vv$ is $\pi(K^\times) \cdot (1 + \MM)$, and the quotients $\ac(x) / \vv(x)$
+are exactly the elements of $K^+$, so the coequalizer is $\operatorname{sgn}$.
+\end{remark}
+\begin{proof}
+\uses{s2:def:2.11, s2:ac-sign}
+\leanok
+Through $x = \pi(\vv x) u$ with $\vv u = 1$.
+\end{proof}
+
+\begin{theorem}[2.13. $\TKVF$ is complete, has a prime model and eliminates quantifiers]
+\label{s2:thm:2.13}
+\lean{PseudoExp.Section2.eliminatesQuantifiers_TKVF, PseudoExp.Section2.hasExtensionProperty_TKVF, PseudoExp.Section2.elementarilyEquivalent_TKVF, PseudoExp.Section2.isComplete_TKVF, PseudoExp.Section2.prime_TKVF, PseudoExp.Section2.exists_prime_model_TKVF, PseudoExp.Section2.exists_embedding_TKVF, PseudoExp.Section2.TKVFModel.isSatisfiable, PseudoExp.Section2.star_construction, PseudoExp.Section2.exists_rho, PseudoExp.Section2.extension_of_partial}
+\leanok
+$\TKVF$ admits quantifier elimination, any two of its models are elementarily equivalent, and the
+substructure generated by $\emptyset$ is a prime model. Lean: proved directly in $\TKVF$, without
+Theorem~2.5. Completeness and the existence of a prime model assume that $\TKVF$ has a model; a
+model is built in the chapter on Section~1, on $\RR$.
+\end{theorem}
+\begin{proof}
+\uses{s2:def:2.11, s2:tkvf-universal, s2:rem:2.3, s2:powers, lit:TConvexQE, lit:ResidualStep, lit:ValuationalStep}
+\leanok
+The Shoenfield test: an embedding of a substructure into a saturated model is extended first on all
+of $K$, by quantifier elimination in $\Texp$; then one Zorn argument over partial maps with
+invariants adds the points of $K$ (residual step) and of $\pi(K)$ (valuational step); quantifier
+elimination of $\Tconvex$ finishes.
+\end{proof}
+
+\begin{remark}[2.14. Proposition 2.9 in $\TKVF$]
+\label{s2:rem:2.14}
+\lean{PseudoExp.Section2.TKVFModel.remark_2_14}
+\leanok
+Viewing the monster model as a model of $\TKVF$, Proposition~2.9 holds in $\TKVF$: every subset of
+$K^m$ defined by an $\LTK$-formula with parameters is $\Lexp(K)$-definable in $K$. Lean: the last
+sentence of the remark, that Corollary~2.15 is not available for $\TCVF^\flat$, is not formalized (the
+author's decision of 30 November 2026).
+\end{remark}
+\begin{proof}
+\uses{s2:prop:2.9, s2:flat-models}
+\leanok
+Translate the $\LTK$-formula into an equivalent $\LTG^\flat$-formula and apply Proposition~2.9.
+\end{proof}
+
+\begin{corollary}[2.15. Definable functions are piecewise terms]
+\label{s2:cor:2.15}
+\lean{PseudoExp.Section2.terms_cover_TKVF, PseudoExp.Section2.terms_cover_params_TKVF, PseudoExp.Section2.exists_term_eq_TKVF, PseudoExp.Section2.mem_tkClosure_iff_definable, PseudoExp.Section2.tkClosure_eq_closure, PseudoExp.Section2.exists_terms_cover, PseudoExp.Section2.totalize}
+\leanok
+In $\TKVF$ every definable function is given piecewise by terms; so the substructure generated by a
+set $A$ is $\dcl(A)$. Lean: for total single-valued functions $\VF^n \to \VF$, with and without
+parameters; partial functions are made total.
+\end{corollary}
+\begin{proof}
+\uses{s2:thm:2.13, s2:tkvf-universal}
+\leanok
+A general theorem for theories with quantifier elimination whose substructures of models are models,
+by compactness.
+\end{proof}
+
+\subsection{Notation and $K$-partitions}
+
+\begin{definition}[2.16. $\dcl_K$, $\Delta$, $\KD$, $\Lambda$, $\operatorname{lg}$, $\sn$]
+\label{s2:nota:2.16}
+\lean{PseudoExp.Section2.tkClosure, PseudoExp.Section2.dclK, PseudoExp.Section2.notation_2_16_a, PseudoExp.Section2.mem_dclK_iff_definable, PseudoExp.Section2.mem_closure_iff_definable_of_term, PseudoExp.Section2.SignedValuedData.av, PseudoExp.Section2.SignedValuedData.lg, PseudoExp.Section2.SignedValuedData.bijOn_av, PseudoExp.Section2.SignedValuedData.range_lg, PseudoExp.Section2.SignedValuedData.lg_eq_self_iff, PseudoExp.Section2.SignedValuedData.rv_lg, PseudoExp.Section2.SignedValuedData.existsUnique_sn, PseudoExp.Section2.SignedValuedData.existsUnique_sn_RV}
+\leanok
+\uses{s2:def:2.11, s2:ac-sign, s2:lemma-P, s2:cor:2.15}
+$\operatorname{av}(a) = (\ac a, \vv a)$; $\dcl_K(A)$ is the definable closure of the $\ac a$, $\vv a$
+($a \in A$) in the $\Texp$-model $K$; $\Delta(A) = \pi(\dcl_K A)$ and $\KD(A) = \dcl_K(A) \cdot \Delta(A)$;
+$\Lambda = (K^+ \times K^+) \cup (K^- \times K^-)$; $\operatorname{lg}(a) = \pi(\vv a) \ac(a) / \vv(a)$.
+For $A \subseteq \KD$, $K(\dcl A) = \dcl_K A$ and $\KD(\dcl A) = \KD(A)$; $\operatorname{av}$ is a
+bijection $\KD \to \Lambda \cup \{0\}$; $\operatorname{lg}(A) \subseteq \KD(A)$, $\operatorname{lg}(\VF) = \KD$,
+$\operatorname{lg}(a) = a$ exactly for $a \in \KD$, and $\rv(\operatorname{lg} a) = \rv(a)$; there is a
+unique homomorphism $\sn \colon \RV \to \VF^\times$ with $\operatorname{lg} = \sn \circ \rv$. Lean:
+$\dcl(A)$ and $\dcl_K(A)$ are the closures under the function symbols, shown to be the definable
+closures for every $A$, the empty set included; the statement $\operatorname{lg}(A) \subseteq \KD(A)$ is
+\texttt{lg\_image\_subset\_K}$\Delta$\texttt{rel}.
+\end{definition}
+
+\begin{remark}[2.17. Top terms]
+\label{s2:rem:2.17}
+\lean{PseudoExp.Section2.remark_2_17, PseudoExp.Section2.remark_2_17_qf, PseudoExp.Section2.SignedValuedData.mem_K_iff_ac_eq}
+\leanok
+Every atomic $\LTK$-formula is equivalent to one of the forms $F(X) = 0$, $F(X) \leq 0$ or $K(F(X))$, and
+$K(x) \leftrightarrow \ac(x) = x$, so $K$ may be eliminated.
+\end{remark}
+\begin{proof}
+\uses{s2:def:2.11, s2:setting}
+\leanok
+$\LT$ is functional; atom by atom for quantifier-free formulas.
+\end{proof}
+
+\begin{lemma}[2.18. Fibers defined by $\LTG$-formulas]
+\label{s2:lem:2.18}
+\lean{PseudoExp.Section2.TKVFModel.lemma_2_18, PseudoExp.Section2.TKVFModel.Part}
+\leanok
+For a definable $A \subseteq \VF^n$ there are a definable $p \colon \VF^n \to \KD^m$ and an
+$\LTG$-formula $\phi(X, Y)$ such that each fiber $p^{-1}(a)$ lies in $A$ or is disjoint from it, and
+for $a \in p(\VF^n)$ the fiber $p^{-1}(a)$ is defined by $\phi(X, a)$. Lean: if $A$ is defined with
+parameters $c$, then $p$ is definable over $c$ and $\phi$ has the parameters $c$.
+\end{lemma}
+\begin{proof}
+\uses{s2:thm:2.13, s2:rem:2.17, s2:nota:2.16}
+\leanok
+Induction on terms: for each innermost $\zeta(F)$, $p$ records $\operatorname{lg}(F)$, whether
+$F = \operatorname{lg}(F)$, and $\zeta(F)$; $(\operatorname{lg} \circ F)^{-1}(a) = (\rv \circ F)^{-1}(\rv a)$ is
+$\LTG$-definable.
+\end{proof}
+
+\begin{lemma}[After Lemma 2.18. Values in $K \cup \Delta$]
+\label{s2:fiber-codomain}
+\lean{PseudoExp.Section2.TKVFModel.kco, PseudoExp.Section2.TKVFModel.dco, PseudoExp.Section2.TKVFModel.kco_mul_dco}
+\leanok
+The codomain of $p$ may be restricted to $K \cup \Delta$, recording each entry $w \in \KD$ through
+$\ac(w) / \vv(w) \in K$ and $\pi(\vv w) \in \Delta$, whose product is $w$. Lean: the statement is
+\texttt{lemma\_2\_18\_K}$\Delta$.
+\end{lemma}
+\begin{proof}
+\uses{s2:lem:2.18}
+\leanok
+Compose $p$ with $w \mapsto (\ac(w) / \vv(w), \pi(\vv w))$.
+\end{proof}
+
+\begin{definition}[2.19. $K$-partitions and their dimension]
+\label{s2:def:2.19}
+\lean{PseudoExp.Section2.TKVFModel.KPartition, PseudoExp.Section2.TKVFModel.KPartition.bar, PseudoExp.Section2.TKVFModel.KPartition.dim, PseudoExp.Section2.TKVFModel.KPartition.bijOn_bar, PseudoExp.Section2.TKVFModel.KPartition.edef_bar_image}
+\leanok
+\uses{s2:lem:2.18, s2:rem:2.14}
+A $K$-partition of $A$ is $\bar p = \operatorname{av} \circ p \colon A \to K^{2m}$, with the formula
+$\phi$ as part of the data; $\bar p(A)$ is in bijection with $p(A)$ and is $\Lexp$-definable. Its
+dimension $\dim(\bar p)$ is the maximum of $\dim_{\VF}$ of the fibers over $p(A)$, and $-\infty$ if
+$A = \emptyset$. Lean: $\dim_{\VF}$ is generalized Euler's projection dimension.
+\end{definition}
+
+\begin{lemma}[Proof of Lemma 2.20. Statement $(*)$]
+\label{s2:star}
+\lean{PseudoExp.Section2.TKVFModel.maxIdealNotInDcl_saturated, PseudoExp.Section2.TKVFModel.maxIdealNotInDcl_of_isSat, PseudoExp.Section2.TKVFModel.hasNewPointExtension, PseudoExp.Section2.exists_next, PseudoExp.Section2.TKVFModel.exists_subDisc_rv, PseudoExp.Section2.TKVFModel.exists_subDisc_avoid}
+\leanok
+For every finite tuple $s$ in $\VF$, the maximal ideal $\MM$ is not contained in
+$D_s = \dcl_T(K \cup \Delta \cup s)$. Lean: in $\omega$-saturated models; $D_s$ is the
+$\LT$-substructure generated.
+\end{lemma}
+\begin{proof}
+\uses{s2:thm:2.13, lit:TermContinuity}
+\leanok
+If $\MM \subseteq D_s$, finitely many terms cover $\MM$, a first-order property of $s$. In an
+$\omega$-chain of saturated elementary extensions choose nested open discs, each by saturation free of
+earlier points and with $\rv \circ \tau$ constant on it for all earlier terms $\tau$ (monotonicity
+theorem); a common point gives an immediate extension, a model of $\TKVF$ by Theorem~2.13 in which the
+property fails.
+\end{proof}
+
+\begin{lemma}[2.20. Independence of the $K$-partition]
+\label{s2:lem:2.20}
+\lean{PseudoExp.Section2.TKVFModel.lemma_2_20_saturated, PseudoExp.Section2.TKVFModel.lemma_2_20}
+\leanok
+Two $K$-partitions $\bar p$, $\bar q$ of $A$ have $\dim(\bar p) = \dim(\bar q)$. Lean: in
+$\omega$-saturated models; the claim that parameters from $K \cup \Delta$ do not alter the
+$\VF$-dimension of an $\LTG$-definable set is derived from $(*)$, with boxes of open intervals in place
+of products of open discs.
+\end{lemma}
+\begin{proof}
+\uses{s2:def:2.19, s2:star, lit:VFDimRankBound}
+\leanok
+With $\bar r = (\bar p, \bar q)$, $\dim(\bar p) = \dim(\bar r) = \dim(\bar q)$, since a fiber of
+$\bar p$ has a point of full rank over $K \cup \Delta$ and its parameters, by $(*)$.
+\end{proof}
+
+\begin{remark}[2.21. Dimension of definable sets]
+\label{s2:rem:2.21}
+\lean{PseudoExp.Section2.TKVFModel.dimDef, PseudoExp.Section2.TKVFModel.remark_2_21_a_saturated, PseudoExp.Section2.TKVFModel.nonempty_kPartition, PseudoExp.Section2.TKVFModel.remark_2_21_b, PseudoExp.Section2.TKVFModel.remark_2_21_c, PseudoExp.Section2.TKVFModel.remark_2_21_d, PseudoExp.Section2.TKVFModel.remark_2_21_d_dim, PseudoExp.Section2.TKVFModel.dimK, PseudoExp.Section2.TKVFModel.IsDefInj, PseudoExp.Section2.TKVFModel.DimHyp}
+\leanok
+$\dim(A)$ is the dimension of any $K$-partition of $A$. For nonempty $A$ it is also the least $k$ with a
+definable injection $A \to \VF^k \times K^l$, and a nonempty $A$ is definably bijective to a set in
+$K$ exactly when $\dim(A) = 0$; then $\dim_K(A)$, the o-minimal dimension, is well defined. Lean: in
+$\omega$-saturated models, with the cited hypotheses bundled as \texttt{DimHyp} for (b), (c) and
+(d).
+\end{remark}
+\begin{proof}
+\uses{s2:lem:2.20, s2:lem:2.18, s2:star, s2:rem:2.14, lit:VFDimRankBound, lit:OminimalDimInvariant}
+\leanok
+The closure $\dcl_T(K \cup \Delta \cup S \cup -)$ is a pregeometry, by exchange derived from the rank
+bound; generic points from $(*)$ give the lower bound, and charts from Lemma~2.18 with
+$\omega$-saturation the upper bound; (d) passes through Remark~2.14.
+\end{proof}
+
+\begin{proposition}[After Remark 2.21. Properties of $\dim$]
+\label{s2:dim-properties}
+\lean{PseudoExp.Section2.TKVFModel.dimDef_eq_projectionDimension, PseudoExp.Section2.TKVFModel.dimDef_eq_bot_of_eq_empty, PseudoExp.Section2.TKVFModel.dimDef_image_le, PseudoExp.Section2.TKVFModel.dimDef_le_of_injOn, PseudoExp.Section2.TKVFModel.dimDef_eq_of_bijOn, PseudoExp.Section2.TKVFModel.dimDef_mono, PseudoExp.Section2.TKVFModel.dimDef_union, PseudoExp.Section2.TKVFModel.dimDef_fibration_le, PseudoExp.Section2.TKVFModel.dimDef_fibration_eq, PseudoExp.Section2.TKVFModel.dimDef_prod, PseudoExp.Section2.TKVFModel.dimDef_rvPolydisc}
+\leanok
+For a nonempty definable $A$, $\dim(A) = \dim_{\VF}(A)$, and $\dim(\emptyset) = -\infty$. $\dim$ does not
+increase under definable maps, is invariant under definable bijections, is monotone, takes the maximum
+on unions, is additive on fibrations with fibers of constant dimension, and is subadditive on
+products. An $\RV$-polydisc with $\operatorname{lg}$-data $w \in \KD^n$ and frozen coordinates $F$ has
+dimension $\#\{j \notin F : w_j \neq 0\}$, and a nonempty definable set in $\KD^n$ has dimension~$0$.
+Lean: in the setting \texttt{DimHyp}; the last statement is \texttt{dimDef\_eq\_zero\_of\_K}$\Delta$.
+\end{proposition}
+\begin{proof}
+\uses{s2:rem:2.21}
+\leanok
+From the pregeometry, generic points and the definable closure of graphs, as in the proof of
+Remark~2.21.
+\end{proof}

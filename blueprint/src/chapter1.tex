@@ -1,0 +1,642 @@
+\section{Introduction by way of an example}
+
+Section~1 of the paper describes the example $\RR$, the Hahn field with real coefficients and
+real exponents, and the structure on it that the rest of the paper axiomatizes. The Lean package
+\texttt{pseudo\_exp\_section1} builds this structure as a model of $\TKVF$ for the intended
+theories, so the setting of Sections~2--4 is not vacuous. It then proves the claims of the
+section about $\RR$, including the two highlighted results. The field of exponents is $\Q$ (the
+author's decision of 30 November 2026): statements about a general hypogenous theory $T$ assume
+Section~2's hypogenous data with field of exponents $\Q$, and the expansion for a larger field of
+exponents is not formalized. Published results that are used but not formalized are the
+literature inputs below, or those of Sections~2 and~4.
+
+\subsection{Literature inputs}
+
+\begin{assumption}[Universal axiomatization of $\Tan$]
+\label{lit:DMM94UniversalTan}
+The universal part of the theory of $\R$ with its natural structure in
+$\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$ entails every sentence true there; that
+is, $\Tan$ is universally axiomatizable in this language. Source: van den Dries--Macintyre--Marker
+1994, Theorem~2.14 and the remark following it. Lean hypothesis \texttt{DMM94UniversalTan}.
+\end{assumption}
+
+\begin{assumption}[Quantifier elimination for $\Tan$]
+\label{lit:DMM94QETan}
+The theory of $\R$ in $\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$ eliminates
+quantifiers. Source: van den Dries--Macintyre--Marker 1994, Section~2, the remark following
+Theorem~2.14, from Denef--van den Dries 1988, Section~4. Lean hypothesis \texttt{DMM94QETan}.
+\end{assumption}
+
+\begin{assumption}[O-minimality of $\Tan$]
+\label{lit:OMinimalTan}
+Every model of $\Tan$ is o-minimal. Source: van den Dries 1986; van den Dries--Lewenberg 1995,
+(1.2) and Example~2 of the Introduction; Knight--Pillay--Steinhorn 1986 for all models. Lean
+hypothesis \texttt{OMinimalTan}.
+\end{assumption}
+
+\begin{assumption}[Polynomial boundedness of $\Tan$]
+\label{lit:PolyBoundedTan}
+Every model of $\Tan$ is polynomially bounded. Source: van den Dries--Lewenberg 1995,
+Remark~4.3(2) with Proposition~4.2 (from van den Dries 1986). Lean hypothesis
+\texttt{PolyBoundedTan}.
+\end{assumption}
+
+\begin{assumption}[Field of exponents of $\R_{\mathrm{an}}$]
+\label{lit:RationalExponentsRan}
+A multiplicative map of the positive reals that is definable without parameters in the natural
+expansion of $\R$ by the restricted analytic functions is $x \mapsto x^q$ for some $q \in \Q$.
+Source: Miller 1994, \emph{Expansions of the real field with power functions}; the theorem number
+has not been checked. Lean hypothesis \texttt{RationalExponentsRan}.
+\end{assumption}
+
+\begin{assumption}[Universal axiomatization of $\Tan(\exp)$]
+\label{lit:DMM94UniversalTexp}
+The universal part of the theory of $(\R, \exp, \log)$, with the natural structure in
+$\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n}) \cup \{\exp, \log\}$ and $\log x = 0$ for
+$x \le 0$, entails every sentence true there. Source: van den Dries--Macintyre--Marker 1994,
+Corollary~4.6, stated in $\mathcal{L}_{\mathrm{an}}(\exp, \log)$. Lean hypothesis
+\texttt{DMM94UniversalTexp}.
+\end{assumption}
+
+\begin{assumption}[Quantifier elimination for $\Tan(\exp)$]
+\label{lit:DMM94QETexp}
+The theory of $(\R, \exp, \log)$ in the same language eliminates quantifiers. Source: van den
+Dries--Macintyre--Marker 1994, Corollary~4.5, stated in $\mathcal{L}_{\mathrm{an}}(\exp, \log)$.
+Lean hypothesis \texttt{DMM94QETexp}.
+\end{assumption}
+
+\begin{assumption}[O-minimality of $\Tan(\exp)$]
+\label{lit:OMinimalTexp}
+Every model of the theory of $(\R, \exp, \log)$ in this language is o-minimal. Source: van den
+Dries--Macintyre--Marker 1994, Corollary~5.13; Knight--Pillay--Steinhorn 1986 for all models.
+Lean hypothesis \texttt{OMinimalTexp}.
+\end{assumption}
+
+\begin{assumption}[The expansion of $\RR$]
+\label{lit:HahnExpansion}
+$\RR$ expands to an $\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$-structure that has
+the field operations and the order of $\RR$ and is an elementary extension of $\R$ through
+$a \mapsto a t^0$. Source: van den Dries--Speissegger 2000, Corollary~10.3; for $\Tan$, van den
+Dries--Macintyre--Marker 1994, Corollary~2.11. Lean hypothesis \texttt{HahnExpansion}; most results
+take its data (the structure and the elementary embedding) as explicit arguments.
+\end{assumption}
+
+\begin{assumption}[Convex hulls of elementary substructures]
+\label{lit:VdDL27}
+In a model of $\Tan$, the convex hull of an elementary substructure is a $T$-convex subring.
+Source: van den Dries--Lewenberg 1995, (2.7). Lean hypothesis \texttt{VdDL27}.
+\end{assumption}
+
+\begin{assumption}[Convex valuation rings of real closed fields]
+\label{lit:ConvexHenselian}
+A convex valuation ring of a real closed ordered field is henselian. Source: Engler--Prestel,
+\emph{Valued Fields}, Theorem~4.3.7. Lean hypothesis \texttt{ConvexHenselian}.
+\end{assumption}
+
+\subsection{Restricted analytic functions and the Hahn field}
+
+\begin{definition}[P1. Restricted analytic functions, $\mathcal{L}_{\mathrm{an}}$, $\Tan$]
+\label{s1:restricted-analytic}
+\lean{PseudoExp.Section1.IsRestrictedAnalytic, PseudoExp.Section1.RestrictedAnalytic, PseudoExp.Section1.Lan, PseudoExp.Section1.LanD, PseudoExp.Section1.lanToLanD, PseudoExp.Section1.realLanD, PseudoExp.Section1.Tan, PseudoExp.Section1.TanD}
+\leanok
+A restricted analytic function $\R^n \to \R$ is given on $[-1,1]^n$ by a power series converging
+on a neighborhood of $[-1,1]^n$, and is $0$ elsewhere. $\mathcal{L}_{\mathrm{an}}$ adds a function
+symbol for each of them to the language of ordered rings, $\R_{\mathrm{an}}$ is $\R$ with its
+natural structure, and $\Tan$ is its theory; the enlarged language is
+$\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$. Lean: a power series converges on a
+neighborhood of the cube exactly when it converges absolutely on some $[-\rho,\rho]^n$ with
+$\rho > 1$; the intended theory $T$ is the universal part of the theory of $\R$ in the enlarged
+language.
+\end{definition}
+
+\begin{proposition}[P1. Facts on $\Tan$]
+\label{s1:Tan-facts}
+\lean{PseudoExp.Section1.models_Tan_of_TanD}
+\leanok
+$\Tan$ is a polynomially bounded o-minimal theory that is universally axiomatizable and
+eliminates quantifiers in the enlarged language. Every model of the universal part of the theory
+of $\R$ in the enlarged language is, as an $\mathcal{L}_{\mathrm{an}}$-structure, a model of $\Tan$.
+Lean: the first sentence is cited; the second is proved.
+\end{proposition}
+\begin{proof}
+\uses{s1:restricted-analytic, lit:DMM94UniversalTan, lit:DMM94QETan, lit:OMinimalTan, lit:PolyBoundedTan}
+\leanok
+A sentence of $\Tan$, read in the enlarged language, is true in $\R$, so it is entailed by the
+universal part and holds in its models.
+\end{proof}
+
+\begin{definition}[P2. The Hahn field $\RR$]
+\label{s1:hahn-field}
+\lean{PseudoExp.Section1.RealHahn, PseudoExp.Section1.hC, PseudoExp.Section1.hC_le_hC, PseudoExp.Section1.ord_le_ord_of_le}
+\leanok
+$\RR$ is the field of formal sums $\sum_{q \in \R} a_q t^q$ with real coefficients and
+well-ordered support, ordered by the sign of the leading coefficient. $K = \R$ is a subfield
+through $a \mapsto a t^0$, which preserves and reflects the order, and $x \mapsto \min \operatorname{supp}(x)$
+reverses the order on positive elements.
+\end{definition}
+
+\begin{proposition}[P2. Valuation ring, maximal ideal, residue field]
+\label{s1:hahn-valuation}
+\lean{PseudoExp.Section1.hahn_valuationSubring_iff, PseudoExp.Section1.exists_hC_le_le_iff, PseudoExp.Section1.mem_hahnMaxIdeal_iff, PseudoExp.Section1.hahnResidueEquiv, PseudoExp.Section1.hahnResidueEquiv_residue}
+\leanok
+The valuation ring $\OO$ consists of the series with $\min \operatorname{supp} \ge 0$ and is the
+convex hull of $\R$; the maximal ideal $\MM$ consists of those with $\min \operatorname{supp} > 0$
+(and $0$). The residue map restricted to $K$ is an isomorphism onto $\K$, whose inverse is the
+section onto $K$; so $\K \cong \R$, and the residue of $x \in \OO$ is its constant coefficient.
+\end{proposition}
+\begin{proof}
+\uses{s1:hahn-field, s1:hahn-model}
+\leanok
+Compare the coefficients below and at $0$; the residue map on $K$ is Section~2's isomorphism of
+$K$ with the residue field.
+\end{proof}
+
+\begin{theorem}[P2. $\RR$ is real closed and $\OO$ is henselian]
+\label{s1:hahn-real-closed}
+\lean{PseudoExp.Section1.isRealClosed_hahn, PseudoExp.Section1.henselian_hahnRing, PseudoExp.Section1.rootSentence, PseudoExp.Section1.real_exists_isRoot_of_odd}
+\leanok
+$\RR$ is real closed and $(\RR, \OO)$ is henselian.
+\end{theorem}
+\begin{proof}
+\uses{s1:hahn-valuation, lit:HahnExpansion, lit:ConvexHenselian}
+\leanok
+Nonnegative elements are squares through the root symbol, and each odd degree has a first-order
+sentence ``every monic polynomial of this degree has a root'', true in $\R$ by the intermediate
+value theorem and moved to $\RR$ along the elementary embedding. Henselianity then follows from
+the cited theorem on convex valuation rings.
+\end{proof}
+
+\begin{remark}[P2. The natural interpretation]
+\label{s1:natural-interpretation}
+Restricted analytic functions may be naturally interpreted in $\RR$, and with the induced ordering
+$\RR$ is then an elementary extension of $\R_{\mathrm{an}}$ (van den Dries--Macintyre--Marker
+1994, Corollary~2.11). Not formalized: the natural interpretation by Taylor expansion is not
+constructed; the elementary extension is the cited expansion (the author's decision of
+30 November 2026).
+\end{remark}
+\begin{proof}
+\uses{lit:HahnExpansion}
+Cited.
+\end{proof}
+
+\subsection{Hypogenous and epigenous theories}
+
+\begin{definition}[P3. Hypogenous theories]
+\label{s1:hypogenous}
+\lean{PseudoExp.Section1.inclTerms, PseudoExp.Section1.HypogenousPaper, PseudoExp.Section1.HypogenousPaper.orderedField, PseudoExp.Section1.HypogenousPaper.toHypogenous}
+\leanok
+An $\LT$-theory $T$ is hypogenous if it is complete, polynomially bounded and o-minimal, extends
+$\Tan$, where $\LT$ contains $\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$ and the
+extension is meant in this language, has $\R$ as a model, is universally axiomatized and
+eliminates quantifiers. Every model of such a $T$ is an ordered field through the operations of
+$\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$. Lean: with a functional language and
+field of exponents $\Q$, the definition gives Section~2's hypogenous data; ``universally
+axiomatized'' is read as a set of universal sentences.
+\end{definition}
+\begin{proof}
+\uses{s1:M1}
+\leanok
+A model of $T$ is, as an $\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$-structure, a
+model of the universal part of the theory of $\R$, hence an ordered field (M1).
+\end{proof}
+
+\begin{remark}[M7. The intended theory as a universal axiomatization]
+\label{s1:M7}
+\lean{PseudoExp.Section1.not_isUniversal_completeTheory, PseudoExp.Section1.univTheory}
+\leanok
+No complete theory of a nonempty structure consists of universal sentences, since it contains
+$\exists x\, (x = x)$. So the intended $T$ is the set of universal sentences true in $\R$ in the
+enlarged language, which axiomatizes $\Tan$ there (the author's approval of 30 November 2026).
+\end{remark}
+\begin{proof}
+\uses{lit:DMM94UniversalTan}
+\leanok
+The sentence $\exists x\, (x = x)$ is not universal.
+\end{proof}
+
+\begin{theorem}[M1. The intended $T$ is hypogenous]
+\label{s1:M1}
+\lean{PseudoExp.Section1.hasOrderedFieldStructure_TanD, PseudoExp.Section1.namedFieldPowers_TanD, PseudoExp.Section1.exponents_full_TanD, PseudoExp.Section1.hypogenous_TanD, PseudoExp.Section1.powersMatchOrder_TanD}
+\leanok
+The universal part $T$ of the theory of $\R$ in the enlarged language is hypogenous, with field of
+exponents $\Q$: every model is an ordered field through the terms, the root symbols give the
+rational powers, the order of $\Q$ agrees with the powers, and every parameter-free definable
+power function of a model is a rational power.
+\end{theorem}
+\begin{proof}
+\uses{s1:restricted-analytic, s1:M7, lit:DMM94UniversalTan, lit:DMM94QETan, lit:OMinimalTan, lit:PolyBoundedTan, lit:RationalExponentsRan}
+\leanok
+The ordered field axioms and the root axioms are universal sentences true in $\R$; completeness
+comes from the universal axiomatization, and the remaining properties are moved from $\R$ to every
+model through completeness.
+\end{proof}
+
+\begin{corollary}[P3. The intended $T$ in the sense of the paper]
+\label{s1:M1-paper}
+\lean{PseudoExp.Section1.hypogenousPaper_TanD}
+\leanok
+The intended $T$ is hypogenous in the sense of the definition above, with the identity of
+$\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$ as the language map.
+\end{corollary}
+\begin{proof}
+\uses{s1:hypogenous, s1:M1, lit:DMM94UniversalTan}
+\leanok
+Each clause is a clause of M1, and $T$ entails the theory of $\R$ by the universal axiomatization.
+\end{proof}
+
+\begin{remark}[P3. The expansion of $\RR$ and $T$-convexity of $\OO$]
+\label{s1:hahn-expansion}
+$\RR$ expands to a model of $T$ that is an elementary extension of the $T$-model $\R$, and $\OO$,
+the convex hull of $\R$, is $T$-convex. Not formalized: both are cited (van den
+Dries--Speissegger 2000, Corollary~10.3; van den Dries--Lewenberg 1995, (2.7)), and the Lean
+results take them as hypotheses.
+\end{remark}
+\begin{proof}
+\uses{lit:HahnExpansion, lit:VdDL27}
+Cited.
+\end{proof}
+
+\begin{definition}[P7. $\Texp$ and epigenous theories]
+\label{s1:epigenous}
+\lean{PseudoExp.Section1.TexpD}
+\leanok
+$\Texp$ is the theory of $(\R, \exp, \log)$ in $\Lexp$, with $\log x = 0$ for $x \le 0$; it is
+epigenous if it is o-minimal, eliminates quantifiers and is universally axiomatizable. Lean: the
+intended $\Texp$ is the universal part of the theory of $(\R, \exp, \log)$.
+\end{definition}
+
+\begin{theorem}[M2. The intended $\Texp$ is epigenous]
+\label{s1:M2}
+\lean{PseudoExp.Section1.onTheory_TanD_subset, PseudoExp.Section1.expLogLaws_TexpD, PseudoExp.Section1.epigenous_TexpD}
+\leanok
+The intended $\Texp$ contains $T$, its models satisfy the laws of $\exp$ and $\log$, and it is
+epigenous.
+\end{theorem}
+\begin{proof}
+\uses{s1:epigenous, s1:M1, lit:DMM94UniversalTexp, lit:DMM94QETexp, lit:OMinimalTexp}
+\leanok
+The laws are universal sentences true in $\R$, surjectivity of $\exp$ coming from $\log$; the rest
+is cited.
+\end{proof}
+
+\begin{remark}[P7. An ample supply of epigenous theories]
+\label{s1:ample-supply}
+By van den Dries--Speissegger 2000, Theorem~B, there is an ample supply of epigenous theories. Not
+formalized: the remark is unused (the author's decision of 30 November 2026).
+\end{remark}
+
+\subsection{The model of the setting}
+
+\begin{definition}[M3. The Hahn model of $\TKVF$]
+\label{s1:hahn-model}
+\lean{PseudoExp.Section1.hK, PseudoExp.Section1.hvv, PseudoExp.Section1.hac, PseudoExp.Section1.hπ, PseudoExp.Section1.hahnSignedValuedData, PseudoExp.Section1.hahnTKVFModel, PseudoExp.Section1.exists_hahnTKVFModel_an, PseudoExp.Section1.hahnD}
+\leanok
+For $T$ hypogenous with field of exponents $\Q$ and $\Texp$ epigenous, an expansion of $\RR$ as
+above carries a model of $\TKVF$: $K$ is the set of constant series, $\vv(x) = \operatorname{sgn}(a_q) e^{-q}$
+and $\ac(x) = a_q$ for the leading term $a_q t^q$ of $x$, $\pi(c) = c\, t^{-\log|c|}$ for
+$c \in K^\times$, and $\exp$, $\log$ on $K$ are the real ones.
+\end{definition}
+\begin{proof}
+\uses{s1:hahn-field, s1:M1, s1:M2, lit:HahnExpansion, lit:VdDL27, s2:def:2.11}
+\leanok
+The axioms of $\TKVF$ are checked from the leading terms; $K \cong (\R, \exp, \log)$ gives the
+model of $\Texp$, and the power scheme is automatic since the field of exponents is $\Q$.
+\end{proof}
+
+\begin{theorem}[M4. $\TKVF$ is satisfiable]
+\label{s1:M4}
+\lean{PseudoExp.Section1.isSatisfiable_TKVF_an, PseudoExp.Section1.isComplete_TKVF_an, PseudoExp.Section1.exists_prime_model_TKVF_an}
+\leanok
+For the intended theories, $\TKVF$ has a model; hence it is complete and has a prime model.
+\end{theorem}
+\begin{proof}
+\uses{s1:hahn-model, s2:thm:2.13, lit:TConvexQE, lit:ResidualStep, lit:ValuationalStep}
+\leanok
+The Hahn model; completeness and the prime model then come from Theorem~2.13.
+\end{proof}
+
+\begin{theorem}[M5. $\TCVF^{\flat}$ is satisfiable]
+\label{s1:M5}
+\lean{PseudoExp.Section1.exists_model_TCVFflat_an}
+\leanok
+For the intended theories, $\TCVF^{\flat}$ has a model: the two-sorted structure of the Hahn model,
+with $\Gamma_0 = K$ and $\acpi$ the identity.
+\end{theorem}
+\begin{proof}
+\uses{s1:hahn-model, s2:def:2.2}
+\leanok
+Section~2's two-sorted structure of a model of $\TKVF$.
+\end{proof}
+
+\begin{theorem}[M6. Saturated models]
+\label{s1:M6}
+\lean{PseudoExp.Section1.exists_saturated_hahn, PseudoExp.Section1.kappaHahn, PseudoExp.Section1.isRegular_kappaHahn}
+\leanok
+For every regular cardinal $\kappa$, the Hahn model has a $\kappa$-saturated elementary extension
+in $\LTK$ that carries a model of $\TKVF$; $\kappa = (|\RR| + |\LTK|)^{+}$ is regular.
+\end{theorem}
+\begin{proof}
+\uses{s1:hahn-model}
+\leanok
+A saturated elementary extension of the $\LTK$-structure is a model of $\TKVF$, which recovers its
+field, order and symbols.
+\end{proof}
+
+\subsection{The $\TCVF$-structure on $\RR$}
+
+\begin{proposition}[P4. $\RV$ and leading terms]
+\label{s1:rv-leading}
+\lean{PseudoExp.Section1.rv_eq_rv_iff_leading, PseudoExp.Section1.hahnRVEquiv, PseudoExp.Section1.leadingTerms, PseudoExp.Section1.rvLeadingTermsEquiv, PseudoExp.Section1.rvLeadingTermsEquiv_rvUnit}
+\leanok
+With $\RV = \RR^\times / (1 + \MM)$, two series have the same leading term exactly when they have
+the same $\rv$; so $\RV$ is isomorphic to the subgroup of leading terms of $\RR^\times$, and through
+$a_q t^q \mapsto (q, a_q)$ to $\R \oplus \R^\times$.
+\end{proposition}
+\begin{proof}
+\uses{s1:hahn-valuation}
+\leanok
+The kernel of the leading-term map is $1 + \MM$.
+\end{proof}
+
+\begin{proposition}[P4. The reduced angular component]
+\label{s1:reduced-ac}
+\lean{PseudoExp.Section1.hahnResAc, PseudoExp.Section1.hahnResAc_mul, PseudoExp.Section1.hahnResAc_of_isUnit}
+\leanok
+The angular component $\ac$ is $\rv$ followed by $a_q t^q \mapsto a_q$, and $\res \circ \ac$ is a
+reduced angular component map: multiplicative, and equal to $\res$ on the units of $\OO$.
+\end{proposition}
+\begin{proof}
+\uses{s1:rv-leading, s1:hahn-valuation, s1:hahn-model}
+\leanok
+Through $\K \cong \R$, $\res \circ \ac$ is the leading coefficient.
+\end{proof}
+
+\begin{proposition}[P4. The order on $\RV$]
+\label{s1:rv-order}
+\lean{PseudoExp.Section1.rv_lt_rv_iff_pairLt, PseudoExp.Section1.rv_t_lt_rv_one}
+\leanok
+The order of $\RR^\times$ induces on $\R \oplus \R^\times$: every element with negative second
+coordinate lies below every element with positive second coordinate; for $a, b > 0$,
+$(q,a) < (r,b)$ iff $q > r$, or $q = r$ and $a < b$; for $a, b < 0$, iff $q < r$, or $q = r$ and
+$a < b$. This is not the lexicographic order.
+\end{proposition}
+\begin{proof}
+\uses{s1:rv-leading}
+\leanok
+Compare leading terms; $0 < t^1 < t^0$.
+\end{proof}
+
+\begin{proposition}[P5. $\Gamma$ and the signed valuation]
+\label{s1:gamma}
+\lean{PseudoExp.Section1.posResidues, PseudoExp.Section1.mem_posResidues_of_le_le, PseudoExp.Section1.hahnGammaEquiv, PseudoExp.Section1.gamma_le_of_le, PseudoExp.Section1.hC_gamma_rv}
+\leanok
+$\R^+$ is a convex subgroup of $\RV$, and $\Gamma = (\R \oplus \R^\times)/\R^+ \cong \R^\times$
+through $(q, a) \mapsto \operatorname{sgn}(a) e^{-q}$, order preserving; composed with $\rv$ it is
+the signed valuation $\vv$.
+\end{proposition}
+\begin{proof}
+\uses{s1:rv-leading, s1:rv-order}
+\leanok
+The kernel of $(q, a) \mapsto \operatorname{sgn}(a) e^{-q}$ is the image of the positive constants.
+\end{proof}
+
+\begin{theorem}[P5. $\RR$ is a $\TCVF$-model]
+\label{s1:hahn-tcvf}
+\lean{PseudoExp.Section1.hahnRing_isNontrivial, PseudoExp.Section1.hahn_TCVF}
+\leanok
+Since $\OO$ is a $T$-convex valuation ring with nontrivial valuation, $(\RR, \OO)$ expands, in a
+unique way up to isomorphism, to a model of $\TCVF$, and this is the structure just described.
+Lean: the canonical model has the field, the order and the
+$\mathcal{L}_{\mathrm{an}}((-)^{-1}, (\sqrt[n]{-})_{n})$-structure of the Hahn field, and valuation
+ring $\OO$.
+\end{theorem}
+\begin{proof}
+\uses{s1:hahn-model, s1:M1, s1:gamma, lit:VdDL27, s2:ltg-theory, lit:TConvexQE, lit:TCVFExpansionInputs}
+\leanok
+Section~2's canonical expansion of the proper $T$-convex pair $(\RR, \OO)$.
+\end{proof}
+
+\begin{proposition}[P6. $\Gamma_0$, $K$ and $\K$ as $T$-models]
+\label{s1:gamma0-k}
+\lean{PseudoExp.Section1.hahnKEquiv, PseudoExp.Section1.exists_hahn_residue_LEquiv}
+\leanok
+$a \mapsto a t^0$ is an isomorphism of $T$-models $\R \cong K$, and $r \mapsto \res(r t^0)$ is an
+isomorphism of $T$-models $\R \cong \K$, for the residue structure of the $T$-convex pair. In the
+$\TKVF$ form $\Gamma_0$ is read in $K$, so $\Gamma_0 \cong K \cong \K$ as $T$-models.
+\end{proposition}
+\begin{proof}
+\uses{s1:hahn-model, s1:hahn-valuation, lit:TConvexResidueModel}
+\leanok
+$K$ is the image of the elementary embedding of $\R$; Section~2's isomorphism of $K$ with the
+residue field.
+\end{proof}
+
+\subsection{Exponentiation on $\OO$ and tempered functions}
+
+\begin{remark}[P8. No total exponential on $\RR$]
+\label{s1:exp-no-extension}
+$\exp : \R \to \R^+$ cannot be extended to a total function on $\RR$. Not formalized: the claim is
+unused, and it is a result of Kuhlmann--Kuhlmann--Shelah 1997 (the author's decision of
+30 November 2026).
+\end{remark}
+
+\begin{proposition}[(1.1). Exponentiation on $\OO$]
+\label{s1:exp-on-O}
+\lean{PseudoExp.Section1.expRA, PseudoExp.Section1.hE_add, PseudoExp.Section1.expO, PseudoExp.Section1.expO_add, PseudoExp.Section1.bijOn_expO, PseudoExp.Section1.expO_of_isInf, PseudoExp.Section1.expO_eq_hE, PseudoExp.Section1.expO_hC}
+\leanok
+For $a \in \OO$, writing $a = c + b$ with $c$ its constant coefficient and $b \in \MM$, set
+$\exp(a) = \exp(c)\exp(b)$, the first factor by the real exponentiation in $K \cong \R$ and the
+second by the restricted exponentiation. This gives a group isomorphism $\OO \to \UU^+$ that agrees
+with the restricted exponentiation on $[-1, 1]$ and extends the real one. Lean: the
+decomposition is by the constant coefficient.
+\end{proposition}
+\begin{proof}
+\uses{s1:hahn-valuation, lit:HahnExpansion}
+\leanok
+The restricted exponential is a restricted analytic function; its identities are universal
+sentences true in $\R$, moved along the elementary embedding.
+\end{proof}
+
+\begin{proposition}[(1.2). Logarithm and power functions]
+\label{s1:power-functions}
+\lean{PseudoExp.Section1.logU, PseudoExp.Section1.logU_hC, PseudoExp.Section1.powU, PseudoExp.Section1.powU_mul_right, PseudoExp.Section1.powU_add_left, PseudoExp.Section1.powU_powU}
+\leanok
+The inverse $\log : \UU^+ \to \OO$ extends the real logarithm, and each $a \in \OO$ gives a power
+function $b \mapsto b^a = \exp(a \log b)$ on $\UU^+$, with the usual laws.
+\end{proposition}
+\begin{proof}
+\uses{s1:exp-on-O}
+\leanok
+From the bijection $\OO \to \UU^+$.
+\end{proof}
+
+\begin{proposition}[P9. $\Delta$ and the diagonal cross-section]
+\label{s1:diagonal-cross-section}
+\lean{PseudoExp.Section1.hahnΔ, PseudoExp.Section1.image_hπ_eq, PseudoExp.Section1.deltaHom, PseudoExp.Section1.range_deltaHom, PseudoExp.Section1.gammaHom_rvUnit_deltaHom, PseudoExp.Section1.hac_deltaHom}
+\leanok
+$\Delta = \{a t^{-\log|a|} : a \in \R^\times\}$, and $\pi : \Gamma \cong \R^\times \to \Delta$ is a
+group homomorphism and a cross-section of $\Gamma$. $\ac$ restricted to $\Delta$, with $\pi$, gives
+$\Gamma \cong K^\times$, which extends to an isomorphism of $\Texp$-models $\Gamma_0 \cong K$; $\acpi$
+is $\ac \circ \pi$. Lean: the extension to $\Gamma_0 \cong K$ is the $\TKVF$ form, in which $\acpi$
+is the identity of $K$ (M5).
+\end{proposition}
+\begin{proof}
+\uses{s1:gamma, s1:hahn-model}
+\leanok
+The leading coefficient of $a t^{-\log|a|}$ is $a$ and its leading exponent is $-\log|a|$.
+\end{proof}
+
+\begin{remark}[P10. Cross-sections and $\acpi$]
+\label{s1:cross-section-ac}
+\lean{PseudoExp.Section2.SignedValuedData.div_π_vv_π}
+\leanok
+A cross-section of $\Gamma$ induces a reduced angular component that is $1$ on its image, while
+$\ac(\pi(\gamma)) = \gamma$; so $\acpi$ has to be given separately.
+\end{remark}
+\begin{proof}
+\uses{s1:diagonal-cross-section}
+\leanok
+The residue of $\pi(\gamma)/\pi(\vv(\pi(\gamma)))$ is $1$.
+\end{proof}
+
+\begin{definition}[(1.3). Tempered power functions]
+\label{s1:tempered-power}
+\lean{PseudoExp.Section1.varpi, PseudoExp.Section1.vv_varpi, PseudoExp.Section1.hac_varpi_hπ, PseudoExp.Section1.varpi_mul, PseudoExp.Section1.varpi_varpi}
+\leanok
+For $\gamma \in \Gamma_0$ and $a \in \VF^+$, $\varpi_\gamma(a) = a^\gamma = \pi(\vv(a)^\gamma)
+\bigl(a/\pi(\vv(a))\bigr)^{\acpi(\gamma)}$. It satisfies $\vv(a^\gamma) = \vv(a)^\gamma$,
+$\ac(\pi(\alpha)^\gamma) = \acpi(\alpha)^{\acpi(\gamma)}$, $(ab)^\gamma = a^\gamma b^\gamma$ and
+$(a^\gamma)^{\gamma'} = a^{\gamma\gamma'}$. Lean: $\gamma$ is read in $K$.
+\end{definition}
+\begin{proof}
+\uses{s1:power-functions, s1:diagonal-cross-section}
+\leanok
+From the laws of the power functions and $\pi$ being a homomorphism.
+\end{proof}
+
+\begin{proposition}[P11. Derivative of $\varpi_\gamma$]
+\label{s1:tempered-derivative}
+\lean{PseudoExp.Section1.hasOrderDerivativeAt_varpi}
+\leanok
+$\varpi_\gamma$ is differentiable at every $a > 0$, with derivative $\acpi(\gamma)\,
+\varpi_{\gamma - 1}(a)$. Lean: the derivative is the $\varepsilon$--$\delta$ derivative in the
+order topology.
+\end{proposition}
+\begin{proof}
+\uses{s1:tempered-power}
+\leanok
+Near $a$ the value $\vv$ is constant, and $|(1 + \varepsilon)^c - 1 - c\varepsilon|$ is at most a
+multiple of $\varepsilon^2$ on $\MM$.
+\end{proof}
+
+\begin{proposition}[P12. Idempotence]
+\label{s1:idempotence}
+\lean{PseudoExp.Section2.SignedValuedData.vv_add_of_vv_eq, PseudoExp.Section1.varpi_vv_add}
+\leanok
+If $\vv(b) = \vv(b')$ then $\vv(b + b') = \vv(b)$, and hence $\varpi_{\vv(b + b')} = \varpi_{\vv(b)}$.
+\end{proposition}
+\begin{proof}
+\uses{s1:tempered-power}
+\leanok
+The valuation is signed, so the leading terms of $b$ and $b'$ cannot cancel.
+\end{proof}
+
+\begin{proposition}[P13. Warped cross-sections]
+\label{s1:warped-cross-section}
+\lean{PseudoExp.Section1.rho, PseudoExp.Section1.rho_add, PseudoExp.Section1.rho_injective, PseudoExp.Section1.bijOn_hvv_rho, PseudoExp.Section1.range_rho_of_mem}
+\leanok
+For $a \in \VF^+$ with $a \ne 1$, $\varrho_a : \gamma \mapsto a^\gamma$ is a monomorphism from the
+additive group of $\Gamma_0$ into $\VF^+$. With $\Delta_a = \varrho_a(\Gamma_0)$: if $\vv(a) \ne 1$
+then $\vv$ restricted to $\Delta_a$ is an isomorphism onto $\Gamma^+$, and if $a \in K^+$ then
+$\Delta_a = K^+$.
+\end{proposition}
+\begin{proof}
+\uses{s1:tempered-power}
+\leanok
+From the laws of $\varpi$ and the injectivity of $\gamma \mapsto \vv(a)^\gamma$.
+\end{proof}
+
+\begin{definition}[P14. Tempered exponential functions]
+\label{s1:tempered-exp}
+\lean{PseudoExp.Section1.tempExp, PseudoExp.Section1.tempExp_pos}
+\leanok
+For $a \in \VF^+$ with $a \ne 1$, $\overline{\exp}_a : x \mapsto a^{\vv(x)}$ is a tempered
+exponential function.
+\end{definition}
+\begin{proof}
+\uses{s1:tempered-power}
+\leanok
+Its values are positive.
+\end{proof}
+
+\begin{remark}[P15. Secondary structure]
+\label{s1:secondary}
+Tempered power and exponential functions are derived from the exponentiation in $K$, the
+restricted exponentiation and the diagonal cross-section, and are not studied further in the
+paper. Not formalized: the paragraph makes no mathematical claim.
+\end{remark}
+
+\begin{remark}[1.1. Weak o-minimality and dp-minimality]
+\label{s1:rem:1.1}
+Neither weak o-minimality nor dp-minimality holds for this structure on $\RR$ that expands
+$\TCVF$. Not formalized: left out by the author's decision of 30 November 2026.
+\end{remark}
+
+\subsection{The highlighted results}
+
+\begin{theorem}[P16. First highlighted result]
+\label{s1:highlight-1}
+\lean{PseudoExp.Section1.highlight_1}
+\leanok
+The first-order structure on $\RR$ described above, the $\LTK$-structure of the Hahn model, has a
+universal axiomatization, $\TKVF$, and admits quantifier elimination; $\TKVF$ axiomatizes its
+complete theory. Lean: the universal axiomatization is formalized as closure of the models of
+$\TKVF$ under substructures; $\TKVF$ as written is not a set of universal sentences, since its
+$T$-convexity scheme has the totality and continuity of a definable function as premises, and the
+passage through the \L{}o\'s--Tarski theorem is not formalized.
+\end{theorem}
+\begin{proof}
+\uses{s1:hahn-model, s1:M4, s2:def:2.11, s2:thm:2.13, lit:TConvexQE, lit:ResidualStep, lit:ValuationalStep}
+\leanok
+The Hahn model is a model of $\TKVF$; Section~2 gives closure under substructures, quantifier
+elimination and, with satisfiability, completeness.
+\end{proof}
+
+\begin{theorem}[$\VF_*$ of $\RR$. Definable sets over an elementary substructure]
+\label{s1:definable-correspondence}
+\lean{PseudoExp.Section1.definableEquiv, PseudoExp.Section1.exists_restrict_of_graph, PseudoExp.Section1.bijOn_iff_restrict, PseudoExp.Section1.exists_extend_of_graph, PseudoExp.Section1.exists_bijOn_extend, PseudoExp.Section1.vfPre_iso_iff, PseudoExp.Section1.vfPre_surjective, PseudoExp.Section1.gvfRingEquiv, PseudoExp.Section1.gvfEquiv_one}
+\leanok
+For an elementary embedding $j : M \to N$, $A \mapsto j^{-1}(A)$ is a bijection from the sets
+definable over $j(M)$ onto the definable sets of $M$, and bijections with graph definable over
+$j(M)$ correspond to definable bijections of $M$, in both directions. For models of $\TKVF$, the
+category $\VF_*$ over $j(M)$ and the category $\VF_*$ of $M$ have isomorphic Grothendieck semirings.
+So $\VF_*$ of $\RR$, the category of its definable sets and definable bijections, may be computed
+in a saturated elementary extension over the base $\RR$.
+\end{theorem}
+\begin{proof}
+\uses{s1:M6}
+\leanok
+Statements quantifying over tuples of $N$ with parameters from $j(M)$ hold exactly when they hold
+in $M$; disjoint union and product commute with $j^{-1}$ since $j$ preserves $0$ and $1$.
+\end{proof}
+
+\begin{theorem}[P17. Second highlighted result]
+\label{s1:highlight-2}
+\lean{PseudoExp.Section1.hahn_preservesZeroOne, PseudoExp.Section1.highlight_2, PseudoExp.Section1.highlight_2_hahn}
+\leanok
+Let $\VF_*$ be the category of definable sets in $\RR$ and $\mathrm{Def}^C_K$ the core of the
+category of $\Lexp$-definable sets in $K$, with $\dO = \gsk \mathrm{Def}^C_K$. There is a
+commutative square whose top arrow is a canonical isomorphism $\int_+ : \gsk \VF_* \to \dO \llcorner
+\dO$, whose bottom arrow is a canonical isomorphism $\int : \ggk \VF_* \to \Z$, and whose vertical
+arrows are the groupifications. Lean: $\int_+$ is an isomorphism for disjoint union and product
+with $\int_+ 1 = 1$, and $\int$ is the groupification of $\int_+$ followed by the identification of
+the groupification of $\dO \llcorner \dO$ with $\Z$, the Euler characteristic; $\int_+$ is
+Theorem~4.26 in a saturated elementary extension, transported to $\RR$, and its independence of
+the choice of that extension is not formalized.
+\end{theorem}
+\begin{proof}
+\uses{s1:M6, s1:definable-correspondence, s4:thm:4.26, lit:TConvexQE, lit:ResidualStep, lit:ValuationalStep, lit:MarkerSteinhornTame, lit:TheoremA, lit:Prop58b, lit:Lemma328, lit:CellCover, lit:TermContinuity, lit:VdDEuler, lit:YinCor56, lit:YinLemma324, lit:VdDFamily, lit:YinLemma524, lit:YinLemma526}
+\leanok
+Section~4's hypotheses hold in a saturated elementary extension over the base $\RR$, so
+Theorem~4.26 applies there; the correspondence of definable sets carries it to $\VF_*$ of $\RR$.
+\end{proof}

@@ -5,6 +5,16 @@ paper builds on *Generalized Euler characteristic in power-bounded T-convex valu
 ([arXiv:1509.07695](https://arxiv.org/abs/1509.07695)), formalized in
 [generalized-Euler](https://github.com/daviddhilbert/generalized-Euler) (pinned at release v1.0.4).
 
+## Paper and blueprint
+
+- [`manuscript/tconvex-tempered-exp.pdf`](manuscript/tconvex-tempered-exp.pdf) is the revised paper,
+  with its source in [`manuscript/`](manuscript). It supersedes
+  [arXiv:2012.09993v1](https://arxiv.org/abs/2012.09993v1) and includes the corrections that the
+  formalization led to.
+- The [blueprint](https://daviddhilbert.github.io/pseudo-exp-/) is published on GitHub Pages. It
+  maps each numbered item of the paper to its Lean declarations, with a dependency graph; its
+  sources are in [`blueprint/`](blueprint).
+
 ## Status
 
 All four sections are formalized. No declaration uses `sorry`, and none depends on an axiom
@@ -49,8 +59,11 @@ python3 verification/axiom_audit.py "section 2"
 ```
 
 The workflow [Lean CI](.github/workflows/lean.yml) builds each section's package and runs this
-audit on it, on every push to `main` and on pull requests.
+audit on it, on every push to `main` and on pull requests. The workflow
+[Lean blueprint](.github/workflows/blueprint.yml) checks the blueprint against the Lean sources,
+renders it and publishes it; see [blueprint/README.md](blueprint/README.md).
 
 ## License
 
-Everything in this repository is under the Apache License 2.0; see [LICENSE](LICENSE).
+Everything in this repository is under the Apache License 2.0, the paper in `manuscript/`
+included; see [LICENSE](LICENSE).
