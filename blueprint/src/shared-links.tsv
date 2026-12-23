@@ -1,0 +1,14 @@
+PseudoExp.Section1.not_isUniversal_completeTheory	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/ModelTheory/UniversalFragment.lean#L31
+PseudoExp.Section1.univTheory	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/ModelTheory/UniversalFragment.lean#L54
+PseudoExp.Section4.DimEuler	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEuler.lean#L42
+PseudoExp.Section4.DimEuler.groupEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGroupification.lean#L100
+PseudoExp.Section4.DimEuler.ofNatHom	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEuler.lean#L196
+PseudoExp.Section4.DimEuler.ringEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGroupRing.lean#L96
+PseudoExp.Section4.DimEuler2	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEuler.lean#L218
+PseudoExp.Section4.DimEuler2.groupEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGroupification.lean#L139
+PseudoExp.Section4.DimEuler2.ringEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGroupRing.lean#L117
+PseudoExp.Section4.gEuler	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGradedAlgebra.lean#L53
+PseudoExp.Section4.ispCon	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGradedAlgebra.lean#L233
+PseudoExp.Section4.ispQuotEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGradedAlgebra.lean#L236
+PseudoExp.Section4.polyGroupEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGroupRing.lean#L173
+PseudoExp.Section4.polyRingEquiv	https://github.com/daviddhilbert/hilbert-mathlib/blob/cc6cace1f1b0b1319259318269ae39a800ad93a8/HilbertMathlib/Foundation/Grothendieck/DimEulerGroupRing.lean#L182

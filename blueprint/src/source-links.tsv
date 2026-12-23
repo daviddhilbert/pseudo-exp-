@@ -86,7 +86,6 @@ PseudoExp.Section1.mem_hahnMaxIdeal_iff	section%201/PseudoExpSection1/HahnRealCl
 PseudoExp.Section1.mem_posResidues_of_le_le	section%201/PseudoExpSection1/HahnRV.lean#L396
 PseudoExp.Section1.models_Tan_of_TanD	section%201/PseudoExpSection1/Reduct.lean#L21
 PseudoExp.Section1.namedFieldPowers_TanD	section%201/PseudoExpSection1/ModelPowers.lean#L169
-PseudoExp.Section1.not_isUniversal_completeTheory	section%201/PseudoExpSection1/Universal.lean#L26
 PseudoExp.Section1.onTheory_TanD_subset	section%201/PseudoExpSection1/ExpLaws.lean#L60
 PseudoExp.Section1.ord_le_ord_of_le	section%201/PseudoExpSection1/HahnField.lean#L161
 PseudoExp.Section1.posResidues	section%201/PseudoExpSection1/HahnRV.lean#L343
@@ -110,7 +109,6 @@ PseudoExp.Section1.rv_lt_rv_iff_pairLt	section%201/PseudoExpSection1/HahnRV.lean
 PseudoExp.Section1.rv_t_lt_rv_one	section%201/PseudoExpSection1/HahnRV.lean#L281
 PseudoExp.Section1.tempExp	section%201/PseudoExpSection1/Tempered.lean#L363
 PseudoExp.Section1.tempExp_pos	section%201/PseudoExpSection1/Tempered.lean#L366
-PseudoExp.Section1.univTheory	section%201/PseudoExpSection1/Universal.lean#L49
 PseudoExp.Section1.varpi	section%201/PseudoExpSection1/Tempered.lean#L94
 PseudoExp.Section1.varpi_mul	section%201/PseudoExpSection1/Tempered.lean#L124
 PseudoExp.Section1.varpi_varpi	section%201/PseudoExpSection1/Tempered.lean#L150
@@ -438,18 +436,6 @@ PseudoExp.Section2.tkClosure	section%202/PseudoExpSection2/LemmaP.lean#L127
 PseudoExp.Section2.tkClosure_eq_closure	section%202/PseudoExpSection2/Notation216.lean#L57
 PseudoExp.Section2.toFlat	section%202/PseudoExpSection2/FlatInterpret.lean#L243
 PseudoExp.Section2.totalize	section%202/PseudoExpSection2/DefinableFunctions.lean#L59
-PseudoExp.Section4.DimEuler	section%204/PseudoExpSection4/DimEuler.lean#L38
-PseudoExp.Section4.DimEuler.groupEquiv	section%204/PseudoExpSection4/Groupification.lean#L96
-PseudoExp.Section4.DimEuler.ofNatHom	section%204/PseudoExpSection4/DimEuler.lean#L192
-PseudoExp.Section4.DimEuler.ringEquiv	section%204/PseudoExpSection4/GroupRing.lean#L92
-PseudoExp.Section4.DimEuler2	section%204/PseudoExpSection4/DimEuler.lean#L214
-PseudoExp.Section4.DimEuler2.groupEquiv	section%204/PseudoExpSection4/Groupification.lean#L135
-PseudoExp.Section4.DimEuler2.ringEquiv	section%204/PseudoExpSection4/GroupRing.lean#L113
-PseudoExp.Section4.gEuler	section%204/PseudoExpSection4/GradedAlg.lean#L49
-PseudoExp.Section4.ispCon	section%204/PseudoExpSection4/GradedAlg.lean#L229
-PseudoExp.Section4.ispQuotEquiv	section%204/PseudoExpSection4/GradedAlg.lean#L232
 PseudoExp.Section4.lemma_4_9_alg	section%204/PseudoExpSection4/BlowupAlg.lean#L435
-PseudoExp.Section4.polyGroupEquiv	section%204/PseudoExpSection4/GroupRing.lean#L169
-PseudoExp.Section4.polyRingEquiv	section%204/PseudoExpSection4/GroupRing.lean#L178
 PseudoExp.Section4.primeHom	section%204/PseudoExpSection4/LambdaPrime.lean#L84
 PseudoExp.Section4.toDE2_CBStar	section%204/PseudoExpSection4/BlowupAlg.lean#L101

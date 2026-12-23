@@ -92,7 +92,9 @@ path inside the same clone). Section 2 already imports `Section2.*` modules this
   the author's instruction of 30 November 2026 the pin was moved to v1.0.4 (`fc88d5f`), together
   with Sections 2–4. v1.0.4 repairs `RestrictedAnalyticHahnFacts.universal` (the misreading of
   DMM94, Thm. 2.14, described in §2) and the Macpherson–Marker–Steinhorn statements without
-  density. Neither is reached from Sections 1–4. Mathlib and the toolchain are unchanged.
+  density. Neither is reached from Sections 1–4. Mathlib and the toolchain are unchanged. On
+  22 December 2026 the pin moved to `12da2d7`, and hilbert-mathlib became a dependency
+  (`section 2/REUSE.md`, D3).
 
 ## 4. Decisions (settled by the author on 30 November 2026)
 

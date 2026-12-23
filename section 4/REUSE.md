@@ -30,7 +30,7 @@ bridged, cited or proved here.
 Section 5 of generalized Euler formalizes Yin I, Section 5, including Lemma 5.38 and Proposition
 5.39, without `sorry`. It is not a dependency of this project; Section 2 requires generalized Euler's
 section 3 only (revision `b2682573` at the time of this survey; then release v1.0.2, `1a631ea`, and
-since 30 November 2026 release v1.0.4, `fc88d5f`). v1.0.4 repairs `MMSBijectionDimension`, its
+from 30 November 2026 release v1.0.4, `fc88d5f`, and since 22 December 2026 commit `12da2d7`). v1.0.4 repairs `MMSBijectionDimension`, its
 siblings and `RestrictedAnalyticHahnFacts.universal`, which Sections 1–4 do not reach; in section 5
 it changes only `CanonicalRVProjectionLaws.lean`.
 

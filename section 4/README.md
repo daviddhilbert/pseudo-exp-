@@ -23,7 +23,9 @@ lake build
 ```
 
 The package uses the Lean and Mathlib revisions of the sibling projects and requires Section 3 by
-path. Generalized Euler is pinned, through Section 2, at release v1.0.4 (`fc88d5f`), since
+path. Generalized Euler is pinned, through Section 2, at commit `12da2d7` since 22 December 2026:
+release v1.0.4 with seven generic modules imported from hilbert-mathlib, which also owns `DimEuler`,
+`GradedAlg`, `Groupification` and `GroupRing` of this section. It was at v1.0.4 (`fc88d5f`) from
 30 November 2026 (before that at v1.0.2, `1a631ea`, and at `b2682573`). v1.0.4 repairs
 `MMSBijectionDimension`, its siblings and `RestrictedAnalyticHahnFacts.universal`, which Section 4
 does not reach; Section 4 builds against it, and all its declarations use only `propext`,

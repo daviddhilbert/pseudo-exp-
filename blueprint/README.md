@@ -42,7 +42,8 @@ The output:
 - `src/content.tex` holds the introduction and inputs one chapter per section of the paper
   (`src/chapter1.tex` to `src/chapter4.tex`).
 - `src/source-links.tsv` gives the source line of every linked declaration at the commit in
-  `src/source-pin.txt`.
+  `src/source-pin.txt`; `src/shared-links.tsv` does the same for the declarations owned by
+  hilbert-mathlib.
 - `scripts/check_blueprint.py` checks that:
   - every label is defined once;
   - every `\uses` target exists;

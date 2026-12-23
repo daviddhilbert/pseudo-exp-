@@ -18,11 +18,20 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 # literature inputs that had no instances up to v1.0.3 (the Macpherson-Marker-Steinhorn dimension
 # statements without density, and RestrictedAnalyticHahnFacts.universal); no declaration of this
 # repository depends on either (see README, REUSE).
+# Pin moved to commit 12da2d7 on 22 December 2026, on the author's instruction: v1.0.4 with seven
+# generic modules of its section 2 imported from hilbert-mathlib, names and types unchanged.
 [[require]]
 name = "generalized_euler_section3"
 git = "https://github.com/daviddhilbert/generalized-Euler.git"
-rev = "fc88d5f750fe0d29e71ce1a211514256ac0e4ada"
+rev = "12da2d79e1a008f1259a6836e2d118c720ea28b9"
 subDir = "section 3"
+
+# Owns six generic modules that were extracted from this repository (REUSE, D3), at the same
+# revision as in generalized Euler.
+[[require]]
+name = "hilbert-mathlib"
+git = "https://github.com/daviddhilbert/hilbert-mathlib.git"
+rev = "cc6cace1f1b0b1319259318269ae39a800ad93a8"
 
 [[lean_lib]]
 name = "PseudoExpSection2"

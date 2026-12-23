@@ -17,8 +17,8 @@ The package uses the Lean and Mathlib revisions of the sibling projects. Import
 prerequisites. [REUSE.md](REUSE.md) holds the reuse survey and the decisions D1–D8, settled on
 28 November 2026; the author reversed D7 on 29 November 2026.
 
-The package requires generalized Euler (sections 2 and 3) at its release v1.0.4 (commit
-`fc88d5f`), pinned on 30 November 2026 on the author's instruction. Earlier that day the pin had
+The package requires generalized Euler (sections 2 and 3). Until 22 December 2026 it was at
+release v1.0.4 (commit `fc88d5f`), pinned on 30 November 2026 on the author's instruction. Earlier that day the pin had
 been moved, also on the author's instruction, from revision `b2682573` to release v1.0.2 (commit
 `1a631ea`): v1.0.2 corrects `IsOMinimalFieldTheory` and `ResidueSectionsOnElementaryPullbacks`,
 which at `b2682573` quantify over field orders not tied to the language, so that no theory
@@ -31,6 +31,12 @@ density premise (they now assume a dense order without endpoints), and
 `exists_qf_equivalent_of_canonical_representative_step`. A reachability check over statements,
 definition bodies and constructors shows that no declaration of Sections 1–4 reaches any of these,
 so again no statement of Section 2 changes. Mathlib and the toolchain are the same.
+
+On 22 December 2026, on the author's instruction, the pin moved to commit `12da2d7`, which differs
+from v1.0.4 in Lean only in that seven generic modules of its section 2 are imported from
+hilbert-mathlib, and hilbert-mathlib (commit `cc6cace`) became a dependency here too: it owns
+`Relativize` of this section and five modules of Sections 1 and 4, whose files here only import
+them (REUSE.md, D3).
 
 Lean names in the tables below are relative to the namespace in the table's header. A name with
 an explicit prefix (`SignedValuedData.`, `TKVFModel.`) is relative to `PseudoExp.Section2`.

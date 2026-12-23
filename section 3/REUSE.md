@@ -44,8 +44,8 @@ inequality, Tyne, residue sections, and others). Theorem 5.5 is formalized as a 
 **Revision.** Everything named above exists at the revision `b2682573` of the survey, at the
 release v1.0.2 (`1a631ea`) to which Section 2 moved the pin on 30 November 2026 (on the author's
 instruction; the earlier revision's `IsOMinimalFieldTheory` could not be satisfied), and at the
-release v1.0.4 (`fc88d5f`), the current pin, to which all four sections moved later on 30 November
-2026, again on the author's instruction. Between `b2682573` and v1.0.2 generalized Euler's sections 2
+release v1.0.4 (`fc88d5f`), to which all four sections moved later on 30 November 2026, again on
+the author's instruction. The current pin, `12da2d7` (22 December 2026), has the same declarations. Between `b2682573` and v1.0.2 generalized Euler's sections 2
 and 3 changed only by additions, edits inside proofs, and the corrected `IsOMinimalFieldTheory`,
 which Section 3 does not use. v1.0.4 leaves generalized Euler's section 3 unchanged. It repairs
 two literature inputs that had no instances up to v1.0.3: `MMSBijectionDimension` and its siblings

@@ -3,7 +3,10 @@
 A Lean 4 formalization of Yimu Yin, *T-convex valued fields with tempered exponentiation*. The
 paper builds on *Generalized Euler characteristic in power-bounded T-convex valued fields*
 ([arXiv:1509.07695](https://arxiv.org/abs/1509.07695)), formalized in
-[generalized-Euler](https://github.com/daviddhilbert/generalized-Euler) (pinned at release v1.0.4).
+[generalized-Euler](https://github.com/daviddhilbert/generalized-Euler) (pinned at commit
+`12da2d7`: release v1.0.4 with seven generic modules moved to hilbert-mathlib). Six generic modules
+of this repository are owned by [hilbert-mathlib](https://github.com/daviddhilbert/hilbert-mathlib)
+as well; the files here import them under their old names.
 
 ## Paper and blueprint
 
